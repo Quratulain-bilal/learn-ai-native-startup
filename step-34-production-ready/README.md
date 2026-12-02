@@ -17,6 +17,7 @@ The Launch stage's exit test includes a product that can handle production workl
 - [Workers observability](https://developers.cloudflare.com/workers/observability/). Logs and traces for Workers.
 - [Neon: branching and restore](https://neon.com/docs/introduction/branch-restore). Restoring data to a point in time on a branch.
 - [Workers limits](https://developers.cloudflare.com/workers/platform/limits/). What a Worker, a Durable Object and a Workflow can do per request.
+- [OpenTelemetry for JavaScript](https://opentelemetry.io/docs/languages/js/). The open format for traces, so you are not tied to one tracing tool.
 
 ## Why this step matters
 
@@ -41,7 +42,7 @@ Customers forgive a startup for missing features. They don't forgive losing thei
 ## What you will build
 
 - `venture/product/test/load/`: a load test at ten times pilot volume on staging, with made-up companies, and `docs/load-report.md`: what held, what broke first, what you changed, and the cost of the run.
-- Traces and logs tied by correlation ID across the Worker, Durable Objects, Workflows, the MCP server and AI Gateway, with no customer content in log lines.
+- Traces and logs tied by correlation ID across the Worker, Durable Objects, Workflows, the MCP server and AI Gateway, in the OpenTelemetry format so any tracing tool can read them, with no customer content in log lines.
 - `venture/product/docs/service-levels.md`: two or three service levels for jobs customers care about, measured from usage rows, and alerts on symptoms (for example, closes running late, approvals failing, cost per job jumping).
 - A restore drill: production's backup restored to a Neon branch at a point in time, checked, and recorded in `docs/restore-drill.md`.
 - `venture/product/docs/runbook.md`: how to find, stop, fix and communicate the five most likely incidents (including the coordinator's stop switch from step 19), and one drill run with a partner or a friend following it, recorded in `docs/incident-drill.md`.
@@ -90,7 +91,7 @@ Read the Workers limits and book lesson 33.9. Write a load test in venture/produ
 **3. Traces, service levels and alerts.**
 
 ```text
-Tie traces and logs together with the correlation ID across the Worker, Durable Objects, Workflows, the MCP server and AI Gateway, with no customer content in any log line. Help me write venture/product/docs/service-levels.md: two or three service levels for jobs my customers care about, measured from usage rows, and alerts on symptoms only. Show me one job followed end to end from its correlation ID.
+Read the OpenTelemetry JavaScript docs and Workers observability. Tie traces and logs together with the correlation ID, as OpenTelemetry traces, across the Worker, Durable Objects, Workflows, the MCP server and AI Gateway, with no customer content in any log line. Help me write venture/product/docs/service-levels.md: two or three service levels for jobs my customers care about, measured from usage rows, and alerts on symptoms only. Show me one job followed end to end from its correlation ID.
 ```
 
 **4. Restore and drill.**
@@ -130,6 +131,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes, and the load test's made-up companies never saw each other's data
 - [ ] Defence 5 recorded and linked at the top of `NOTES.md`; a second AI reviewed the code without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-34-done` and pushed
 
 ## References

@@ -45,6 +45,7 @@ Choosing the idea you are most excited about instead of the one the evidence sup
 3. **The beachhead**: the narrowest first group, and why you can reach and win it.
 4. **Work or software**: sell finished work (a service, priced per result, done by AI Workers with your expert reviewing), or sell software (a tool the customer runs). The reasons, and what would change your mind.
 5. **Claude's case against**, and your answer to its strongest objection.
+6. **The entry route**: [piggyback first or native first](../docs/piggyback-protocol-pivot.md#two-routes-chosen-in-step-7). Answer the four PPP questions (API maturity, marketplace presence, fragmentation, AI applicability) for the systems your buyers already run, name those systems and their marketplaces, and choose the route with your reasons.
 
 And `venture/CLAUDE.md`, rewritten for the company: the vertical, the beachhead, the business model, the rules every session follows, and where things live.
 
@@ -97,7 +98,7 @@ Before I score this vertical, argue against it as a sceptical investor who has s
 **4. Score the eight tests.**
 
 ```text
-Create venture/docs/vertical-decision.md with the five sections in this step's README. For each of the eight tests, ask me for my score and my evidence, and challenge any score of 2 that rests on an opinion rather than evidence. Where I don't know yet, score it 1 and write the question that step 9, 10 or 12 must answer. Put your strongest objection from the last prompt in section 5 and help me write an honest answer.
+Read docs/piggyback-protocol-pivot.md. Create venture/docs/vertical-decision.md with the six sections in this step's README. For each of the eight tests, ask me for my score and my evidence, and challenge any score of 2 that rests on an opinion rather than evidence. Where I don't know yet, score it 1 and write the question that step 9, 10 or 12 must answer. Put your strongest objection from the last prompt in section 5 and help me write an honest answer.
 ```
 
 **5. Choose the beachhead and the model.**
@@ -132,11 +133,12 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your fork is synced with the academy repo
 - [ ] This step's work is committed in `venture/`, with your notes in `step-07-choose-your-vertical/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
-- [ ] `vertical-decision.md` has all five sections, and every score has evidence or an open question for a later step
+- [ ] `vertical-decision.md` has all six sections, including the entry route with the four PPP questions answered, and every score has evidence or an open question for a later step
 - [ ] Claude argued against the vertical before you scored it, and its strongest objection is answered in the file
 - [ ] The work-or-software decision gives its reasons and what would change it
 - [ ] `venture/CLAUDE.md` describes the company, and the decision log has today's decisions
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-07-done` and pushed
 
 ## References

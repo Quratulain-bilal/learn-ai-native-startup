@@ -1,6 +1,6 @@
 # Step 30: Tenant Walls and Deletion
 
-Your platform now holds many companies' data in many stores: Postgres, Durable Objects, Workflows, logs, AI Gateway's logs and, from step 42, memory. In this step you prove that each customer's data stays apart in every one of them, with a cross-tenant test suite that every later step must keep passing. Each customer gets its own sign-in for the connectors your workers use on its behalf. And you build deletion: a script that removes one customer's conversation from every store, proves it with a lineage record, and states honestly what can't yet be deleted.
+Your platform now holds many companies' data in many stores: Postgres, Durable Objects, Workflows, receipt files in R2, logs, AI Gateway's logs, the messaging platform and, from step 42, memory. In this step you prove that each customer's data stays apart in every one of them, with a cross-tenant test suite that every later step must keep passing. Each customer gets its own sign-in for the connectors your workers use on its behalf. And you build deletion: a script that removes one customer's conversation from every store, proves it with a lineage record, and states honestly what can't yet be deleted.
 
 > 🚀 **For your venture:** a shop that leaves Ledger Desk asks you to delete its data. You must be able to say what you deleted, from where, and show it, and say plainly what stays (for example, records a law requires you to keep).
 
@@ -41,11 +41,11 @@ Row-level security protects one store. A leak usually happens in another: a cach
 
 In `venture/product/`:
 
-- `docs/stores.md`: every store, what it holds, its tenant key, and how it is deleted.
+- `docs/stores.md`: every store, what it holds, its tenant key, and how it is deleted, including your own records: the case files (SSoR, step 19) and the governed door's decision, intent and evidence records (DSoR, step 18), the receipt files in R2 (step 18) and the messages and phone links of the messaging channel (step 20).
 - Per-company connector credentials (for Ledger Desk, each shop's own bank-feed connection), stored per company and never shared.
-- `test/cross-tenant/`: a suite that tries to cross companies in every store (rows, Durable Objects, Workflows, caches, logs, gateway metadata, the MCP server and the API), including Chapter 35's injected-invoice attack. It runs in CI on every push from now on.
-- `scripts/delete-conversation.ts` (and `delete-company.ts`): deletes one customer's conversation (or all of a company's data) from every store, writes a lineage record of what was deleted where, verifies each store afterwards, and lists what it could not delete and why.
-- `docs/deletion.md`: what deletion covers, what it doesn't (including what the harness and providers can't yet delete, and records you must keep by law), and how a customer asks for it.
+- `test/cross-tenant/`: a suite that tries to cross companies in every store (rows, Durable Objects, Workflows, R2 receipt files, caches, logs, gateway metadata, the messaging webhook, the MCP server and the API), including Chapter 35's injected-invoice attack. It runs in CI on every push from now on.
+- `scripts/delete-conversation.ts` (and `delete-company.ts`): deletes one customer's conversation (or all of a company's data) from every store, writes a lineage record of what was deleted where, verifies each store afterwards, and lists what it could not delete and why. Append-only records keep their history: keep each case record's personal content in a separate column or table you can erase, erase it, and append an **erasure record** that says what was removed, when and at whose request; the matter's shape, its decisions and their IDs stay, and the door's evidence is kept only where a law or contract requires it.
+- `docs/deletion.md`: what deletion covers, what it doesn't (including what the harness and providers can't yet delete, the copies of messages the messaging platform keeps on its side under its own terms, and records you must keep by law), and how a customer asks for it.
 
 ## Key concepts
 
@@ -82,13 +82,13 @@ You are my co-founder for this step. Read AGENTS.md, step-30-tenant-walls-and-de
 **2. List every store.**
 
 ```text
-Read venture/product/ and book lesson 35.7. List every place customer data lives or passes through: Postgres tables, Durable Objects, Workflows, caches, logs, AI Gateway, the MCP server, the model providers. For each, give what it holds, its tenant key (or that it has none), and how it is deleted. Write venture/product/docs/stores.md and flag every store without a tenant key.
+Read venture/product/ and book lesson 35.7. List every place customer data lives or passes through: Postgres tables, Durable Objects, Workflows, receipt files in R2, caches, logs, AI Gateway, the MCP server, the messaging platform and its webhook, the model providers. For each, give what it holds, its tenant key (or that it has none), and how it is deleted. Write venture/product/docs/stores.md and flag every store without a tenant key.
 ```
 
 **3. The cross-tenant suite.**
 
 ```text
-Write a cross-tenant suite in venture/product/test/cross-tenant/ that tries to cross between two made-up companies in every store in stores.md, through the API, the MCP server, approval links, Workflows and caches, and includes the injected-invoice attack from the Chapter 35 overview's story (a document for company A whose text asks the worker to act on company B). Fix every failure with the smallest change that adds the missing wall. Add the suite to CI.
+Write a cross-tenant suite in venture/product/test/cross-tenant/ that tries to cross between two made-up companies in every store in stores.md, through the API, the MCP server, approval links, the messaging webhook (a number linked to company A sending to company B), R2 receipt keys, Workflows and caches, and includes the injected-invoice attack from the Chapter 35 overview's story (a document for company A whose text asks the worker to act on company B). Fix every failure with the smallest change that adds the missing wall. Add the suite to CI.
 ```
 
 **4. Per-company connectors.**
@@ -100,7 +100,7 @@ Make every connector the workers use on a customer's behalf use that customer's 
 **5. Deletion with proof.**
 
 ```text
-Write scripts/delete-conversation.ts and delete-company.ts: delete from every store in stores.md, write a lineage record of each deletion, verify each store afterwards, and list what could not be deleted and why. Run it on a made-up company on a Neon branch from staging and show me the lineage and the verification. Then draft venture/product/docs/deletion.md, stating honestly what deletion doesn't cover.
+Write scripts/delete-conversation.ts and delete-company.ts: delete from every store in stores.md, write a lineage record of each deletion, verify each store afterwards, and list what could not be deleted and why. Delete the company's receipt files under its org:<orgId> prefix in R2 and unlink its phone numbers. For the append-only case files and the door's records, never rewrite history: erase the personal content, append an erasure record, and keep only what a law or contract requires. Run it on a made-up company on a Neon branch from staging and show me the lineage and the verification. Then draft venture/product/docs/deletion.md, stating honestly what deletion doesn't cover, including the copies the messaging platform keeps.
 ```
 
 **6. Talk it through with your co-founder.** Answer a security reviewer. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
@@ -127,8 +127,10 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The cross-tenant suite covers every store and runs in CI; every later step keeps it passing
 - [ ] The injected-invoice attack from Chapter 35's story fails, with a test
 - [ ] Deletion works with a lineage record and verification, and `deletion.md` says honestly what it can't delete
+- [ ] Deleting a customer erases the personal content in the case files and the door's records without rewriting their history: an erasure record is appended, with a test
 - [ ] Tenant isolation: each customer's connectors use its own credentials, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-30-done` and pushed
 
 ## References

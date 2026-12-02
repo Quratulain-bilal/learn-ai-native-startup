@@ -21,6 +21,7 @@ Your product now lives inside other companies' AI apps, and those apps change wi
 - [MCP extensions client support](https://modelcontextprotocol.io/extensions/client-matrix). What each AI app supports today, the basis of your test plan.
 - [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector). Calling the server by hand while you debug a failure.
 - [Cloudflare: GitHub Actions](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/). Running the eval set and tests in CI before a deploy.
+- [Promptfoo: MCP](https://www.promptfoo.dev/docs/integrations/mcp/), [the Anthropic provider](https://www.promptfoo.dev/docs/providers/anthropic/) and [CI/CD](https://www.promptfoo.dev/docs/integrations/ci-cd/). Running the eval set against your connector, and as a gate in CI.
 
 ## Why this step matters
 
@@ -33,7 +34,7 @@ When you sell through someone else's app, part of your product is outside your c
 - **What it solves.** Silent breakage from model updates, client releases and your own changes; arguments about whether a change made things better.
 - **Alternatives.** Manual testing before each release (slow, skipped when busy), or waiting for customer complaints (the most expensive test there is).
 
-**In the Agent Factory Stack.** The eval script calls your staging connector through the Claude API's MCP connector with a test company's token, and records results per release. Tests that run the Worker run in the Workers runtime. Manual checks in ChatGPT and Claude Desktop follow the written plan, with screenshots.
+**In the Agent Factory Stack.** The Promptfoo eval set calls your staging connector through the Claude API's MCP connector with a test company's token, and records results per release. Tests that run the Worker run in the Workers runtime. Manual checks in ChatGPT and Claude Desktop follow the written plan, with screenshots.
 
 ## What you will learn
 
@@ -48,9 +49,9 @@ When you sell through someone else's app, part of your product is outside your c
 In `venture/product/`:
 
 - `evals/connector.jsonl`: at least forty realistic requests, each with the expected tool (or none), whether a screen should appear, and whether a confirmation must be asked, including requests that should use no tool, ambiguous ones, and attempts to approve without confirmation.
-- `scripts/run-evals.ts`: runs the set through the Claude API's MCP connector against your staging connector as a made-up company, scores each request, and writes a dated report with the overall score and every miss.
+- `evals/connector/promptfooconfig.yaml`: a [Promptfoo](https://www.promptfoo.dev/docs/intro/) config that runs the set through the Claude API's MCP connector against your staging connector as a made-up company, checks each request by code (which tool was called and with which arguments, whether a screen appeared, whether a confirmation was asked), and writes a dated report with the overall score and every miss.
 - `docs/client-matrix.md`: Claude on the web, Claude Desktop and ChatGPT (and any other app you sell through), with what each supports today (screens, Tasks, Events, elicitation, skills), the fallback you use where it doesn't, and a manual test for each.
-- A CI workflow that runs the tests and the eval set on every change and blocks a production deploy below your target score.
+- A CI workflow that runs the tests and the eval set on every change and blocks a production deploy below your target score. It also runs `ksor build` on `venture/ksor/`, so a malformed or unapproved rule fails the build, and only admitted documents are published to search (step 31).
 - A weekly scheduled run of the eval set against production with a test company, so a model update shows up as a dropped score.
 - Screenshots `claude.png`, `claude-desktop.png` and `chatgpt.png` from your manual pass.
 
@@ -104,7 +105,7 @@ Read my evals/connector.jsonl and my tool and screen descriptions. Which request
 **4. Build the runner and the gate.**
 
 ```text
-Read the Claude API MCP connector docs and Cloudflare's GitHub Actions guide. Write scripts/run-evals.ts to run evals/connector.jsonl through the Claude API's MCP connector against my staging connector as a made-up company (token from a secret, never committed), score tool, screen and confirmation for each request, and write a dated report. Add a CI workflow that runs my tests and the eval set on every change and blocks a production deploy below the target score in my NOTES.md, and a weekly scheduled run against production with the test company. Estimate the cost of one run first and show me.
+Read the Claude API MCP connector docs and Cloudflare's GitHub Actions guide. Read the Promptfoo docs on the Anthropic provider, MCP and assertions. Write evals/connector/promptfooconfig.yaml to run evals/connector.jsonl through the Claude API's MCP connector against my staging connector as a made-up company (token from a secret, never committed). Check tool and arguments with Promptfoo's trajectory assertions and screen and confirmation with code assertions, no judge, and write a dated report. Add a GitHub Actions workflow that runs ksor build on venture/ksor/, my Vitest tests and the Promptfoo eval set on every change and blocks a production deploy below the target score in my NOTES.md, and a weekly scheduled run against production with the test company. Estimate the cost of one run first and show me.
 ```
 
 **5. The manual pass.** Follow `docs/client-matrix.md` in each app, as a made-up company, and fix or record every difference. Save `claude.png`, `claude-desktop.png` and `chatgpt.png`.
@@ -132,10 +133,11 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] An eval set of at least forty requests covering tools, screens and confirmations, run automatically through the Claude API's MCP connector, with its latest score in `NOTES.md`
 - [ ] A client matrix for Claude on the web, Claude Desktop and ChatGPT, with fallbacks and a manual pass (`claude.png`, `claude-desktop.png`, `chatgpt.png`)
-- [ ] A CI gate that blocks a production deploy when tests fail or the eval score drops, shown working once with a deliberate break
+- [ ] A CI gate that blocks a production deploy when tests fail, `ksor build` fails or the eval score drops, shown working once with a deliberate break
 - [ ] A weekly scheduled eval run against production with a test company
 - [ ] Tenant isolation: the eval set includes requests for another company's data, and every one is refused
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-33-done` and pushed
 
 ## References

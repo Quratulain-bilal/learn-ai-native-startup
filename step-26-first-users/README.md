@@ -35,7 +35,7 @@ A pilot is where your product meets the mess of a real customer's work, and wher
 
 - A production deploy: your Worker as `<venture>-prod` with the `production` Neon branch, `<venture>-staging` in front of it, secrets set with `wrangler secret put`, and a deploy checklist in `venture/product/docs/deploy.md`.
 - A pilot with **at least two customer companies** (proxy evidence is allowed only as the academy's rules say: a written pilot agreement counts, a verbal "sure" doesn't), each with a named sponsor (by role) and a signed contract of success. Redacted copies in `venture/evidence/pilots/`.
-- Onboarding: the steps a new company goes through (invitation, sign-in, data permission, first job, connecting the MCP connector in Claude or ChatGPT if they use one), in `venture/docs/onboarding.md`.
+- Onboarding: the steps a new company goes through (invitation, sign-in, data permission, bringing in their existing records, first job, connecting the MCP connector in Claude or ChatGPT if they use one), in `venture/docs/onboarding.md`. If you chose native first in step 7, bringing in their records is an import of what their current system exports (for Ledger Desk, the bank statements and the chart of accounts from the shop's accounting software), validated and written through the governed door with its evidence, never a hand edit in the database; if you chose piggyback first, it is connecting their own account to your adapter.
 - A feedback loop: an intake form or address that records bugs and requests as structured items (no personal details in Git), a weekly synthesis in `venture/evidence/pilots/week-NN.md` that you write first and Claude checks second, and an iteration log of at least three cycles (what you heard, what you changed, what happened).
 
 ## Key concepts
@@ -121,9 +121,11 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Production and staging deployed on your own accounts, with the deploy checklist
 - [ ] At least two pilot companies, each with a named sponsor (by role) and a signed contract of success (redacted copies committed)
 - [ ] Pilot data stays in production, never in Git; the intake holds no personal details
+- [ ] Each pilot company's existing records came in through the governed door (an import or their own connected account), with a test that a malformed import is refused
 - [ ] At least three iteration cycles in `iteration-log.md`, each with what you heard, changed and saw
 - [ ] Tenant isolation: two real companies run on one production platform, and the cross-tenant suite passes against production with test users
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-26-done` and pushed
 
 ## References

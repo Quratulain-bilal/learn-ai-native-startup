@@ -42,6 +42,7 @@ Nothing new. In this step folder and `venture/docs/`:
 
 - `venture/docs/scale-gate.md`: the Scale gate, all three parts, with linked evidence for and against, and your decision.
 - `venture/docs/evidence-trail.md`: one page that walks from your first problem statement (step 9) through each gate (steps 15, 27 and 41) to now, with what you believed, what the evidence said, and what you changed, each linked.
+- `venture/docs/three-questions.md`: one page that answers the academy's [three questions](../README.md#three-questions-one-academy) for your company, each with linked evidence: **what you built** (your Universal AI Application, below), **how you built it** (your workers, MCP Apps and three records, with their tests) and **how you entered your market** (your entry route, your channel's numbers and your pivot decision). Your Demo Day opens with it.
 - `venture/docs/universal-ai-application.md`: your product against the [five tests](../docs/universal-ai-application.md#the-five-tests) of a Universal AI Application, each with linked evidence: the core job done from Claude and from ChatGPT, done by the AI Worker with no AI app open, one core behind both faces, what you own and on which accounts, and the tenant suite passing for every channel. Name any test you do not yet pass, and the plan to pass it.
 - `venture/docs/next-90-days.md`: what you would do next, and why, from the evidence.
 - `venture/docs/traction.md`: what your company actually achieved, reported as it is: paying customers (by segment), revenue, measured contribution, the verified autonomy rate, and whether the week away held. It isn't graded on size, only on honesty; a parked idea reports zero and says why.
@@ -109,6 +110,8 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 **7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-50: <what you did>`, tag it `step-50-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
 
+> 🔀 **Next: your own company.** Built Ledger Desk? Your graded work is done, and the second half of the academy's structured way to your own AI-native startup starts here. Make a [Domain Switch Fork](../docs/domain-switch-fork.md) of this finished work and rewrite it into the domain you choose or the client problem you are solving: you keep the core and its tests, rewrite the domain layer with Claude Code or Codex, and redo the evidence with real people.
+
 ## Testing targets
 
 - The full test suite, the cross-tenant suite and the edge-case suite pass on the tagged commit
@@ -123,6 +126,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `scale-gate.md` answers all three parts of the Scale gate with evidence, and a second AI reviewed it
 - [ ] `evidence-trail.md` links each stage from step 9 to now
+- [ ] `three-questions.md` answers what you built, how you built it and how you entered your market, each with linked evidence, and the Demo Day recording opens with it
 - [ ] `universal-ai-application.md` shows each of the five tests with evidence, and names any test not yet passed
 - [ ] `next-90-days.md` says what comes next and why
 - [ ] `traction.md` reports the company's real traction, each number linked to its evidence (zero is a valid answer)
@@ -130,6 +134,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Tenant isolation: the cross-tenant suite passes on the tagged commit, and the demo shows only the consenting customer's data or the sandbox
 - [ ] Defence 7 (the Demo Day recording, up to ten minutes) linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-50-done` and pushed
 
 ## References

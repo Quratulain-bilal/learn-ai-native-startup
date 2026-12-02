@@ -1,10 +1,10 @@
 # Step 29: The Worker Platform
 
-One worker for two pilots is a product. Many workers for many companies is a platform, and it needs three jobs done above the worker. In this step you build them, from Part IV's Chapter 35: a **control plane** (a registry of workers with versioned definitions, their lifecycle, assignments routed to the right worker, and usage charged to each); a **model router** behind Cloudflare AI Gateway (a model registry with prices, limits and allowed data classes, routing by activity and data class, and fallbacks that never send data where it may not go); and **governance** (role contracts checked in code on every tool call and Workflow start). You add a context planner and a routing report.
+One worker for two pilots is a product. Many workers for many companies is a platform, and it needs three jobs done above the worker. In this step you build them, from Part IV's Chapter 35: a **control plane** (a registry of workers with versioned definitions, their lifecycle, assignments routed to the right worker, and usage charged to each); a **model router** behind Cloudflare AI Gateway (a model registry with prices, limits and allowed data classes, routing by activity and data class, and fallbacks that never send data where it may not go); and **governance** (role contracts checked in code on every tool call and Workflow start). You add a context planner and a routing report. Then you open the platform's third door, a **public API** with a key per company, an OpenAPI description generated from your one tool layer, and signed webhooks, so customers' own software and other agents can use your product too. And you put an **open-weight model** on trial against the frontier model your worker uses today, on the same golden set, to find the cheapest model that does the job inside the rules.
 
-> 🚀 **For your venture:** Ledger Desk now runs a categorizing worker, a close worker and an owner-questions worker, for many shops. Categorizing a coffee purchase can go to an economy model; anything with a bank account number stays on a model your data terms allow; and only the close worker may post entries.
+> 🚀 **For your venture:** Ledger Desk now runs a categorizing worker, a close worker and an owner-questions worker, for many shops. Categorizing a coffee purchase can go to an economy model; anything with a bank account number stays on a model your data terms allow; and only the close worker may post entries. A bookkeeping firm's own software pulls each shop's closed month through Ledger Desk's API with its company key, and is told by a signed webhook when a month is ready. An open-weight model on Workers AI turns out to categorize as well as the frontier model for a fraction of the cost, so routine categorizing moves to it.
 
-**Time:** about 12 hours.
+**Time:** about 16 hours.
 
 ## Learn first
 
@@ -14,7 +14,11 @@ One worker for two pilots is a product. Many workers for many companies is a pla
 
 **Official docs:**
 
-- [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/). One gateway in front of every model provider, with logs, limits and caching.
+- [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) and its [providers](https://developers.cloudflare.com/ai-gateway/usage/providers/). One gateway in front of every model provider, with logs, limits and caching.
+- [Workers AI models](https://developers.cloudflare.com/workers-ai/models/). Open-weight models (DeepSeek, Qwen, Kimi, Llama and others) that run on Cloudflare, so a trial needs no new data processor.
+- [Promptfoo providers](https://www.promptfoo.dev/docs/providers/). Running the same golden set against several models side by side.
+- [The OpenAPI Specification](https://spec.openapis.org/oas/latest.html). The standard description of an HTTP API, which developers and agents read to call yours.
+- [Web Crypto in Workers](https://developers.cloudflare.com/workers/runtime-apis/web-crypto/). Hashing API keys and signing webhooks.
 
 ## Why this step matters
 
@@ -35,6 +39,8 @@ Without a platform, each new worker or customer is a copy of code with its own r
 - Route by activity and data class, with fallbacks that respect the rules
 - Check a role contract in code on every tool call and Workflow start
 - Plan context per assignment, and report on routing and cost
+- Open a public API with company keys, an OpenAPI description from the same tool layer, and signed webhooks
+- Put an open-weight model on trial against a frontier model, and decide by cost per successful job
 
 ## What you will build
 
@@ -45,6 +51,8 @@ In `venture/product/`:
 - **Governance**: role contracts per worker in code (which tools, which processes, which data classes), checked on every tool call and every Workflow start, with a test per contract.
 - **Context planner**: what each assignment loads (instructions, the company's memory, the case), within a token budget, with one correlation ID per assignment.
 - **Routing report**: per week, calls and cost by worker, model, activity and data class, and every fallback taken.
+- **Public API**: HTTP endpoints at `/api/v1/` that call the same tool layer as the worker and the MCP server, with the same role and tenant checks; API keys issued per company by its owner in your site, scoped to roles, stored only as hashes, shown once and revocable; a rate limit per key; an `openapi.json` generated from the tools' schemas; and signed, retried webhooks for the events customers ask for (for Ledger Desk, `close.ready`), with a test that a key for company A can never read company B.
+- **Open-weight trial** (`venture/docs/model-trial.md`): one open-weight model (on Workers AI, or another provider your policy allows for the data class) run against your current frontier model on the same golden set in Promptfoo, compared on task success, tool calls, rule-following (approvals, roles, data classes), cost per **successful** job and time per job. The decision, and the router entry if you adopt it for some activities.
 
 ## Key concepts
 
@@ -53,6 +61,10 @@ In `venture/product/`:
 - **Model router**: Code that picks a model per request by activity and data class.
 - **Data class**: A label on data that decides which models may see it.
 - **Role contract**: What a worker may do, checked in code, never left to the model.
+- **Public API**: Your product's HTTP door for customers' software and other agents, described in OpenAPI and calling the same tools as the other faces.
+- **API key**: A secret that identifies one company (and a role) to the API, stored only as a hash and revocable.
+- **Open-weight model**: A model whose weights are published, which many providers (or you) can host, often at a much lower price.
+- **Cost per successful job**: The cost of the work divided by the jobs done right; the number a cheaper model must win on.
 
 ## Outline
 
@@ -63,6 +75,8 @@ In `venture/product/`:
 5. Role contracts in code
 6. Context on a budget
 7. The routing report
+8. A public API: the third door
+9. An open-weight model on trial
 
 ## Prerequisites
 
@@ -80,12 +94,12 @@ In `venture/product/`:
 You are my co-founder for this step. Read AGENTS.md, step-29-the-worker-platform/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
-**2. Write the policy.** In `venture/product/docs/platform-policy.md`, write yourself: each worker's job, tools and allowed data classes; your data classes; and which models each class may go to, from each provider's data terms.
+**2. Write the policy.** In `venture/product/docs/platform-policy.md`, write yourself: each worker's job, tools and allowed data classes; your data classes; and which models each class may go to, from each provider's data terms, including whether an open-weight model may see it and on which host. Add which API scopes each role may hold, and which events a customer may subscribe to.
 
 **3. Tests first.**
 
 ```text
-Read Chapter 35 and Lab 35, and my platform-policy.md. Write failing tests: a suspended worker takes no assignments; an assignment for company A never runs on a worker instance or memory of company B; a request carrying customer-financial data never goes to a model not allowed for it, even on fallback; a worker calling a tool outside its role contract is refused in code; every assignment has one correlation ID and charges its usage to one worker and one company. Show me them failing.
+Read Chapter 35 and Lab 35, and my platform-policy.md. Write failing tests: a suspended worker takes no assignments; an assignment for company A never runs on a worker instance or memory of company B; a request carrying customer-financial data never goes to a model not allowed for it, even on fallback; a worker calling a tool outside its role contract is refused in code; every assignment has one correlation ID and charges its usage to one worker and one company; an API key for company A gets nothing from company B, a revoked key is refused at once, and a key without a role's scope can't call that tool; a webhook is signed, and a retried delivery is not acted on twice. Show me them failing.
 ```
 
 **4. Build the platform.**
@@ -100,18 +114,32 @@ Build the control plane, the model router and governance in venture/product/ in 
 Add the weekly routing report: calls and cost by worker, model, activity and data class, and every fallback with its reason. Run a week of made-up work on staging and show me the report. Then propose one routing change that would cut cost without lowering quality, with the eval result that supports it. I'll decide.
 ```
 
-**6. Talk it through with your co-founder.** Say what the platform lets you promise. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**6. Open the public API.**
+
+```text
+Read the OpenAPI Specification and my tool layer in venture/product/src/tools/. Add HTTP endpoints at /api/v1/ that call the same tool definitions as the worker and the MCP server, through the same tenant module and role checks: never a second copy of a rule. Let a company owner create, name, scope and revoke API keys on my site (shown once, stored as a hash), add a rate limit per key, generate openapi.json from the tools' schemas, and send signed, retried webhooks for the events in platform-policy.md. Run the API tests, then show me a call with curl as a made-up company.
+```
+
+**7. Put an open-weight model on trial.**
+
+```text
+From the Workers AI model list (or another provider my platform-policy.md allows for this data class), propose two open-weight models for my routine activity [for Ledger Desk: categorizing bank lines], with their prices. I'll pick one. Then add it as a second provider in my Promptfoo golden set and run both models side by side: task success, correct tool calls, approvals and data classes respected, cost per successful job and time per job, on the held-out cases too. Draft venture/docs/model-trial.md with the results and a recommendation, but let me decide. If I adopt it, add it to the model registry for that activity only, with a fallback.
+```
+
+**8. Talk it through with your co-founder.** Say what the platform lets you promise. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Explain what the control plane lets us promise a customer: which model sees which data, what a worker may do alone, and who is told when it can't. Ask me to say it back in a customer's words, and correct me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
 ```
 
-**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-29: <what you did>`, tag it `step-29-done` in **History**, and click **Push origin**.
+**9. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-29: <what you did>`, tag it `step-29-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 
 - The platform tests pass, including the data-class fallback test
 - A week's routing report on staging
+- The API tests pass, including the cross-company key test, and `openapi.json` matches the tool layer
+- The open-weight trial ran on the same golden set as the current model, held-out cases included
 
 ## Submission checklist
 
@@ -124,8 +152,11 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A model registry with prices, limits and data classes; all calls through AI Gateway
 - [ ] Role contracts are checked in code on every tool call and Workflow start, with a test per contract
 - [ ] `NOTES.md` has the routing report and the routing change you made or refused
-- [ ] Tenant isolation: no assignment, context or fallback crosses companies, and the data-class test proves data never reaches a model its class forbids
+- [ ] A public API on the same tool layer, with company API keys (hashed, scoped, revocable), an OpenAPI description and signed webhooks
+- [ ] `model-trial.md` compares one open-weight model with the current one on the same golden set, by cost per successful job and rule-following, with your decision
+- [ ] Tenant isolation: no assignment, context, fallback, API key or webhook crosses companies, and the data-class test proves data never reaches a model its class forbids
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-29-done` and pushed
 
 ## References

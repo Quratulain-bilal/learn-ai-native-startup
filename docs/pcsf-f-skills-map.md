@@ -2,6 +2,8 @@
 
 This academy, a structured venture-building academy for the AI Worker economy, prepares you for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a new Panaversity certification. It does not prepare you for any Claude certification. The exam's format, questions and passing mark are Panaversity's to define, and this page doesn't describe them. What it does is map the skills the academy practises, grouped into the seven proposed areas of PCSF-F (one per milestone), to the steps that practise each.
 
+The certification tests the academy's [three questions](../README.md#three-questions-one-academy): **What to build** (a Universal AI Application), **how to build it** (durable AI Workers, MCP Apps and the three governed systems of record) and **how to enter a market incumbents own** (the PPP strategy, the Piggyback Protocol Pivot), with entrepreneurship running through all three.
+
 Use it to check your own readiness: for each skill, can you point to the work in your fork that shows it?
 
 ## Area 1. Working with AI, skills and MCP as a founder (the Founder's Toolkit)
@@ -34,7 +36,7 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Choose a foundation (the open stack, the OpenAI Agents SDK or Claude Managed Agents) with numbers | 16 |
 | Define a complete slice, architecture and scope, and enforce the scope | 17 |
-| Design a Universal AI Application: map the product onto the four layers, with both faces on one core you own | 17, 21, 39 |
+| Design a Universal AI Application: map the product onto the four layers and the book's six, with both faces on one core you own | 17, 21, 39 |
 | Build a durable worker that never repeats a side effect and waits for people for free | 18 |
 | Run business processes as Workflows, with web events, schedules and an outbox | 19 |
 | Build multi-tenant sign-in with companies and roles, the company always from the signed-in user | 20 |
@@ -57,6 +59,11 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Audit and pay down technical debt, with checks that block | 28 |
 | Run a worker platform: control plane, model routing by data class, role contracts in code | 29 |
+| Open a public API on the same tool layer: company API keys, an OpenAPI description, signed webhooks | 29, 44 |
+| Keep the expert's knowledge in an approved knowledge record (KSoR) with ksor, so only approved rules reach the worker, cited by document and version | 8, 18, 31, 44 |
+| Keep one case file (SSoR) per matter that the worker resumes from and an auditor replays | 19, 32 |
+| Put the customer's records behind a governed door (DSoR) that checks every action and keeps its evidence, and serve it from the customer's own system with an adapter that passes the contract tests | 17, 18, 44 |
+| Choose a model by cost per successful job, putting an open-weight model on trial against a frontier model | 16, 29 |
 | Prove tenant isolation in every store, and delete a customer's data with proof | 30 |
 | Search by meaning with pgvector under row-level security, citing or abstaining | 31 |
 | Treat security and compliance as product work | 32 |
@@ -81,13 +88,14 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Build memory, dreaming and an evaluation gate, with lessons kept inside each company | 42 |
 | Release learning safely with canaries and rollbacks, and turn reasoning into code | 43 |
-| Build and test a moat | 44 |
+| Build and test a moat, with pivot triggers from the Piggyback Protocol Pivot | 44 |
 | Run the company's own operations on AI Workers, and test a week away | 45 |
 | Prepare for enterprise customers | 46 |
 | Build a go-to-market function | 47 |
 | Build a financial model, and choose between bootstrapping and raising | 48 |
 | Tell the company's story from evidence | 49 |
 | Defend the whole company | 50 |
+| Answer the three questions for your own company, what you built, how and how you entered your market, with evidence | 50 |
 | Show with evidence that the product passes the five tests of a Universal AI Application | 50 |
 
 ---

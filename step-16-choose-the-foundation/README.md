@@ -20,6 +20,7 @@ The MVP stage starts with a choice you will live with for years: what your AI Wo
 - [Pi harness on Cloudflare](https://developers.cloudflare.com/agents/harnesses/pi/). Pi Durable in a Durable Object.
 - [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). The hosted alternative.
 - [OpenAI Agents SDK (TypeScript)](https://openai.github.io/openai-agents-js/). The SDK in the fair comparison.
+- [Cloudflare: Vitest integration](https://developers.cloudflare.com/workers/testing/vitest-integration/). Tests that run inside the Workers runtime, Durable Objects included.
 
 ## Why this step matters
 
@@ -95,7 +96,7 @@ You are my co-founder for this step. Read AGENTS.md, step-16-choose-the-foundati
 **2. Set up once.**
 
 ```text
-Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest, and the versions it pins (agents 0.34.x, @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x, @openai/agents 0.22.x). Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Also write a one-line venture/product/AGENTS.md telling Codex to read and follow venture/product/CLAUDE.md. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
+Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest with Cloudflare's Workers pool (so tests run in the Workers runtime), Promptfoo for evals, and the versions it pins (agents 0.34.x, @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x, @openai/agents 0.22.x). Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Also write a one-line venture/product/AGENTS.md telling Codex to read and follow venture/product/CLAUDE.md. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
 ```
 
 **3. Write the spec and tests yourself.** Write `venture/product/spec.md` for one small worker with one read-only tool, and three failure tests (it answers from the tool, it refuses a question outside its job, it survives being killed mid-run). Commit them before any code.
@@ -109,7 +110,7 @@ Read venture/product/spec.md and the tests, and Lab 32's tasks. Build the worker
 **5. Try an economy model.**
 
 ```text
-Move the Pi worker to an economy model through its model setting only. Score both models on five golden questions written in the style of step 6, with code checks first. Record each one's score and cost per job.
+Move the Pi worker to an economy model through its model setting only. Score both models side by side in Promptfoo on five golden questions written in the style of step 6, with code checks first. Record each one's score and cost per job.
 ```
 
 **6. Write the memo.**
@@ -145,6 +146,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Both workers were killed mid-run in a test, and `NOTES.md` records what each did
 - [ ] `foundation-memo.md` is priced with your step 13 numbers and says what would change your choice (choosing Claude Managed Agents is allowed if the numbers say so)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-16-done` and pushed
 
 ## References

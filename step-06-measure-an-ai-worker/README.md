@@ -18,6 +18,9 @@ A worker you can't measure is a worker you can't sell, price or improve. In this
 
 - [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests). Writing tests for a model's output.
 - [Pricing](https://platform.claude.com/docs/en/about-claude/pricing). The prices you use for the cost of each call.
+- [Promptfoo: getting started](https://www.promptfoo.dev/docs/intro/). The academy's eval framework: test cases, providers, assertions, a report and side-by-side models.
+- [Promptfoo: assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/) and [model-graded checks](https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/). Code checks first, a judge only where code can't decide.
+- [Promptfoo: custom providers](https://www.promptfoo.dev/docs/providers/custom-api/). Calling your own TypeScript worker from an eval.
 
 ## Why this step matters
 
@@ -43,7 +46,7 @@ A worker you can't measure is a worker you can't sell, price or improve. In this
 In `venture/toolkit/tiny-worker/`:
 
 - `golden/cases.jsonl`: twenty cases from your venture (made up, or anonymized and approved by your expert), each with an input and the right answer; five marked held out.
-- `eval.ts`: runs the worker on every case, checks with code where it can (the category is exactly right), asks a judge model where it can't (is the reason sound?), and writes `eval-report.md` with the score, the failures, and the tokens and cost of each case.
+- `promptfooconfig.yaml` and `provider.ts`, in [Promptfoo](https://www.promptfoo.dev/docs/intro/), the academy's eval framework: the worker as a custom TypeScript provider, run on every case, checked with code where it can (the category is exactly right) and by a judge model only where it can't (is the reason sound?). It writes `eval-report.md` with the score, the failures, and the tokens and cost of each case. The cases stay in your own `golden/cases.jsonl`, so you could move them to another framework unchanged.
 - The same eval on a cheaper model, and a short comparison: quality, cost per job, and which you would choose and why.
 
 ## Key concepts
@@ -90,13 +93,13 @@ Fill in every expected answer with your expert. Don't let Claude fill them.
 **3. Build the eval.**
 
 ```text
-Read the evaluation docs and book lesson 24.4. Write eval.ts that runs the worker on every case that isn't held out, checks the category with code, and only for the reason asks a judge model with a short rubric (sound, weak, wrong) and a recorded answer for tests. Work out each case's cost from its input and output tokens and the published prices, kept in one prices.ts file with the date you read them. Write eval-report.md with the score, each failure with the worker's answer and the right one, and the total and per-case cost. Run it once.
+Read the evaluation docs and book lesson 24.4. Read the Promptfoo getting-started, custom-provider and assertion docs. Set up Promptfoo in venture/toolkit/tiny-worker/ with promptfooconfig.yaml and provider.ts (the worker as a custom TypeScript provider), loading the cases that aren't held out from golden/cases.jsonl. Check the category with a code assertion, and only for the reason use a model-graded rubric (sound, weak, wrong). Work out each case's cost from its input and output tokens and the published prices, kept in one prices.ts file with the date you read them. Have a small script turn Promptfoo's results into eval-report.md with the score, each failure with the worker's answer and the right one, and the total and per-case cost. Run it once with npx promptfoo eval, and show me the results view.
 ```
 
 **4. Compare a cheaper model.**
 
 ```text
-Run the same eval on a cheaper model from the pricing page, then on the held-out cases for both models. Add a comparison to eval-report.md: score, cost per job, and the failures the cheaper model added. Tell me which you would choose for this job and what evidence would change your mind, but let me decide.
+Add a cheaper model from the pricing page as a second provider, so Promptfoo runs both side by side on the same cases, then run the held-out cases for both models. Add a comparison to eval-report.md: score, cost per job, and the failures the cheaper model added. Tell me which you would choose for this job and what evidence would change your mind, but let me decide.
 ```
 
 **5. Prepare your defence.** Read [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project). Record up to five minutes: the worker runs; one call from its trace, with its cost worked out aloud; one test or case that failed and what you changed; and one thing Claude wrote that you changed or refused, and why. Put the link at the top of `NOTES.md`.
@@ -127,6 +130,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `NOTES.md` says which model you would choose for this job, and why
 - [ ] Defence 1 recorded and linked at the top of `NOTES.md`; a second AI reviewed the work without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-06-done` and pushed
 
 ## References

@@ -58,7 +58,7 @@ In `venture/product/`:
 - **A `show_dashboard` tool** whose input is a layout of approved part names, each with a data query chosen from a fixed list (an enum, not free text), described so the model picks parts well. The server validates the layout, fetches every value itself with the tenant module and role contract, and returns the screen with a complete text answer behind it.
 - **Links between screens:** an item on a list opens the step 22 review screen; a long job on a status board shows its step 23 task status.
 - **The status screen** from your step 22 design, now built from the same parts.
-- `evals/intents.jsonl`: twenty customer intents with the parts that should appear, run through the model and scored.
+- `evals/intents.jsonl`: twenty customer intents with the parts that should appear, run through the model with your tools by Promptfoo and scored with code assertions on the parts chosen.
 - Tests and screenshots `claude.png`, `chatgpt.png` and `text.png`.
 
 ## Key concepts
@@ -118,7 +118,7 @@ Read the MCP Apps overview, the build guide and the ext-apps README, and the bui
 **5. Measure the intents.**
 
 ```text
-Write evals/intents.jsonl with twenty intents my customers might type (including three that need no screen), each with the parts that should appear, and a script that runs them through the model with my tools and scores the choice. Run it, and for every miss propose a change to a part's or the tool's description. I'll decide which to make.
+Write evals/intents.jsonl with twenty intents my customers might type (including three that need no screen), each with the parts that should appear, and add it to my Promptfoo eval set from step 33 so it runs through the model with my tools and scores the parts chosen with code assertions. Run it, and for every miss propose a change to a part's or the tool's description. I'll decide which to make.
 ```
 
 **6. Try it in Claude and ChatGPT.** Deploy to staging, connect in Claude and ChatGPT as a made-up company, and ask five questions no fixed screen answers. Then do the same with screens off. Save `claude.png`, `chatgpt.png` and `text.png`, and add the intents to your step 33 eval set.
@@ -152,6 +152,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The intent eval of twenty requests, with its score in `NOTES.md`, and its intents added to the step 33 eval set
 - [ ] Tenant isolation: a comparison or status board never shows another company's figures, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-37-done` and pushed
 
 ## References

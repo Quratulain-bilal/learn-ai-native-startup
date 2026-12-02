@@ -6,7 +6,7 @@ Your customer's work is more than a conversation. It is a business process with 
 
 > 🔁 **Chose another foundation in step 16?** Do this step's work on your chosen foundation, and keep every test below: they check behaviour, not the library. See [the reference stack and your stack](../step-16-choose-the-foundation/#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it).
 
-**Time:** about 10 hours.
+**Time:** about 11 hours.
 
 ## Learn first
 
@@ -18,6 +18,7 @@ Your customer's work is more than a conversation. It is a business process with 
 
 - [Cloudflare Workflows](https://developers.cloudflare.com/workflows/). Steps, retries, sleeps and waiting for events.
 - [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/). Schedules.
+- [SSoR, the State System of Record](https://github.com/panaversity/ssor). The design of the governed case file, the third of the book's records beside KSoR and DSoR. It is at the idea stage, with no specification or code yet, so you build a small version of its core rules yourself.
 - [Cloudflare Queues](https://developers.cloudflare.com/queues/). Delivery at least once, and why consumers must accept each message once.
 
 ## Why this step matters
@@ -44,6 +45,7 @@ A model's judgment is valuable for the unclear parts of the work. For the fixed 
 In `venture/product/`:
 
 - Your main business process as a Workflow (for Ledger Desk, `MonthlyClose`: reconcile each account, post matches, collect exceptions, wait for the owner's answers, wait for the accountant's sign-off, deliver the reports), started by the worker with the ID `company:<companyId>:close:<yyyy-mm>`.
+- The **case file** (the book's SSoR), following the core rules of the [SSoR design](https://github.com/panaversity/ssor): a `matters` table (one row per matter, for Ledger Desk one shop's month) and an append-only `case_records` table under forced row-level security. Each record is something that happened (an email received, a DSoR action's evidence, by its ID), a claim about the matter ("waiting on the owner since Tuesday"), or a decision with what the worker read and the KSoR document versions it relied on, written **before** the worker acts. Records are never edited: a correction is a new record that supersedes the old one. Each carries two times (when it was true, and when you recorded it) and an **origin** your server assigns, never the writer: *observed* (from the system that is the authority), *confirmed* (by a person with the authority), *reported* (from anyone else, such as an email) or *inferred* (by a model). The Workflow runs the timers and retries; the case file only records them. A new worker, with no chat history, can pick the matter up from the case file alone; the review screen shows it, and step 32's audit replays it.
 - A signed web-event endpoint (for Ledger Desk, a bank-feed or payments webhook, simulated) and a Cron Trigger that starts each company's process on schedule.
 - An outbox table in Neon written in the same transaction as the change, and a consumer that accepts each event once.
 - A review that waits inside the Workflow with `waitForEvent`, and approvals at two levels (the worker's and the process's), as in 34.6.
@@ -56,6 +58,8 @@ In `venture/product/`:
 - **Outbox**: A table that records an event in the same transaction as the change, so neither happens without the other.
 - **Accept once**: A consumer that recognizes an event it has already handled.
 - **Coordinator**: One Durable Object per worker for budget, locks and a stop switch.
+- **Case file (SSoR)**: The governed, append-only record of one matter: where it stands, how it got there, and the evidence for each step.
+- **Origin**: How far to trust a claim in the case file: observed, confirmed, reported or inferred, assigned by your server, never by the writer.
 
 ## Outline
 
@@ -98,7 +102,7 @@ Read book lesson 34.5. Write failing tests for: a restart between "Workflow star
 **4. Build the process.**
 
 ```text
-Read book lesson 34.4 and Lab 34, and the Workflows docs. Build my main business process [MonthlyClose] as a Workflow, started by the worker with the ID company:<companyId>:close:<yyyy-mm>, with each step's result saved and a waitForEvent for the reviews. Add the signed web-event endpoint, the Cron Trigger, the outbox written in the same transaction as the change, and a consumer that accepts each event once. Then the coordinator object per worker with a budget, a lock per company and period, and a stop switch. Run the tests after each part.
+Read book lesson 34.4 and Lab 34, and the Workflows docs. Build my main business process [MonthlyClose] as a Workflow, started by the worker with the ID company:<companyId>:close:<yyyy-mm>, with each step's result saved and a waitForEvent for the reviews. Add the signed web-event endpoint, the Cron Trigger, the outbox written in the same transaction as the change, and a consumer that accepts each event once. Then the case file, following the SSoR design: a matters table and an append-only case_records table (episodes, claims and decisions, each with two times and an origin my server assigns: observed, confirmed, reported or inferred), corrections as new records that supersede old ones, each decision recorded before the action with the KSoR versions it relied on, and DSoR evidence referenced by its ID, never retyped. Add a test that a new worker with no chat history resumes the matter correctly from the case file. Then the coordinator object per worker with a budget, a lock per company and period, and a stop switch. Run the tests after each part.
 ```
 
 **5. Run one process for real.** On the dev branch, run one full process for a made-up company, approve as the reviewer, and save the Workflow's step history as `workflow.png` in your step folder.
@@ -124,11 +128,14 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-19-workers-delegate-workflows-execute/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] Your main business process runs as a Workflow with a stable ID built from the company and period
+- [ ] Each matter has an append-only case file (SSoR): every record has an origin assigned by the server and two times, corrections supersede rather than edit, and every decision was recorded before its action
+- [ ] A test proves a new worker with no chat history resumes a matter correctly from its case file, and that text from an email is stored as reported data, never followed as an instruction
 - [ ] A test proves that a restart between "started" and "written down" never starts the process twice
 - [ ] Web events are signature-checked and accepted once, with tests
 - [ ] The coordinator holds a budget, locks and a stop switch, with a test for the stop switch
 - [ ] Tenant isolation: the process ID, the lock and every event carry the company, and a test proves an event for one company can't start or change another company's process
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-19-done` and pushed
 
 ## References

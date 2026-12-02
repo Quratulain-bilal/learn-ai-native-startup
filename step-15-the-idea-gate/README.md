@@ -46,7 +46,7 @@ A gate is where a founder stops and asks whether the evidence supports what they
 1. **The four gates**, each marked passed, partly passed or not passed, with links to the evidence for and the evidence against.
 2. **The playbook's exit questions**, each answered from the gates.
 3. **The decision**: proceed, pivot, start as a service first, or park, with the reasons and what evidence would reverse it.
-4. **The final vertical decision**: `vertical-decision.md` updated and marked final.
+4. **The final vertical decision**: `vertical-decision.md` updated and marked final, including its entry route (piggyback first or native first) checked against what your interviews found about the systems buyers run.
 5. **One thing Claude found that you had missed.**
 
 Improved in Dr. Gilsdorf rounds, then reviewed by a second AI. Plus **Defence 2**, recorded.
@@ -131,6 +131,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] If you pivoted or parked, `NOTES.md` says how you continue (a new hypothesis from step 9, or the default venture)
 - [ ] Defence 2 recorded and linked at the top of `NOTES.md`
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-15-done` and pushed
 
 ## References

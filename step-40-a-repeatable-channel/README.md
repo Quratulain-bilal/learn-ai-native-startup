@@ -2,7 +2,7 @@
 
 The Launch stage's exit test asks for growth that is repeatable and comes through a channel. In this step you choose one acquisition channel, from what your interviews and pilots told you about where your buyers are, and run it as at least three measured experiments. Claude runs the outreach and follow-ups on a schedule from your tracker. You work out the cost of winning a customer through that channel, and build a funnel from first contact to paying customer.
 
-> 🚀 **For your venture:** for Ledger Desk, the strongest channel might be accountants who refer their small clients, or a local retailers' association, or the directory listing. Pick one, run it properly for a month, and know what each new shop cost you.
+> 🚀 **For your venture:** for Ledger Desk, the strongest channel might be accountants who refer their small clients, or a local retailers' association, or the directory listing, or a listing in the QuickBooks or Xero app store once step 44's adapter passes the vendor's review (the piggyback move of the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md)). Pick one, run it properly for a month, and know what each new shop cost you.
 
 **Time:** about 8 hours of work, over four to six weeks.
 
@@ -37,7 +37,7 @@ Expanding before you are ready, as the playbook warns: five channels at once, ne
 
 ## Key concepts
 
-- **Channel**: A repeatable way buyers find you: referrals, outbound, a directory, a community, content.
+- **Channel**: A repeatable way buyers find you: referrals, outbound, a directory, an incumbent's marketplace, a community, content.
 - **Experiment**: A small, measured test of a channel, with a hypothesis written first.
 - **Funnel**: The stages from first contact to paying customer, with the numbers at each.
 - **CAC by channel**: What it costs to win one customer through one channel.
@@ -115,6 +115,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Outreach runs on a schedule, and you approve each batch; no contact details in Git
 - [ ] `funnel.md` gives each stage's numbers and CAC by channel, with the calculation
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-40-done` and pushed
 
 ## References

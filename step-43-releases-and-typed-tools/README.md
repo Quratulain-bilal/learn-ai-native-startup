@@ -109,7 +109,7 @@ Walk me through what happens if tomorrow's release makes the worker worse for on
 ## Testing targets
 
 - The release, canary, rollback and budget tests pass
-- The typed tool passes its tests and the golden set, with no model call
+- The typed tool passes its Vitest tests and the Promptfoo golden set, with no model call
 
 ## Submission checklist
 
@@ -124,6 +124,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-report.md` gives the verified autonomy rate and cost per assignment before and after, from measured numbers
 - [ ] Tenant isolation: a company's release and canary only ever run on that company's assignments, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-43-done` and pushed
 
 ## References

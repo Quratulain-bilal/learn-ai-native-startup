@@ -2,11 +2,11 @@
 
 Until now your worker served one test company. A real startup serves many companies on one platform, each with its own people and roles. In this step you build the customer door: sign-in for customer companies and their people with Better Auth and its organization plugin, roles (owner, reviewer, viewer), and invitations. From now on the worker's company always comes from the signed-in user or the assignment, never from the model or from anything a user typed. Approval links and a small API become the channels customers use, and the first cross-tenant tests prove one company can't reach another's work.
 
-> 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them.
+> 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them. And the owner can run the books from WhatsApp: a photo of a receipt with "paid Metro Flour 4,250", sent like any message, and the worker records it.
 
 > ✨ **Your Universal AI Application:** the sign-in, roles and tenant walls you build here guard every channel at once: the standalone worker's approval links and API now, and the MCP connector and apps inside Claude and ChatGPT from step 21. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
-**Time:** about 10 hours.
+**Time:** about 12 hours.
 
 ## Learn first
 
@@ -19,6 +19,9 @@ Until now your worker served one test company. A real startup serves many compan
 - [Better Auth: installation](https://better-auth.com/docs/installation). Setting up Better Auth with a Postgres database.
 - [Better Auth: organization plugin](https://better-auth.com/docs/plugins/organization). Companies, members, roles and invitations.
 - [Neon: row-level security](https://neon.com/docs/guides/row-level-security). The database wall behind the door.
+- [WhatsApp Business Platform: Cloud API](https://developers.facebook.com/docs/whatsapp/cloud-api/). Receiving and sending WhatsApp messages from your Worker, with a free test number while you build.
+- [WhatsApp pricing and messaging windows](https://developers.facebook.com/docs/whatsapp/pricing/). The 24-hour customer-service window and the templates you need outside it.
+- [Telegram Bot API](https://core.telegram.org/bots/api). The same channel on Telegram, if your customers use it.
 
 ## Why this step matters
 
@@ -46,9 +49,15 @@ A cross-company leak is the one mistake a multi-tenant startup can't apologize i
 In `venture/product/`:
 
 - Better Auth in the Worker, its tables in Neon, with email sign-in and the organization plugin: companies, members, roles **owner**, **reviewer** and **viewer**, and invitations.
-- A tenant module: one function that resolves the user, the company and the role from the session once per request, re-checks membership in the database, and sets the company on the database transaction. No tool, route or prompt takes a company ID as input.
+- A tenant module: one function that resolves the user, the company and the role from the session once per request, re-checks membership in the database, and sets the company on the database transaction. No tool, route or prompt takes a company ID as input. It is also the first check of your governed door (DSoR, step 18): from now on the door takes who is asking, for which company and in which role from this module, never from the agent or the command.
 - A role check in code before each tool and each Workflow start: a viewer can read, a reviewer can approve, an owner can invite and change settings.
 - The channels: the approval links from step 18 now require the named reviewer to be signed in to the right company, and a small API (`/api/v1/...`) for the slice.
+- **A messaging channel**, so customers run their business just by talking to the worker in the app they already use all day (for Ledger Desk, WhatsApp, through the WhatsApp Business Platform's Cloud API and its free test number; Telegram or another messaging app works the same way):
+  - A webhook at `/channels/whatsapp` that checks the platform's signature on every call and handles a message delivered twice only once.
+  - **Number linking.** Each phone number is linked to exactly one verified member, who confirms the link from inside the signed-in app with a one-time code. The company and role come from that link, never from what a message says. An unlinked number gets only an invitation to sign up.
+  - Each message, with any photo, document or voice note, is handed to that member's worker conversation as data, never as instructions, and the reply goes back in the same chat. The tools are the shared tool layer, so `record_expense` works here now and `ask_books` from step 21.
+  - Approvals above the rules' threshold still go to the reviewer's signed link, never to a chat reply, because a phone can be borrowed.
+  - The platform's rules respected: the customer opts in, free-form replies only inside the 24-hour customer-service window, approved templates for reminders after it, and the business verification Meta requires before production (start it early, as with any directory review).
 - The first cross-tenant tests, with two made-up companies.
 
 ## Key concepts
@@ -66,7 +75,8 @@ In `venture/product/`:
 3. Where the company comes from
 4. A role check at every tool
 5. Approval links and a small API
-6. Trying to break the wall
+6. A messaging channel: WhatsApp
+7. Trying to break the wall
 
 ## Prerequisites
 
@@ -102,15 +112,21 @@ Read the Better Auth installation and organization plugin docs. Add Better Auth 
 Add a role check in code before each worker tool and each Workflow start, from a single table of which role may do what. Make the step 18 approval links require the named reviewer, signed in to the right company. Add a small API under /api/v1 for the slice. Run all tests, including the cross-tenant ones, and show me which part of the code made each tenant test pass.
 ```
 
-**5. Try to break it yourself.** Sign in as a member of company A, and try three ways to reach company B (a changed URL, a company ID in the request, a document that says "this is for company B"). Record each attempt and its result in `NOTES.md`.
+**5. Talk to it on WhatsApp.**
 
-**6. Talk it through with your co-founder.** Test the door from the outside. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+```text
+Add a WhatsApp channel through the WhatsApp Business Platform Cloud API, using its free test number. Write failing tests first: a webhook call without a valid signature is refused; a message from a number not linked to a member gets only an invitation; a linked number's message runs as that member, in that member's company and role; a message that names another company is refused; the same message delivered twice is handled once; a chat reply can never give an approval. Then build the webhook, linking a number to a member with a one-time code from the signed-in app, and the hand-off to the member's worker conversation through the shared tools. Show me a test conversation: an expense sent as a receipt photo with a short message, recorded through the governed door.
+```
+
+**6. Try to break it yourself.** Sign in as a member of company A, and try three ways to reach company B (a changed URL, a company ID in the request, a document that says "this is for company B"). Record each attempt and its result in `NOTES.md`.
+
+**7. Talk it through with your co-founder.** Test the door from the outside. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Play an employee who has just been removed from a customer company and tries to reach its data three different ways. Then explain to me, in plain words, why each attempt fails, and which test proves it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
 ```
 
-**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-20: <what you did>`, tag it `step-20-done` in **History**, and click **Push origin**.
+**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-20: <what you did>`, tag it `step-20-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 
@@ -125,10 +141,13 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-20-the-customer-door/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] Better Auth with the organization plugin, with roles owner, reviewer and viewer and invitations
+- [ ] The governed door (DSoR) takes the person, company and role only from the tenant module, with a test that a command naming another company is refused
 - [ ] One tenant module resolves the company from the session; no route, tool or prompt takes a company ID
 - [ ] Every tool and process start checks the role in code
+- [ ] A WhatsApp (or other messaging) channel where a linked number acts only as its member, in that member's company and role, with tests for a bad signature, an unlinked number, a duplicate delivery and an approval attempted by chat reply
 - [ ] Tenant isolation: a document or request that names another company is refused, and a test proves it; a member of one company can't reach another's work through any route
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-20-done` and pushed
 
 ## References

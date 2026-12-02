@@ -19,7 +19,10 @@ Before the first deploy or the first model call:
 | Claude plan with Claude Code, or ChatGPT plan with Codex | Step 00 | Your plan | Your existing subscription |
 | Model calls (API) | 2 | Tokens per job, the model, and how many jobs | Cents during the toolkit and the build; grows with customers, and is the line [32.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/) calls the biggest bill |
 | Cloudflare Workers, Durable Objects, Workflows, Queues, AI Gateway | 5 | Requests, duration and storage | Free tier during the toolkit; a paid Workers plan is likely from step 26 or at launch |
+| Cloudflare R2 (receipts and documents) | 18 | Storage and operations, with no fee for downloads | Free tier while building; storage grows with each customer's receipts |
+| WhatsApp Business Platform (Cloud API) | 20 | Meta's per-message charges for templates sent outside the 24-hour window, which vary by country; replies inside the window are free | Free test number while building; check [Meta's current pricing](https://developers.facebook.com/docs/whatsapp/pricing/) before launch |
 | Neon serverless Postgres | 5 | Compute time and storage, per branch | Free tier while building; a paid plan once production has real customers |
+| ksor, your approved knowledge record | 8 | Nothing: it is open source and runs on your machine and in CI. `ksor serve` for your coding agent needs a Postgres database and an embedding key, both on free tiers | Free |
 | A domain | 26 | Registration | A small yearly fee |
 | Workers AI embeddings (`bge-m3`) | 31 | Text embedded per document | A daily free allowance covers most of the build |
 | Eval runs through the Claude API | 33 | Requests in the eval set, runs per week | Cents to a few dollars a run; step 33 asks Claude to estimate it first |

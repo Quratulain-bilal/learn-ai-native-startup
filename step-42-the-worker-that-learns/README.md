@@ -44,7 +44,8 @@ In `venture/product/`:
 - An `experience` table: per finished assignment, the inputs, the worker's output, what a person accepted or corrected, cost and correlation ID, under row-level security.
 - A `memory` table with pgvector: each lesson with its text, embedding, scope (one company, or shared across companies only after explicit approval), provenance (the experience it came from), version and status; search that filters by company before similarity, always.
 - A `Dream` Workflow, scheduled weekly per company, on the cheapest model that passes a qualifying eval, that reads that company's recent experience and writes candidate lessons, each with its evidence, to a candidates table. It never writes memory.
-- An evaluation gate: each candidate run on held-out cases from that company's golden set, code checks first, then a judge model different from the one that proposed it, with a pass bar written in advance.
+- A way of working that recurs across case files (step 19) may be proposed as a **draft** document in your KSoR (`venture/ksor/`), with the matters it came from as evidence. Only the expert's approval admits it; the worker never approves its own procedure.
+- An evaluation gate in Promptfoo: each candidate run on held-out cases from that company's golden set, code checks first, then a model-graded check by a judge model different from the one that proposed it, with a pass bar written in advance.
 - Tests, including that a lesson from company A never reaches company B's memory or search results.
 
 ## Key concepts
@@ -98,7 +99,7 @@ Build, running the tests after each: the experience table written by the worker 
 **5. Build the gate and run it.**
 
 ```text
-Build the evaluation gate from book lesson 36.4 and my learning-rules.md: each candidate run on held-out cases from that company's golden set, code checks first, then a judge different from the proposer, against the pass bar. Run a dream and the gate on two made-up companies with a month of made-up experience, and show me each candidate, its evidence and its gate result.
+Build the evaluation gate from book lesson 36.4 and my learning-rules.md as a Promptfoo run the Workflow starts: each candidate run on held-out cases from that company's golden set, code checks first, then a judge different from the proposer, against the pass bar. Run a dream and the gate on two made-up companies with a month of made-up experience, and show me each candidate, its evidence and its gate result.
 ```
 
 **6. Talk it through with your co-founder.** Judge what the worker learned. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
@@ -127,6 +128,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `learning-rules.md` was committed before the first dream; the gate uses held-out cases, code checks first and a judge that isn't the author
 - [ ] Tenant isolation: a lesson learned from one customer never reaches another's memory or search results, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-42-done` and pushed
 
 ## References

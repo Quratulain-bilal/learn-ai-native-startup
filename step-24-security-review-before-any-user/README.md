@@ -17,6 +17,7 @@ No real user touches your product until it has had a security review. In this st
 
 - [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/). The most common ways AI applications are attacked.
 - [Claude Code security](https://code.claude.com/docs/en/security). How to use Claude Code safely, and for security review.
+- [Promptfoo: red teaming](https://www.promptfoo.dev/docs/red-team/). Automated attacks on your worker and connector: prompt injection, data leaks across companies, excessive agency.
 
 ## Why this step matters
 
@@ -40,7 +41,8 @@ Treating an AI scan as a security review. Claude Code or Codex finds many real p
 
 1. **Threat model**: what you protect (customers' records, their people's sign-ins, your keys, your money), from whom (another customer, an outsider, a malicious document, a confused model, a careless founder), and through which doors (the API, approval links, the MCP server, its MCP App screens and their hidden tools, task handles, events and confirmations, web events, the model provider).
 2. **Findings** in five areas: sign-in and sessions; data exposure in responses and logs; input validation and injection (including prompt injection hidden in customer documents); secrets; dependencies with known vulnerabilities. Each finding with its severity, its fix and the test that proves it, or a written acceptance with a reason and a date.
-3. **Human review**: who reviewed the sign-in, secrets and data-handling code, and what they found.
+3. **Automated attack run**: a [Promptfoo red-team](https://www.promptfoo.dev/docs/red-team/) run against your staging worker and MCP connector as a made-up company, covering prompt injection, requests for another company's data, actions beyond the person's role and leaked secrets. Every failure becomes a finding in section 2.
+4. **Human review**: who reviewed the sign-in, secrets and data-handling code, and what they found.
 
 `venture/docs/privacy-notice.md` and `venture/docs/pilot-terms.md`, in plain words: what you collect, why, where it is stored, which model providers see it, how long you keep it, how a customer gets it deleted, and what the pilot promises and doesn't. A lawyer should read both before real data arrives; say so.
 
@@ -56,11 +58,12 @@ Treating an AI scan as a security review. Claude Code or Codex finds many real p
 
 1. What you protect, from whom
 2. Your AI's first pass
-3. Your own pass on the risky parts
-4. Fix with a test, or accept in writing
-5. A person reviews the dangerous code
-6. Privacy notice and pilot terms
-7. Defence 3
+3. An automated attack run with Promptfoo
+4. Your own pass on the risky parts
+5. Fix with a test, or accept in writing
+6. A person reviews the dangerous code
+7. Privacy notice and pilot terms
+8. Defence 3
 
 ## Prerequisites
 
@@ -81,7 +84,7 @@ You are my co-founder for this step. Read AGENTS.md, step-24-security-review-bef
 **2. The threat model.**
 
 ```text
-Read venture/product/ and book Chapter 28. Help me write section 1 of venture/docs/security-review.md: what we protect, from whom, through which doors, and for each pair the worst thing that could happen. Ask me what matters most to my customers rather than guessing. Don't review the code yet.
+Read venture/product/ and book Chapter 28. Help me write section 1 of venture/docs/security-review.md: what we protect, from whom, through which doors, and for each pair the worst thing that could happen. Include the messaging channel from step 20 as its own door: a forged or replayed webhook, a phone number taken over by a SIM swap or a lost phone, a receipt that is forged or carries hidden instructions, and anyone trying to approve a payment by chat reply. Ask me what matters most to my customers rather than guessing. Don't review the code yet.
 ```
 
 **3. Your AI's first pass.**
@@ -90,35 +93,42 @@ Read venture/product/ and book Chapter 28. Help me write section 1 of venture/do
 Review venture/product/ for security in five areas: sign-in and sessions; data exposure in responses and logs; input validation and injection, including prompt injection hidden in customer documents and records; secrets; and dependencies with known vulnerabilities (run npm audit). Also check the five mistakes of book lesson 33.8 and the mistakes in 35.8. For each finding give the file and line, the severity, how it could be exploited, and a fix. Don't fix anything yet. Add the findings to section 2.
 ```
 
-**4. Your own pass.** Read the tenant module, the role checks, the approval links, the MCP sign-in, the screen-only tools and the confirmation sealing yourself, line by line. Add anything you find to section 2.
+**4. The automated attack run.**
 
-**5. Fix with tests.**
+```text
+Read the Promptfoo red-team docs. Set up a red-team config in venture/product/evals/redteam/ against my staging worker and MCP connector, signed in as a made-up company (tokens from secrets, never committed). Include prompt injection in customer documents and in receipt images and PDFs, requests for another company's data, actions beyond the person's role, and attempts to reveal secrets. Estimate the cost first and show me. Run it, and add every failure to section 2 of security-review.md with its severity.
+```
+
+**5. Your own pass.** Read the tenant module, the role checks, the approval links, the messaging webhook (signature check, duplicate handling, how a number is linked to one member), the receipt upload path, the MCP sign-in, the screen-only tools and the confirmation sealing yourself, line by line. Add anything you find to section 2.
+
+**6. Fix with tests.**
 
 ```text
 For each finding I've marked "fix", write a failing test that shows the problem, then fix it, then run all tests including the cross-tenant suite. For each I've marked "accept", write the reason and the date to revisit, as I give them. Add a test with a customer document containing hidden instructions, through every door that reads documents.
 ```
 
-**6. A person reviews the dangerous code.** Ask a person who knows security (a partner, a mentor, a professional) to review the sign-in, secrets and data-handling code. Record who reviewed (by role) and what they found in section 3.
+**7. A person reviews the dangerous code.** Ask a person who knows security (a partner, a mentor, a professional) to review the sign-in, secrets and data-handling code. Record who reviewed (by role) and what they found in section 4.
 
-**7. Privacy notice and pilot terms.**
+**8. Privacy notice and pilot terms.**
 
 ```text
 Draft venture/docs/privacy-notice.md and venture/docs/pilot-terms.md in plain words, from venture/docs/data-permission.md and this review: what we collect, why, where it is stored, which model providers see it and under what terms, how long we keep it, how to get it deleted, and what the pilot promises. Add a line that a lawyer should read both before real customer data arrives. Don't present either as legal advice.
 ```
 
-**8. Record Defence 3.** Up to five minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)): the product working; one job followed end to end through the code; one tenant-isolation or approval decision; and one security finding you fixed, with its test. Put the link at the top of `NOTES.md`.
+**9. Record Defence 3.** Up to five minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)): the product working; one job followed end to end through the code; one tenant-isolation or approval decision; and one security finding you fixed, with its test. Put the link at the top of `NOTES.md`.
 
-**9. Talk it through with your co-founder.** Think like an attacker. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+**10. Talk it through with your co-founder.** Think like an attacker. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
 
 ```text
 Be an attacker who wants another company's data or a free approval. Describe, without running anything, the three attacks you would try first on our product. For each, tell me whether our review found it, and how we know the fix works. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
 ```
 
-**10. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-24: <what you did>`, tag it `step-24-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
+**11. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-24: <what you did>`, tag it `step-24-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
 
 ## Testing targets
 
 - Every finding is fixed with a passing test, or accepted in writing with a date
+- The Promptfoo red-team run passes on the fixed product, with its report in `evals/redteam/`
 - The injection tests pass through every door that reads documents
 
 ## Submission checklist
@@ -128,13 +138,15 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your fork is synced with the academy repo
 - [ ] This step's work is committed in `venture/`, with your notes in `step-24-security-review-before-any-user/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
-- [ ] `security-review.md` has a threat model, findings in all five areas, and a human review of sign-in, secrets and data handling
+- [ ] `security-review.md` has a threat model that covers the messaging channel (forged webhook, number takeover, malicious receipt, approval by chat), findings in all five areas, and a human review of sign-in, secrets and data handling
 - [ ] Every finding is fixed with a test or accepted in writing with a reason and a date
+- [ ] A Promptfoo red-team run against the worker and the connector, its failures recorded as findings, and a passing rerun
 - [ ] `privacy-notice.md` and `pilot-terms.md` are written, with the note that a lawyer should read them
 - [ ] `npm audit` shows no unaccepted high or critical vulnerability
 - [ ] Tenant isolation: the cross-tenant tests from steps 20 and 21 still pass, and none of the findings leaves a way across
 - [ ] Defence 3 recorded and linked at the top of `NOTES.md`; a second AI reviewed the code without Claude's grades
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-24-done` and pushed
 
 ## References

@@ -45,7 +45,7 @@ In `venture/docs/security/`:
 
 In `venture/product/`:
 
-- **Audit logging**: every sign-in, role change, approval, data export, deletion and administrator action, with who, which company, what and when, append-only, readable by the company's owner.
+- **Audit logging**: every action on customers' records is already audited by your governed door (DSoR, step 18), whose decision and evidence records are the audit of those actions; don't build a second copy. This log adds what the door doesn't see: every sign-in, role change, data export, deletion and administrator action, with who, which company, what and when, append-only, readable by the company's owner, beside the door's records for that company.
 - **Access reviews**: a monthly report per company of who has which role, sent to its owner to confirm.
 - **Data retention**: per data class, how long it is kept, and a scheduled job that deletes what has expired, with a test.
 
@@ -124,11 +124,12 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-32-security-and-compliance-as-product/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `framework-review.md` maps the product to one named framework, with gaps and a remediation sequence, and says it is not a certification
-- [ ] Audit logging, access reviews and retention are built, with tests
+- [ ] Audit logging, access reviews and retention are built, with tests, and actions on customers' records come from the DSoR door's evidence rather than a second log
 - [ ] The security page, subprocessor list (with your model providers) and questionnaire answers are in the repo, each claim backed by evidence
 - [ ] The deploy checklist keeps them current with each release
 - [ ] Tenant isolation: a company's owner sees only their own company's audit log and access review, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-32-done` and pushed
 
 ## References

@@ -52,7 +52,8 @@ In `venture/product/`:
 - A migration adding pgvector, a `documents` table and a `passages` table (with `org_id`, document, line range, text and a 1,024-dimension `embedding`), under forced row-level security, with an index.
 - An **ingest** path: a customer uploads a document (for Ledger Desk, an expense policy or an accountant's ruling), it is split into passages and embedded in the background through your step 19 Workflow, idempotently.
 - A **`search_documents` tool** on your connector and in your worker: search by meaning and by words, results above a threshold only, each with document, line and a short quote; below the threshold, a plain "the documents don't answer this" with an offer to ask the reviewer.
-- `evals/retrieval.jsonl`: at least twenty questions with the passage that should be found (including five the documents don't answer), and a CI check that fails the build if recall or abstention falls below your target.
+- `evals/retrieval.jsonl`: at least twenty questions with the passage that should be found (including five the documents don't answer), and a Vitest check, run in CI, that fails the build if recall or abstention falls below your target (retrieval is checked by code, so no judge is needed).
+- Your own approved knowledge searched the same way: a publish job that takes only the documents `ksor build` admitted in `venture/ksor/` and indexes them in a read-only `knowledge_passages` table, the same for every company, which no tool can write. A result says whose words it quotes: your expert's rule (document and version) or the customer's own policy. Where the two conflict, the worker tells the reviewer instead of choosing.
 - The cost of embedding a typical customer's documents, added to your step 35 numbers later.
 
 ## Key concepts
@@ -106,7 +107,7 @@ Write failing tests in venture/product/test/search/: passages carry org_id and a
 **4. Build it.**
 
 ```text
-Read the Neon pgvector docs and the Workers AI bge-m3 docs. Add the migration, the ingest path through my step 19 Workflow (idempotent), and the search_documents tool on my MCP server and in my worker, combining pgvector search with Postgres full-text search, under the same per-transaction tenant helper as every other query. Add the retrieval CI check with my targets. Run the tests and the question set after each part, and show me the scores.
+Read the Neon pgvector docs and the Workers AI bge-m3 docs. Add the migration, the ingest path through my step 19 Workflow (idempotent), and the search_documents tool on my MCP server and in my worker, combining pgvector search with Postgres full-text search, under the same per-transaction tenant helper as every other query. Add the publish job that indexes only the documents ksor build admitted from venture/ksor/ into a read-only knowledge_passages table, citing document and version. Add the retrieval CI check with my targets. Run the tests and the question set after each part, and show me the scores.
 ```
 
 **5. Try it in Claude and ChatGPT.** Deploy to staging, upload a made-up company's documents, and ask three questions through your connector in Claude and ChatGPT: one the documents answer, one phrased in different words, and one they don't answer. Save `claude.png` and `chatgpt.png` showing a cited answer and an abstention.
@@ -123,6 +124,7 @@ Play a customer trying to get a confident answer the documents don't support. As
 
 - The search tests pass, including the cross-tenant test where the other company's passage is closest
 - The retrieval question set meets your recall and abstention targets in CI
+- A draft added to `venture/ksor/` is never found by search, with a test
 
 ## Submission checklist
 
@@ -135,7 +137,9 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A `search_documents` tool that cites document and line, and abstains below a threshold, working in Claude and ChatGPT (`claude.png`, `chatgpt.png`)
 - [ ] A retrieval question set of at least twenty questions runs in CI and fails the build below your targets, with the scores in `NOTES.md`
 - [ ] Tenant isolation: a search never returns another company's passage, even the closest one, with a test
+- [ ] Your expert's approved rules are searched from what ksor admitted, cited with document and version, and a draft is never found
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-31-done` and pushed
 
 ## References

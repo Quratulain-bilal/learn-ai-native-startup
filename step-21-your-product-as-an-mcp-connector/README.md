@@ -2,13 +2,15 @@
 
 Your customers already work inside AI apps such as Claude and ChatGPT. In this step your product meets them there. You build a remote MCP server for your product on Cloudflare, so a signed-in customer's own Claude or ChatGPT can reach your worker as a connector. You design its tools for the model (a clear name, a description that says when to use it, a tight schema, errors that say what to do next, and honest read-only and destructive hints), add a few resources and one prompt for a routine request, and protect it with OAuth sign-in through Better Auth, so every call carries the person and the company. The same role contract that guards your API guards every tool.
 
-> 🚀 **For your venture:** a shop owner, in their own Claude, asks "What's still open for October's close?" and Ledger Desk answers from their books, and only theirs. Their accountant, in ChatGPT, approves the month. Neither had to learn a new app.
+> 🚀 **For your venture:** a shop owner, in their own Claude, asks "What's still open for October's close?" and Ledger Desk answers from their books, and only theirs. Their accountant, in ChatGPT, approves the month. The manager asks "what did we spend on flour last month?" and gets the total with the entries behind it. Nobody had to learn a new app.
 
 > ✨ **Your Universal AI Application:** this is the second half of the academy's promise. The same worker you built in step 18 now also reaches customers through an MCP connector inside Claude and ChatGPT, with the same rules and the same tenant walls. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
-**Time:** about 12 hours.
+**Time:** about 13 hours.
 
 ## Learn first
+
+This step begins the academy's MCP and skills track (steps 21, 22, 23, 37, 38 and 39), which practises the first part of Part III of the book, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/): MCP and skills, in depth, as a distribution strategy.
 
 - [Chapter 17. Building connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/overview/), all of it, above all [17.1 MCP in one picture](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/), [17.2 A tool is its description](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/), [17.4 Stateless servers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/) and [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
 - [Chapter 18. Securing connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/overview/). OAuth sign-in for MCP with Better Auth, one company per request, and proving companies stay apart.
@@ -47,7 +49,8 @@ A connector puts your product where your customers already spend their day, in t
 
 In `venture/product/`, an MCP server at `/mcp` in the same Worker:
 
-- **The same tools the worker uses**, exposed from the shared tool layer in `venture/product/src/tools/` (one definition, two callers, so a fix or a test lands in both). Tools for the slice (for Ledger Desk: `get_close_status`, `list_open_questions`, `answer_question`, `list_exceptions`, `approve_close`), each with a name and a description written for the model, a tight input schema (required fields, enums, length limits), structured output with a short text summary, errors that say what to do next, and correct `readOnlyHint` and `destructiveHint` annotations.
+- **The same tools the worker uses**, exposed from the shared tool layer in `venture/product/src/tools/` (one definition, two callers, so a fix or a test lands in both). Tools for the slice (for Ledger Desk: `get_close_status`, `list_open_questions`, `answer_question`, `list_exceptions`, `approve_close`, `record_expense` from step 18, and `ask_books` for financial questions), each with a name and a description written for the model, a tight input schema (required fields, enums, length limits), structured output with a short text summary, errors that say what to do next, and correct `readOnlyHint` and `destructiveHint` annotations.
+- **Financial questions answered from the books** (for Ledger Desk, `ask_books`): the model turns the question into one of a fixed set of typed queries (spend by category or supplier, cash position, profit for a period, comparisons between periods), and your code runs it through the door's read operations. The model never does the arithmetic: totals are exact decimals computed in code. Every answer names its period, the date it is true as of, and the entries or report behind it; it says plainly when the month is not closed yet or the data is incomplete, and abstains rather than guess. The role decides what can be asked (a viewer sees totals, only the owner sees payroll lines). Where the AI app can't pass a receipt file to `record_expense`, the tool returns a signed upload link (and, from step 22, an upload screen).
 - **Resources** for reference the model may read (for Ledger Desk, the company's chart of accounts and the month's report), scoped to the caller's company.
 - **One prompt** for a routine request the user picks from a menu (for Ledger Desk, "Prepare this month's close"), which calls your tools and follows the shared skill once step 38 adds it.
 - **OAuth sign-in** for MCP clients through Better Auth, so every call resolves the person, company and role with the step 20 tenant module. No tool takes a company or user ID.
@@ -142,10 +145,12 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] A stateless MCP server at `/mcp` built with `createMcpHandler`, signed in through Better Auth, working in the MCP Inspector, Claude and ChatGPT (`claude.png`, `chatgpt.png`)
 - [ ] The MCP tools come from the same shared tool layer as the worker, with a test that both use the same definitions
 - [ ] Every tool has a description written for the model, a tight schema, structured output and correct annotations
+- [ ] Financial questions are answered by typed queries computed in code, never by the model's arithmetic, each answer citing its period, its as-of date and its entries, with a test that totals match the ledger and one that a viewer can't see owner-only lines
 - [ ] The role is checked in code on every tool call; a record that tells the model what to do is treated as data, with a test
 - [ ] The tool-selection eval of twenty requests shows the model picks the right tool, with its score in `NOTES.md`
 - [ ] Tenant isolation: a person from one company, connected through Claude, can't reach another company's work through any tool or resource, with a test
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-21-done` and pushed
 
 ## References
