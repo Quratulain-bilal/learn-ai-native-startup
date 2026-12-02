@@ -1,0 +1,5 @@
+# Connection strings for local dev. Copy to .dev.vars (git-ignored). Never commit.
+# Owner role: migrations only (has BYPASSRLS on Neon — never use in the Worker).
+DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require
+# Worker role: NO BYPASSRLS — row-level security applies. This is what the Worker uses.
+WORKER_DATABASE_URL=postgresql://ledger_worker:password@host/dbname?sslmode=require
