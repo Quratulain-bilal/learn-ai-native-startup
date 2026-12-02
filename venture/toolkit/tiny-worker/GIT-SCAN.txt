@@ -1,0 +1,11 @@
+﻿## Git secret scan evidence (run 2026-12-02 16:14)
+
+### 1. git ls-files matching env/secret patterns:
+(no matches)
+
+### 2. git grep for key prefixes across tracked files:
+(no matches)
+
+### 3. git diff --check: clean (only LF/CRLF warnings)
+### 4. .env is git-ignored: git check-ignore returns venture/toolkit/tiny-worker/.env
+### 5. Actual .env contents NOT included (never upload secrets).

@@ -1,0 +1,23 @@
+# Promptfoo eval — held-out cases only (never used while improving).
+# npx tsx make-tests.ts heldout && npx promptfoo eval -c promptfooconfig.heldout.yaml
+
+description: "Ledger Desk — held-out golden cases"
+
+prompts:
+  - id: categorise
+    label: "Categorise one bank line"
+    raw: "{{description}}"
+
+providers:
+  - id: file://provider.ts
+    label: gpt-oss-120b
+    config:
+      model: openai/gpt-oss-120b
+  - id: file://provider.ts
+    label: gpt-oss-20b
+    config:
+      model: openai/gpt-oss-20b
+
+tests: file://golden/tests-heldout.json
+
+outputPath: golden/results-heldout.json

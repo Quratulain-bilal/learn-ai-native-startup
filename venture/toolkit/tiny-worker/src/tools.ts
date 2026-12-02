@@ -23,9 +23,17 @@ export const lookupCategories = {
         "Rent",
         "Utilities",
         "Equipment",
+        "Repairs & Maintenance",
         "Payroll",
         "Sales Income",
+        "Other Income",
         "Bank Fees",
+        "Software & Subscriptions",
+        "Travel",
+        "Office Supplies",
+        "Owner's Drawings",
+        "Loan Repayment",
+        "Taxes & Licenses",
       ],
     };
     const found = accounts[input.business];

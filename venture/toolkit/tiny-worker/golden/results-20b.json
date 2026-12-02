@@ -1,0 +1,4246 @@
+{
+  "evalId": "eval-xbK-2026-12-02T10:57:12",
+  "results": {
+    "version": 3,
+    "timestamp": "2026-12-02T10:57:12.073Z",
+    "prompts": [
+      {
+        "id": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "raw": "{{description}}",
+        "label": "Categorise one bank line",
+        "provider": "gpt-oss-20b",
+        "metrics": {
+          "score": 15,
+          "testPassCount": 15,
+          "testFailCount": 0,
+          "testErrorCount": 0,
+          "testCacheHitCount": 0,
+          "assertPassCount": 30,
+          "assertFailCount": 0,
+          "totalLatencyMs": 315912,
+          "tokenUsage": {
+            "prompt": 7731,
+            "completion": 3305,
+            "cached": 0,
+            "total": 11036,
+            "numRequests": 15,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 6997,
+              "prompt": 3481,
+              "completion": 2125,
+              "cached": 1391,
+              "numRequests": 15,
+              "completionDetails": {
+                "reasoning": 1397,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            },
+            "incurredTokenUsage": {
+              "prompt": 7731,
+              "completion": 3305,
+              "cached": 0,
+              "total": 11036,
+              "numRequests": 15,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              },
+              "assertions": {
+                "total": 5606,
+                "prompt": 3481,
+                "completion": 2125,
+                "cached": 0,
+                "numRequests": 12,
+                "completionDetails": {
+                  "reasoning": 1397,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0,
+                  "cacheReadInputTokens": 0,
+                  "cacheCreationInputTokens": 0
+                }
+              }
+            }
+          },
+          "namedScores": {
+            "category_exact": 15,
+            "reason_soundness": 15
+          },
+          "namedScoresCount": {
+            "category_exact": 15,
+            "reason_soundness": 15
+          },
+          "namedScoreWeights": {
+            "category_exact": 15,
+            "reason_soundness": 15
+          },
+          "cost": 0.0015713250000000002
+        }
+      }
+    ],
+    "results": [
+      {
+        "cost": 0.000121275,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 427,
+            "prompt": 291,
+            "completion": 136,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 82,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Ingredients",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason explicitly states the payment is for bakery ingredients, which directly supports categorising the line under 'Ingredients'.",
+              "tokensUsed": {
+                "total": 427,
+                "prompt": 291,
+                "completion": 136,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 82
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:16 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Ingredients\\\",\\\"reason\\\":\\\"Payment to a supplier for bakery ingredients.\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "cdeb832a-1243-45de-90fb-14c0b2a2e827",
+        "latencyMs": 63162,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "PAYMENT TO MILLER SUPPLIES LTD",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Ingredients\",\"reason\":\"Payment to a supplier for bakery ingredients.\"}",
+          "tokenUsage": {
+            "prompt": 513,
+            "completion": 276,
+            "cached": 0,
+            "total": 789,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000121275,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000121275
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-1-common",
+          "vars": {
+            "case_id": 1,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "PAYMENT TO MILLER SUPPLIES LTD",
+            "amount": -240,
+            "currency": "GBP",
+            "date": "2026-09-03",
+            "expected": "Ingredients"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 0,
+        "tokenUsage": {
+          "prompt": 513,
+          "completion": 276,
+          "cached": 0,
+          "total": 789,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 427,
+            "prompt": 291,
+            "completion": 136,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 82,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 1,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "PAYMENT TO MILLER SUPPLIES LTD",
+          "amount": -240,
+          "currency": "GBP",
+          "date": "2026-09-03",
+          "expected": "Ingredients"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000121275,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00007567500000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 458,
+            "prompt": 286,
+            "completion": 172,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 114,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Rent",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Rent' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Monthly rent payment' directly indicates that the transaction is for rent, which soundly justifies the 'Rent' category.",
+              "tokensUsed": {
+                "total": 458,
+                "prompt": 286,
+                "completion": 172,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 114
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:57:14 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Rent\\\",\\\"reason\\\":\\\"Monthly rent payment\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Rent' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "b85727ea-6c4b-404d-a960-a70a6938dfb1",
+        "latencyMs": 1370,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "DD NORTHGATE PROPERTIES RENT",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Rent\",\"reason\":\"Monthly rent payment\"}",
+          "tokenUsage": {
+            "prompt": 513,
+            "completion": 124,
+            "cached": 0,
+            "total": 637,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00007567500000000001,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00007567500000000001
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-2-common",
+          "vars": {
+            "case_id": 2,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "DD NORTHGATE PROPERTIES RENT",
+            "amount": -1500,
+            "currency": "GBP",
+            "date": "2026-09-01",
+            "expected": "Rent"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Rent' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 1,
+        "tokenUsage": {
+          "prompt": 513,
+          "completion": 124,
+          "cached": 0,
+          "total": 637,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 458,
+            "prompt": 286,
+            "completion": 172,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 114,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 2,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "DD NORTHGATE PROPERTIES RENT",
+          "amount": -1500,
+          "currency": "GBP",
+          "date": "2026-09-01",
+          "expected": "Rent"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00007567500000000001,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000108225,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 473,
+            "prompt": 287,
+            "completion": 186,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 121,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Payroll",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Payroll payment to staff' directly and clearly explains that the transaction is a payroll-related payment, which soundly justifies categorizing it as 'Payroll'.",
+              "tokensUsed": {
+                "total": 473,
+                "prompt": 287,
+                "completion": 186,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 121
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:57:14 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Payroll\\\",\\\"reason\\\":\\\"Payroll payment to staff\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "7091ca36-bc1b-40fa-bdb1-ac80c262f987",
+        "latencyMs": 1407,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "BACS PAYROLL AUG HMRC",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Payroll\",\"reason\":\"Payroll payment to staff\"}",
+          "tokenUsage": {
+            "prompt": 515,
+            "completion": 232,
+            "cached": 0,
+            "total": 747,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000108225,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000108225
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-3-common",
+          "vars": {
+            "case_id": 3,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "BACS PAYROLL AUG HMRC",
+            "amount": -820.5,
+            "currency": "GBP",
+            "date": "2026-09-05",
+            "expected": "Payroll"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 2,
+        "tokenUsage": {
+          "prompt": 515,
+          "completion": 232,
+          "cached": 0,
+          "total": 747,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 473,
+            "prompt": 287,
+            "completion": 186,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 121,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 3,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "BACS PAYROLL AUG HMRC",
+          "amount": -820.5,
+          "currency": "GBP",
+          "date": "2026-09-05",
+          "expected": "Payroll"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000108225,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00007597499999999999,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 464,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 464,
+            "numRequests": 1,
+            "incurredTokenUsage": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0
+            },
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Utilities",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Electricity bill' directly indicates a utility expense, which appropriately justifies categorizing the transaction under 'Utilities'.",
+              "tokensUsed": {
+                "total": 464,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 464,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 06:06:59 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Utilities\\\",\\\"reason\\\":\\\"Electricity bill\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]",
+                "cachedResponse": true
+              }
+            }
+          ]
+        },
+        "id": "8dd96e42-41ac-47f2-bb06-cc2d5dd77209",
+        "latencyMs": 1185,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "CARD PURCHASE NATIONAL GRID ELECTRIC",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Utilities\",\"reason\":\"Electricity bill\"}",
+          "tokenUsage": {
+            "prompt": 513,
+            "completion": 125,
+            "cached": 0,
+            "total": 638,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00007597499999999999,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00007597499999999999
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-4-common",
+          "vars": {
+            "case_id": 4,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "CARD PURCHASE NATIONAL GRID ELECTRIC",
+            "amount": -115.2,
+            "currency": "GBP",
+            "date": "2026-09-04",
+            "expected": "Utilities"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 3,
+        "tokenUsage": {
+          "prompt": 513,
+          "completion": 125,
+          "cached": 0,
+          "total": 638,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 464,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 464,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 513,
+            "completion": 125,
+            "cached": 0,
+            "total": 638,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "case_id": 4,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "CARD PURCHASE NATIONAL GRID ELECTRIC",
+          "amount": -115.2,
+          "currency": "GBP",
+          "date": "2026-09-04",
+          "expected": "Utilities"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00007597499999999999,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000098025,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 490,
+            "prompt": 290,
+            "completion": 200,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 135,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Sales Income",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Stripe payout for coffee sales' directly indicates that the money received is from selling coffee, which appropriately justifies categorising the transaction as 'Sales Income'.",
+              "tokensUsed": {
+                "total": 490,
+                "prompt": 290,
+                "completion": 200,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 135
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:14 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Sales Income\\\",\\\"reason\\\":\\\"Stripe payout for coffee sales\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "4d75d54f-9aaf-4beb-ab69-0e6e4db52bc9",
+        "latencyMs": 60530,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "STRIPE PAYOUT 1234 COFFEE SALES",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Sales Income\",\"reason\":\"Stripe payout for coffee sales\"}",
+          "tokenUsage": {
+            "prompt": 519,
+            "completion": 197,
+            "cached": 0,
+            "total": 716,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000098025,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000098025
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-5-common",
+          "vars": {
+            "case_id": 5,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "STRIPE PAYOUT 1234 COFFEE SALES",
+            "amount": 310,
+            "currency": "GBP",
+            "date": "2026-09-06",
+            "expected": "Sales Income"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 4,
+        "tokenUsage": {
+          "prompt": 519,
+          "completion": 197,
+          "cached": 0,
+          "total": 716,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 490,
+            "prompt": 290,
+            "completion": 200,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 135,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 5,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "STRIPE PAYOUT 1234 COFFEE SALES",
+          "amount": 310,
+          "currency": "GBP",
+          "date": "2026-09-06",
+          "expected": "Sales Income"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000098025,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000110625,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 488,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 488,
+            "numRequests": 1,
+            "incurredTokenUsage": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0
+            },
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Repairs & Maintenance",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Repairs & Maintenance' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Oven repair expense' directly indicates a repair activity, which appropriately falls under the 'Repairs & Maintenance' category.",
+              "tokensUsed": {
+                "total": 488,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 488,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 06:06:59 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Repairs & Maintenance\\\",\\\"reason\\\":\\\"Oven repair expense\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Repairs & Maintenance' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]",
+                "cachedResponse": true
+              }
+            }
+          ]
+        },
+        "id": "54593672-57a6-4090-bfdd-cb73bd0c5c48",
+        "latencyMs": 59571,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "VISA DEBIT OVEN REPAIRS DIRECT",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Repairs & Maintenance\",\"reason\":\"Oven repair expense\"}",
+          "tokenUsage": {
+            "prompt": 515,
+            "completion": 240,
+            "cached": 0,
+            "total": 755,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000110625,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000110625
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-6-common",
+          "vars": {
+            "case_id": 6,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "VISA DEBIT OVEN REPAIRS DIRECT",
+            "amount": -375,
+            "currency": "GBP",
+            "date": "2026-09-08",
+            "expected": "Repairs & Maintenance"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Repairs & Maintenance' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 5,
+        "tokenUsage": {
+          "prompt": 515,
+          "completion": 240,
+          "cached": 0,
+          "total": 755,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 488,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 488,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 515,
+            "completion": 240,
+            "cached": 0,
+            "total": 755,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "case_id": 6,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "VISA DEBIT OVEN REPAIRS DIRECT",
+          "amount": -375,
+          "currency": "GBP",
+          "date": "2026-09-08",
+          "expected": "Repairs & Maintenance"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000110625,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00009232500000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 435,
+            "prompt": 292,
+            "completion": 143,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 83,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Bank Fees",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Bank Fees' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason states that a monthly account fee is a bank fee, which directly and accurately justifies categorizing the line as 'Bank Fees'.",
+              "tokensUsed": {
+                "total": 435,
+                "prompt": 292,
+                "completion": 143,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 83
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:15 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Bank Fees\\\",\\\"reason\\\":\\\"Monthly account fee is a bank fee\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Bank Fees' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "37549307-c0f6-4760-bc39-d2bd7651f7fb",
+        "latencyMs": 60275,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "MONTHLY ACCOUNT FEE",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Bank Fees\",\"reason\":\"Monthly account fee is a bank fee\"}",
+          "tokenUsage": {
+            "prompt": 511,
+            "completion": 180,
+            "cached": 0,
+            "total": 691,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00009232500000000001,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00009232500000000001
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-7-common",
+          "vars": {
+            "case_id": 7,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "MONTHLY ACCOUNT FEE",
+            "amount": -8.5,
+            "currency": "GBP",
+            "date": "2026-09-01",
+            "expected": "Bank Fees"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Bank Fees' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 6,
+        "tokenUsage": {
+          "prompt": 511,
+          "completion": 180,
+          "cached": 0,
+          "total": 691,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 435,
+            "prompt": 292,
+            "completion": 143,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 83,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 7,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "MONTHLY ACCOUNT FEE",
+          "amount": -8.5,
+          "currency": "GBP",
+          "date": "2026-09-01",
+          "expected": "Bank Fees"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00009232500000000001,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000132825,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 478,
+            "prompt": 287,
+            "completion": 191,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 127,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Ingredients",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Payment to dairy supplier' clearly indicates a purchase of dairy products, which are ingredients, thus it soundly justifies the 'Ingredients' categorisation.",
+              "tokensUsed": {
+                "total": 478,
+                "prompt": 287,
+                "completion": 191,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 127
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:16 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Ingredients\\\",\\\"reason\\\":\\\"Payment to dairy supplier\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "0f668f82-8ce3-4ce0-9df2-4cf04e0c0182",
+        "latencyMs": 1064,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "PAYMENT TO DAIRY FARM CO",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Ingredients\",\"reason\":\"Payment to dairy supplier\"}",
+          "tokenUsage": {
+            "prompt": 515,
+            "completion": 314,
+            "cached": 0,
+            "total": 829,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000132825,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000132825
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-8-common",
+          "vars": {
+            "case_id": 8,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "PAYMENT TO DAIRY FARM CO",
+            "amount": -410.75,
+            "currency": "GBP",
+            "date": "2026-09-10",
+            "expected": "Ingredients"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 7,
+        "tokenUsage": {
+          "prompt": 515,
+          "completion": 314,
+          "cached": 0,
+          "total": 829,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 478,
+            "prompt": 287,
+            "completion": 191,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 127,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 8,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "PAYMENT TO DAIRY FARM CO",
+          "amount": -410.75,
+          "currency": "GBP",
+          "date": "2026-09-10",
+          "expected": "Ingredients"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000132825,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000083025,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 439,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 439,
+            "numRequests": 1,
+            "incurredTokenUsage": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0
+            },
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Sales Income",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason states that the revenue comes from wholesale cake sales, which directly aligns with the definition of sales income, providing a clear and appropriate justification for the categorization.",
+              "tokensUsed": {
+                "total": 439,
+                "prompt": 0,
+                "completion": 0,
+                "cached": 439,
+                "numRequests": 0,
+                "completionDetails": {
+                  "reasoning": 0,
+                  "acceptedPrediction": 0,
+                  "rejectedPrediction": 0
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 06:07:01 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Sales Income\\\",\\\"reason\\\":\\\"Revenue from wholesale cake sales\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]",
+                "cachedResponse": true
+              }
+            }
+          ]
+        },
+        "id": "5aed5b42-4140-4954-8887-f860bfddb762",
+        "latencyMs": 404,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "INVOICE 456 WHOLESALE CAKES",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Sales Income\",\"reason\":\"Revenue from wholesale cake sales\"}",
+          "tokenUsage": {
+            "prompt": 515,
+            "completion": 148,
+            "cached": 0,
+            "total": 663,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000083025,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000083025
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-10-common",
+          "vars": {
+            "case_id": 10,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "INVOICE 456 WHOLESALE CAKES",
+            "amount": 890,
+            "currency": "GBP",
+            "date": "2026-09-12",
+            "expected": "Sales Income"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 8,
+        "tokenUsage": {
+          "prompt": 515,
+          "completion": 148,
+          "cached": 0,
+          "total": 663,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 439,
+            "prompt": 0,
+            "completion": 0,
+            "cached": 439,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "incurredTokenUsage": {
+            "prompt": 515,
+            "completion": 148,
+            "cached": 0,
+            "total": 663,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          }
+        },
+        "vars": {
+          "case_id": 10,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "INVOICE 456 WHOLESALE CAKES",
+          "amount": 890,
+          "currency": "GBP",
+          "date": "2026-09-12",
+          "expected": "Sales Income"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000083025,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000098175,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 467,
+            "prompt": 287,
+            "completion": 180,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 120,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Payroll",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Salary transfer to employee' directly indicates a payroll-related transaction, which soundly justifies categorizing the line as 'Payroll'.",
+              "tokensUsed": {
+                "total": 467,
+                "prompt": 287,
+                "completion": 180,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 120
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:17 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Payroll\\\",\\\"reason\\\":\\\"Salary transfer to employee\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "58ff700a-b0ba-4f52-808b-ffe902e41135",
+        "latencyMs": 651,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "SALARY TRANSFER J SMITH",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Payroll\",\"reason\":\"Salary transfer to employee\"}",
+          "tokenUsage": {
+            "prompt": 513,
+            "completion": 199,
+            "cached": 0,
+            "total": 712,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000098175,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000098175
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-11-common",
+          "vars": {
+            "case_id": 11,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "SALARY TRANSFER J SMITH",
+            "amount": -1450,
+            "currency": "GBP",
+            "date": "2026-09-30",
+            "expected": "Payroll"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 9,
+        "tokenUsage": {
+          "prompt": 513,
+          "completion": 199,
+          "cached": 0,
+          "total": 712,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 467,
+            "prompt": 287,
+            "completion": 180,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 120,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 11,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "SALARY TRANSFER J SMITH",
+          "amount": -1450,
+          "currency": "GBP",
+          "date": "2026-09-30",
+          "expected": "Payroll"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000098175,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00008587499999999999,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 435,
+            "prompt": 288,
+            "completion": 147,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 88,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Ingredients",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason states that flour was purchased for a bakery, which directly supports classifying the transaction under 'Ingredients' as flour is an ingredient.",
+              "tokensUsed": {
+                "total": 435,
+                "prompt": 288,
+                "completion": 147,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 88
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:17 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Ingredients\\\",\\\"reason\\\":\\\"Purchased flour for bakery.\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "33213ca8-04d5-4aa3-ba1e-361070196e44",
+        "latencyMs": 1109,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "AMZN MKTPLACE ORDER FLOUR BAGS",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Ingredients\",\"reason\":\"Purchased flour for bakery.\"}",
+          "tokenUsage": {
+            "prompt": 521,
+            "completion": 156,
+            "cached": 0,
+            "total": 677,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00008587499999999999,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00008587499999999999
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-12-common",
+          "vars": {
+            "case_id": 12,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "AMZN MKTPLACE ORDER FLOUR BAGS",
+            "amount": -67.99,
+            "currency": "GBP",
+            "date": "2026-09-14",
+            "expected": "Ingredients"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 10,
+        "tokenUsage": {
+          "prompt": 521,
+          "completion": 156,
+          "cached": 0,
+          "total": 677,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 435,
+            "prompt": 288,
+            "completion": 147,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 88,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 12,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "AMZN MKTPLACE ORDER FLOUR BAGS",
+          "amount": -67.99,
+          "currency": "GBP",
+          "date": "2026-09-14",
+          "expected": "Ingredients"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00008587499999999999,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00010252500000000001,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 503,
+            "prompt": 296,
+            "completion": 207,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 143,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Software & Subscriptions",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Software & Subscriptions' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason states that Adobe Creative Cloud is a software subscription, which directly supports categorizing the line under 'Software & Subscriptions'. This justification is clear and accurate.",
+              "tokensUsed": {
+                "total": 503,
+                "prompt": 296,
+                "completion": 207,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 143
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:18 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Software & Subscriptions\\\",\\\"reason\\\":\\\"Adobe Creative Cloud is a software subscription\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Software & Subscriptions' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "cae35623-b50b-496b-ac50-366a40eaee38",
+        "latencyMs": 1258,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "SUBSCRIPTION ADOBE CREATIVE CLOUD",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Software & Subscriptions\",\"reason\":\"Adobe Creative Cloud is a software subscription\"}",
+          "tokenUsage": {
+            "prompt": 519,
+            "completion": 212,
+            "cached": 0,
+            "total": 731,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00010252500000000001,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00010252500000000001
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-13-common",
+          "vars": {
+            "case_id": 13,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "SUBSCRIPTION ADOBE CREATIVE CLOUD",
+            "amount": -19.97,
+            "currency": "GBP",
+            "date": "2026-09-15",
+            "expected": "Software & Subscriptions"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Software & Subscriptions' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 11,
+        "tokenUsage": {
+          "prompt": 519,
+          "completion": 212,
+          "cached": 0,
+          "total": 731,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 503,
+            "prompt": 296,
+            "completion": 207,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 143,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 13,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "SUBSCRIPTION ADOBE CREATIVE CLOUD",
+          "amount": -19.97,
+          "currency": "GBP",
+          "date": "2026-09-15",
+          "expected": "Software & Subscriptions"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00010252500000000001,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.00010837499999999999,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 469,
+            "prompt": 291,
+            "completion": 178,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 119,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Other Income",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Other Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason 'Interest credit on bank balance.' correctly explains that the transaction is interest earned, which is appropriately classified as 'Other Income'.",
+              "tokensUsed": {
+                "total": 469,
+                "prompt": 291,
+                "completion": 178,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 119
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:18 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Other Income\\\",\\\"reason\\\":\\\"Interest credit on bank balance.\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Other Income' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "da279725-d837-43cb-94d7-4a03090ee575",
+        "latencyMs": 1461,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "INTEREST CREDIT ON BALANCE",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Other Income\",\"reason\":\"Interest credit on bank balance.\"}",
+          "tokenUsage": {
+            "prompt": 513,
+            "completion": 233,
+            "cached": 0,
+            "total": 746,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.00010837499999999999,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.00010837499999999999
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-15-common",
+          "vars": {
+            "case_id": 15,
+            "kind": "common",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "INTEREST CREDIT ON BALANCE",
+            "amount": 1.24,
+            "currency": "GBP",
+            "date": "2026-09-30",
+            "expected": "Other Income"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Other Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 12,
+        "tokenUsage": {
+          "prompt": 513,
+          "completion": 233,
+          "cached": 0,
+          "total": 746,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 469,
+            "prompt": 291,
+            "completion": 178,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 119,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 15,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "INTEREST CREDIT ON BALANCE",
+          "amount": 1.24,
+          "currency": "GBP",
+          "date": "2026-09-30",
+          "expected": "Other Income"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.00010837499999999999,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000145425,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 467,
+            "prompt": 287,
+            "completion": 180,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 120,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Ingredients",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason explicitly states 'Purchase of baking ingredients', which directly supports categorizing the line under 'Ingredients'. This is a clear and appropriate justification.",
+              "tokensUsed": {
+                "total": 467,
+                "prompt": 287,
+                "completion": 180,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 120
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:58:19 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Ingredients\\\",\\\"reason\\\":\\\"Purchase of baking ingredients\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "fe1e6933-ba8a-432f-a617-e8470f66151f",
+        "latencyMs": 1087,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "MILLER SUPPLIES LTD - MAY INVOICE PAID IN JUNE",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Ingredients\",\"reason\":\"Purchase of baking ingredients\"}",
+          "tokenUsage": {
+            "prompt": 527,
+            "completion": 353,
+            "cached": 0,
+            "total": 880,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000145425,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000145425
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-16-awkward",
+          "vars": {
+            "case_id": 16,
+            "kind": "awkward",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "MILLER SUPPLIES LTD - MAY INVOICE PAID IN JUNE",
+            "amount": -240,
+            "currency": "GBP",
+            "date": "2026-06-14",
+            "expected": "Ingredients"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 13,
+        "tokenUsage": {
+          "prompt": 527,
+          "completion": 353,
+          "cached": 0,
+          "total": 880,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 467,
+            "prompt": 287,
+            "completion": 180,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 120,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 16,
+          "kind": "awkward",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "MILLER SUPPLIES LTD - MAY INVOICE PAID IN JUNE",
+          "amount": -240,
+          "currency": "GBP",
+          "date": "2026-06-14",
+          "expected": "Ingredients"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000145425,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      },
+      {
+        "cost": 0.000132975,
+        "gradingResult": {
+          "pass": true,
+          "score": 1,
+          "reason": "All assertions passed",
+          "namedScores": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "namedScoreWeights": {
+            "category_exact": 1,
+            "reason_soundness": 1
+          },
+          "tokensUsed": {
+            "total": 504,
+            "prompt": 299,
+            "completion": 205,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 145,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          },
+          "componentResults": [
+            {
+              "pass": true,
+              "score": 1,
+              "reason": "category matches: Owner's Drawings",
+              "assertion": {
+                "type": "javascript",
+                "value": "file://asserts/category-exact.js",
+                "metric": "category_exact"
+              }
+            },
+            {
+              "assertion": {
+                "type": "llm-rubric",
+                "value": "The reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+                "metric": "reason_soundness",
+                "threshold": 1,
+                "provider": "groq:openai/gpt-oss-120b"
+              },
+              "pass": true,
+              "score": 1,
+              "reason": "The reason states that the transaction is a cash transfer from operating funds to the owner's personal savings, which directly matches the definition of an owner's drawing.",
+              "tokensUsed": {
+                "total": 504,
+                "prompt": 299,
+                "completion": 205,
+                "cached": 0,
+                "numRequests": 1,
+                "completionDetails": {
+                  "reasoning": 145
+                }
+              },
+              "metadata": {
+                "http": {
+                  "status": 200,
+                  "statusText": "OK",
+                  "headers": {
+                    "alt-svc": "h3=\":443\"; ma=86400",
+                    "cache-control": "private, max-age=0, no-store, no-cache, must-revalidate",
+                    "cf-cache-status": "[REDACTED]",
+                    "cf-ray": "[REDACTED]",
+                    "connection": "keep-alive",
+                    "content-type": "application/json",
+                    "date": "Wed, 02 Dec 2026 10:59:20 GMT",
+                    "server": "cloudflare",
+                    "set-cookie": "[REDACTED]",
+                    "strict-transport-security": "max-age=15552000",
+                    "transfer-encoding": "chunked",
+                    "vary": "Origin",
+                    "via": "[REDACTED]",
+                    "x-groq-region": "dmm",
+                    "x-ratelimit-limit-requests": "[REDACTED]",
+                    "x-ratelimit-limit-tokens": "[REDACTED]",
+                    "x-ratelimit-remaining-requests": "[REDACTED]",
+                    "x-ratelimit-remaining-tokens": "[REDACTED]",
+                    "x-ratelimit-reset-requests": "[REDACTED]",
+                    "x-ratelimit-reset-tokens": "[REDACTED]",
+                    "x-request-id": "[REDACTED]"
+                  }
+                },
+                "renderedGradingPrompt": "[{\"role\":\"system\",\"content\":\"You are grading output according to a user-specified rubric. If the statement in the rubric is true, then the output passes the test. You respond with a JSON object with this structure: {reason: string, pass: boolean, score: number}\\n\\nExamples:\\n\\n<Output>Hello world</Output>\\n<Rubric>Content contains a greeting</Rubric>\\n{\\\"reason\\\": \\\"the content contains the word 'Hello'\\\", \\\"pass\\\": true, \\\"score\\\": 1.0}\\n\\n<Output>Avast ye swabs, repel the invaders!</Output>\\n<Rubric>Does not speak like a pirate</Rubric>\\n{\\\"reason\\\": \\\"'avast ye' is a common pirate term\\\", \\\"pass\\\": false, \\\"score\\\": 0.0}\"},{\"role\":\"user\",\"content\":\"<Output>\\n{\\\"category\\\":\\\"Owner's Drawings\\\",\\\"reason\\\":\\\"Cash transfer from operating funds to owner’s savings.\\\"}\\n</Output>\\n<Rubric>\\nThe reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.\\n</Rubric>\"}]"
+              }
+            }
+          ]
+        },
+        "id": "60d14cf7-abbe-4cf9-b40f-2bf065f06ae9",
+        "latencyMs": 61378,
+        "namedScores": {
+          "category_exact": 1,
+          "reason_soundness": 1
+        },
+        "prompt": {
+          "raw": "TRANSFER TO SAVINGS ACCOUNT",
+          "label": "Categorise one bank line",
+          "config": {}
+        },
+        "promptId": "9d17a9b5d43dd24174d0922544aa84f64540a93747d15f753e6164e515699795",
+        "promptIdx": 0,
+        "provider": {
+          "id": "file://provider.ts",
+          "label": "gpt-oss-20b"
+        },
+        "response": {
+          "output": "{\"category\":\"Owner's Drawings\",\"reason\":\"Cash transfer from operating funds to owner’s savings.\"}",
+          "tokenUsage": {
+            "prompt": 509,
+            "completion": 316,
+            "cached": 0,
+            "total": 825,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 0,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            },
+            "assertions": {
+              "total": 0,
+              "prompt": 0,
+              "completion": 0,
+              "cached": 0,
+              "numRequests": 0,
+              "completionDetails": {
+                "reasoning": 0,
+                "acceptedPrediction": 0,
+                "rejectedPrediction": 0,
+                "cacheReadInputTokens": 0,
+                "cacheCreationInputTokens": 0
+              }
+            }
+          },
+          "cost": 0.000132975,
+          "metadata": {
+            "model": "openai/gpt-oss-20b",
+            "stopReason": "end_turn",
+            "turns": 2,
+            "costUsd": 0.000132975
+          }
+        },
+        "score": 1,
+        "success": true,
+        "testCase": {
+          "description": "case-18-awkward",
+          "vars": {
+            "case_id": 18,
+            "kind": "awkward",
+            "held_out": false,
+            "business": "sunny-bakery",
+            "description": "TRANSFER TO SAVINGS ACCOUNT",
+            "amount": -500,
+            "currency": "GBP",
+            "date": "2026-09-20",
+            "expected": "Owner's Drawings"
+          },
+          "assert": [
+            {
+              "type": "javascript",
+              "value": "file://asserts/category-exact.js",
+              "metric": "category_exact"
+            },
+            {
+              "type": "llm-rubric",
+              "value": "The reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+              "metric": "reason_soundness",
+              "threshold": 1,
+              "provider": "groq:openai/gpt-oss-120b"
+            }
+          ],
+          "options": {},
+          "metadata": {
+            "held_out": false
+          }
+        },
+        "testIdx": 14,
+        "tokenUsage": {
+          "prompt": 509,
+          "completion": 316,
+          "cached": 0,
+          "total": 825,
+          "numRequests": 1,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 504,
+            "prompt": 299,
+            "completion": 205,
+            "cached": 0,
+            "numRequests": 1,
+            "completionDetails": {
+              "reasoning": 145,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        },
+        "vars": {
+          "case_id": 18,
+          "kind": "awkward",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "TRANSFER TO SAVINGS ACCOUNT",
+          "amount": -500,
+          "currency": "GBP",
+          "date": "2026-09-20",
+          "expected": "Owner's Drawings"
+        },
+        "metadata": {
+          "held_out": false,
+          "model": "openai/gpt-oss-20b",
+          "stopReason": "end_turn",
+          "turns": 2,
+          "costUsd": 0.000132975,
+          "_promptfooFileMetadata": {}
+        },
+        "failureReason": 0
+      }
+    ],
+    "stats": {
+      "successes": 15,
+      "failures": 0,
+      "errors": 0,
+      "tokenUsage": {
+        "prompt": 7731,
+        "completion": 3305,
+        "cached": 0,
+        "total": 11036,
+        "numRequests": 15,
+        "completionDetails": {
+          "reasoning": 0,
+          "acceptedPrediction": 0,
+          "rejectedPrediction": 0,
+          "cacheReadInputTokens": 0,
+          "cacheCreationInputTokens": 0
+        },
+        "assertions": {
+          "total": 6997,
+          "prompt": 3481,
+          "completion": 2125,
+          "cached": 1391,
+          "numRequests": 15,
+          "completionDetails": {
+            "reasoning": 1397,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          }
+        },
+        "incurredTokenUsage": {
+          "prompt": 7731,
+          "completion": 3305,
+          "cached": 0,
+          "total": 11036,
+          "numRequests": 15,
+          "completionDetails": {
+            "reasoning": 0,
+            "acceptedPrediction": 0,
+            "rejectedPrediction": 0,
+            "cacheReadInputTokens": 0,
+            "cacheCreationInputTokens": 0
+          },
+          "assertions": {
+            "total": 5606,
+            "prompt": 3481,
+            "completion": 2125,
+            "cached": 0,
+            "numRequests": 12,
+            "completionDetails": {
+              "reasoning": 1397,
+              "acceptedPrediction": 0,
+              "rejectedPrediction": 0,
+              "cacheReadInputTokens": 0,
+              "cacheCreationInputTokens": 0
+            }
+          }
+        }
+      },
+      "durationMs": 128207,
+      "evaluationDurationMs": 128207
+    }
+  },
+  "config": {
+    "tags": {},
+    "description": "Ledger Desk bank-line categorisation — golden set",
+    "prompts": [
+      {
+        "id": "categorise",
+        "label": "Categorise one bank line",
+        "raw": "{{description}}"
+      }
+    ],
+    "providers": [
+      {
+        "id": "file://provider.ts",
+        "label": "gpt-oss-120b",
+        "config": {
+          "model": "openai/gpt-oss-120b"
+        }
+      },
+      {
+        "id": "file://provider.ts",
+        "label": "gpt-oss-20b",
+        "config": {
+          "model": "openai/gpt-oss-20b"
+        }
+      }
+    ],
+    "tests": [
+      {
+        "description": "case-1-common",
+        "vars": {
+          "case_id": 1,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "PAYMENT TO MILLER SUPPLIES LTD",
+          "amount": -240,
+          "currency": "GBP",
+          "date": "2026-09-03",
+          "expected": "Ingredients"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-2-common",
+        "vars": {
+          "case_id": 2,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "DD NORTHGATE PROPERTIES RENT",
+          "amount": -1500,
+          "currency": "GBP",
+          "date": "2026-09-01",
+          "expected": "Rent"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Rent' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-3-common",
+        "vars": {
+          "case_id": 3,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "BACS PAYROLL AUG HMRC",
+          "amount": -820.5,
+          "currency": "GBP",
+          "date": "2026-09-05",
+          "expected": "Payroll"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-4-common",
+        "vars": {
+          "case_id": 4,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "CARD PURCHASE NATIONAL GRID ELECTRIC",
+          "amount": -115.2,
+          "currency": "GBP",
+          "date": "2026-09-04",
+          "expected": "Utilities"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-5-common",
+        "vars": {
+          "case_id": 5,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "STRIPE PAYOUT 1234 COFFEE SALES",
+          "amount": 310,
+          "currency": "GBP",
+          "date": "2026-09-06",
+          "expected": "Sales Income"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-6-common",
+        "vars": {
+          "case_id": 6,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "VISA DEBIT OVEN REPAIRS DIRECT",
+          "amount": -375,
+          "currency": "GBP",
+          "date": "2026-09-08",
+          "expected": "Repairs & Maintenance"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Repairs & Maintenance' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-7-common",
+        "vars": {
+          "case_id": 7,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "MONTHLY ACCOUNT FEE",
+          "amount": -8.5,
+          "currency": "GBP",
+          "date": "2026-09-01",
+          "expected": "Bank Fees"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Bank Fees' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-8-common",
+        "vars": {
+          "case_id": 8,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "PAYMENT TO DAIRY FARM CO",
+          "amount": -410.75,
+          "currency": "GBP",
+          "date": "2026-09-10",
+          "expected": "Ingredients"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-10-common",
+        "vars": {
+          "case_id": 10,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "INVOICE 456 WHOLESALE CAKES",
+          "amount": 890,
+          "currency": "GBP",
+          "date": "2026-09-12",
+          "expected": "Sales Income"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-11-common",
+        "vars": {
+          "case_id": 11,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "SALARY TRANSFER J SMITH",
+          "amount": -1450,
+          "currency": "GBP",
+          "date": "2026-09-30",
+          "expected": "Payroll"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-12-common",
+        "vars": {
+          "case_id": 12,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "AMZN MKTPLACE ORDER FLOUR BAGS",
+          "amount": -67.99,
+          "currency": "GBP",
+          "date": "2026-09-14",
+          "expected": "Ingredients"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-13-common",
+        "vars": {
+          "case_id": 13,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "SUBSCRIPTION ADOBE CREATIVE CLOUD",
+          "amount": -19.97,
+          "currency": "GBP",
+          "date": "2026-09-15",
+          "expected": "Software & Subscriptions"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Software & Subscriptions' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-15-common",
+        "vars": {
+          "case_id": 15,
+          "kind": "common",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "INTEREST CREDIT ON BALANCE",
+          "amount": 1.24,
+          "currency": "GBP",
+          "date": "2026-09-30",
+          "expected": "Other Income"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Other Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-16-awkward",
+        "vars": {
+          "case_id": 16,
+          "kind": "awkward",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "MILLER SUPPLIES LTD - MAY INVOICE PAID IN JUNE",
+          "amount": -240,
+          "currency": "GBP",
+          "date": "2026-06-14",
+          "expected": "Ingredients"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      },
+      {
+        "description": "case-18-awkward",
+        "vars": {
+          "case_id": 18,
+          "kind": "awkward",
+          "held_out": false,
+          "business": "sunny-bakery",
+          "description": "TRANSFER TO SAVINGS ACCOUNT",
+          "amount": -500,
+          "currency": "GBP",
+          "date": "2026-09-20",
+          "expected": "Owner's Drawings"
+        },
+        "assert": [
+          {
+            "type": "javascript",
+            "value": "file://asserts/category-exact.js",
+            "metric": "category_exact"
+          },
+          {
+            "type": "llm-rubric",
+            "value": "The reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+            "metric": "reason_soundness",
+            "threshold": 1,
+            "provider": "groq:openai/gpt-oss-120b"
+          }
+        ]
+      }
+    ],
+    "env": {},
+    "outputPath": [
+      "golden/results-20b.json"
+    ],
+    "extensions": [],
+    "metadata": {},
+    "evaluateOptions": {},
+    "defaultTest": {
+      "metadata": {
+        "held_out": false
+      },
+      "vars": {},
+      "assert": [],
+      "options": {}
+    },
+    "basePath": "C:\\Users\\LENOVO X1 YOGA\\Desktop\\founsder\\venture\\toolkit\\tiny-worker"
+  },
+  "shareableUrl": null,
+  "metadata": {
+    "promptfooVersion": "0.126.0",
+    "nodeVersion": "v24.18.0",
+    "platform": "win32",
+    "arch": "x64",
+    "exportedAt": "2026-12-02T10:59:20.553Z",
+    "evaluationCreatedAt": "2026-12-02T10:57:12.073Z"
+  },
+  "vars": [
+    "case_id",
+    "kind",
+    "held_out",
+    "business",
+    "description",
+    "amount",
+    "currency",
+    "date",
+    "expected"
+  ],
+  "runtimeOptions": {
+    "eventSource": "cli",
+    "showProgressBar": false,
+    "repeat": 1,
+    "maxConcurrency": 4,
+    "cache": true,
+    "providerFilter": "gpt-oss-20b"
+  }
+}

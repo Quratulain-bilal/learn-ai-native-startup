@@ -1,0 +1,142 @@
+[
+  {
+    "description": "case-9-common-heldout",
+    "vars": {
+      "case_id": 9,
+      "kind": "common",
+      "held_out": true,
+      "business": "sunny-bakery",
+      "description": "DD VIRGIN MEDIA BROADBAND",
+      "amount": -42,
+      "currency": "GBP",
+      "date": "2026-09-02",
+      "expected": "Utilities"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-14-common-heldout",
+    "vars": {
+      "case_id": 14,
+      "kind": "common",
+      "held_out": true,
+      "business": "sunny-bakery",
+      "description": "TFL TRAVEL CHARGE OFFICE",
+      "amount": -35,
+      "currency": "GBP",
+      "date": "2026-09-16",
+      "expected": "Travel"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Travel' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-17-awkward-heldout",
+    "vars": {
+      "case_id": 17,
+      "kind": "awkward",
+      "held_out": true,
+      "business": "sunny-bakery",
+      "description": "CASH WITHDRAWAL ATM HIGH STREET",
+      "amount": -200,
+      "currency": "GBP",
+      "date": "2026-09-18",
+      "expected": "Owner's Drawings"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-19-costly-heldout",
+    "vars": {
+      "case_id": 19,
+      "kind": "costly",
+      "held_out": true,
+      "business": "sunny-bakery",
+      "description": "REFUND FROM HMRC VAT RECLAIM",
+      "amount": 412,
+      "currency": "GBP",
+      "date": "2026-09-22",
+      "expected": "Taxes & Licenses"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Taxes & Licenses' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-20-costly-heldout",
+    "vars": {
+      "case_id": 20,
+      "kind": "costly",
+      "held_out": true,
+      "business": "sunny-bakery",
+      "description": "DIRECT DEBIT LOAN REPAYMENT BUSINESS",
+      "amount": -650,
+      "currency": "GBP",
+      "date": "2026-09-25",
+      "expected": "Loan Repayment"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Loan Repayment' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  }
+]

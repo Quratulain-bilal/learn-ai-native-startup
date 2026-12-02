@@ -1,0 +1,28 @@
+# Promptfoo eval: tiny-worker on the golden set.
+# Run: npx tsx make-tests.ts && npx promptfoo eval -c promptfooconfig.yaml
+# Held-out: npx tsx make-tests.ts heldout && npx promptfoo eval -c promptfooconfig.yaml -o golden/results-heldout.json --filter-heldout
+
+description: "Ledger Desk bank-line categorisation — golden set"
+
+prompts:
+  - id: categorise
+    label: "Categorise one bank line"
+    raw: "{{description}}"
+
+providers:
+  - id: file://provider.ts
+    label: gpt-oss-120b
+    config:
+      model: openai/gpt-oss-120b
+  - id: file://provider.ts
+    label: gpt-oss-20b
+    config:
+      model: openai/gpt-oss-20b
+
+tests: file://golden/tests.json
+
+defaultTest:
+  metadata:
+    held_out: false
+
+outputPath: golden/results.json

@@ -4,11 +4,9 @@
 import type { ModelCall, ModelTurn } from "./model.js";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-const MODEL = "openai/gpt-oss-120b";
 
-// Published Groq prices, USD per token (free tier may not bill).
-const INPUT_PRICE = 0.1 / 1_000_000;
-const OUTPUT_PRICE = 0.5 / 1_000_000;
+// Prices live in prices.ts (with the date they were read).
+import { costUsd } from "./prices.js";
 
 type GroqTool = {
   name: string;
@@ -55,7 +53,7 @@ function toGroqMessages(messages: AnyMessage[]): unknown[] {
   });
 }
 
-export function groqModel(apiKey: string, tools: readonly GroqTool[]): ModelCall {
+export function groqModel(apiKey: string, tools: readonly GroqTool[], model = "openai/gpt-oss-120b"): ModelCall {
   return async (messages) => {
     const res = await fetch(GROQ_URL, {
       method: "POST",
@@ -64,7 +62,7 @@ export function groqModel(apiKey: string, tools: readonly GroqTool[]): ModelCall
         Authorization: `Bearer ${apiKey}`,
       },
       body: JSON.stringify({
-        model: MODEL,
+        model,
         messages: toGroqMessages(messages as AnyMessage[]),
         tools: tools.map((t) => ({
           type: "function",
@@ -99,7 +97,7 @@ export function groqModel(apiKey: string, tools: readonly GroqTool[]): ModelCall
 
     const inputTokens = data.usage?.prompt_tokens ?? 0;
     const outputTokens = data.usage?.completion_tokens ?? 0;
-    const costUsd = inputTokens * INPUT_PRICE + outputTokens * OUTPUT_PRICE;
+    const cost = costUsd(model, inputTokens, outputTokens);
 
     const toolCall = message.tool_calls?.[0];
     if (toolCall) {
@@ -112,7 +110,7 @@ export function groqModel(apiKey: string, tools: readonly GroqTool[]): ModelCall
         },
         inputTokens,
         outputTokens,
-        costUsd,
+        costUsd: cost,
       };
       return turn;
     }
@@ -122,7 +120,7 @@ export function groqModel(apiKey: string, tools: readonly GroqTool[]): ModelCall
       text: message.content ?? "",
       inputTokens,
       outputTokens,
-      costUsd,
+      costUsd: cost,
     };
     return turn;
   };

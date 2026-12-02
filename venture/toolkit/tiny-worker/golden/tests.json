@@ -1,0 +1,422 @@
+[
+  {
+    "description": "case-1-common",
+    "vars": {
+      "case_id": 1,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "PAYMENT TO MILLER SUPPLIES LTD",
+      "amount": -240,
+      "currency": "GBP",
+      "date": "2026-09-03",
+      "expected": "Ingredients"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-2-common",
+    "vars": {
+      "case_id": 2,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "DD NORTHGATE PROPERTIES RENT",
+      "amount": -1500,
+      "currency": "GBP",
+      "date": "2026-09-01",
+      "expected": "Rent"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Rent' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-3-common",
+    "vars": {
+      "case_id": 3,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "BACS PAYROLL AUG HMRC",
+      "amount": -820.5,
+      "currency": "GBP",
+      "date": "2026-09-05",
+      "expected": "Payroll"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-4-common",
+    "vars": {
+      "case_id": 4,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "CARD PURCHASE NATIONAL GRID ELECTRIC",
+      "amount": -115.2,
+      "currency": "GBP",
+      "date": "2026-09-04",
+      "expected": "Utilities"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Utilities' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-5-common",
+    "vars": {
+      "case_id": 5,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "STRIPE PAYOUT 1234 COFFEE SALES",
+      "amount": 310,
+      "currency": "GBP",
+      "date": "2026-09-06",
+      "expected": "Sales Income"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-6-common",
+    "vars": {
+      "case_id": 6,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "VISA DEBIT OVEN REPAIRS DIRECT",
+      "amount": -375,
+      "currency": "GBP",
+      "date": "2026-09-08",
+      "expected": "Repairs & Maintenance"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Repairs & Maintenance' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-7-common",
+    "vars": {
+      "case_id": 7,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "MONTHLY ACCOUNT FEE",
+      "amount": -8.5,
+      "currency": "GBP",
+      "date": "2026-09-01",
+      "expected": "Bank Fees"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Bank Fees' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-8-common",
+    "vars": {
+      "case_id": 8,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "PAYMENT TO DAIRY FARM CO",
+      "amount": -410.75,
+      "currency": "GBP",
+      "date": "2026-09-10",
+      "expected": "Ingredients"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-10-common",
+    "vars": {
+      "case_id": 10,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "INVOICE 456 WHOLESALE CAKES",
+      "amount": 890,
+      "currency": "GBP",
+      "date": "2026-09-12",
+      "expected": "Sales Income"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Sales Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-11-common",
+    "vars": {
+      "case_id": 11,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "SALARY TRANSFER J SMITH",
+      "amount": -1450,
+      "currency": "GBP",
+      "date": "2026-09-30",
+      "expected": "Payroll"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Payroll' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-12-common",
+    "vars": {
+      "case_id": 12,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "AMZN MKTPLACE ORDER FLOUR BAGS",
+      "amount": -67.99,
+      "currency": "GBP",
+      "date": "2026-09-14",
+      "expected": "Ingredients"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-13-common",
+    "vars": {
+      "case_id": 13,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "SUBSCRIPTION ADOBE CREATIVE CLOUD",
+      "amount": -19.97,
+      "currency": "GBP",
+      "date": "2026-09-15",
+      "expected": "Software & Subscriptions"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Software & Subscriptions' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-15-common",
+    "vars": {
+      "case_id": 15,
+      "kind": "common",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "INTEREST CREDIT ON BALANCE",
+      "amount": 1.24,
+      "currency": "GBP",
+      "date": "2026-09-30",
+      "expected": "Other Income"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Other Income' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-16-awkward",
+    "vars": {
+      "case_id": 16,
+      "kind": "awkward",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "MILLER SUPPLIES LTD - MAY INVOICE PAID IN JUNE",
+      "amount": -240,
+      "currency": "GBP",
+      "date": "2026-06-14",
+      "expected": "Ingredients"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Ingredients' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  },
+  {
+    "description": "case-18-awkward",
+    "vars": {
+      "case_id": 18,
+      "kind": "awkward",
+      "held_out": false,
+      "business": "sunny-bakery",
+      "description": "TRANSFER TO SAVINGS ACCOUNT",
+      "amount": -500,
+      "currency": "GBP",
+      "date": "2026-09-20",
+      "expected": "Owner's Drawings"
+    },
+    "assert": [
+      {
+        "type": "javascript",
+        "value": "file://asserts/category-exact.js",
+        "metric": "category_exact"
+      },
+      {
+        "type": "llm-rubric",
+        "value": "The reason soundly justifies categorising this bank line as 'Owner's Drawings' given the description. Grade: 1 if sound, 0 if weak or wrong.",
+        "metric": "reason_soundness",
+        "threshold": 1,
+        "provider": "groq:openai/gpt-oss-120b"
+      }
+    ]
+  }
+]
