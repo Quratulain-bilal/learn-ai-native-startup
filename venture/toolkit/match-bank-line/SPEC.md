@@ -15,6 +15,7 @@ type BankLine = {
 type RecordedTxn = {
   id: string;
   amount: number;        // always positive magnitude in the books
+  direction: "DR" | "CR"; // DR = money out (expense), CR = money in (deposit/refund)
   date: string;          // ISO date the txn was recorded
   reference: string;     // "" if none
 };
@@ -33,7 +34,7 @@ type MatchResult =
 
 ## Rules (in order)
 
-1. **Amount:** the absolute value of `line.amount` must equal `txn.amount` exactly (to the cent). A DR line (negative) matches a normal expense txn; a CR line (positive) matches a deposit/income txn — same magnitude.
+1. **Amount and direction:** the absolute value of `line.amount` must equal `txn.amount` exactly (to the cent), and the direction must agree: a DR line (negative, money out) matches only a DR txn; a CR line (positive, money in) matches only a CR txn. A refund is a CR line against a CR txn — never against a same-sized expense.
 2. **Date:** `txn.date` must be within **3 days** of `line.date` (inclusive: difference of 0, 1, 2 or 3 days; either direction).
 3. **Reference:** if `line.reference` is non-empty, `txn.reference` must also be non-empty and equal (case-insensitive). A line with a reference never matches a txn with no reference. If the line has no reference, reference is ignored (amount and date decide).
 4. **Tie-break:** if more than one candidate passes rules 1–3, return `ambiguous` with all matching ids sorted ascending. Never pick one silently.
@@ -55,8 +56,11 @@ type MatchResult =
 | 9 | Empty candidates list | `no_match` |
 | 10 | References differ ("INV-1042" vs "INV-9999"), amount and date ok | `no_match` |
 | 11 | Line has reference "INV-1042", candidate has none (""), amount and date ok | `no_match` (decided: a line with a reference never matches a silent txn) |
+| 12 | Invalid txn date ("not-a-date"), amount ok | `no_match` (unreadable is not within three days) |
+| 13 | Invalid line date ("garbage"), amount ok | `no_match` |
+| 14 | CR line +4250 (refund) vs DR txn 4250 (same amount, date, no ref) | `no_match` — direction must agree |
 
-Awkward ones marked: **5 (ambiguous), 6 (split), 7 (refund sign), 8 (10x red herring), 11 (reference on one side only)**.
+Awkward ones marked: **5 (ambiguous), 6 (split), 7 (refund sign), 8 (10x red herring), 11 (reference on one side only), 14 (direction mismatch)**.
 
 ## Out of scope
 

@@ -16,6 +16,7 @@ const line = (over: Partial<BankLine> = {}): BankLine => ({
 const txn = (over: Partial<RecordedTxn> = {}): RecordedTxn => ({
   id: "T1",
   amount: 4250.0,
+  direction: "DR",
   date: "2026-03-05",
   reference: "",
   ...over,
@@ -62,10 +63,10 @@ describe("matchBankLine", () => {
     ).toEqual({ status: "no_match" });
   });
 
-  it("case 7: refund — CR line (positive) matches recorded refund magnitude -> matched", () => {
+  it("case 7: refund — CR line (positive) matches recorded CR refund magnitude -> matched", () => {
     expect(
       matchBankLine(line({ amount: 4250.0, description: "REFUND METRO" }), [
-        txn(),
+        txn({ direction: "CR" }),
       ]),
     ).toEqual({ status: "matched", txnId: "T1" });
   });
@@ -91,6 +92,28 @@ describe("matchBankLine", () => {
   it("case 11: line has reference, candidate has none -> no_match", () => {
     expect(
       matchBankLine(line({ reference: "INV-1042" }), [txn({ reference: "" })]),
+    ).toEqual({ status: "no_match" });
+  });
+
+  // Added after REVIEW.md: an unreadable date must not silent-pass.
+  it("case 12: invalid txn date -> no_match, not a silent match", () => {
+    expect(matchBankLine(line(), [txn({ date: "not-a-date" })])).toEqual({
+      status: "no_match",
+    });
+  });
+
+  it("case 13: invalid line date -> no_match", () => {
+    expect(matchBankLine(line({ date: "garbage" }), [txn()])).toEqual({
+      status: "no_match",
+    });
+  });
+
+  // Added after co-founder challenge: direction must agree.
+  it("case 14: CR refund line vs DR expense txn, same amount/date -> no_match", () => {
+    expect(
+      matchBankLine(line({ amount: 4250.0, description: "REFUND" }), [
+        txn({ direction: "DR" }),
+      ]),
     ).toEqual({ status: "no_match" });
   });
 });
