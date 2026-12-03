@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "build_id": "sha256:c29bcf6ad1d1f4cbb308998fe10e38c6976e5f46c0eeaa4fdcbf28bdfc1b1734",
+  "ksor_version": "0.0.61",
+  "okf": {
+    "version": "0.2",
+    "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
+    "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
+  },
+  "source_commit": null,
+  "dirty": true,
+  "as_of": "2026-12-03T02:29:31.658Z",
+  "drafts": "hidden",
+  "instance_sha256": "051f0c47db2af930fa98c688ae447ba83d72d64229ef56fc069c119bb8465ab8",
+  "policy_sha256": "6b4202fccede26482a89a30b3f8ce34192985e161c3f6f37bc59c3dc9641b643",
+  "people_sha256": "39596173beaeb3a74aaad494350bbfaabf594e5ca7405bdce05647e8051cedcf",
+  "ledger_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "ledger_entries": [],
+  "audiences": {
+    "registry": [],
+    "viewers": {
+      "public": [
+        "public"
+      ]
+    }
+  },
+  "documents": [
+    {
+      "path": "rules/bad-debt-six-months.md",
+      "sha256": "3219cc0c027d9d48211657cf361ad144fcbf1dcea75ce38638a4d01ab32825bc",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/business-travel-expense.md",
+      "sha256": "730bbd1f5ebe1b3d800d24ec937c50294ad7990e14da64a79aa81db720cadf24",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/credit-price-premium.md",
+      "sha256": "8d38e1343759af188aaffc0acbeff6a6fc9e47b26e12cbceacdd9e20d803a5bb",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/electricity-business-expense.md",
+      "sha256": "8ea0c02c8d81687b4c3b58460edfff25eb53f13b16fea5a67062085d1e3dcddf",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/furniture-is-asset.md",
+      "sha256": "42bfa7b7dde0593b0305d3186eacd5582077abcb73907507ac6d98379b514d14",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/helper-salary-expense.md",
+      "sha256": "383f15ceb3dd93a7eb457da4117115165965e2307f65a057a85f2ee8b57dbe0e",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/late-payments-accepted.md",
+      "sha256": "b3f8faca253e58cf8358b78e13f54c4504e467ab863f7b501efbebcd3c3cd10b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/month-close-flexible.md",
+      "sha256": "db529b20dae9bae1c09ed44a4cf43fabb4d221fe7baf12b267d85d2cb09328b1",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/month-close-method.md",
+      "sha256": "826509efca987d637fd193530a5b967523b53fb1a166f69469937918b413f527",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/old-stock-discount.md",
+      "sha256": "810e3a7cef5b78ee18df4d756dfea43dbd49221ec0b5baf5d2e6e0c0605c5490",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/owner-drawings-irregular.md",
+      "sha256": "0a3876ca8a468ff6b6094b7a69c4ba98c75547cabe7b7456b649dc787a0824de",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/personal-mobile-not-expense.md",
+      "sha256": "36071ce656f6902312090b7f7590915769cac6d6514d9ec49446f0c1b82b581b",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/personal-not-business-expense.md",
+      "sha256": "12ac2002930982751a29f6064b6ac0375504c53c03dbacef0ffb55b3a844a9a9",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/profit-revenue-minus-expenses.md",
+      "sha256": "9aa13b9a707c13fd990b6ad26b76f4c0627a906d44ed07a02ee6ee1e058769bf",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/rent-owned-vs-rented.md",
+      "sha256": "4dbf16a88edffce2c42f3dd544e415d89df2039ae426b66c2cc813d4b0119bfc",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/returns-handled.md",
+      "sha256": "c8fa8fb46a6645efec828f0dbdee0c26a864cce31895632adbe9158bdd7d53d7",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/stock-count-twice-monthly.md",
+      "sha256": "8b2533a84fce14ccbcbb3c47847d876e7e6faf83ab4fb30b5da2c626f6b1191f",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/stock-is-inventory.md",
+      "sha256": "35fc85d40f2a20fcec787c799d9dedf929f1967f71f8faedca83d882ad49028a",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/udhaar-is-receivable.md",
+      "sha256": "6615de956c977e673cdda17af65adbbc6adbe0605e06d5326c625f3ed440a2bd",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    },
+    {
+      "path": "rules/udhaar-reminder-one-month.md",
+      "sha256": "bc99dddd740d651822da972dd2c769aa7eaf3b9727eb47dccf33810c57af4b63",
+      "status": "stable",
+      "audience": [
+        "public"
+      ],
+      "admitted": [
+        "public"
+      ]
+    }
+  ],
+  "companions": [],
+  "assets": [],
+  "indexes": [
+    {
+      "path": "index.md",
+      "sha256": "cb618e2cf96f2366b492bcae9a4429d316879606e46b07beffc2a9a54d4b3193"
+    },
+    {
+      "path": "rules/index.md",
+      "sha256": "537f8b90d5197f0eeaddad945597eb68ba36899899e38a6d7c9f08ca3d0f67dc"
+    }
+  ],
+  "bundles": [
+    {
+      "viewer": "public",
+      "sha256": "69870eb604ff5e8fe464a6f9ee9bbf64a9348dd54d2b96ddfd2b5936de29e746",
+      "files": 22
+    }
+  ]
+}

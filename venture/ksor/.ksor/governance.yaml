@@ -1,0 +1,8 @@
+# The Governance Policy: who has authority over this record.
+# For Ledger Desk: the domain expert (human:expert) is the owner and the
+# ONLY approval authority for knowledge/rules/. Claude never approves.
+version: "0.1"
+approval_authorities:
+  - actors: [human:expert]
+takedown_authorities:
+  actors: [human:expert]
