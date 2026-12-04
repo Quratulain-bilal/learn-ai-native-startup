@@ -36,7 +36,7 @@ I found no one in Pakistan selling a managed daily-entry plus monthly-close serv
 | Rupin (formerly Udhaar Book, Toko Lab) | Pakistani kiryana, retail, clothing, pharmacy and other shops. Vendor claims 5M+ businesses | App listed as free. Wallet, QR collection and bill payments sit alongside the ledger | https://apps.apple.com/us/app/rupin-formerly-udhaar-book/id1542333203 |
 | Easy Khata (Bazaar Technologies) | Retailers, including garments shops and tailors | Free. Android: about 7.7M installs, 34K ratings, 4.26 stars (AppGoblin estimates, crawled 2026-12-04) | https://appgoblin.info/apps/com.tech.bazaar.easykhata, https://kr-asia.com/bazaar-launches-digital-ledger-app-easy-khata-100000-merchants-sign-on-in-less-than-two-months |
 | Digi Khata | Small businesses. Urdu and other languages | Free app. Digi Khata Pro iOS listing shows about $1.99 in some stores | https://apps.apple.com/ai/app/digi-khata-pro/id6449363207, https://hackernoon.com/company/digikhata/news |
-| Khata Connect | Shopkeepers and freelancers | Premium $1.99 per month or $17.99 per year | https://apps.apple.com/app/id6744577038 |
+| Khata Connect | Shopkeepers and freelancers | Premium $3.99 per month or $39.99 per year (App Store, crawled 2026-12-04) | https://apps.apple.com/app/id6744577038 |
 | Khatabook (India) | Reported as still used by many Pakistani shopkeepers | Unconfirmed | https://tribune.com.pk/story/2153397/entertainment |
 
 **Retail accounting and POS software.**
@@ -44,7 +44,7 @@ I found no one in Pakistan selling a managed daily-entry plus monthly-close serv
 | Competitor | Who they serve | How they charge | Link |
 | --- | --- | --- | --- |
 | HysabOne | Pakistani retail shops and SMEs. Vendor claims 500+ businesses | Accounts PKR 3,499 per month, standard PKR 7,000, POS PKR 6,563. Billed yearly, 14-day trial | https://hysabone.com/erp-software-pakistan/ |
-| Mint POS | FBR-integrated retail | $49 per month (Dukan plan) per Capterra, but another listing says from $25. The two disagree, so verify with the vendor | https://www.capterra.com/p/10045019/MintPos/, https://www.getapp.com/all-software/a/mintpos/ |
+| Mint POS | FBR-integrated retail | Vendor site (crawled 2026-12-04): Solo PKR 2,499 a month, Zanjeer PKR 6,999 per branch a month, both billed yearly; Capterra and GetApp prices unverified (403) | https://mintpos.pk/, https://www.capterra.com/p/10045019/MintPos/, https://www.getapp.com/all-software/a/mintpos/ |
 | Hulm POS | SMEs, native FBR integration | From $10 per user per month | https://www.softwaresuggest.com/hulm-pos |
 | CloudPOS | Retail | From PKR 2,083 per month | https://slashdot.org/software/p/CloudPOS.pk/ |
 | ERP Nexl | SMEs | Per module per company, for example PKR 4,999 per month for accounting | https://www.goodfirms.co/software/erp-nexl |
@@ -106,7 +106,7 @@ Why these: the first is the one DL-001 puts us against, and the other five are t
 
 **Their best salesperson says (inference, no source):** "I am here every day. I know your customers by face, who pays late and who does not, and I take the cash and write the slip the minute it happens. Nobody outside the shop sees your turnover. I cost one salary and I do the counter, the stock and the khata together. This new service writes your books from slips and WhatsApp. It will never know your customers, and you will still need me for everything else."
 
-**Basis:** the PKR 40,000 to 75,000 range comes from four job ads (section 3.3), which are advertised pay for accountant roles, not necessarily a munshi's actual pay. His duties beyond the books are my reasoning, not a source.
+**Basis:** the PKR 40,000 to 75,000 range comes from three job ads (section 3.3, all three opened and re-checked 2026-12-04), which are advertised pay for accountant roles, not necessarily a munshi's actual pay. His duties beyond the books are my reasoning, not a source.
 
 **Top complaints: none from public reviews.** A person has no public reviews, so complaints come from step 12 interviews only. The interview must find out whether the shop would reduce his hours, how late the close runs now, and what errors the owner has found.
 
@@ -195,7 +195,7 @@ Price and buyer definition come from DL-001 (see `decision-log.md`): PKR 15,000 
 
 **If 15 shops pay, about PKR 2.7 million a year (roughly $9,700), at PKR 15,000 a month.**
 
-This is a capacity-and-evidence number, not a market-share claim. It is what one operator can serve (A12), and it is about 1.3% of my base SAM. Nothing in this section proves that 15 shops will pay. That is what the step 12 interviews must test.
+This is a capacity-and-evidence number, not a market-share claim. It is what one operator can serve (A12), and it is about 1.2% of my base SAM. Nothing in this section proves that 15 shops will pay. That is what the step 12 interviews must test.
 
 Two warnings before the numbers:
 
@@ -219,12 +219,12 @@ Two warnings before the numbers:
 | --- | --- | --- | --- |
 | Retail shops, Pakistan | 2,779,899 | A0 | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Table_7-2.pdf |
 | Retail shops, Sindh | 605,306 | A0 | same |
-| Retail shops, Karachi (7 districts) | about 258,000 (43% of Sindh) | A1 | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-districtsunit-type.pdf |
-| × curtain and fabric share, 3% (rounded down from 3.5%; a third of 10.5%) | about 7,750 (range 3,900 to 12,900) | A2 | derived, see below |
-| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 |
+| Retail shops, Karachi (7 districts) | about 274,000 (45% of Sindh) | A1 | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-districtsunit-type.pdf |
+| × curtain and fabric share, 3% (rounded down from 3.5%; a third of 10.5%) | about 8,200 (range 4,100 to 13,700) | A2 | derived, see below |
+| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 (bot-blocked 2026-12-04, unverified) |
 | × reachable by phone and WhatsApp, 80% | | A5 | unsourced |
 | × of those, already pay a person to write the books, 30% | | A6 | unsourced guess, range 15% to 50%; conditional on A4 |
-| **Beachhead buyers (SAM shops)** | **about 1,170** (range 590 to 1,950 from A6 alone; roughly 290 to 3,250 with A2 stacked) | | 7,750 × 0.63 × 0.80 × 0.30 |
+| **Beachhead buyers (SAM shops)** | **about 1,240** (range 620 to 2,070 from A6 alone; roughly 310 to 3,450 with A2 stacked) | | 8,200 × 0.63 × 0.80 × 0.30 |
 | Wider vertical, Pakistan: 2,779,899 × 10% | about 278,000 shops | A3 | derived, see below |
 | **Wider-vertical buyers (TAM shops)** | **about 42,000** | | 278,000 × 0.1512 |
 
@@ -237,16 +237,16 @@ Prices come from section 1. Dollar prices are converted at the rate above.
 | Option | Monthly cost | Source | Note |
 | --- | --- | --- | --- |
 | Paper khata, free khata apps | PKR 0 cash | https://appgoblin.info/apps/com.tech.bazaar.easykhata | Easy Khata is listed as free. Rupin's app is listed free too (section 2.1) |
-| Paid khata app | about PKR 550 ($1.99) | https://apps.apple.com/app/id6744577038 | Khata Connect premium |
+| Paid khata app | about PKR 1,110 ($3.99) | https://apps.apple.com/app/id6744577038 | Khata Connect premium monthly, App Store price crawled 2026-12-04 |
 | HysabOne, accounts tier | PKR 3,499 | https://hysabone.com/erp-software-pakistan/ | Billed yearly. Standard tier is PKR 7,000 |
-| Mint POS | about PKR 6,900 to 13,600 ($25 to $49) | https://www.capterra.com/p/10045019/MintPos/, https://www.getapp.com/all-software/a/mintpos/ | The two listings disagree. Verify with the vendor |
+| Mint POS | Solo PKR 2,499 a month; Zanjeer PKR 6,999 per branch a month (billed yearly) | https://mintpos.pk/, https://www.capterra.com/p/10045019/MintPos/, https://www.getapp.com/all-software/a/mintpos/ | Vendor's own pricing page, crawled 2026-12-04: Solo PKR 3,499 subtotal less PKR 1,000 yearly discount; Enterprise on quote; 7-day free trial. Directory listings could not be verified (403) |
 | Owner's own time | about PKR 2,050 | see below | One day a month, valued at a skilled-worker day |
-| Hired junior accountant or clerk | PKR 40,000 to 75,000 | https://app.qureos.com/jobs/assistant-accountant-1775264719847, https://app.qureos.com/jobs/we-are-hiring-accountant-1769222416711, https://www.mustakbil.com/jobs/job/1438380 | Karachi job ads: PKR 40,000 to 50,000 (apparel, North Karachi), PKR 60,000 (Clifton), PKR 75,000 (wholesale, Saddar) |
+| Hired junior accountant or clerk | PKR 40,000 to 75,000 | https://app.qureos.com/jobs/assistant-accountant-1775264719847, https://app.qureos.com/jobs/we-are-hiring-accountant-1769222416711, https://www.mustakbil.com/jobs/job/1438380 | Karachi job ads: PKR 40,000 to 50,000 (apparel, North Karachi), PKR 60,000 (Clifton), PKR 75,000 (wholesale, Saddar); all three re-checked 2026-12-04 |
 | Freelance bookkeeper | about PKR 83,000 ($300) | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you | Starting price for a Karachi service. The clients are mostly foreign (unconfirmed). Not a shop price |
 
 Owner's time: Sindh's skilled-worker minimum wage is PKR 53,350 a month from 1 July 2026 (https://bloompakistan.com/?p=165857). The unskilled rate is PKR 43,000 (https://tribune.com.pk/story/2622332/sindh-cabinet-okays-wheat-import-raises-minimum-wage-to-rs43000). Dividing by 26 working days (https://rimap.unhcr.org/node/66839) gives about PKR 2,050 a day. This is a floor. An owner's day is probably worth more.
 
-**Floor of today's spend in the SAM.** If each SAM shop pays a human PKR 40,000 (A10 low end), the SAM spends about PKR 562 million a year on that person. SAM revenue of PKR 211 million is 38% of that. Caveat: a munshi's pay is not all bookkeeping — he may also do sales, cash and stock, so this is an upper bound on what is spent on books alone.
+**Floor of today's spend in the SAM.** If each SAM shop pays a human PKR 40,000 (A10 low end), the SAM spends about PKR 595 million a year on that person. SAM revenue of PKR 223 million is 38% of that. Caveat: a munshi's pay is not all bookkeeping — he may also do sales, cash and stock, so this is an upper bound on what is spent on books alone.
 
 I do not give a weighted average spend per shop. The mix of paper, free app, paid software and hired clerk has no public source (section 2's gap on existing accountants still stands).
 
@@ -257,7 +257,7 @@ Price A7: PKR 15,000 a month, PKR 180,000 a year (about $650), set in the DL-001
 | Layer | Shops | Annual revenue | In dollars | How it is built |
 | --- | --- | --- | --- | --- |
 | TAM | about 42,000 | about PKR 7.6 billion | about $27 million | Pakistan textile-retail buyers × PKR 180,000 |
-| SAM | about 1,170 (roughly 290 to 3,250 with A2, A5 and A6 all uncertain) | about PKR 211 million | about $760,000 | Karachi curtain and fabric buyers who pay a human × PKR 180,000 |
+| SAM | about 1,240 (roughly 310 to 3,450 with A2, A5 and A6 all uncertain) | about PKR 223 million | about $804,000 | Karachi curtain and fabric buyers who pay a human × PKR 180,000 |
 | SOM, 12-month base | 40 | PKR 7.2 million | about $26,000 | 3.4% of SAM shops. About 3 operators |
 | **SOM, smallest defensible (headline)** | **15** | **PKR 2.7 million** | **about $9,700** | **1.3% of SAM shops. One operator** |
 
@@ -270,8 +270,8 @@ Operator economics at the headline: 15 shops × PKR 15,000 = PKR 225,000 a month
 | ID | Assumption | Source | Sceptical investor | How to settle it |
 | --- | --- | --- | --- | --- |
 | A0 | Census retail counts: 2,779,899 Pakistan, 605,306 Sindh | PBS Table 7 (link above) | The census counts structures. A Tribune review notes unreconciled gaps in the data (https://tribune.com.pk/story/2564753/economic-census-highlights-gaps). "Shop Retail" includes kiryana and tiny stalls, not just real shops | Accept as the best available frame |
-| A1 | Karachi has about 258,000 retail shops | Sum of seven district rows in the PBS Sindh district file (link above) | **Reading risk.** The PDF's text extraction scrambles district labels. All 30 districts sum exactly to the Sindh total, so the numbers are right, but my district assignment is inferred. Treat as ±10%. Also 2023 data, and the retail "unit type" is not a trade category | Open the PDF and confirm the seven Karachi rows |
-| A2 | 3% of retail shops sell curtains or fabric, about 7,750 (rounded down from 3.5%, a third of 10.5%) | **No direct source.** 2007 survey: 105 of 1,000 sampled shops were clothing stores (same IDS link as A4). I took roughly a third of that 10.5% as fabric and curtain | **Weakest number here.** The sample was built around key markets, not drawn as a census. It is 19 years old. "Clothing store" is not "fabric shop". The one-third is my guess. The true share could plausibly be 1.5% to 5%. For scale, Bolton Market alone has over 3,000 mixed-goods shops (2017: https://www.imtfi.uci.edu/files/articles/2017/Final_Report_Baig_IMTFI2017_FINAL.pdf), which does not help count fabric shops | Count shops by hand in three clusters (Bolton, Tariq Road, Hyderi or Jama Cloth), or get association member lists. This is the first number to replace |
+| A1 | Karachi has about 274,000 retail shops | Sum of seven district rows in the PBS Sindh district file (link above) | **Reading risk.** All 30 districts sum exactly to the Sindh total (605,306), and on 2026-12-04 each district label was confirmed above its block in layout mode, so the seven-row sum is 273,713. Also 2023 data, and the retail "unit type" is not a trade category | Done: seven Karachi rows confirmed 2026-12-04 |
+| A2 | 3% of retail shops sell curtains or fabric, about 8,200 (rounded down from 3.5%, a third of 10.5%) | **No direct source.** 2007 survey: 105 of 1,000 sampled shops were clothing stores (same IDS link as A4). I took roughly a third of that 10.5% as fabric and curtain | **Weakest number here.** The sample was built around key markets, not drawn as a census. It is 19 years old. "Clothing store" is not "fabric shop". The one-third is my guess. The true share could plausibly be 1.5% to 5%. For scale, Bolton Market alone has over 3,000 mixed-goods shops (2017: https://www.imtfi.uci.edu/files/articles/2017/Final_Report_Baig_IMTFI2017_FINAL.pdf), which does not help count fabric shops | Count shops by hand in three clusters (Bolton, Tariq Road, Hyderi or Jama Cloth), or get association member lists. This is the first number to replace |
 | A3 | 10% of retail shops are textile retail (fabric, curtains, garments, home textile) | Same 2007 survey, rounded from 10.5% | Same objections as A2. Includes branded chains, which are not buyers | Replace when A2 is counted |
 | A4 | 63% have at least one paid employee | 2007 survey: 37.2% of retailers had no paid staff (IDS link) | National and small-town weighted, 19 years old. Census workforce (2.7 per Sindh shop) fits small staff but includes owners. A shop with only the owner may still want the service | Ask in interviews |
 | A5 | 80% reachable by phone and WhatsApp | **Unsourced.** Indirect only: Easy Khata shows about 7.7M Android installs (AppGoblin estimate, crawled 2026-12-04) and Rupin claims 5M+ businesses (vendor claim) | Installs are not active shops, and many are duplicates or non-shops. An owner who dictates to a munshi may not use the phone at all | Ask in interviews |
@@ -279,26 +279,26 @@ Operator economics at the headline: 15 shops × PKR 15,000 = PKR 225,000 a month
 | A7 | Price PKR 15,000 a month | Set in the DL-001 addendum (`decision-log.md`) | Shops may pay a munshi for much more than books (sales, cash, stock), so 15,000 may be an extra cost on top of him rather than a replacement — the comparison then reverts to free apps. Interview question: "Would you reduce his hours or let him go?" | Test the same offer with all three threshold shops; record the munshi-reduction answer next to each yes or no |
 | A8 | PKR 277.66 per USD | ARY, 12 Aug 2026 (link above) | Four months old | Re-check before sharing |
 | A9 | Owner loses one day a month | Quoted in section 1 from `vertical-decision.md`. Not seen by me | It is a garments owner, not a curtain or fabric owner. Self-reported. A day of owner time is not cash. It rarely triggers a purchase on its own | Time it with real owners |
-| A10 | A hired accountant costs PKR 40,000 to 75,000 | Four job ads (links in 3.3) | Four ads are an anecdote. Advertised pay is not what a shop pays a part-timer or a munshi. This is the first number the step 12 interviews replace | Collect more ads. Ask in interviews |
+| A10 | A hired accountant costs PKR 40,000 to 75,000 | Three job ads (links in 3.3, re-checked 2026-12-04) | Three ads are an anecdote. Advertised pay is not what a shop pays a part-timer or a munshi. This is the first number the step 12 interviews replace | Collect more ads. Ask in interviews |
 | A11 | Sindh wages: PKR 43,000 unskilled, 53,350 skilled | Links in 3.3 | Minimum wage is a floor. Many small shops may not comply (a Tribune commenter reports an offer far below the minimum; anecdotal) | None needed for a floor estimate |
 | A12 | One operator serves about 15 shops | **Unsourced.** Assumes 30 minutes a day per shop, about 7.5 hours a day | Month-end close, WhatsApp chasing and error correction may take more. I have not run one real shop | Run two or three pilot shops and time them |
-| A13 | 40 shops in 12 months | **Unsourced.** Sets the base SOM | Adoption of formal tools is slow. Of about 258,000 Karachi retail shops, only 6,562 were registered on FBR's Tajir Dost scheme by 27 June 2024, about 2.5%, even with an enforcement push (https://arynews.tv/tajir-dost-scheme-fbr-shares-latest-registration-details-of-retailers). Shops also churn: in 2007, a third were under four years old (IDS link). I model no churn | Treat 15 as the only number I can defend |
+| A13 | 40 shops in 12 months | **Unsourced.** Sets the base SOM | Adoption of formal tools is slow. Of about 274,000 Karachi retail shops, only 6,562 were registered on FBR's Tajir Dost scheme by 27 June 2024, about 2.4%, even with an enforcement push (https://arynews.tv/tajir-dost-scheme-fbr-shares-latest-registration-details-of-retailers). Shops also churn: in 2007, a third were under four years old (IDS link). I model no churn | Treat 15 as the only number I can defend |
 
 ### 3.6 Sensitivity
 
 Annual SAM revenue by monthly price and by A6 share, at A2 = 3%:
 
-| Monthly price | A6 15% (about 590 shops) | A6 30% (about 1,170) | A6 50% (about 1,950) |
+| Monthly price | A6 15% (about 620 shops) | A6 30% (about 1,240) | A6 50% (about 2,070) |
 | --- | --- | --- | --- |
 | PKR 10,000 | PKR 70 million | PKR 141 million | PKR 234 million |
-| PKR 15,000 | PKR 106 million | **PKR 211 million** | PKR 352 million |
-| PKR 25,000 | PKR 176 million | PKR 352 million | PKR 586 million |
+| PKR 15,000 | PKR 112 million | **PKR 223 million** | PKR 373 million |
+| PKR 25,000 | PKR 186 million | PKR 372 million | PKR 621 million |
 
 The headline SOM is a count of shops, so it moves only with price: 15 shops is PKR 1.8 million a year at PKR 10,000, **PKR 2.7 million at PKR 15,000**, and PKR 4.5 million at PKR 25,000. It does not move with the A6 share.
 
 ### 3.7 What I would say to an investor
 
-- The beachhead is about 1,170 shops that already pay a human (590 to 1,950 from A6 alone) and about PKR 211 million a year at PKR 15,000. That is a small market. It only justifies this wedge if the vertical widens or the price rises.
+- The beachhead is about 1,240 shops that already pay a human (620 to 2,070 from A6 alone) and about PKR 223 million a year at PKR 15,000. That is a small market. It only justifies this wedge if the vertical widens or the price rises.
 - The wider vertical is large on paper (about 42,000 buyers, about $27 million), but I have not shown that those shops feel the pain.
 - The case for this being a business rests on shops that already pay a human paying 20% to 38% of that cost for a close. Untested.
 
