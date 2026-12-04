@@ -18,11 +18,11 @@ I found no one in Pakistan selling a managed daily-entry plus monthly-close serv
 | --- | --- | --- | --- |
 | Bookkeeping Pro (Karachi) | SMEs, startups, freelancers, professional firms across Pakistan | Not stated. Retail-shop fit unconfirmed | https://www.mustakbil.com/companies/company/138253 |
 | Ledgerwise (Karachi) | Buyer type unconfirmed | Listed with a $1,000–$10,000 minimum budget. Looks like a project band, not a monthly fee | https://www.designrush.com/agency/profile/ledgerwise |
-| Karachi freelance bookkeepers (Contra, Upwork, Fiverr) | Mostly foreign small businesses and SMEs (unconfirmed), using QuickBooks, Xero, Zoho | One Karachi monthly-bookkeeping service starts at $300. Fiverr says bookkeeping averages about $183 per project, with hourly rates of $20–$100 | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you, https://www.upwork.com/hire/bookkeepers/pk/karachi/, https://www.fiverr.com/categories/finance/accounting-services |
+| Karachi freelance bookkeepers (Contra, Upwork, Fiverr) | Mostly foreign small businesses and SMEs (unconfirmed), using QuickBooks, Xero, Zoho | One Karachi monthly-bookkeeping service starts at $300 for a one-week job. Fiverr says bookkeeping averages about $183 per project, with hourly rates of $20–$100 | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you, https://www.upwork.com/hire/bookkeepers/pk/karachi/, https://www.fiverr.com/categories/finance/accounting-services |
 | AI-assisted Pakistan freelancers (Fiverr) | Small businesses. Some sell Claude-based accounting automation | Package prices not visible | https://fiverr.com/ihtisham210/provide-expert-bookkeeping-and-accounting-services-using-ai, https://fiverr.com/sarmadakram/do-zoho-books-bookkeeping |
 | Fidara Orbis (Clutch listing) | Small businesses. Location unconfirmed | Small plan listed at $300 per month | https://clutch.co/profile/fidara-orbis-private |
 
-**Strongest case for Tier 1 (inference, not sourced).** A qualified accountant is the safe choice if the books must satisfy a tax filer or a bank. These firms and freelancers have credentials, review histories and software fluency. Price is not their weakness (about PKR 83,000 a month at $300 for a Karachi freelancer), but their clients are mostly foreign (section 1 table) and none is shown serving cash-heavy retail shops. We win only on closing by the 5th, for shops that cannot afford them. We lose if the buyer wants a signature.
+**Strongest case for Tier 1 (inference, not sourced).** A qualified accountant is the safe choice if the books must satisfy a tax filer or a bank. These firms and freelancers have credentials, review histories and software fluency. Price is not their weakness ($300 buys a one-week job from a Karachi freelancer, about PKR 83,000), but their clients are mostly foreign (section 1 table) and none is shown serving cash-heavy retail shops. We win only on closing by the 5th, for shops that cannot afford them. We lose if the buyer wants a signature.
 
 ### Tier 2 — Indirect (substitutes, including doing nothing)
 
@@ -106,7 +106,7 @@ Why these: the first is the one DL-001 puts us against, and the other five are t
 
 **Their best salesperson says (inference, no source):** "I am here every day. I know your customers by face, who pays late and who does not, and I take the cash and write the slip the minute it happens. Nobody outside the shop sees your turnover. I cost one salary and I do the counter, the stock and the khata together. This new service writes your books from slips and WhatsApp. It will never know your customers, and you will still need me for everything else."
 
-**Basis:** the PKR 40,000 to 75,000 range comes from three job ads (section 3.3, all three opened and re-checked 2026-12-04), which are advertised pay for accountant roles, not necessarily a munshi's actual pay. His duties beyond the books are my reasoning, not a source.
+**Basis:** the PKR 40,000 to 75,000 range comes from three job ads (section 3.3, all three opened 2026-12-04; the two qureos ads are expired listings), which are advertised pay for accountant roles, not necessarily a munshi's actual pay. His duties beyond the books are my reasoning, not a source.
 
 **Top complaints: none from public reviews.** A person has no public reviews, so complaints come from step 12 interviews only. The interview must find out whether the shop would reduce his hours, how late the close runs now, and what errors the owner has found.
 
@@ -165,7 +165,7 @@ Basis: https://hysabone.com/erp-software-pakistan/ and https://hysabone.com/pos-
 
 ### 2.5 Pakistan freelance and outsourced bookkeepers
 
-**Their best salesperson says:** "I am a qualified accountant, CA or ACCA in many cases, and I will do exactly what you want. I record entries, reconcile your bank statement, and send a profit and loss and balance sheet every month. I cost less than a hire. Starting prices run from about $20 on Fiverr to $300 a month on Contra, and the top sellers hold 4.8 to 5.0 stars across hundreds of reviews. I work in the software your accountant already uses. Some of us now use AI too, so it is fast. Why trust a new company with your books?"
+**Their best salesperson says:** "I am a qualified accountant, CA or ACCA in many cases, and I will do exactly what you want. I record entries, reconcile your bank statement, and send a profit and loss and balance sheet every month. I cost less than a hire. Starting prices run from about $20 on Fiverr to $300 for a one-week job on Contra, and the top sellers hold 4.8 to 5.0 stars across hundreds of reviews. I work in the software your accountant already uses. Some of us now use AI too, so it is fast. Why trust a new company with your books?"
 
 Basis: prices and ratings from https://www.fiverr.com/categories/finance/accounting-services (the category averages 4.9 stars across about 21K reviews), https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you, and the Karachi Upwork listing https://www.upwork.com/hire/bookkeepers/pk/karachi/. Credentials appear in gig descriptions, for example https://fiverr.com/rabiyaaly/do-financial-management-and-bookkeeping. Whether these freelancers serve cash-heavy retail shops is unconfirmed.
 
@@ -221,7 +221,7 @@ Two warnings before the numbers:
 | Retail shops, Sindh | 605,306 | A0 | same |
 | Retail shops, Karachi (7 districts) | about 274,000 (45% of Sindh) | A1 | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-districtsunit-type.pdf |
 | × curtain and fabric share, 3% (rounded down from 3.5%; a third of 10.5%) | about 8,200 (range 4,100 to 13,700) | A2 | derived, see below |
-| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 (bot-blocked 2026-12-04, unverified) |
+| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 (direct fetch bot-blocked 2026-12-04; figures confirmed from the Wayback Machine capture of 2026-09-11) |
 | × reachable by phone and WhatsApp, 80% | | A5 | unsourced |
 | × of those, already pay a person to write the books, 30% | | A6 | unsourced guess, range 15% to 50%; conditional on A4 |
 | **Beachhead buyers (SAM shops)** | **about 1,240** (range 620 to 2,070 from A6 alone; roughly 310 to 3,450 with A2 stacked) | | 8,200 × 0.63 × 0.80 × 0.30 |
@@ -241,8 +241,8 @@ Prices come from section 1. Dollar prices are converted at the rate above.
 | HysabOne, accounts tier | PKR 3,499 | https://hysabone.com/erp-software-pakistan/ | Billed yearly. Standard tier is PKR 7,000 |
 | Mint POS | Solo PKR 2,499 a month; Zanjeer PKR 6,999 per branch a month (billed yearly) | https://mintpos.pk/, https://www.capterra.com/p/10045019/MintPos/, https://www.getapp.com/all-software/a/mintpos/ | Vendor's own pricing page, crawled 2026-12-04: Solo PKR 3,499 subtotal less PKR 1,000 yearly discount; Enterprise on quote; 7-day free trial. Directory listings could not be verified (403) |
 | Owner's own time | about PKR 2,050 | see below | One day a month, valued at a skilled-worker day |
-| Hired junior accountant or clerk | PKR 40,000 to 75,000 | https://app.qureos.com/jobs/assistant-accountant-1775264719847, https://app.qureos.com/jobs/we-are-hiring-accountant-1769222416711, https://www.mustakbil.com/jobs/job/1438380 | Karachi job ads: PKR 40,000 to 50,000 (apparel, North Karachi), PKR 60,000 (Clifton), PKR 75,000 (wholesale, Saddar); all three re-checked 2026-12-04 |
-| Freelance bookkeeper | about PKR 83,000 ($300) | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you | Starting price for a Karachi service. The clients are mostly foreign (unconfirmed). Not a shop price |
+| Hired junior accountant or clerk | PKR 40,000 to 75,000 | https://app.qureos.com/jobs/assistant-accountant-1775264719847, https://app.qureos.com/jobs/we-are-hiring-accountant-1769222416711, https://www.mustakbil.com/jobs/job/1438380 | Karachi job ads: PKR 40,000 to 50,000 (apparel, North Karachi), PKR 60,000 (Clifton), PKR 75,000 (wholesale, Saddar); all three opened 2026-12-04, the two qureos ads expired |
+| Freelance bookkeeper | about PKR 83,000 for one week ($300) | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you | Contra starting price, duration one week (crawled 2026-12-04). The clients are mostly foreign (unconfirmed). Not a monthly shop price |
 
 Owner's time: Sindh's skilled-worker minimum wage is PKR 53,350 a month from 1 July 2026 (https://bloompakistan.com/?p=165857). The unskilled rate is PKR 43,000 (https://tribune.com.pk/story/2622332/sindh-cabinet-okays-wheat-import-raises-minimum-wage-to-rs43000). Dividing by 26 working days (https://rimap.unhcr.org/node/66839) gives about PKR 2,050 a day. This is a floor. An owner's day is probably worth more.
 
@@ -258,8 +258,8 @@ Price A7: PKR 15,000 a month, PKR 180,000 a year (about $650), set in the DL-001
 | --- | --- | --- | --- | --- |
 | TAM | about 42,000 | about PKR 7.6 billion | about $27 million | Pakistan textile-retail buyers × PKR 180,000 |
 | SAM | about 1,240 (roughly 310 to 3,450 with A2, A5 and A6 all uncertain) | about PKR 223 million | about $804,000 | Karachi curtain and fabric buyers who pay a human × PKR 180,000 |
-| SOM, 12-month base | 40 | PKR 7.2 million | about $26,000 | 3.4% of SAM shops. About 3 operators |
-| **SOM, smallest defensible (headline)** | **15** | **PKR 2.7 million** | **about $9,700** | **1.3% of SAM shops. One operator** |
+| SOM, 12-month base | 40 | PKR 7.2 million | about $26,000 | 3.2% of SAM shops. About 3 operators |
+| **SOM, smallest defensible (headline)** | **15** | **PKR 2.7 million** | **about $9,700** | **1.2% of SAM shops. One operator** |
 
 The TAM is a ceiling, not a target. It includes branded and mid-sized garment retailers that run their own systems, and I would not pitch it.
 
@@ -290,7 +290,7 @@ Annual SAM revenue by monthly price and by A6 share, at A2 = 3%:
 
 | Monthly price | A6 15% (about 620 shops) | A6 30% (about 1,240) | A6 50% (about 2,070) |
 | --- | --- | --- | --- |
-| PKR 10,000 | PKR 70 million | PKR 141 million | PKR 234 million |
+| PKR 10,000 | PKR 74 million | PKR 149 million | PKR 248 million |
 | PKR 15,000 | PKR 112 million | **PKR 223 million** | PKR 373 million |
 | PKR 25,000 | PKR 186 million | PKR 372 million | PKR 621 million |
 
