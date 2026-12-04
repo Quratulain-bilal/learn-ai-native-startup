@@ -18,7 +18,7 @@ I found no one in Pakistan selling a managed daily-entry plus monthly-close serv
 | --- | --- | --- | --- |
 | Bookkeeping Pro (Karachi) | SMEs, startups, freelancers, professional firms across Pakistan | Not stated. Retail-shop fit unconfirmed | https://www.mustakbil.com/companies/company/138253 |
 | Ledgerwise (Karachi) | Buyer type unconfirmed | Listed with a $1,000–$10,000 minimum budget. Looks like a project band, not a monthly fee | https://www.designrush.com/agency/profile/ledgerwise |
-| Karachi freelance bookkeepers (Contra, Upwork, Fiverr) | Mostly foreign small businesses and SMEs (unconfirmed), using QuickBooks, Xero, Zoho | One Karachi monthly-bookkeeping service starts at $300 for a one-week job. Fiverr says bookkeeping averages about $183 per project, with hourly rates of $20–$100 | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you, https://www.upwork.com/hire/bookkeepers/pk/karachi/, https://www.fiverr.com/categories/finance/accounting-services |
+| Karachi freelance bookkeepers (Contra, Upwork, Fiverr) | Mostly foreign small businesses and SMEs (unconfirmed), using QuickBooks, Xero, Zoho | One Karachi bookkeeping service on Contra starts at $300 for a one-week job. Fiverr says bookkeeping averages about $183 per project, with hourly rates of $20–$100 | https://contra.com/s/E2ebvQFA-monthly-bookkeeping-for-you, https://www.upwork.com/hire/bookkeepers/pk/karachi/, https://www.fiverr.com/categories/finance/accounting-services |
 | AI-assisted Pakistan freelancers (Fiverr) | Small businesses. Some sell Claude-based accounting automation | Package prices not visible | https://fiverr.com/ihtisham210/provide-expert-bookkeeping-and-accounting-services-using-ai, https://fiverr.com/sarmadakram/do-zoho-books-bookkeeping |
 | Fidara Orbis (Clutch listing) | Small businesses. Location unconfirmed | Small plan listed at $300 per month | https://clutch.co/profile/fidara-orbis-private |
 
@@ -150,8 +150,8 @@ Basis: item-wise profit from a G2 review summary (https://g2.com/products/tallyp
 **Top complaints (reviews are mostly from India, GST-heavy; Pakistan relevance unconfirmed):**
 
 1. **Dated interface and steep learning curve, especially for non-accountants.** Source: https://www.g2.com/products/tallyprime and https://www.g2.com/products/tallyprime/reviews_and_filters
-2. **Expensive cloud hosting.** One reviewer says this limits deployment. Source: https://www.g2.com/products/tallyprime/reviews
-3. **Few third-party integrations.** Source: https://www.capterra.ie/software/127762/tally-erp-9
+2. **Licence and renewal fees are high, and the cloud version is seen as a money-maker rather than a product.** Source: https://www.g2.com/products/tallyprime/reviews (a reviewer cites high licence and renewal fees) and https://www.capterra.ie/software/127762/tally-erp-9 (a reviewer says the cloud version is "designed to make money, not to sell the product"); both opened from Wayback Machine captures on 2026-12-04.
+3. **Few integrations with other software.** One reviewer writes "Few integration with other softwares." Source: https://www.capterra.ie/software/127762/tally-erp-9 (opened from a Wayback Machine capture on 2026-12-04).
 4. **Data corruption risk and need for backups.** Source: https://www.softwareadvice.com/erp/tally-erp-9-profile/reviews
 5. **Outstanding and ageing reports are hard when payments do not match invoices.** This is directly relevant to the odar problem. Source: https://g2.com/products/tallyprime/reviews/tallyprime-review-8491102
 
@@ -221,7 +221,7 @@ Two warnings before the numbers:
 | Retail shops, Sindh | 605,306 | A0 | same |
 | Retail shops, Karachi (7 districts) | about 274,000 (45% of Sindh) | A1 | https://www.pbs.gov.pk/wp-content/uploads/2020/07/Sindh-districtsunit-type.pdf |
 | × curtain and fabric share, 3% (rounded down from 3.5%; a third of 10.5%) | about 8,200 (range 4,100 to 13,700) | A2 | derived, see below |
-| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 (direct fetch bot-blocked 2026-12-04; figures confirmed from the Wayback Machine capture of 2026-09-11) |
+| × have at least one paid employee, 63% | | A4 | https://www.slideshare.net/slideshow/5-e-retailmarkets-final/40582751 (direct fetch bot-blocked 2026-12-04; figures confirmed from stored copies of the page, retrieved 2026-12-01 and 2026-09-11) |
 | × reachable by phone and WhatsApp, 80% | | A5 | unsourced |
 | × of those, already pay a person to write the books, 30% | | A6 | unsourced guess, range 15% to 50%; conditional on A4 |
 | **Beachhead buyers (SAM shops)** | **about 1,240** (range 620 to 2,070 from A6 alone; roughly 310 to 3,450 with A2 stacked) | | 8,200 × 0.63 × 0.80 × 0.30 |
@@ -270,7 +270,7 @@ Operator economics at the headline: 15 shops × PKR 15,000 = PKR 225,000 a month
 | ID | Assumption | Source | Sceptical investor | How to settle it |
 | --- | --- | --- | --- | --- |
 | A0 | Census retail counts: 2,779,899 Pakistan, 605,306 Sindh | PBS Table 7 (link above) | The census counts structures. A Tribune review notes unreconciled gaps in the data (https://tribune.com.pk/story/2564753/economic-census-highlights-gaps). "Shop Retail" includes kiryana and tiny stalls, not just real shops | Accept as the best available frame |
-| A1 | Karachi has about 274,000 retail shops | Sum of seven district rows in the PBS Sindh district file (link above) | **Reading risk.** All 30 districts sum exactly to the Sindh total (605,306), and on 2026-12-04 each district label was confirmed above its block in layout mode, so the seven-row sum is 273,713. Also 2023 data, and the retail "unit type" is not a trade category | Done: seven Karachi rows confirmed 2026-12-04 |
+| A1 | Karachi has about 274,000 retail shops | Sum of seven district rows in the PBS Sindh district file (link above) | **Reading verified.** All 30 districts sum exactly to the Sindh total (605,306), and on 2026-12-04 each district label was confirmed above its block in layout mode, so the seven-row sum is 273,713. Also 2023 data, and the retail "unit type" is not a trade category | Done: seven Karachi rows confirmed 2026-12-04 |
 | A2 | 3% of retail shops sell curtains or fabric, about 8,200 (rounded down from 3.5%, a third of 10.5%) | **No direct source.** 2007 survey: 105 of 1,000 sampled shops were clothing stores (same IDS link as A4). I took roughly a third of that 10.5% as fabric and curtain | **Weakest number here.** The sample was built around key markets, not drawn as a census. It is 19 years old. "Clothing store" is not "fabric shop". The one-third is my guess. The true share could plausibly be 1.5% to 5%. For scale, Bolton Market alone has over 3,000 mixed-goods shops (2017: https://www.imtfi.uci.edu/files/articles/2017/Final_Report_Baig_IMTFI2017_FINAL.pdf), which does not help count fabric shops | Count shops by hand in three clusters (Bolton, Tariq Road, Hyderi or Jama Cloth), or get association member lists. This is the first number to replace |
 | A3 | 10% of retail shops are textile retail (fabric, curtains, garments, home textile) | Same 2007 survey, rounded from 10.5% | Same objections as A2. Includes branded chains, which are not buyers | Replace when A2 is counted |
 | A4 | 63% have at least one paid employee | 2007 survey: 37.2% of retailers had no paid staff (IDS link) | National and small-town weighted, 19 years old. Census workforce (2.7 per Sindh shop) fits small staff but includes owners. A shop with only the owner may still want the service | Ask in interviews |
