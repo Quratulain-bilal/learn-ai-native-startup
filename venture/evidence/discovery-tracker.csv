@@ -1,1 +1,9 @@
 interview_id,role,segment,company_size_band,channel,status,consent,date
+INT-01,Shop Owner,Curtain and fabric shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-02,Shop Owner,Garments and fabric shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-03,Shop Owner,Mobile accessories shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-04,Shop Owner,Hardware and sanitary shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-05,Shop Owner,Cosmetics and beauty product shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-06,Shop Owner,Wholesale grocery shop owner,1–3 staff including owner,walk-in,completed,given,2026-12-04
+INT-07,Munshi,Independent bookkeeper,9 years experience,7 shops,walk-in,completed,given,2026-12-04
+INT-08,Munshi,Experienced bazaar bookkeeper,15 years experience,10–12 shops,walk-in,completed,given,2026-12-04
