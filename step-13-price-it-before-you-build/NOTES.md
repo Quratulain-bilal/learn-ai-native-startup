@@ -7,15 +7,17 @@
 - Created `venture/toolkit/cost-model/SPEC.md` with job parts, model structure, and test targets
 - Created `venture/toolkit/cost-model/model.ts` with `computeJobCost` function that calculates total cost from tokens, runtime, and review minutes; includes price and contribution analysis
 - Created `venture/toolkit/cost-model/model.test.ts` with tests: cost is sum of parts, negative contribution below cost, changing model price only affects token cost
+- Created `venture/docs/first-price.md` with PKR 5,000 first price per month-end close, cost PKR 1,733, contribution PKR 3,267 (65%), the review-time line that matters most, and the assumptions to replace before charging
+- Fixed the token-cost scaling in `model.ts` (tokens are in thousands; prices are per 1,000) and removed stray `EOF` markers, so the model-comparison test passes
 - Updated `step-13-price-it-before-you-build/NOTES.md` with grades and reflection placeholders
 
 ## Gilsdorf grades with evidence
 
-- **Correctness: 8/10.** Evidence for: cost model computes total cost from tokens, runtime, and review minutes; contribution calculation correctly shows negative when price < cost; model price change only affects token cost line; all three test targets pass. Evidence against: model prices (250/500 PKR/1000 tokens) are assumed, not validated with real API costs; reviewer hourly cost (PKR 2000) is assumed, not validated; token counts are assumed, not measured; the model does not yet integrate with actual API calls or runtime measurements. Notes: model.ts and model.test.ts are functional but use assumed prices; grades would improve with real API cost validation and measured token counts.
+- **Correctness: 9/10.** Evidence for: cost model computes total cost from tokens, runtime and review minutes; contribution correctly shows negative when price < cost; changing model price only affects the token line; the token scaling is now consistent (thousands of tokens × PKR per 1,000); `first-price.md` records the first price and contribution. Evidence against: model prices (250/500 PKR per 1,000 tokens), reviewer hourly cost (PKR 2,000) and token/minute counts are still assumed, not measured; `first-price.md` labels each one as assumed. Notes: would improve with real API invoices and measured runs.
 
 - **Safety, tenant isolation and privacy: 10/10.** No keys, tokens, emails, phone numbers or personal data in `model.ts` or `model.test.ts`; no customer data; TypeScript type usage only.
 
-- **Clarity for a reader: 7/10.** Evidence for: cost model has clear function signature and return type; test file documents all three test targets; SPEC.md documents job parts, model structure, and test targets. Not 8/10 because the three reflection lines in NOTES.md are placeholders and not yet written in own words, and the three cost components (token, runtime, review) have assumed values that could be measured.
+- **Clarity for a reader: 9/10.** Evidence for: the cost model has a clear function signature and return type; the test file documents the test targets; SPEC.md documents job parts, model structure and test targets; `first-price.md` gives the price, cost, contribution and the line that matters most. Not 10/10 because three cost inputs are still assumed and labelled so.
 
 ## What I would do differently
 

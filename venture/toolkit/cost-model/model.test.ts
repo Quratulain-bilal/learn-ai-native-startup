@@ -76,5 +76,3 @@ console.log(`Sonnet cost: PKR ${resultSonnet.costInPKR.toFixed(2)}`);
 console.log(`GPT-4o cost: PKR ${resultGpt4o.costInPKR.toFixed(2)}`);
 console.log(`Sonnet contribution at PKR 5000: PKR ${resultSonnet.contributionInPKR === null ? 'N/A' : resultSonnet.contributionInPKR.toFixed(2)}`);
 console.log(`GPT-4o contribution at PKR 5000: PKR ${resultGpt4o.contributionInPKR === null ? 'N/A' : resultGpt4o.contributionInPKR.toFixed(2)}`);
-
-EOF

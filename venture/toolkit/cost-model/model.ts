@@ -55,8 +55,6 @@ export function computeJobCost({
   contributionInPKR: number | null;
   pricePerResult: number;
 } {
-  const modelPricePerToken = MODEL_PRICES[model] / 1000;
-  
   // Total tokens in thousands
   const totalTokensIn = 
     tokens.categorizingTransactions + 
@@ -76,7 +74,8 @@ export function computeJobCost({
     REVIEW_MINUTES.preparingMonthlyReports;
   
   // Cost calculation
-  const tokenCost = totalTokensIn * modelPricePerToken;
+  // totalTokensIn is in thousands; MODEL_PRICES is PKR per 1,000 tokens
+  const tokenCost = totalTokensIn * MODEL_PRICES[model];
   const runtimeCost = totalRuntimeMinutes * (REVIEWER_HOURLY_COST / 60); // convert hour to minute
   const reviewCost = totalReviewMinutes * (REVIEWER_HOURLY_COST / 60);
   const costInPKR = tokenCost + runtimeCost + reviewCost;
@@ -115,4 +114,3 @@ console.log(`Job cost: PKR ${result.costInPKR.toFixed(2)}`);
 console.log(`Contribution at PKR 5000 price: PKR ${result.contributionInPKR === null ? 'N/A' : result.contributionInPKR.toFixed(2)}`);
 console.log(`Tokens processed: ${result.totalTokensIn}`);
 console.log(`Review time: ${result.totalReviewMinutes} minutes`);
-EOF
