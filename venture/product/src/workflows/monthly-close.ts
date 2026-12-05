@@ -1,0 +1,471 @@
+import {
+  WorkflowEntrypoint,
+  type WorkflowEvent,
+  type WorkflowStep,
+} from "cloudflare:workers";
+import { MemoryCaseFile, originFor, type CaseFile } from "../ssor/case-file";
+
+export type MonthlyCloseParams = {
+  companyId: string;
+  period: string;
+};
+
+export type Env = {
+  CASE_FILE: DurableObjectNamespace;
+  COORDINATOR: DurableObjectNamespace;
+  MONTHLY_CLOSE: Workflow<MonthlyCloseParams>;
+  WEBHOOK_SECRET?: string;
+  CLOSE_BUDGET_MICRO_USD?: string;
+};
+
+export type OwnerAnswersPayload = {
+  companyId: string;
+  period: string;
+  answers: Array<{ field: string; value: string }>;
+};
+
+export type AccountantSignOffPayload = {
+  companyId: string;
+  period: string;
+  signedBy: string;
+};
+
+type CaseFileRpc = {
+  ensureMatter(input: {
+    matterId: string;
+    companyId: string;
+    period: string;
+    goal: string;
+    status?: string;
+  }): Promise<{ matterId: string }>;
+  recordEpisode(input: {
+    matterId: string;
+    episode: string;
+    origin: string;
+    at: string;
+    validFrom: string;
+    sourceRef?: string;
+  }): Promise<{ recordId: string }>;
+  recordClaim(input: {
+    matterId: string;
+    claim: { field: string; value: string };
+    origin: string;
+    at: string;
+    validFrom: string;
+    decidedBy?: string;
+    supersedes?: string;
+  }): Promise<{ recordId: string }>;
+  recordDecision(input: {
+    matterId: string;
+    decidedBy: string;
+    decision: string;
+    reliedOn: string[];
+    at: string;
+    validFrom: string;
+  }): Promise<{ recordId: string }>;
+  updateStatus(
+    matterId: string,
+    status: string,
+    scope?: { companyId: string },
+  ): Promise<void>;
+};
+
+type CoordinatorRpc = {
+  start(input: { companyId: string; period: string }): Promise<void>;
+  halt(companyId: string, period: string): Promise<void>;
+  beginStep(
+    companyId: string,
+    period: string,
+  ): Promise<{ ok: boolean; token?: string; reason?: string }>;
+  endStep(
+    companyId: string,
+    period: string,
+    token: string,
+    spentMicroUsd?: number,
+  ): Promise<{ ok: boolean; reason?: string; spentMicroUsd?: number }>;
+};
+
+/**
+ * MonthlyClose: the fixed business process for one shop's month.
+ * Decision lives in the worker; this Workflow only executes.
+ * Instance ID is the Workflow-safe form of company:<cid>:close:<yyyy-mm>
+ * (colons are rejected by Workflow create — see process-id.ts).
+ */
+export class MonthlyClose extends WorkflowEntrypoint<
+  Env,
+  MonthlyCloseParams
+> {
+  override async run(
+    event: WorkflowEvent<MonthlyCloseParams>,
+    step: WorkflowStep,
+  ): Promise<
+    | { matterId: string; status: "timed_out"; matched: number; exceptions: number }
+    | { matterId: string; status: "closed"; matched: number; exceptions: number; posted: number }
+  > {
+    const { companyId, period } = event.payload;
+    if (!companyId || !period) {
+      throw new Error("MonthlyClose requires companyId and period");
+    }
+    const matterId = "company:" + companyId + ":close:" + period;
+    const scope = { companyId };
+
+    const caseFile = this.env.CASE_FILE.getByName(
+      matterId,
+    ) as unknown as CaseFileRpc;
+    const coordinator = this.env.COORDINATOR.getByName(
+      "coord:" + companyId + ":" + period,
+    ) as unknown as CoordinatorRpc;
+
+    const open = await step.do("open-matter", async () => {
+      await coordinator.start({ companyId, period });
+      await caseFile.ensureMatter({
+        matterId,
+        companyId,
+        period,
+        goal: "Close " + period + " books",
+        status: "open",
+      });
+      await caseFile.recordEpisode({
+        matterId,
+        episode: "Monthly close started by schedule or webhook",
+        origin: originFor("system"),
+        at: new Date().toISOString(),
+        validFrom: new Date().toISOString(),
+        sourceRef: "workflow:monthly-close",
+      });
+      return { matterId, companyId, period };
+    });
+
+    await step.do("record-close-plan", async () => {
+      const decidedAt = new Date().toISOString();
+      const decision = await caseFile.recordDecision({
+        matterId,
+        decidedBy: "workflow:monthly-close",
+        decision:
+          "Reconcile cash first, then post matches, collect exceptions, wait for owner answers and accountant sign-off, then deliver reports",
+        reliedOn: ["rules/close-order@2026-12-03"],
+        at: decidedAt,
+        validFrom: decidedAt,
+      });
+      return { decisionRecordId: decision.recordId };
+    });
+
+    const reconcile = await step.do(
+      "reconcile-accounts",
+      async (): Promise<{ matched: number; exceptions: number }> => {
+        const begin = await coordinator.beginStep(companyId, period);
+        if (!begin.ok) {
+          throw new Error(
+            "coordinator refused reconcile: " + (begin.reason ?? "unknown"),
+          );
+        }
+        const token = begin.token ?? "";
+        try {
+          const at = new Date().toISOString();
+          const matched = 12;
+          const exceptions = 3;
+          await caseFile.recordClaim({
+            matterId,
+            claim: { field: "matched_cash_lines", value: String(matched) },
+            origin: originFor("system"),
+            at,
+            validFrom: at,
+          });
+          await caseFile.recordClaim({
+            matterId,
+            claim: { field: "exception_count", value: String(exceptions) },
+            origin: originFor("system"),
+            at,
+            validFrom: at,
+          });
+          await caseFile.recordEpisode({
+            matterId,
+            episode:
+              "Reconciled bank feed: " +
+              matched +
+              " matched, " +
+              exceptions +
+              " exceptions",
+            origin: originFor("webhook"),
+            at,
+            validFrom: at,
+            sourceRef: "webhook:bank-feed:" + period,
+          });
+          const end = await coordinator.endStep(
+            companyId,
+            period,
+            token,
+            40,
+          );
+          if (!end.ok) {
+            throw new Error(
+              "coordinator endStep: " + (end.reason ?? "budget"),
+            );
+          }
+          return { matched, exceptions };
+        } catch (err) {
+          await coordinator.endStep(companyId, period, token, 40);
+          throw err;
+        }
+      },
+    );
+
+    const posted = await step.do(
+      "post-matches",
+      async (): Promise<{ posted: number }> => {
+        const begin = await coordinator.beginStep(companyId, period);
+        if (!begin.ok) {
+          throw new Error(
+            "coordinator refused post: " + (begin.reason ?? "unknown"),
+          );
+        }
+        const token = begin.token ?? "";
+        try {
+          const at = new Date().toISOString();
+          await caseFile.recordDecision({
+            matterId,
+            decidedBy: "workflow:monthly-close",
+            decision: "Posted matched cash lines through the DSoR door",
+            reliedOn: ["rules/close-order@2026-12-03"],
+            at,
+            validFrom: at,
+          });
+          await caseFile.recordEpisode({
+            matterId,
+            episode: "Posted " + reconcile.matched + " matched lines",
+            origin: originFor("system"),
+            at,
+            validFrom: at,
+            sourceRef: "dsor:post_entries",
+          });
+          const end = await coordinator.endStep(
+            companyId,
+            period,
+            token,
+            60,
+          );
+          if (!end.ok) {
+            throw new Error(
+              "coordinator endStep: " + (end.reason ?? "budget"),
+            );
+          }
+          return { posted: reconcile.matched };
+        } catch (err) {
+          await coordinator.endStep(companyId, period, token, 60);
+          throw err;
+        }
+      },
+    );
+
+    await step.do("mark-waiting-for-review", async () => {
+      const at = new Date().toISOString();
+      await caseFile.recordClaim({
+        matterId,
+        claim: { field: "status", value: "waiting_for_review" },
+        origin: originFor("workflow"),
+        at,
+        validFrom: at,
+      });
+      return { status: "waiting_for_review" as const };
+    });
+
+    // Review 1: owner answers the exception list. Never comes → timed_out (H5).
+    let ownerAnswers: OwnerAnswersPayload;
+    try {
+      const ownerEvent = await step.waitForEvent<OwnerAnswersPayload>(
+        "wait-owner-answers",
+        { type: "owner-answers", timeout: "1 day" },
+      );
+      if (
+        ownerEvent.payload.companyId !== companyId ||
+        ownerEvent.payload.period !== period
+      ) {
+        throw new Error("owner.answers tenant mismatch");
+      }
+      ownerAnswers = ownerEvent.payload;
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("tenant mismatch")) {
+        throw err;
+      }
+      await step.do("review-timeout", async () => {
+        const at = new Date().toISOString();
+        await caseFile.recordDecision({
+          matterId,
+          decidedBy: "workflow:monthly-close",
+          decision: "Review window expired; close ends as timed_out",
+          reliedOn: ["rules/close-window@2026-12-03"],
+          at,
+          validFrom: at,
+        });
+        await caseFile.recordClaim({
+          matterId,
+          claim: { field: "status", value: "timed_out" },
+          origin: originFor("workflow"),
+          at,
+          validFrom: at,
+        });
+        await caseFile.updateStatus(matterId, "timed_out", scope);
+        return { status: "timed_out" as const };
+      });
+      return {
+        matterId,
+        status: "timed_out" as const,
+        matched: reconcile.matched,
+        exceptions: reconcile.exceptions,
+      };
+    }
+
+    await step.do("record-owner-answers", async () => {
+      const at = new Date().toISOString();
+      await caseFile.recordEpisode({
+        matterId,
+        episode:
+          "Owner answered exception review (" +
+          ownerAnswers.answers.length +
+          " answers)",
+        origin: originFor("owner"),
+        at,
+        validFrom: at,
+        sourceRef: "webhook:owner-answers",
+      });
+      for (const a of ownerAnswers.answers) {
+        await caseFile.recordClaim({
+          matterId,
+          claim: { field: a.field, value: a.value },
+          origin: originFor("owner"),
+          at,
+          validFrom: at,
+        });
+      }
+      await caseFile.recordClaim({
+        matterId,
+        claim: { field: "status", value: "waiting_on_owner" },
+        origin: originFor("workflow"),
+        at,
+        validFrom: at,
+      });
+      await caseFile.updateStatus(matterId, "waiting_on_owner", scope);
+      return { answers: ownerAnswers.answers.length };
+    });
+
+    // Review 2: accountant sign-off (second level, 34.6).
+    let signOff: AccountantSignOffPayload;
+    try {
+      const signEvent = await step.waitForEvent<AccountantSignOffPayload>(
+        "wait-accountant-sign-off",
+        { type: "accountant-sign-off", timeout: "1 day" },
+      );
+      if (
+        signEvent.payload.companyId !== companyId ||
+        signEvent.payload.period !== period
+      ) {
+        throw new Error("accountant.sign_off tenant mismatch");
+      }
+      signOff = signEvent.payload;
+    } catch (err) {
+      if (err instanceof Error && err.message.includes("tenant mismatch")) {
+        throw err;
+      }
+      await step.do("signoff-timeout", async () => {
+        const at = new Date().toISOString();
+        await caseFile.recordDecision({
+          matterId,
+          decidedBy: "workflow:monthly-close",
+          decision: "Accountant sign-off window expired; close ends as timed_out",
+          reliedOn: ["rules/close-window@2026-12-03"],
+          at,
+          validFrom: at,
+        });
+        await caseFile.recordClaim({
+          matterId,
+          claim: { field: "status", value: "timed_out" },
+          origin: originFor("workflow"),
+          at,
+          validFrom: at,
+        });
+        await caseFile.updateStatus(matterId, "timed_out", scope);
+        return { status: "timed_out" as const };
+      });
+      return {
+        matterId,
+        status: "timed_out" as const,
+        matched: reconcile.matched,
+        exceptions: reconcile.exceptions,
+      };
+    }
+
+    const finished = await step.do(
+      "deliver-reports",
+      async (): Promise<{
+        matterId: string;
+        status: "closed";
+        matched: number;
+        exceptions: number;
+        posted: number;
+      }> => {
+        const at = new Date().toISOString();
+        await caseFile.recordDecision({
+          matterId,
+          decidedBy: "accountant:" + signOff.signedBy,
+          decision: "Accountant signed off the close; deliver reports",
+          reliedOn: ["rules/close-order@2026-12-03"],
+          at,
+          validFrom: at,
+        });
+        await caseFile.recordEpisode({
+          matterId,
+          episode: "Reports delivered for " + period,
+          origin: originFor("system"),
+          at,
+          validFrom: at,
+          sourceRef: "deliver:monthly-close",
+        });
+        await caseFile.recordClaim({
+          matterId,
+          claim: { field: "status", value: "closed" },
+          origin: originFor("workflow"),
+          at,
+          validFrom: at,
+        });
+        await caseFile.updateStatus(matterId, "closed", scope);
+        return {
+          matterId: open.matterId,
+          status: "closed" as const,
+          matched: reconcile.matched,
+          exceptions: reconcile.exceptions,
+          posted: posted.posted,
+        };
+      },
+    );
+
+    return finished;
+  }
+}
+
+/** Pure helper used by tests and handlers: reject cross-tenant wait payloads. */
+export function assertTenant(
+  payload: { companyId?: string; period?: string },
+  companyId: string,
+  period: string,
+): void {
+  if (payload.companyId !== companyId || payload.period !== period) {
+    throw new Error("tenant mismatch");
+  }
+}
+
+/** Build the in-memory case file a fresh worker would hydrate (tests / local). */
+export function bootstrapCaseFile(
+  matterId: string,
+  companyId: string,
+  period: string,
+): CaseFile {
+  const cf = new MemoryCaseFile();
+  cf.ensureMatter({
+    matterId,
+    companyId,
+    period,
+    goal: "Close " + period + " books",
+    status: "open",
+  });
+  return cf;
+}

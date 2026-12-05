@@ -19,7 +19,8 @@ One month of books kept and closed for one small shop: transactions in, categori
 ## Architecture decisions
 
 - **One Durable Object per conversation.** Every chat with a shop gets its own object, so history survives restarts and two shops never share memory. Reason: Pi Durable's durability model needs a home per conversation.
-- **One Workflow per business process.** The monthly close runs as a Cloudflare Workflow with a stable process ID `company:<cid>:close:<yyyy-mm>`, so a crash mid-close resumes and never posts twice. Reason: fixed steps beat an agent's judgment for a close.
+- **One Workflow per business process (step 19).** The monthly close runs as a Cloudflare Workflow with a stable instance ID `company_<cid>_close_<yyyy-mm>` (Workflow rejects colons; the logical process ID in the case file stays `company:<cid>:close:<yyyy-mm>`), so a crash mid-close resumes and never posts twice. Reason: fixed steps beat an agent's judgment for a close.
+- **Mechanism per job (book 34.1–34.2).** Chat turns → Pi Durable DO; fixed close steps + `waitForEvent` review → Workflow; bank/owner web events → signed HTTP endpoint + outbox accept-once; monthly start → Cron Trigger; budget/lock/stop switch → Coordinator DO; append-only case file → CaseFile DO now, Neon RLS in step 20. Reason: durability where the job needs it, not one tool for everything.
 - **Neon with forced row-level security for records.** All customer data lives in Neon; every transaction sets the company with `set_config`, and RLS blocks cross-company reads. Reason: one database, tenant walls enforced by the database, not by app code alone.
 - **The company always comes from the signed-in user**, never from tool input, a document or the model. Reason: the model can be prompted by a customer; the session cannot.
 - **Side effects save their idempotency key with `api.memo()` before the outside call.** Reason: a retry must not double-post a payment.

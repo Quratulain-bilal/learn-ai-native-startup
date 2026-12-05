@@ -7,6 +7,9 @@
   "observability": {
     "enabled": true
   },
+  "triggers": {
+    "crons": ["0 6 1 * *"]
+  },
   "durable_objects": {
     "bindings": [
       {
@@ -16,13 +19,32 @@
       {
         "name": "SDK_WORKER",
         "class_name": "SdkWorker"
+      },
+      {
+        "name": "CASE_FILE",
+        "class_name": "CaseFileDO"
+      },
+      {
+        "name": "COORDINATOR",
+        "class_name": "CoordinatorDO"
       }
     ]
   },
+  "workflows": [
+    {
+      "name": "monthly-close",
+      "binding": "MONTHLY_CLOSE",
+      "class_name": "MonthlyClose"
+    }
+  ],
   "migrations": [
     {
       "tag": "v1",
       "new_sqlite_classes": ["PiWorker", "SdkWorker"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["CaseFileDO", "CoordinatorDO"]
     }
   ]
 }
