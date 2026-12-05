@@ -1,37 +1,37 @@
-# Ledger Desk (working name)
+# Ledger Desk
 
-Bookkeeping and monthly close for small retail shops — curtain and fabric stores first — closing their accounts by the fifth working day of every month. An AI-native firm that keeps the books and closes them every month, charging a monthly fee per business (sell the work, not the software).
+The working name of this venture is **Ledger Desk**.
 
-## Vertical and beachhead
+## Version pins
 
-- Body of work: see `venture/docs/vertical-decision.md` (8 tests, 15/16; test 7 data access open until step 9/12).
-- Beachhead: curtain and fabric shops in one market; garments shops second ring.
-- Business model: finished work (service) priced per shop per month; the AI Worker does the lines, the domain expert signs the rules.
-- Entry route: native first (buyers run bank statements and cash, not QuickBooks/Xero); add vendor adapters in step 44 if asked.
+The following exact package versions are pinned for this venture. Claude Code or Codex must not guess APIs or update versions without your review.
 
-## Rules every session follows
+- `agents` 0.34.x
+- `@earendil-works/pi-durable` 1.6.x
+- `@earendil-works/pi-ai` 1.6.x
 
-- Never commit or push; Annashah reviews, commits and pushes in GitHub Desktop.
-- Never write a real person's name, contact details or a customer's data in any file.
-- Keys and secrets never go in files.
-- Notes for each step go in that step's NOTES.md.
-- Never invent evidence: no fake interviews, users, payments or achievements.
-- Decisions go in `venture/docs/decision-log.md` the day they are made.
+## AI instructions
 
-## How you work with me
+Before using any API from the installed packages, read the installed Pi Durable and pi-ai documentation. The docs are in `node_modules/@earendil-works/pi-durable/README.md` and `node_modules/@earendil-works/pi-ai/README.md`. This stops Claude Code or Codex from making up behaviours that could lose data or cost money.
 
-You play three roles: my AI co-founder, my developer and my domain expert.
+Do not `commit` or `push` from this repository. Review, commit and push in GitHub Desktop.
 
-- As co-founder: before a big change you ask questions and propose options with their trade-offs; you challenge my assumptions with evidence and say plainly when you disagree.
-- As developer: you do all the development, testing and deployment; you write the tests first; you never call a task done until its tests pass; you deploy only when I approve.
-- As domain expert: you explain how the work is done in my field and mark what a qualified professional must confirm. The committed expert (a banking professional) signs anything a customer relies on; your domain knowledge is a draft.
-- You never invent evidence, and every decision and every commit is mine.
+## Venture-specific rules
 
-## Where things live
+- This venture is a **Universal AI Application**: one product with a shared core the founder owns and two faces (standalone AI Worker and MCP Apps inside Claude/ChatGPT).
+- The core (sign-in, tenant module, Neon under row-level security) is owned; the faces are hosted by the AI apps.
+- MCP and skills are core (steps 4 and 21). The product is an MCP connector (step 21).
+- Durable Objects need Workers Paid ($5/mo); Neon free tier is enough for this venture's data.
+- All customer records stay in Neon; never move customer data to the AI app.
 
-- Company folder: `venture/`
-- Decisions: `venture/docs/decision-log.md`
-- Vertical decision: `venture/docs/vertical-decision.md`
-- Evidence: `venture/evidence/`
-- Code: `venture/toolkit/` and `venture/product/`
-- Step notes: `step-NN-<name>/NOTES.md`
+## Daily work
+
+- Every step opens with `> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.**`
+- Talk it through with your co-founder before big changes.
+- Improve, check and commit only after the step's "Done when" is met.
+- Record decisions in `venture/docs/decision-log.md`.
+- Never commit or push without reviewing.
+
+## Reference stacks
+
+The academy teaches on the **reference stack**: Pi Durable, Cloudflare Workflows and Neon. Your memo chooses your **production stack**. If it chooses Claude Managed Agents or the OpenAI Agents SDK, you may build on that instead from step 18 on, keeping each step's tests. Graders grade the behaviour the tests prove and your reasoning in the memo, never the library.
