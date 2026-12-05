@@ -1,0 +1,101 @@
+import { describe, expect, it } from "vitest";
+import {
+  TOOL_REGISTRY,
+  toolNames,
+  rolesAtLeast,
+  listTransactions,
+  recordExpense,
+  postEntries,
+} from "../src/tools";
+
+describe("shared tool layer", () => {
+  it("registers the six tools from the slice spec", () => {
+    expect(toolNames.sort()).toEqual(
+      ["ask_books", "list_transactions", "post_entries", "record_expense", "request_approval", "suggest_category"].sort(),
+    );
+  });
+
+  it("every tool has a description written for the model and a tight schema", () => {
+    for (const name of toolNames) {
+      const tool = TOOL_REGISTRY[name];
+      expect(tool.description.length).toBeGreaterThan(40);
+      expect(tool.outputSummary.length).toBeGreaterThan(10);
+      expect(tool.input).toBeDefined();
+    }
+  });
+
+  it("no tool takes a company or user ID as input", () => {
+    for (const name of toolNames) {
+      const shape = (TOOL_REGISTRY[name].input as { shape: Record<string, unknown> }).shape;
+      const keys = Object.keys(shape);
+      expect(keys).not.toContain("companyId");
+      expect(keys).not.toContain("company_id");
+      expect(keys).not.toContain("userId");
+      expect(keys).not.toContain("user_id");
+    }
+  });
+
+  it("marks read-only and destructive tools correctly", () => {
+    expect(listTransactions.readOnly).toBe(true);
+    expect(listTransactions.destructive).toBe(false);
+    expect(recordExpense.readOnly).toBe(false);
+    expect(recordExpense.destructive).toBe(true);
+    expect(postEntries.destructive).toBe(true);
+  });
+
+  it("requires the right role: viewer reads, reviewer writes", () => {
+    expect(listTransactions.role).toBe("viewer");
+    expect(recordExpense.role).toBe("reviewer");
+    expect(postEntries.role).toBe("reviewer");
+    expect(rolesAtLeast("viewer", "viewer")).toBe(true);
+    expect(rolesAtLeast("viewer", "reviewer")).toBe(false);
+    expect(rolesAtLeast("reviewer", "reviewer")).toBe(true);
+    expect(rolesAtLeast("owner", "reviewer")).toBe(true);
+  });
+});
+
+describe("input validation", () => {
+  it("rejects a bad month format", () => {
+    const result = listTransactions.input.safeParse({ month: "November 2026" });
+    expect(result.success).toBe(false);
+  });
+
+  it("accepts a good month", () => {
+    const result = listTransactions.input.safeParse({ month: "2026-11" });
+    expect(result.success).toBe(true);
+  });
+
+  it("rejects an expense amount that is not an exact decimal", () => {
+    const bad = recordExpense.input.safeParse({
+      amount: "4250.123",
+      currency: "PKR",
+      vendor: "Metro Flour",
+      category: "supplies",
+      occurredOn: "2026-11-03",
+      idempotencyKey: "key-12345678",
+    });
+    expect(bad.success).toBe(false);
+  });
+
+  it("requires an idempotency key on record_expense", () => {
+    const missing = recordExpense.input.safeParse({
+      amount: "4250.00",
+      currency: "PKR",
+      vendor: "Metro Flour",
+      category: "supplies",
+      occurredOn: "2026-11-03",
+    });
+    expect(missing.success).toBe(false);
+  });
+
+  it("rejects journal entries that are not exact decimals", () => {
+    const bad = postEntries.input.safeParse({
+      period: "2026-11",
+      entries: [
+        { date: "2026-11-03", account: "supplies", debit: "10.999", currency: "PKR" },
+      ],
+      idempotencyKey: "key-12345678",
+    });
+    expect(bad.success).toBe(false);
+  });
+});
