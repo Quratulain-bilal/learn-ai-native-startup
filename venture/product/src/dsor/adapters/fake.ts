@@ -158,6 +158,18 @@ export class FakeLedgerAdapter implements LedgerPort {
     if (claim) {
       claim.outcome = "posted";
     }
+    // Persist the lines so listTransactions can show them (and a crash
+    // replay can prove nothing was posted twice).
+    for (const e of entries) {
+      s.transactions.push({
+        id: `txn-${s.transactions.length + 1}`,
+        date: e.date,
+        vendor: e.account,
+        amount: e.debit ?? e.credit ?? "0.00",
+        currency: e.currency,
+        category: e.account,
+      });
+    }
     return { outcome: "posted", period, entryCount: entries.length, intentId };
   }
 

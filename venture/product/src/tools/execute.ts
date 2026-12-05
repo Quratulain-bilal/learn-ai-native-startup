@@ -166,6 +166,15 @@ export async function executeTool(
             correlationId,
           };
         }
+        if (result.outcome === "unknown") {
+          // Another call holds the same key and has not settled yet.
+          return {
+            ok: true,
+            summary: "This exact post is already in progress; nothing new was started.",
+            data: result,
+            correlationId,
+          };
+        }
         return {
           ok: true,
           summary:
