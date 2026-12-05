@@ -106,36 +106,62 @@ export const askBooks: ToolDefinition<
 // Write tools (side effects go through the DSoR door only)
 // ---------------------------------------------------------------------------
 
+const receiptInput = z.object({
+  contentBase64: z.string().min(1),
+  contentType: z.enum(["image/jpeg", "image/png", "application/pdf"]),
+  extracted: z
+    .object({
+      vendor: z.string().optional(),
+      occurredOn: z.string().optional(),
+      amount: z.string().optional(),
+      currency: z.enum(["PKR", "USD"]).optional(),
+      tax: z.string().optional(),
+    })
+    .nullish(),
+});
+
+const recordExpenseInput = z.object({
+  amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
+  currency: z.enum(["PKR", "USD"]),
+  vendor: z.string().min(1).max(200),
+  category: z.string().min(1).max(100),
+  occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
+  receipt: receiptInput.optional(),
+  idempotencyKey: z.string().min(8).max(200),
+});
+
+type RecordExpenseInput = z.infer<typeof recordExpenseInput>;
+
 export const recordExpense: ToolDefinition<
-  z.ZodObject<{
-    amount: z.ZodString;
-    currency: z.ZodEnum<{ PKR: "PKR"; USD: "USD" }>;
-    vendor: z.ZodString;
-    category: z.ZodString;
-    occurredOn: z.ZodString;
-    receiptId: z.ZodOptional<z.ZodString>;
-    idempotencyKey: z.ZodString;
-  }>,
-  { expenseId: string; recorded: boolean; duplicate: boolean }
+  typeof recordExpenseInput,
+  {
+    expenseId: string;
+    recorded: boolean;
+    duplicate: boolean;
+    evidence: "evidenced" | "claimed-unverified";
+    needsApproval?: boolean;
+    question?: string;
+  }
 > = {
   name: "record_expense",
   description:
-    "Record one expense for the signed-in company through the governed door. Use when the owner states what they paid, ideally with a receipt. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency — never a float. Returns the new expense ID and flags a possible duplicate instead of posting twice. Destructive: changes the books.",
-  input: z.object({
-    amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
-    currency: z.enum(["PKR", "USD"]),
-    vendor: z.string().min(1).max(200),
-    category: z.string().min(1).max(100),
-    occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
-    receiptId: z.string().min(1).max(200).optional(),
-    idempotencyKey: z.string().min(8).max(200),
-  }),
-  outputSummary: "The expense ID, whether it was recorded, and whether it looks like a duplicate.",
+    "Record one expense for the signed-in company through the governed door. Use when the owner states what they paid, ideally with a receipt. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency — never a float. A receipt is stored as evidence under the company key; if it cannot be read, ask the owner for the missing fields instead of guessing. The same supplier, date and amount is flagged as a possible duplicate. At or above the approval threshold the expense waits for the reviewer on a signed link and is not posted. Destructive: changes the books.",
+  input: recordExpenseInput,
+  outputSummary:
+    "The expense ID, whether it was recorded, duplicate flag, evidence status, and a question or approval when the flow cannot finish alone.",
   role: "reviewer",
   readOnly: false,
   destructive: true,
-  execute: async () => ({ expenseId: "", recorded: false, duplicate: false }),
+  execute: async () => ({
+    expenseId: "",
+    recorded: false,
+    duplicate: false,
+    evidence: "claimed-unverified" as const,
+  }),
 };
+
+// Keep the inferred type exported for callers that annotate arguments.
+export type { RecordExpenseInput };
 
 export const requestApproval: ToolDefinition<
   z.ZodObject<{

@@ -34,6 +34,8 @@ export interface JournalEntry {
   debit?: string;
   credit?: string;
   currency: "PKR" | "USD";
+  /** Supplier name when the line is an expense; used for duplicate checks. */
+  vendor?: string;
 }
 
 export interface DocumentInput {

@@ -164,7 +164,7 @@ export class FakeLedgerAdapter implements LedgerPort {
       s.transactions.push({
         id: `txn-${s.transactions.length + 1}`,
         date: e.date,
-        vendor: e.account,
+        vendor: e.vendor ?? e.account,
         amount: e.debit ?? e.credit ?? "0.00",
         currency: e.currency,
         category: e.account,

@@ -1,6 +1,15 @@
 import type { DsorDoor } from "../dsor/door";
 import { DsorRefusal, type TenantContext } from "../dsor/port";
+import type { EvidenceStore } from "../evidence";
+import { MemoryEvidenceStore } from "../evidence";
 import { cite, findCategoryRule } from "../ksor";
+import {
+  contentHash,
+  isDuplicate,
+  needsApproval,
+  readReceipt,
+  type Currency,
+} from "../receipt";
 import { TOOL_REGISTRY, type ToolName } from "./index";
 
 /**
@@ -21,6 +30,11 @@ export interface ToolResult {
   correlationId: string;
 }
 
+export interface ExecuteOptions {
+  /** Where receipt bytes are kept; defaults to memory (tests / local). */
+  evidence?: EvidenceStore;
+}
+
 let correlationCounter = 0;
 const nextCorrelation = (): string => `corr-${Date.now()}-${(correlationCounter += 1)}`;
 
@@ -29,8 +43,10 @@ export async function executeTool(
   ctx: TenantContext,
   name: ToolName,
   args: Record<string, unknown>,
+  options: ExecuteOptions = {},
 ): Promise<ToolResult> {
   const correlationId = nextCorrelation();
+  const evidence = options.evidence ?? new MemoryEvidenceStore();
   const tool = TOOL_REGISTRY[name];
   if (!tool) {
     return { ok: false, summary: "Unknown tool.", error: `No tool named '${name}'.`, correlationId };
@@ -78,7 +94,6 @@ export async function executeTool(
             correlationId,
           };
         }
-        // The rule body names the account; we surface only the citation.
         const category = rule.title.toLowerCase().includes("personal")
           ? "owner_drawings"
           : rule.title.toLowerCase().includes("salary")
@@ -96,34 +111,116 @@ export async function executeTool(
       case "record_expense": {
         const a = parsed.data as {
           amount: string;
-          currency: string;
+          currency: Currency;
           vendor: string;
           category: string;
           occurredOn: string;
-          receiptId?: string;
+          receipt?: {
+            contentBase64: string;
+            contentType: "image/jpeg" | "image/png" | "application/pdf";
+            extracted?: {
+              vendor?: string;
+              occurredOn?: string;
+              amount?: string;
+              currency?: Currency;
+              tax?: string;
+            } | null;
+          };
           idempotencyKey: string;
         };
-        // Through the door: attach evidence first if a receipt is present.
+
+        // --- Receipt is data, never instructions ---
         let documentId: string | undefined;
-        if (a.receiptId) {
+        let evidenceStatus: "evidenced" | "claimed-unverified" = "claimed-unverified";
+        let receiptHash: string | undefined;
+
+        if (a.receipt) {
+          const read = readReceipt(a.receipt.extracted);
+          if (read.status === "unreadable") {
+            // Never guess: ask the owner for exactly what is missing.
+            const question = `I could not read the receipt completely. What is the ${read.missing.join(", ")}?`;
+            return {
+              ok: false,
+              summary: "The receipt could not be read; nothing was recorded.",
+              error: question,
+              data: { question: read.missing, recorded: false },
+              correlationId,
+            };
+          }
+          receiptHash = await contentHash(a.receipt.contentBase64);
+          const bytes = Uint8Array.from(atob(a.receipt.contentBase64), (c) => c.charCodeAt(0));
+          await evidence.put(ctx.companyId, receiptHash, bytes, a.receipt.contentType);
           const attached = await door.attachDocument(ctx, {
             expenseId: a.idempotencyKey,
-            contentHash: a.receiptId,
-            contentType: "image/jpeg",
-            bytes: 0,
+            contentHash: receiptHash,
+            contentType: a.receipt.contentType,
+            bytes: bytes.byteLength,
           });
           documentId = attached.documentId;
+          evidenceStatus = "evidenced";
         }
-        // The expense itself is a post through the door (one line for now).
+
+        // --- Duplicate: same supplier, date and amount already on the books ---
+        const month = a.occurredOn.slice(0, 7);
+        const seen = await door.listTransactions(ctx, month);
+        if (
+          isDuplicate(
+            {
+              vendor: a.vendor,
+              occurredOn: a.occurredOn,
+              amount: a.amount,
+              currency: a.currency,
+            },
+            seen.map((t) => ({
+              vendor: t.vendor,
+              date: t.date,
+              amount: t.amount,
+              currency: t.currency,
+            })),
+          )
+        ) {
+          return {
+            ok: true,
+            summary:
+              "This expense looks like a duplicate (same supplier, date and amount); nothing was posted twice.",
+            data: {
+              recorded: false,
+              duplicate: true,
+              evidence: evidenceStatus,
+              documentId,
+            },
+            correlationId,
+          };
+        }
+
+        // --- Threshold: the reviewer signs on a link; the worker does not post ---
+        if (needsApproval(a.amount, a.currency)) {
+          return {
+            ok: true,
+            summary: `Recorded as claimed and waiting for the reviewer: ${a.amount} ${a.currency} is at or above the approval threshold. Nothing was posted to the ledger yet.`,
+            data: {
+              recorded: false,
+              duplicate: false,
+              evidence: evidenceStatus,
+              documentId,
+              needsApproval: true,
+              thresholdCurrency: a.currency,
+            },
+            correlationId,
+          };
+        }
+
+        // --- Post through the door (one line for now) ---
         const posted = await door.postEntries(
           ctx,
-          a.occurredOn.slice(0, 7),
+          month,
           [
             {
               date: a.occurredOn,
               account: a.category,
               debit: a.amount,
-              currency: a.currency as "PKR" | "USD",
+              currency: a.currency,
+              vendor: a.vendor,
             },
           ],
           a.idempotencyKey,
@@ -136,13 +233,41 @@ export async function executeTool(
             correlationId,
           };
         }
+        if (posted.outcome === "unknown") {
+          return {
+            ok: true,
+            summary: "This exact expense is already in progress; nothing new was started.",
+            data: { outcome: posted.outcome, evidence: evidenceStatus, documentId },
+            correlationId,
+          };
+        }
+        if (posted.outcome === "duplicate") {
+          return {
+            ok: true,
+            summary: "This expense was already recorded; nothing was posted twice.",
+            data: {
+              outcome: posted.outcome,
+              recorded: false,
+              duplicate: true,
+              evidence: evidenceStatus,
+              documentId,
+              intentId: posted.intentId,
+            },
+            correlationId,
+          };
+        }
         return {
           ok: true,
-          summary:
-            posted.outcome === "duplicate"
-              ? "This expense was already recorded; nothing was posted twice."
-              : `Recorded ${a.amount} ${a.currency} to ${a.vendor}.`,
-          data: { outcome: posted.outcome, documentId, intentId: posted.intentId },
+          summary: `Recorded ${a.amount} ${a.currency} to ${a.vendor} (${evidenceStatus}).`,
+          data: {
+            outcome: posted.outcome,
+            recorded: true,
+            duplicate: false,
+            evidence: evidenceStatus,
+            documentId,
+            receiptHash,
+            intentId: posted.intentId,
+          },
           correlationId,
         };
       }
