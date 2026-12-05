@@ -1,12 +1,18 @@
 import { env, runInDurableObject } from "cloudflare:test";
 import { fauxAssistantMessage, fauxText, fauxToolCall } from "@earendil-works/pi-ai";
 import { describe, expect, it } from "vitest";
-import { PiWorker, getToolCalls, resetToolCalls, type Env } from "../src/pi-worker";
+import {
+  PiWorker,
+  getConversationStub,
+  getToolCalls,
+  resetToolCalls,
+  type Env,
+} from "../src/pi-worker";
 import { NOVEMBER_TOTAL } from "../src/supplies";
 
-function stub(name: string) {
+function stub(conversationId: string, companyId = "test-company") {
   const bindings = env as unknown as Env;
-  return bindings.PI_WORKER.get(bindings.PI_WORKER.idFromName(name));
+  return getConversationStub(bindings.PI_WORKER, companyId, conversationId);
 }
 
 const QUESTION = "What did we spend on supplies in 2026-11?";
@@ -76,5 +82,42 @@ describe("Pi Durable worker", () => {
     });
 
     expect(again).toBe("The stored answer survives the kill.");
+  });
+
+  it("T4 one object per conversation: two conversations never share state", async () => {
+    resetToolCalls();
+    const a = stub("conv-alpha");
+    const b = stub("conv-beta");
+
+    await runInDurableObject(a, async (instance) => {
+      const worker = instance as PiWorker;
+      expect(worker.companyId).toBe("test-company");
+      expect(worker.conversationId).toBe("conv-alpha");
+      await worker.setFauxResponses([
+        fauxAssistantMessage([fauxText("Alpha only.")]),
+      ]);
+      await worker.ask("Say alpha", "t4-a");
+    });
+
+    const answerB = await runInDurableObject(b, async (instance) => {
+      const worker = instance as PiWorker;
+      expect(worker.conversationId).toBe("conv-beta");
+      // B has never seen A's faux responses: it must not echo Alpha.
+      await worker.setFauxResponses([
+        fauxAssistantMessage([fauxText("Beta only.")]),
+      ]);
+      return worker.ask("Say beta", "t4-b");
+    });
+
+    expect(answerB).toBe("Beta only.");
+
+    // Different companies never share an object either, even with the
+    // same conversation id.
+    const other = stub("conv-alpha", "co_other");
+    await runInDurableObject(other, async (instance) => {
+      const worker = instance as PiWorker;
+      expect(worker.companyId).toBe("co_other");
+      expect(worker.conversationId).toBe("conv-alpha");
+    });
   });
 });

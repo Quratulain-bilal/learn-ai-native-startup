@@ -13,6 +13,7 @@ import {
 } from "@earendil-works/pi-durable";
 import { openDurableObjectSqliteStorage } from "@earendil-works/pi-durable/storage/sqlite/cloudflare";
 import { obj, str } from "@earendil-works/pi-schema";
+import { conversationObjectName, parseConversationObjectName as parseName } from "./conversation";
 import { spendOnSupplies } from "./supplies";
 
 let toolCalls = 0;
@@ -56,6 +57,17 @@ export interface Env {
   PI_WORKER: DurableObjectNamespace;
   MODEL_PROVIDER?: string;
   PI_MODEL_ID?: string;
+  /** Fixed test company until step 20 wires the verified token. */
+  TEST_COMPANY_ID?: string;
+}
+
+/** Look up the stub for one conversation (name from company + conversation). */
+export function getConversationStub(
+  ns: DurableObjectNamespace,
+  companyId: string,
+  conversationId: string,
+): DurableObjectStub {
+  return ns.get(ns.idFromName(conversationObjectName({ companyId, conversationId })));
 }
 
 export class PiWorker extends DurableObject<Env> {
@@ -63,9 +75,17 @@ export class PiWorker extends DurableObject<Env> {
   #root: any;
   #faux: ReturnType<typeof fauxProvider> | undefined;
   #model = { provider: "groq", modelId: "openai/gpt-oss-120b" };
+  /** Company this object serves; from the name, never from tool input. */
+  readonly companyId: string;
+  readonly conversationId: string;
 
   constructor(ctx: DurableObjectState, env: Env) {
     super(ctx, env);
+    // The name encodes company and conversation; parse it back so state
+    // can never claim a company other than the one in the name.
+    const parsed = parseName(ctx.id.name ?? "");
+    this.companyId = parsed?.companyId ?? env.TEST_COMPANY_ID ?? "test-company";
+    this.conversationId = parsed?.conversationId ?? "default";
     void ctx.blockConcurrencyWhile(async () => {
       await this.#open();
     });
