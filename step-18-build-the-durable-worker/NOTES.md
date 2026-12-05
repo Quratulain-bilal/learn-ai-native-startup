@@ -29,7 +29,9 @@
 - **Signed expiring approvals:** `src/approval.ts` — HMAC-SHA256 links, `resolveApproval` / `actOnApproval` (approve, reject, expired, invalid), injectable clock, `ApprovalStore` keeps the first final act (a rejection cannot be flipped by a later approve).
 - **Hard tests pass (10):** `test/hard-tests.test.ts` — **H1** crash after `post_entries` → second call with the same key is `duplicate`, one row; **H2** two messages at once → serialised (`maxInFlight === 1`), one key twice posts once; **H3** rejection → ledger untouched, store stays `rejected`, decision recorded; **H4** deadline → expired link refused, tampered expiry invalid, wrong secret invalid, URL round-trip.
 - **Cost report:** `venture/product/docs/cost-report.md` + `evals/cost50.yaml` + `cost50.json` — 50 cases, three kinds, economy model, serial run. **49 rows: 14 passed, 19 with tokens, 30 empty (free-tier throttle).** Total **$0.001339575** / **10,911 tokens** → **PKR 0.02 per job that called the model** (agrees with step 16's PKR 0.03). Against step 13: the PKR 400 token assumption was ~20,000× too high for this stack; **owner review still dominates**. Limits listed in the report (not on Neon — no `dev` branch yet).
-- **Tests:** **57 pass, 1 skipped** (live) in the Workers runtime; typecheck clean. Commits: tool layer, DSoR door, KSoR + dispatcher, hard tests + approvals, DO naming, cost report.
+- **Receipt flow built:** `src/receipt.ts` — SHA-256 content hash, `readReceipt` (null/partial → lists missing fields, never guesses), `isDuplicate` (same supplier + date + amount), `needsApproval` (PKR ≥ 10,000 / USD ≥ 50, fail closed; product constant until the expert approves a KSoR rule). `src/evidence.ts` — `MemoryEvidenceStore` and `R2EvidenceStore` under `companies/<cid>/receipts/<hash>`; another company cannot read the key. `record_expense` through the door: unreadable receipt → question, nothing recorded; no receipt → `claimed-unverified`; readable → evidence stored + `attachDocument`; duplicate → flagged, not posted; over threshold → `needsApproval`, not posted; else one line posted with the vendor.
+- **Receipt tests pass (18):** `test/receipt.test.ts` — read/hash/duplicate/threshold units, company-scoped evidence, and the six flow cases (unreadable asks, partial asks for the missing field only, missing receipt posts unverified, readable receipt evidenced, duplicate flagged once, threshold waits, same key never double-posts).
+- **Tests:** **75 pass, 1 skipped** (live) in the Workers runtime; typecheck clean. Commits: tool layer, DSoR door, KSoR + dispatcher, hard tests + approvals, DO naming, cost report, receipt flow.
 - **Removed:** broken `venture/product/workflows/monthly-close.workflow.ts` (step 19 sketch, never typechecked, wrong place).
 
 ## What remains
@@ -41,7 +43,7 @@
 - [x] Signed expiring approval link; approve / reject / expiry (hibernation is the runtime's; DO storage already proven in T3)
 - [x] Hard tests: crash after `post_entries`, two messages at once, rejection, deadline — no key needed
 - [x] `docs/cost-report.md`: fifty jobs, cost per job, vs step 13 (not on Neon — stated in the report)
-- [ ] `record_expense` receipt handling: read photo/PDF as data, exact decimals, expert-rule category, duplicate flag, threshold approval (door path exists; receipt decode + R2 not built)
+- [x] `record_expense` receipt handling: read photo/PDF as data, exact decimals, expert-rule category, duplicate flag, threshold approval (R2 binding still injectable; memory store used in tests)
 - [ ] Neon tables with forced row-level security (and wire `NeonLedgerAdapter`'s query function)
 - [ ] `api.memo()` idempotency inside the Pi harness tool body (the door has its own claim; harness memo not wired)
 - [ ] `Tenant isolation:` checklist entry (company from caller, fixed until step 20)
@@ -49,6 +51,6 @@
 
 ## Honest note
 
-Built and green: tool registry + dispatcher, DSoR door with both adapters and contract/pipeline tests, KSoR loader and controls, conversation DO naming, signed approvals, all four hard tests, cost report with measured numbers. Not built: receipt flow into R2, Neon RLS and the real query, harness-level `api.memo()`, and anything that needs Better Auth (step 20). The cost report did **not** run on a Neon `dev` branch — that branch does not exist yet; the report says so.
+Built and green: tool registry + dispatcher, DSoR door with both adapters and contract/pipeline tests, KSoR loader and controls, conversation DO naming, signed approvals, all four hard tests, cost report with measured numbers, and the full receipt flow (read / ask / duplicate / threshold / evidence under the company key). Not built: Neon RLS and the real query, harness-level `api.memo()`, the R2 binding in `wrangler.jsonc` (the store class exists and is tested against an injected bucket), and anything that needs Better Auth (step 20). The cost report did **not** run on a Neon `dev` branch — that branch does not exist yet; the report says so.
 
 The rest of the academy continues with step 19.
