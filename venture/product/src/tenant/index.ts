@@ -1,0 +1,161 @@
+import type { Role } from "../dsor/port";
+
+/**
+ * Tenant module (step 20): the ONE place that works out who is calling and
+ * for which company. The company comes from the signed-in session (or an
+ * assignment the server made) — never from a tool argument, body, header,
+ * document or the model. Membership is re-checked on every resolve.
+ */
+
+export type { Role };
+
+export interface Session {
+  userId: string;
+  /** Set by Better Auth after sign-in + org selection. Never from request input. */
+  activeCompanyId?: string;
+}
+
+export interface Membership {
+  companyId: string;
+  userId: string;
+  role: Role;
+  active: boolean;
+}
+
+export interface MembershipStore {
+  get(companyId: string, userId: string): Promise<Membership | null>;
+  listForUser(userId: string): Promise<Membership[]>;
+}
+
+/** In-memory store for tests and local until Neon tables land. */
+export class MemoryMembershipStore implements MembershipStore {
+  private readonly rows = new Map<string, Membership>();
+
+  add(companyId: string, userId: string, role: Role): void {
+    this.rows.set(key(companyId, userId), {
+      companyId,
+      userId,
+      role,
+      active: true,
+    });
+  }
+
+  remove(companyId: string, userId: string): void {
+    const row = this.rows.get(key(companyId, userId));
+    if (row) row.active = false;
+  }
+
+  async get(companyId: string, userId: string): Promise<Membership | null> {
+    const row = this.rows.get(key(companyId, userId));
+    if (!row || !row.active) return null;
+    return { ...row };
+  }
+
+  async listForUser(userId: string): Promise<Membership[]> {
+    return [...this.rows.values()]
+      .filter((r) => r.userId === userId && r.active)
+      .map((r) => ({ ...r }));
+  }
+}
+
+function key(companyId: string, userId: string): string {
+  return companyId + " " + userId;
+}
+
+/**
+ * Resolve the caller's tenant from the session alone, re-checking membership
+ * in the store (database). Returns null when the caller may not act.
+ * No route, tool or prompt passes a company ID into this function.
+ */
+export async function resolveTenant(
+  session: Session,
+  memberships: MembershipStore,
+): Promise<{ companyId: string; userId: string; role: Role } | null> {
+  if (!session.userId) return null;
+  const companyId = session.activeCompanyId;
+  if (!companyId) return null;
+  const membership = await memberships.get(companyId, session.userId);
+  if (!membership) return null;
+  return {
+    companyId: membership.companyId,
+    userId: membership.userId,
+    role: membership.role,
+  };
+}
+
+// ---------------------------------------------------------------------------
+// Role contract: which role may do what — checked in code, never by the model.
+// ---------------------------------------------------------------------------
+
+export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
+  viewer: new Set([
+    "list_transactions",
+    "list_accounts",
+    "ask_books",
+    "suggest_category",
+    "read_case",
+  ]),
+  reviewer: new Set([
+    "list_transactions",
+    "list_accounts",
+    "ask_books",
+    "suggest_category",
+    "read_case",
+    "record_expense",
+    "attach_document",
+    "request_approval",
+    "post_entries",
+    "approve",
+    "start_close",
+  ]),
+  owner: new Set([
+    "list_transactions",
+    "list_accounts",
+    "ask_books",
+    "suggest_category",
+    "read_case",
+    "record_expense",
+    "attach_document",
+    "request_approval",
+    "post_entries",
+    "approve",
+    "start_close",
+    "invite_member",
+    "change_settings",
+    "link_phone",
+    "halt_process",
+  ]),
+};
+
+export class RoleDenied extends Error {
+  constructor(
+    public readonly role: Role,
+    public readonly action: string,
+  ) {
+    super("permission_denied: role " + role + " cannot " + action);
+    this.name = "RoleDenied";
+  }
+}
+
+/** Throw unless the role may perform the action (single source of truth). */
+export function assertRole(role: Role, action: string): void {
+  if (!ROLE_CAN[role].has(action)) {
+    throw new RoleDenied(role, action);
+  }
+}
+
+export function can(role: Role, action: string): boolean {
+  return ROLE_CAN[role].has(action);
+}
+
+/**
+ * Refuse a context that claims a company other than the one the session
+ * resolved. Returns null if forged; the real context otherwise.
+ */
+export function stripForeignCompany(
+  candidate: { companyId: string },
+  resolved: { companyId: string },
+): { companyId: string } | null {
+  if (candidate.companyId !== resolved.companyId) return null;
+  return { companyId: resolved.companyId };
+}

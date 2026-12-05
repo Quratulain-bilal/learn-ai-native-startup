@@ -10,6 +10,7 @@ import {
   readReceipt,
   type Currency,
 } from "../receipt";
+import { assertRole, RoleDenied } from "../tenant";
 import { TOOL_REGISTRY, type ToolName } from "./index";
 
 /**
@@ -47,9 +48,37 @@ export async function executeTool(
 ): Promise<ToolResult> {
   const correlationId = nextCorrelation();
   const evidence = options.evidence ?? new MemoryEvidenceStore();
+
+  // Tenant wall: no tool argument may name a company. The company is only
+  // ctx.companyId from the session-resolved TenantContext (step 20).
+  if ("companyId" in args || "company_id" in args) {
+    return {
+      ok: false,
+      summary: "The door refused this call.",
+      error:
+        "A company ID in the arguments is refused. The company comes from who signed in.",
+      correlationId,
+    };
+  }
+
   const tool = TOOL_REGISTRY[name];
   if (!tool) {
     return { ok: false, summary: "Unknown tool.", error: `No tool named '${name}'.`, correlationId };
+  }
+
+  // Role contract (35.5): checked in code before the tool runs, never by the model.
+  try {
+    assertRole(ctx.role, name);
+  } catch (err) {
+    if (err instanceof RoleDenied) {
+      return {
+        ok: false,
+        summary: "The door refused this call.",
+        error: err.message,
+        correlationId,
+      };
+    }
+    throw err;
   }
 
   const parsed = tool.input.safeParse(args);

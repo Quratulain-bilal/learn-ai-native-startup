@@ -1,6 +1,19 @@
 import { handleWebhook, webhookEventStore } from "./webhook";
 import { runScheduledCloses, periodFor, isFirstWorkingDayOfMonth } from "./schedule";
 import { processInstanceId } from "./process-id";
+import { handleApi } from "./api/v1";
+import { createFakeDoor } from "./dsor";
+import { defaultControls } from "./ksor/controls";
+import {
+  MemoryMembershipStore,
+  resolveTenant,
+  type Session,
+} from "./tenant";
+import {
+  handleWhatsAppMessage,
+  PhoneLinkStore,
+  verifyWhatsAppSignature,
+} from "./channels/whatsapp";
 
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
@@ -24,7 +37,19 @@ type Env = {
   WEBHOOK_SECRET?: string;
   CLOSE_COMPANIES?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
+  /** WhatsApp app secret for X-Hub-Signature-256 (step 20). */
+  WHATSAPP_APP_SECRET?: string;
+  /** Better Auth secret; never logged. */
+  BETTER_AUTH_SECRET?: string;
 };
+
+/** Process-scoped stores for the slice; Neon tables replace them after step 20. */
+const membershipStore = new MemoryMembershipStore();
+const phoneLinks = new PhoneLinkStore();
+const sliceDoor = createFakeDoor(
+  { companyId: "co-demo-shop", userId: "slice-owner", role: "owner" },
+  defaultControls(() => false),
+);
 
 function parseCompanies(raw: string | undefined): Array<{ companyId: string }> {
   return (raw ?? "")
@@ -41,9 +66,136 @@ function json(status: number, body: unknown): Response {
   });
 }
 
+/** Session from Better Auth cookie or a test bearer header (never from body). */
+function sessionFromRequest(request: Request): Session | null {
+  const auth = request.headers.get("authorization");
+  if (auth?.startsWith("Bearer ")) {
+    try {
+      const parsed = JSON.parse(atob(auth.slice("Bearer ".length))) as Session;
+      if (parsed?.userId) return parsed;
+    } catch {
+      return null;
+    }
+  }
+  const cookie = request.headers.get("cookie") ?? "";
+  const user = /(?:^|;\s*)lw_user=([^;]+)/.exec(cookie)?.[1];
+  const org = /(?:^|;\s*)lw_org=([^;]+)/.exec(cookie)?.[1];
+  if (!user) return null;
+  return {
+    userId: decodeURIComponent(user),
+    ...(org ? { activeCompanyId: decodeURIComponent(org) } : {}),
+  };
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+
+    // --- WhatsApp channel (step 20) ---
+    if (request.method === "POST" && url.pathname === "/channels/whatsapp") {
+      const secret = env.WHATSAPP_APP_SECRET;
+      if (!secret) return json(500, { error: "WHATSAPP_APP_SECRET not configured" });
+      const rawBody = await request.text();
+      const signature =
+        request.headers.get("x-hub-signature-256") ??
+        request.headers.get("x-hub-signature");
+      if (!verifyWhatsAppSignature(rawBody, signature, secret)) {
+        return json(401, { error: "invalid signature" });
+      }
+      let payload: {
+        entry?: Array<{
+          changes?: Array<{
+            value?: {
+              messages?: Array<{ id?: string; from?: string; text?: { body?: string } }>;
+            };
+          }>;
+        }>;
+      };
+      try {
+        payload = JSON.parse(rawBody);
+      } catch {
+        return json(400, { error: "invalid json" });
+      }
+      const message =
+        payload.entry?.[0]?.changes?.[0]?.value?.messages?.[0];
+      if (!message?.id || !message.from) {
+        return json(200, { ok: true, ignored: true });
+      }
+      const reply = handleWhatsAppMessage(phoneLinks, {
+        messageId: message.id,
+        from: message.from,
+        text: message.text?.body,
+        hasMedia: false,
+      });
+      // Chat replies never approve; invitations and hand-offs only.
+      return json(200, { ok: true, reply: reply.kind });
+    }
+
+    // Number linking: issue / confirm one-time codes (signed-in session only).
+    if (request.method === "POST" && url.pathname === "/api/v1/phone/link") {
+      const session = sessionFromRequest(request);
+      if (!session?.userId || !session.activeCompanyId) {
+        return json(401, { error: "Sign in with an active company first." });
+      }
+      const body = (await request.json().catch(() => null)) as {
+        phoneE164?: string;
+        code?: string;
+      } | null;
+      if (!body?.phoneE164) return json(400, { error: "phoneE164 is required" });
+      if (body.code) {
+        const link = phoneLinks.confirmCode(body.phoneE164, body.code);
+        if (!link) return json(403, { error: "invalid or expired code" });
+        if (link.userId !== session.userId || link.companyId !== session.activeCompanyId) {
+          return json(403, { error: "code was issued for a different member" });
+        }
+        return json(200, { linked: true, companyId: link.companyId });
+      }
+      // Only owner/reviewer may link a number for their company.
+      const membership = await membershipStore.get(
+        session.activeCompanyId,
+        session.userId,
+      );
+      const role = membership?.role;
+      if (role !== "owner" && role !== "reviewer") {
+        return json(403, { error: "permission_denied: only owner or reviewer may link a phone" });
+      }
+      const pending = phoneLinks.issueCode({
+        phoneE164: body.phoneE164,
+        companyId: session.activeCompanyId,
+        userId: session.userId,
+        role,
+      });
+      // Code is shown in the signed-in app only; never logged here.
+      return json(200, { issued: true, code: pending.code, expiresInMs: pending.expiresAt - Date.now() });
+    }
+
+    // --- Small API (step 20) ---
+    if (url.pathname.startsWith("/api/v1/")) {
+      const session = sessionFromRequest(request);
+      let body: unknown = undefined;
+      if (request.method !== "GET") {
+        body = await request.json().catch(() => undefined);
+      }
+      const query: Record<string, string> = {};
+      url.searchParams.forEach((v, k) => {
+        query[k] = v;
+      });
+      const result = await handleApi(
+        {
+          door: sliceDoor.door,
+          approvalSecret: env.WEBHOOK_SECRET ?? "",
+          resolve: (s) => resolveTenant(s, membershipStore),
+        },
+        {
+          method: request.method,
+          path: url.pathname,
+          query,
+          body,
+          session,
+        },
+      );
+      return json(result.status, result.json);
+    }
 
     if (request.method === "POST" && url.pathname === "/webhook/close") {
       const secret = env.WEBHOOK_SECRET;

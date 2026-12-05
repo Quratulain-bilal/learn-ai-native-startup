@@ -6,11 +6,13 @@ import {
   type WorkflowStarter,
   type WorkflowInstanceRef,
 } from "./start-once";
+import { assertRole, RoleDenied } from "./tenant";
 
 /**
  * Signed web-event endpoint (step 19).
  * HMAC over the raw body; bad signature → 401; each eventId accepted once;
  * tenant must match the process id before anything is stored or started.
+ * Step 20: when a session role is supplied, it must be allowed to start_close.
  */
 
 export type WebhookBody = {
@@ -64,6 +66,11 @@ export interface HandleWebhookOptions {
   rawBody: string;
   signature: string | undefined | null;
   store?: EventStore;
+  /**
+   * Step 20: when present, checked against the role contract before the
+   * Workflow is started. Cron/system callers omit this (config is authority).
+   */
+  actorRole?: "viewer" | "reviewer" | "owner";
   workflows?: {
     create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
     get: (id: string) => Promise<{ id: string; status?: unknown }>;
@@ -75,6 +82,17 @@ export async function handleWebhook(
 ): Promise<WebhookResult> {
   if (!verifySignature(opts.rawBody, opts.signature, opts.secret)) {
     return { status: 401, error: "invalid signature" };
+  }
+
+  if (opts.actorRole) {
+    try {
+      assertRole(opts.actorRole, "start_close");
+    } catch (err) {
+      if (err instanceof RoleDenied) {
+        return { status: 403, error: err.message };
+      }
+      throw err;
+    }
   }
 
   let parsed: WebhookBody;

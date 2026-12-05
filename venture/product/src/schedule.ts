@@ -1,10 +1,13 @@
 import { closeProcessId, processInstanceId } from "./process-id";
 import { startOnce, type WorkflowStarter } from "./start-once";
+import { assertRole, RoleDenied } from "./tenant";
 
 /**
  * Cron Trigger handler (step 19): first working day of each month starts
  * each known company's close. Company list comes from configuration, never
  * from a document or the model. Stable instance ID per company+period.
+ * Step 20: `actorRole` when a signed-in member triggers the start; the
+ * role contract requires start_close (reviewer or owner).
  */
 
 export type ScheduleCompany = { companyId: string };
@@ -29,6 +32,8 @@ export function isFirstWorkingDayOfMonth(date: Date): boolean {
 export async function runScheduledCloses(opts: {
   now: Date;
   companies: ScheduleCompany[];
+  /** When a member triggers the start (not the cron): checked before create. */
+  actorRole?: "viewer" | "reviewer" | "owner";
   workflows: {
     create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
     get: (id: string) => Promise<{ id: string; status?: unknown }>;
@@ -36,6 +41,20 @@ export async function runScheduledCloses(opts: {
 }): Promise<CronResult> {
   const started: CronResult["started"] = [];
   const skipped: CronResult["skipped"] = [];
+
+  if (opts.actorRole) {
+    try {
+      assertRole(opts.actorRole, "start_close");
+    } catch (err) {
+      if (err instanceof RoleDenied) {
+        return {
+          started,
+          skipped: [{ companyId: "*", reason: err.message }],
+        };
+      }
+      throw err;
+    }
+  }
 
   if (!isFirstWorkingDayOfMonth(opts.now)) {
     return {
