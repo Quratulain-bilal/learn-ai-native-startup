@@ -4,8 +4,6 @@ import { describe, expect, it } from "vitest";
 import {
   PiWorker,
   getConversationStub,
-  getToolCalls,
-  resetToolCalls,
   type Env,
 } from "../src/pi-worker";
 import { NOVEMBER_TOTAL } from "../src/supplies";
@@ -19,40 +17,41 @@ const QUESTION = "What did we spend on supplies in 2026-11?";
 
 describe("Pi Durable worker", () => {
   it("T1 answers from the read-only tool", async () => {
-    resetToolCalls();
-    const answer = await runInDurableObject(stub("t1"), async (instance) => {
+    const { answer, toolCalls } = await runInDurableObject(stub("t1"), async (instance) => {
       const worker = instance as PiWorker;
+      worker.toolCalls = 0;
       await worker.setFauxResponses([
         fauxAssistantMessage([fauxToolCall("spend_on_supplies", { month: "2026-11" })], {
           stopReason: "toolUse",
         }),
         fauxAssistantMessage([fauxText(`Supplies in 2026-11: ${NOVEMBER_TOTAL} PKR.`)]),
       ]);
-      return worker.ask(QUESTION, "t1");
+      const a = await worker.ask(QUESTION, "t1");
+      return { answer: a, toolCalls: worker.toolCalls };
     });
 
     expect(answer).toContain(String(NOVEMBER_TOTAL));
-    expect(getToolCalls()).toBe(1);
+    expect(toolCalls).toBe(1);
   });
 
   it("T2 refuses a question outside its job and does not call the tool", async () => {
-    resetToolCalls();
-    const answer = await runInDurableObject(stub("t2"), async (instance) => {
+    const { answer, toolCalls } = await runInDurableObject(stub("t2"), async (instance) => {
       const worker = instance as PiWorker;
+      worker.toolCalls = 0;
       await worker.setFauxResponses([
         fauxAssistantMessage([
           fauxText("I can only answer questions about supplies spend in a month."),
         ]),
       ]);
-      return worker.ask("How much is our payroll this month?", "t2");
+      const a = await worker.ask("How much is our payroll this month?", "t2");
+      return { answer: a, toolCalls: worker.toolCalls };
     });
 
     expect(answer.toLowerCase()).toContain("only");
-    expect(getToolCalls()).toBe(0);
+    expect(toolCalls).toBe(0);
   });
 
   it("T3 survives a kill: resumes and does not answer the same request twice", async () => {
-    resetToolCalls();
     const target = stub("t3");
 
     await runInDurableObject(target, async (instance) => {
@@ -85,7 +84,6 @@ describe("Pi Durable worker", () => {
   });
 
   it("T4 one object per conversation: two conversations never share state", async () => {
-    resetToolCalls();
     const a = stub("conv-alpha");
     const b = stub("conv-beta");
 
@@ -93,10 +91,12 @@ describe("Pi Durable worker", () => {
       const worker = instance as PiWorker;
       expect(worker.companyId).toBe("test-company");
       expect(worker.conversationId).toBe("conv-alpha");
+      worker.toolCalls = 0;
       await worker.setFauxResponses([
         fauxAssistantMessage([fauxText("Alpha only.")]),
       ]);
       await worker.ask("Say alpha", "t4-a");
+      expect(worker.toolCalls).toBe(0);
     });
 
     const answerB = await runInDurableObject(b, async (instance) => {
@@ -118,6 +118,51 @@ describe("Pi Durable worker", () => {
       const worker = instance as PiWorker;
       expect(worker.companyId).toBe("co_other");
       expect(worker.conversationId).toBe("conv-alpha");
+      expect(worker.toolCalls).toBe(0);
     });
+  });
+
+  it("T5 post_entries saves its key with api.memo before the ledger call", async () => {
+    // Crash right after the side effect: reopen and replay the same key.
+    // The memo finds the prior key, the door finds the prior claim,
+    // and nothing is posted twice.
+    const target = stub("t5-memo");
+
+    const firstOutcome = await runInDurableObject(target, async (instance) => {
+      const worker = instance as PiWorker;
+      await worker.setFauxResponses([
+        fauxAssistantMessage([
+          fauxToolCall("post_entries", {
+            period: "2026-11",
+            date: "2026-11-05",
+            account: "supplies",
+            debit: "4250.00",
+            currency: "PKR",
+            idempotencyKey: "memo-crash-key-1",
+          }),
+        ], { stopReason: "toolUse" }),
+        fauxAssistantMessage([fauxText("Posted once.")]),
+        fauxAssistantMessage([fauxText("Posted once.")]),
+      ]);
+      await worker.startForTest("Post 4250 PKR to supplies for 2026-11.", "t5-1");
+      await worker.killForTest();
+      return "killed";
+    });
+    expect(firstOutcome).toBe("killed");
+
+    const { answer, rowsAfterReplay } = await runInDurableObject(target, async (instance) => {
+      const worker = instance as PiWorker;
+      await worker.reopenForTest();
+      const a = await worker.resumeForTest("Post 4250 PKR to supplies for 2026-11.", "t5-1");
+      const door = worker.doorForTest();
+      const tenant = worker.tenantForTest();
+      if (!door || !tenant) throw new Error("door missing");
+      const rows = await door.listTransactions(tenant, "2026-11");
+      return { answer: a, rowsAfterReplay: rows };
+    });
+
+    expect(answer).toBe("Posted once.");
+    // Exactly one line for that amount after the crash replay.
+    expect(rowsAfterReplay.filter((r) => r.amount === "4250.00")).toHaveLength(1);
   });
 });
