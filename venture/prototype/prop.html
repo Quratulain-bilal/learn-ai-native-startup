@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Desk — Month-End Close (Prop)</title>
+<style>
+  :root {
+    --bg: #f2f4f7;
+    --card: #ffffff;
+    --ink: #1a2230;
+    --muted: #6b7686;
+    --line: #e2e6ec;
+    --brand: #0f6b5c;
+    --brand-soft: #e7f4f1;
+    --warn: #b3541e;
+    --warn-soft: #fdf0e6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 24px 12px;
+  }
+  .phone {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(20, 30, 50, 0.08);
+  }
+  header { background: var(--brand); color: #fff; padding: 18px 20px; }
+  header .kicker { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.85; }
+  header h1 { margin: 4px 0 0; font-size: 20px; }
+  .body { padding: 18px 20px 22px; }
+  .banner { background: var(--warn-soft); color: var(--warn); border-radius: 10px; padding: 10px 12px; font-size: 13px; margin-bottom: 16px; }
+  .summary { background: var(--brand-soft); border-radius: 12px; padding: 12px 14px; font-size: 14px; margin-bottom: 18px; }
+  .summary b { display: block; margin-bottom: 6px; }
+  .summary ul { margin: 0; padding-left: 18px; }
+  .q { margin-bottom: 20px; }
+  .q h2 { font-size: 15px; margin: 0 0 4px; }
+  .q p { margin: 0 0 10px; color: var(--muted); font-size: 13px; }
+  label.opt { display: flex; align-items: center; gap: 10px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; background: #fbfcfd; }
+  label.opt input { accent-color: var(--brand); }
+  input[type="number"], input[type="text"], select { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font-size: 15px; background: #fbfcfd; color: var(--ink); margin-top: 6px; }
+  .field { margin-bottom: 12px; }
+  .field .tag { font-size: 13px; color: var(--muted); display: block; }
+  button { width: 100%; border: 0; background: var(--brand); color: #fff; font-size: 16px; font-weight: 600; padding: 14px; border-radius: 12px; cursor: pointer; margin-top: 8px; }
+  .report { display: none; margin-top: 18px; }
+  .report h2 { font-size: 17px; margin: 0 0 12px; }
+  .diff-card { display: flex; justify-content: space-between; align-items: center; background: var(--warn-soft); color: var(--warn); border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; font-weight: 600; }
+  .diff-card.ok { background: var(--brand-soft); color: var(--brand); }
+  .row { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .row:last-child { border-bottom: 0; }
+  .row span:last-child { font-weight: 600; text-align: right; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 14px; }
+  .flag { color: var(--warn); }
+  .ok { color: var(--brand); }
+  .privacy { font-size: 12px; color: var(--muted); text-align: center; margin-top: 14px; }
+</style>
+</head>
+<body>
+  <main class="phone">
+    <header>
+      <div class="kicker">Ledger Desk</div>
+      <h1>Close the month</h1>
+    </header>
+    <div class="body">
+
+      <div class="banner">Practice prop — synthetic data only. Nothing is saved.</div>
+
+      <div class="summary">
+        <b>Your month so far (made-up data)</b>
+        <ul>
+          <li>12 transactions recorded</li>
+          <li>3 udhaar customers: Ali, Bilal, Sana</li>
+          <li>2 bank deposits (PKR 20,000)</li>
+          <li>Expenses recorded: PKR 15,000</li>
+        </ul>
+      </div>
+
+      <form id="form">
+        <div class="q">
+          <h2>1. How much cash is in the drawer right now?</h2>
+          <p>Count the cash and type the amount in PKR.</p>
+          <input id="cash" type="number" min="0" step="500" value="25000" required>
+        </div>
+
+        <div class="q">
+          <h2>2. Which udhaar customers paid today?</h2>
+          <p>Tick anyone who gave you money today.</p>
+          <label class="opt"><input type="checkbox" name="udhaar" value="Ali|5000"> Ali — owes PKR 5,000</label>
+          <label class="opt"><input type="checkbox" name="udhaar" value="Bilal|4000"> Bilal — owes PKR 4,000</label>
+          <label class="opt"><input type="checkbox" name="udhaar" value="Sana|3000"> Sana — owes PKR 3,000</label>
+        </div>
+
+        <div class="q">
+          <h2>3. What are these two unclear entries?</h2>
+          <p>You wrote them down but did not say what they were.</p>
+          <div class="field">
+            <span class="tag">PKR 2,500 received from a customer, no receipt</span>
+            <select id="u1" required>
+              <option value="">Choose…</option>
+              <option value="Sale">Sale</option>
+              <option value="Udhaar payment">Udhaar payment</option>
+              <option value="Owner personal">Owner personal</option>
+            </select>
+            <input id="u1ref" type="text" placeholder="Receipt / slip reference (optional)">
+          </div>
+          <div class="field">
+            <span class="tag">PKR 1,200 paid, no bill</span>
+            <select id="u2" required>
+              <option value="">Choose…</option>
+              <option value="Expense">Business expense</option>
+              <option value="Udhaar to supplier">Bought on udhaar</option>
+              <option value="Owner personal">Owner personal</option>
+            </select>
+            <input id="u2ref" type="text" placeholder="Receipt / slip reference (optional)">
+          </div>
+        </div>
+
+        <label class="opt"><input type="checkbox" id="verify"> I checked the two unclear entries myself</label>
+
+        <button id="gen" type="submit">Generate preliminary report</button>
+      </form>
+
+      <div class="report" id="report">
+        <h2>Preliminary report</h2>
+        <div class="diff-card" id="diff-card"><span>Cash difference</span><strong id="diff-big">PKR 0</strong></div>
+        <div class="row"><span>Cash sales (recorded)</span><span>PKR 45,000</span></div>
+        <div class="row"><span>Digital payments (bank deposits)</span><span>PKR 20,000</span></div>
+        <div class="row"><span>Udhaar sales (recorded)</span><span>PKR 12,000</span></div>
+        <div class="row"><span>Total sales</span><span id="r-sales"></span></div>
+        <div class="row"><span>Expenses</span><span id="r-exp"></span></div>
+        <div class="row"><span>Udhaar collected today</span><span id="r-udhaar"></span></div>
+        <div class="row"><span>Cash expected in drawer</span><span>PKR 20,000</span></div>
+        <div class="row"><span>Cash you counted</span><span id="r-cash"></span></div>
+        <div class="row"><span>Udhaar still outstanding</span><span id="r-out"></span></div>
+        <div class="row"><span>Unclear entries</span><span id="r-unclear"></span></div>
+        <div class="row"><span>Status</span><span id="r-status"></span></div>
+        <p class="note">This is a practice prop. It does not save, send, or file anything.</p>
+      </div>
+
+      <p class="privacy">No sign-in · No database · No real customer data</p>
+    </div>
+  </main>
+
+<script>
+  var form = document.getElementById('form');
+  var report = document.getElementById('report');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    var cash = Number(document.getElementById('cash').value || 0);
+    var u1 = document.getElementById('u1').value;
+    var u2 = document.getElementById('u2').value;
+    var u1ref = document.getElementById('u1ref').value.trim();
+    var u2ref = document.getElementById('u2ref').value.trim();
+    var verify = document.getElementById('verify').checked;
+
+    var checked = Array.prototype.slice.call(document.querySelectorAll('input[name="udhaar"]:checked'));
+    var collected = 0;
+    var paidNames = [];
+    checked.forEach(function (box) {
+      var parts = box.value.split('|');
+      paidNames.push(parts[0]);
+      collected += Number(parts[1]);
+    });
+
+    var totalUdhaar = 5000 + 4000 + 3000;
+    var outstanding = totalUdhaar - collected;
+    var cashSales = 45000 + (u1 === 'Sale' ? 2500 : 0);
+    var udhaarSales = 12000;
+    var expenses = 15000 + (u2 === 'Expense' ? 1200 : 0);
+    var expectedCash = 20000 + collected + (u1 === 'Sale' ? 2500 : 0) - expenses + 15000;
+    var diff = cash - expectedCash;
+
+    document.getElementById('r-sales').textContent = 'PKR ' + (cashSales + udhaarSales).toLocaleString();
+    document.getElementById('r-exp').textContent = 'PKR ' + expenses.toLocaleString();
+    document.getElementById('r-udhaar').textContent = 'PKR ' + collected.toLocaleString() +
+      (paidNames.length ? ' (' + paidNames.join(', ') + ')' : ' (none)');
+    document.getElementById('r-cash').textContent = 'PKR ' + cash.toLocaleString();
+
+    var big = document.getElementById('diff-big');
+    big.textContent = (diff === 0 ? 'PKR 0' : (diff > 0 ? '+PKR ' : '-PKR ') + Math.abs(diff).toLocaleString());
+    document.getElementById('diff-card').className = 'diff-card' + (diff === 0 ? ' ok' : '');
+
+    document.getElementById('r-out').textContent = 'PKR ' + outstanding.toLocaleString();
+
+    var unclear = u1 + (u1ref ? ' (ref: ' + u1ref + ')' : '') + ' / ' + u2 + (u2ref ? ' (ref: ' + u2ref + ')' : '');
+    document.getElementById('r-unclear').textContent = unclear;
+    document.getElementById('r-status').textContent = verify ? 'Verified by owner' : 'Draft — needs owner approval';
+    document.getElementById('r-status').className = verify ? 'ok' : 'flag';
+
+    report.style.display = 'block';
+    report.scrollIntoView({ behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
