@@ -6,6 +6,8 @@
 
 Why this number: in the interviews shop owners already pay a munshi PKR 5,000–15,000 a month (quoted: INT-05 PKR 5,000; INT-01 PKR 7,000; INT-02 PKR 8,000; INT-04 PKR 10,000; INT-06 PKR 15,000). PKR 5,000 sits at the bottom of what they already pay, so it is the easiest first price to test.
 
+**This is the close alone.** DL-001 quotes the full monthly service (daily entries + close + expert sign-off) at PKR 15,000; the cost model below covers the close only, so the PKR 15,000 offer needs its own cost lines before it is quoted. The idea gate records this reconciliation.
+
 ## Cost of one result (cost model, Sonnet defaults)
 
 | Line | Basis | Cost |

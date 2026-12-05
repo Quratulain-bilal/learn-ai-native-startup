@@ -1,6 +1,6 @@
 # Vertical decision — Ledger Desk
 
-Draft for step 7; finalized at the Idea gate in step 15.
+**Final, 5 December 2026 (Idea gate, step 15).**
 
 ## 1. The body of work
 
@@ -18,10 +18,10 @@ What is done: record each day's sales, purchases and outstanding payments; categ
 | 4 | A buyer with a budget can say yes without a committee | 2 | The garments owner runs the calculation himself and decides alone — he is the budget holder. Open question for step 12: willingness to actually pay ₹2–3k/month (or the local equivalent), asked directly. |
 | 5 | You can reach twenty buyers in a month | 2 | The founder's cousin runs a curtain shop inside a curtain/fabric market — one market visit reaches 20+ shops. Step 12 must confirm by walking the market and counting. |
 | 6 | A person can check the output, so the work can be reviewed and signed | 2 | The owner already checks profit, stock and outstanding himself — a closed set of books is checkable by a person, and the domain expert signs the rules. |
-| 7 | You can get the data the work needs, with the rights to use it | 1 | The garments owner pays via bank and cash: bank statements are obtainable; cash leaves no trail. Open question for step 9/12: what share of these shops' transactions are UPI/card vs cash, and can they export a bank statement? A 0 here would stop the vertical — a 1 must be answered before the gate. |
+| 7 | You can get the data the work needs, with the rights to use it | 1 | Open at the gate: most conversations show records in some form (roznamcha, Excel, bank SMS, invoices), but `INT-07` says some owners keep records only in memory, and external sharing is clearly evidenced only in `INT-06` and `INT-08`. The service-first pilot must close this; record cleanup is the first job (`solution-concept.md` v2). |
 | 8 | A committed domain expert is on the team | 2 | A banking professional (vice-president level) agreed in principle to act as domain expert: reviewing the chart of accounts, the close checklist and the sample cases, and signing the rules. Name and contact details stay out of the repo. The garments/curtain owners add shop-side reality. |
 
-Total: 15/16. Test 7 is the only open score; it must reach 2 with evidence at or before the Idea gate (step 15).
+Total: 15/16 (final). Test 7 stays open at 1: most conversations show records in some form, but `INT-07` says some owners keep records only in memory, and external sharing is clearly evidenced only in `INT-06` and `INT-08`. The service-first pilot must close this; record cleanup is the first job.
 
 ## 3. The beachhead
 
@@ -69,4 +69,4 @@ Four questions for the systems our buyers already run:
 
 **Route: native first.** Mostly noes on the incumbents (questions 1–2) point to native: we build our own records (the Neon adapter from steps 18–20), pilots start from an export of whatever the shop has (bank statement / spreadsheet), and we add QuickBooks or Xero adapters in step 44 only when a customer actually runs them. This matches the guide's default for Ledger Desk; it keeps a sandbox or vendor review from blocking the first pilot.
 
-Systems our buyers actually run today: their bank's statement export and cash — named so step 44 knows what a future adapter would target if a buyer's habits change.
+**Confirmed by the interviews (gate, 5 December 2026):** the systems buyers actually run are paper registers, Excel, bank SMS, JazzCash/Easypaisa and WhatsApp — no QuickBooks/Xero, and no accounting app store they shop in. Native first stands. Systems our buyers actually run today: their bank's statement export and cash — named so step 44 knows what a future adapter would target if a buyer's habits change.
