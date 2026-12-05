@@ -1,6 +1,6 @@
 # Synthesis-2: Interviews 6–8 (Ledger Desk Customer Discovery)
 
-**Generated:** 2026-12-12  
+**Generated:** 2026-12-04  
 **Interviews covered:** INT-06 through INT-08  
 **Assumptions tested:** All three riskiest assumptions from `venture/docs/problem.md`
 
@@ -59,5 +59,3 @@
 ---
 
 **Founder's note:** I was surprised by how consistent the bookkeepers' mistakes were—missing receipts, duplicate entries, and late payment updates are almost universal. This strongly suggests that a Worker service focusing on record cleanup and monthly close could provide immediate value. The data also confirms that owners are willing to share records (registers, Excel, supplier summaries) when asked, which bodes well for the data-access test (Test 7) but means we must still be careful about how we handle and store any records we collect during pilots.
-
-**Founder's note 2:** I was surprised by how consistent the bookkeepers' mistakes were—missing receipts, duplicate entries, and late payment updates are almost universal. This strongly suggests that a Worker service focusing on record cleanup and monthly close could provide immediate value. The data also confirms that owners are willing to share records (registers, Excel, supplier summaries) when asked, which bodes well for the data-access test (Test 7) but means we must still be careful about how we handle and store any records we collect during pilots.

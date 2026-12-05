@@ -1,4 +1,4 @@
-title: INT-01 — Shop Owner – General Store, Karachi
+title: INT-01 — Shop Owner – Curtain and Fabric Shop, Karachi
 role: Shop Owner
 segment: Curtain and fabric shop owner, Karachi
 size_band: 1–3 staff including owner

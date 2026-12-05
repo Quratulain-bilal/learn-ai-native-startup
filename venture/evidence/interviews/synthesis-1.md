@@ -63,5 +63,3 @@
 **Claude's check:** The balance is uneven—Assumption 1 is supported for the target segment (curtain/fabric, hardware), Assumption 2 is mixed, and Assumption 3 is well-supported. The next five interviews should focus on validating the payment willingness (Assumption 2) and segment-specific pain (Assumption 1), while Assumption 3 can be taken as provisionally true until contrary evidence emerges.
 
 **Founder's note:** I was surprised by how willing owners were to share records (WhatsApp screenshots, bank SMS, purchase invoices). I expected more resistance, especially concerning record privacy. This bodes well for the data-access test (Test 7) but means we must still be careful about how we handle and store any records we collect during pilots.
-
-**Founder's note 2:** I was surprised by how willing owners were to share records (WhatsApp screenshots, bank SMS, purchase invoices). I expected more resistance, especially concerning record privacy. This bodes well for the data-access test (Test 7) but means we must still be careful about how we handle and store any records we collect during pilots.
