@@ -1,0 +1,13 @@
+# Copy this file to .dev.vars and fill it in. Never commit .dev.vars.
+# Neon: the dev branch connection string for the company database.
+NEON_DATABASE_URL=
+
+# Model keys: fill only the provider you use. pi-ai reads these from the environment.
+ANTHROPIC_API_KEY=
+OPENAI_API_KEY=
+GEMINI_API_KEY=
+GROQ_API_KEY=
+XAI_API_KEY=
+
+# The Pi worker's model setting. The economy model from step 16:
+PI_MODEL_ID=openai/gpt-oss-20b
