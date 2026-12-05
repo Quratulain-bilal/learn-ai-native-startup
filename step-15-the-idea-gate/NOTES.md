@@ -1,6 +1,6 @@
 # Step 15: The Idea Gate — NOTES
 
-**Defence 2 recording:** _add the link here before tagging_ (up to five minutes, own words: evidence for and against, my decision, the strongest argument against it, and one thing I changed because of it).
+**Defence 2 recording:** https://drive.google.com/file/d/1Y29yWba08pJqCW1UXZfW_Wb3vt3TNbE0/view?usp=sharing (up to five minutes, own words: evidence for and against, my decision, the strongest argument against it, and one thing I changed because of it).
 
 **Done when:** `venture/docs/idea-gate.md` has the four gates with linked evidence for and against, the playbook's exit questions, the decision and what would reverse it, and the one thing Claude found; `vertical-decision.md` is final with its entry route checked; the decision log has the gate decision; a second AI reviewed the gate document; Defence 2 is recorded and linked; NOTES records what I did, grades with evidence, what I would do differently, and three reflection lines.
 
