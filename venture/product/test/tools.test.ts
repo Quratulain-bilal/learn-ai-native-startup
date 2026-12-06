@@ -9,9 +9,21 @@ import {
 } from "../src/tools";
 
 describe("shared tool layer", () => {
-  it("registers the six tools from the slice spec", () => {
-    expect(toolNames.sort()).toEqual(
-      ["ask_books", "list_transactions", "post_entries", "record_expense", "request_approval", "suggest_category"].sort(),
+  it("registers the eleven tools from the slice spec", () => {
+    expect([...toolNames].sort()).toEqual(
+      [
+        "answer_question",
+        "approve_close",
+        "ask_books",
+        "get_close_status",
+        "list_exceptions",
+        "list_open_questions",
+        "list_transactions",
+        "post_entries",
+        "record_expense",
+        "request_approval",
+        "suggest_category",
+      ].sort(),
     );
   });
 

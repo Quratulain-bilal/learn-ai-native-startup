@@ -14,6 +14,8 @@ import {
   PhoneLinkStore,
   verifyWhatsAppSignature,
 } from "./channels/whatsapp";
+import { createMcpHandler } from "agents/mcp/server";
+import { createLedgerMcpServer } from "./mcp/server";
 
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
@@ -66,6 +68,33 @@ function json(status: number, body: unknown): Response {
   });
 }
 
+/**
+ * Stateless MCP handler (step 21): created once at module level, never
+ * McpAgent. Each request builds a fresh server from the verified session
+ * (cookie or bearer) through the step 20 tenant module. No session → no
+ * company → every tool refuses at the door.
+ */
+const mcpHandler = createMcpHandler(
+  async (mcpCtx) => {
+    const request = mcpCtx.requestInfo;
+    const session = request ? sessionFromRequest(request) : null;
+    const resolved = session
+      ? await resolveTenant(session, membershipStore)
+      : null;
+    // Unverified caller: empty identity fails the door's identity step.
+    const ctx = resolved
+      ? { companyId: resolved.companyId, userId: resolved.userId, role: resolved.role }
+      : { companyId: "", userId: "", role: "viewer" as const };
+    return createLedgerMcpServer({
+      door: sliceDoor.door,
+      ctx,
+      approvalSecret: "",
+      execute: {},
+    });
+  },
+  { route: "/mcp" },
+);
+
 /** Session from Better Auth cookie or a test bearer header (never from body). */
 function sessionFromRequest(request: Request): Session | null {
   const auth = request.headers.get("authorization");
@@ -88,8 +117,13 @@ function sessionFromRequest(request: Request): Session | null {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // --- Stateless MCP connector (step 21) ---
+    if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
+      return mcpHandler(request, env, ctx);
+    }
 
     // --- WhatsApp channel (step 20) ---
     if (request.method === "POST" && url.pathname === "/channels/whatsapp") {

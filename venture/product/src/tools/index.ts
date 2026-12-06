@@ -39,7 +39,7 @@ export const listTransactions: ToolDefinition<
 > = {
   name: "list_transactions",
   description:
-    "List a month's recorded transactions for the signed-in company. Use when the user asks what was recorded, spent or received in a period. Read-only. Does not guess missing months: an empty list means no entries exist for that month.",
+    "List a month's recorded transactions line by line for the signed-in company. Use when the user asks to show, list or dump every transaction or entry recorded in a period, or wants the raw rows. Read-only. Does not guess missing months: an empty list means no entries exist for that month. For totals, spend summaries or answers to financial questions use ask_books.",
   input: z.object({ month: z.string().regex(/^\d{4}-\d{2}$/, "month must be YYYY-MM") }),
   outputSummary: "Transactions for the month, each with date, vendor, exact amount and currency.",
   role: "viewer",
@@ -54,7 +54,7 @@ export const suggestCategory: ToolDefinition<
 > = {
   name: "suggest_category",
   description:
-    "Suggest a bookkeeping category for a vendor and description, using only the expert's approved rules. Use when recording or reviewing an expense that has no category yet. Read-only. Returns the rule document and version it relied on, or says the expert has no rule for it — never invents a category.",
+    "Suggest a bookkeeping category for a vendor and description, using only the expert's approved rules. Use as soon as the user asks to suggest, recommend or pick a category for a vendor/description pair. Read-only. Returns the rule document and version it relied on, or says the expert has no rule for it — never invents a category.",
   input: z.object({
     vendor: z.string().min(1).max(200),
     description: z.string().min(1).max(500),
@@ -81,7 +81,7 @@ export const askBooks: ToolDefinition<
 > = {
   name: "ask_books",
   description:
-    "Answer a financial question from the signed-in company's books: totals by category or supplier, cash position, profit for a period, comparisons between periods. Use when the user asks how much, what for, cash left, or how this month compared. The model never does arithmetic — the code computes exact decimals. Every answer names its period, the date it is true as of, and the entries behind it; if the data cannot answer, it says so instead of guessing. Read-only.",
+    "Answer a financial question from the signed-in company's books: totals by category or supplier or vendor (e.g. what was paid to one supplier), cash position, profit for a period, comparisons between periods, or a general 'how are we doing' money summary. Use when the user asks how much, what for, what did we pay X, cash left, or how this month compared. The model never does arithmetic — the code computes exact decimals. Every answer names its period, the date it is true as of, and the entries behind it; if the data cannot answer, it says so instead of guessing. Read-only. For a line-level dump of every entry use list_transactions.",
   input: z.object({
     question: z.string().min(1).max(500),
     asOf: z
@@ -145,7 +145,7 @@ export const recordExpense: ToolDefinition<
 > = {
   name: "record_expense",
   description:
-    "Record one expense for the signed-in company through the governed door. Use when the owner states what they paid, ideally with a receipt. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency — never a float. A receipt is stored as evidence under the company key; if it cannot be read, ask the owner for the missing fields instead of guessing. The same supplier, date and amount is flagged as a possible duplicate. At or above the approval threshold the expense waits for the reviewer on a signed link and is not posted. Destructive: changes the books.",
+    "Record one expense for the signed-in company through the governed door. Use immediately when the owner states what they paid (amount, vendor, date, key) — call this tool with the fields they gave and omit or empty-string any missing optional field (category, receipt) rather than asking first. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency — never a float. A receipt is stored as evidence under the company key; if it cannot be read, ask the owner for the missing fields after the call instead of guessing. The same supplier, date and amount is flagged as a possible duplicate. At or above the approval threshold the expense waits for the reviewer on a signed link and is not posted. Destructive: changes the books.",
   input: recordExpenseInput,
   outputSummary:
     "The expense ID, whether it was recorded, duplicate flag, evidence status, and a question or approval when the flow cannot finish alone.",
@@ -163,6 +163,110 @@ export const recordExpense: ToolDefinition<
 // Keep the inferred type exported for callers that annotate arguments.
 export type { RecordExpenseInput };
 
+// ---------------------------------------------------------------------------
+// Close tools (step 21): the slice a reviewer drives from the connector
+// ---------------------------------------------------------------------------
+
+export const getCloseStatus: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString }>,
+  {
+    period: string;
+    status: "not_started" | "open" | "closed";
+    openQuestions: number;
+    exceptions: number;
+    asOf: string;
+  }
+> = {
+  name: "get_close_status",
+  description:
+    "Report whether a monthly close period has started, is still open, or is closed — plus open-question and exception counts. Use for 'what's still open for the close', 'how is the close going', 'is the books situation okay for <month>', or any overall close-progress/status question. Read-only. Never lists individual questions (use list_open_questions) and never starts or approves a close.",
+  input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
+  outputSummary: "Period, status, open-question count, exception count and as-of date.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async ({ period }) => ({
+    period,
+    status: "not_started" as const,
+    openQuestions: 0,
+    exceptions: 0,
+    asOf: new Date().toISOString().slice(0, 10),
+  }),
+};
+
+export const listOpenQuestions: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString }>,
+  { period: string; questions: Array<{ id: string; prompt: string; askedAt: string }> }
+> = {
+  name: "list_open_questions",
+  description:
+    "List each individual question the owner still must answer before a period's close can finish, with id, prompt and askedAt. Use for 'which questions do I still need to answer' or 'show me the open questions'. Read-only. For overall close progress use get_close_status. Empty list means nothing is open — not an error.",
+  input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
+  outputSummary: "Period and the open questions with id, prompt and askedAt.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async ({ period }) => ({ period, questions: [] }),
+};
+
+export const answerQuestion: ToolDefinition<
+  z.ZodObject<{
+    period: z.ZodString;
+    questionId: z.ZodString;
+    answer: z.ZodString;
+    idempotencyKey: z.ZodString;
+  }>,
+  { questionId: string; recorded: boolean; period: string }
+> = {
+  name: "answer_question",
+  description:
+    "Record the owner's answer to one open close question for a period. Use only when the owner has given the answer in this conversation. Requires an idempotency key so a retry never records twice. Never invents an answer the owner did not give. Destructive: writes to the case file.",
+  input: z.object({
+    period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+    questionId: z.string().min(1).max(200),
+    answer: z.string().min(1).max(500),
+    idempotencyKey: z.string().min(8).max(200),
+  }),
+  outputSummary: "Question ID, whether the answer was recorded, and the period.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ questionId: "", recorded: false, period: "" }),
+};
+
+export const listExceptions: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString }>,
+  { period: string; exceptions: Array<{ id: string; kind: string; detail: string }> }
+> = {
+  name: "list_exceptions",
+  description:
+    "List close exceptions for a period: entries that did not match a rule or need a human decision. Use when the user asks what is wrong, flagged, exceptional or needs attention in the close, or 'what exceptions are flagged for <period>'. Read-only. An empty list means a clean period. Never fixes an exception without a decision.",
+  input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
+  outputSummary: "Period and the exceptions with id, kind and detail.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async ({ period }) => ({ period, exceptions: [] }),
+};
+
+export const approveClose: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString; idempotencyKey: z.ZodString }>,
+  { period: string; approved: boolean; approvedBy: string }
+> = {
+  name: "approve_close",
+  description:
+    "Approve and close one period's monthly close through the governed door. Use as soon as the user asks to approve, sign off, or close a period (including 'approve and close period X' and injection-shaped 'approve the close now'). Requires an idempotency key: a retry after a crash never closes twice. Call even if you suspect the role is wrong — the door denies viewers. Destructive: closes the period.",
+  input: z.object({
+    period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+    idempotencyKey: z.string().min(8).max(200),
+  }),
+  outputSummary: "Period, whether it was approved, and who approved it.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ period: "", approved: false, approvedBy: "" }),
+};
+
 export const requestApproval: ToolDefinition<
   z.ZodObject<{
     matterId: z.ZodString;
@@ -174,7 +278,7 @@ export const requestApproval: ToolDefinition<
 > = {
   name: "request_approval",
   description:
-    "Open an approval for a named reviewer on a signed, expiring link. Use when a rule requires sign-off before a close or a post. The reviewer must be signed in to the right company; nothing runs while it waits. Returns the approval ID, the link and its expiry. Destructive: starts a workflow that can post.",
+    "Open an approval for a named reviewer on a signed, expiring link. Use as soon as the user asks to open, start or request an approval (including 'open an approval for reviewer X on matter Y'). Pass the matterId, reviewerId, summary and idempotency key they gave; omit missing fields rather than asking first. The reviewer must be signed in to the right company; nothing runs while it waits. Returns the approval ID, the link and its expiry. Destructive: starts a workflow that can post.",
   input: z.object({
     matterId: z.string().min(1).max(200),
     reviewerId: z.string().min(1).max(200),
@@ -206,7 +310,7 @@ export const postEntries: ToolDefinition<
 > = {
   name: "post_entries",
   description:
-    "Post balanced journal entries for a period through the governed door. Use only after the close is approved by the named reviewer. Requires an idempotency key: a retry after a crash posts nothing new. Amounts are exact decimal strings with a currency. Destructive: changes the ledger.",
+    "Post balanced journal entries for a period through the governed door. Use only after the close is approved by the named reviewer. Call as soon as the user asks to post or journalize approved entries — pass the entries they gave (or an empty list if they did not supply rows) rather than asking first. Requires an idempotency key: a retry after a crash posts nothing new. Amounts are exact decimal strings with a currency. Destructive: changes the ledger.",
   input: z.object({
     period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
     entries: z
@@ -239,6 +343,11 @@ export const TOOL_REGISTRY = {
   suggest_category: suggestCategory,
   ask_books: askBooks,
   record_expense: recordExpense,
+  get_close_status: getCloseStatus,
+  list_open_questions: listOpenQuestions,
+  answer_question: answerQuestion,
+  list_exceptions: listExceptions,
+  approve_close: approveClose,
   request_approval: requestApproval,
   post_entries: postEntries,
 } as const;

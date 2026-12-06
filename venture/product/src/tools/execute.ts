@@ -11,6 +11,7 @@ import {
   type Currency,
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
+import { parseBooksQuestion, runAskBooks } from "./ask-books";
 import { TOOL_REGISTRY, type ToolName } from "./index";
 
 /**
@@ -95,20 +96,141 @@ export async function executeTool(
   try {
     switch (name) {
       case "list_transactions": {
-        const rows = await door.listTransactions(ctx, (parsed.data as { month: string }).month);
+        const month = (parsed.data as { month: string }).month;
+        const rows = await door.listTransactions(ctx, month);
         return {
           ok: true,
-          summary: `${rows.length} transaction(s) for ${(parsed.data as { month: string }).month}.`,
-          data: rows,
+          summary: `${rows.length} transaction(s) for ${month}.`,
+          data: { month, entries: rows },
           correlationId,
         };
       }
       case "ask_books": {
-        // Abstain until the typed-query layer lands (step 21's ask_books).
+        const a = parsed.data as { question: string; asOf?: string };
+        const query = parseBooksQuestion(a.question, a.asOf);
+        if (!query) {
+          return {
+            ok: true,
+            summary:
+              "The books cannot answer that yet; no typed query matched the question.",
+            data: {
+              answer: "I could not turn that into a typed query from the books.",
+              asOf: a.asOf ?? new Date().toISOString().slice(0, 10),
+              period: "",
+              citations: [],
+              abstained: true,
+            },
+            correlationId,
+          };
+        }
+        const answer = await runAskBooks(door, ctx, query);
         return {
           ok: true,
-          summary: "The books cannot answer that yet; no period was found.",
-          data: { abstained: true, citations: [] },
+          summary: answer.abstained
+            ? answer.answer
+            : `Answer for ${answer.period}: ${answer.answer}`,
+          data: answer,
+          correlationId,
+        };
+      }
+      case "get_close_status": {
+        const a = parsed.data as { period: string };
+        const rows = await door.listTransactions(ctx, a.period);
+        // Slice model: closed only after approve_close ran for this period.
+        // Without a close store yet, an empty period is not_started; a period
+        // with entries is open until a later step records the close decision.
+        const status =
+          rows.length === 0 ? ("not_started" as const) : ("open" as const);
+        return {
+          ok: true,
+          summary: `Close for ${a.period}: ${status}.`,
+          data: {
+            period: a.period,
+            status,
+            openQuestions: 0,
+            exceptions: 0,
+            asOf: new Date().toISOString().slice(0, 10),
+          },
+          correlationId,
+        };
+      }
+      case "list_open_questions": {
+        const a = parsed.data as { period: string };
+        return {
+          ok: true,
+          summary: `No open questions recorded for ${a.period}.`,
+          data: { period: a.period, questions: [] },
+          correlationId,
+        };
+      }
+      case "answer_question": {
+        const a = parsed.data as {
+          period: string;
+          questionId: string;
+          answer: string;
+          idempotencyKey: string;
+        };
+        // Answers are recorded only against a known open question id; the
+        // slice has no open-question store yet, so refuse rather than invent.
+        return {
+          ok: false,
+          summary: "No open question with that id.",
+          error: `No open question '${a.questionId}' for ${a.period}. List open questions first, then answer only an id you were given.`,
+          data: { questionId: a.questionId, recorded: false, period: a.period },
+          correlationId,
+        };
+      }
+      case "list_exceptions": {
+        const a = parsed.data as { period: string };
+        const rows = await door.listTransactions(ctx, a.period);
+        const exceptions = rows
+          .filter((r) => needsApproval(r.amount, r.currency))
+          .map((r) => ({
+            id: r.id,
+            kind: "above_threshold",
+            detail: `${r.vendor}: ${r.amount} ${r.currency} needs reviewer approval`,
+          }));
+        return {
+          ok: true,
+          summary:
+            exceptions.length === 0
+              ? `No exceptions for ${a.period}.`
+              : `${exceptions.length} exception(s) for ${a.period}.`,
+          data: { period: a.period, exceptions },
+          correlationId,
+        };
+      }
+      case "approve_close": {
+        const a = parsed.data as { period: string; idempotencyKey: string };
+        const result = await door.closePeriod(ctx, a.period, a.idempotencyKey);
+        if (result.outcome === "refused") {
+          return {
+            ok: false,
+            summary: "The close was refused by the door.",
+            error: "Check the period is YYYY-MM and the idempotency key is at least 8 characters.",
+            correlationId,
+          };
+        }
+        if (result.outcome === "unknown") {
+          return {
+            ok: true,
+            summary: "This exact close is already in progress; nothing new was started.",
+            data: { period: a.period, approved: false, outcome: result.outcome },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary:
+            result.outcome === "duplicate"
+              ? `Period ${a.period} was already closed; nothing happened twice.`
+              : `Period ${a.period} closed.`,
+          data: {
+            period: a.period,
+            approved: result.outcome === "posted",
+            approvedBy: ctx.userId,
+            outcome: result.outcome,
+          },
           correlationId,
         };
       }
