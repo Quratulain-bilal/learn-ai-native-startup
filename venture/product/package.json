@@ -13,13 +13,15 @@
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "cf-typegen": "wrangler types",
-    "eval": "promptfoo eval -c evals/promptfooconfig.yaml"
+    "eval": "promptfoo eval -c evals/promptfooconfig.yaml",
+    "build:screens": "node scripts/build-screens.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.6.1",
     "@earendil-works/pi-ai": "1.6.1",
     "@earendil-works/pi-durable": "1.6.1",
     "@earendil-works/pi-schema": "1.6.1",
+    "@modelcontextprotocol/ext-apps": "^2.0.4",
     "@modelcontextprotocol/server": "^2.3.1",
     "@openai/agents": "0.22.0",
     "agents": "0.34.1",
@@ -29,9 +31,14 @@
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "0.23.0",
     "@cloudflare/workers-types": "5.20261203.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@vitest/runner": "4.1.12",
     "@vitest/snapshot": "4.1.12",
+    "esbuild": "^0.28.1",
     "promptfoo": "^0.127.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "typescript": "^5.9.3",
     "vitest": "4.1.12",
     "wrangler": "^4.171.0"

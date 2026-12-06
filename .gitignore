@@ -1,9 +1,14 @@
 node_modules/
 .wrangler/
 dist/
+!venture/product/screens/dist/
+venture/product/screens/dist/*
+!venture/product/screens/dist/review.html
 .dev.vars
 .env
 .env.*
 !.env.example
 !.dev.vars.example
 .DS_Store
+_/
+codex/

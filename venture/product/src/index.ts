@@ -15,13 +15,17 @@ import {
   verifyWhatsAppSignature,
 } from "./channels/whatsapp";
 import { createMcpHandler } from "agents/mcp/server";
+import { env as cloudflareEnv } from "cloudflare:workers";
 import { createLedgerMcpServer } from "./mcp/server";
+import { ReviewDraftDO } from "./screens/review-draft-do";
+import type { DraftStore, ReviewDraft } from "./screens/draft";
 
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
 export { MonthlyClose } from "./workflows/monthly-close";
 export { CaseFileDO } from "./case-file-do";
 export { CoordinatorDO } from "./coordinator-do";
+export { ReviewDraftDO } from "./screens/review-draft-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -36,6 +40,7 @@ type Env = {
   MONTHLY_CLOSE: WorkflowBinding;
   CASE_FILE: DurableObjectNamespace;
   COORDINATOR: DurableObjectNamespace;
+  REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>;
   WEBHOOK_SECRET?: string;
   CLOSE_COMPANIES?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
@@ -44,6 +49,37 @@ type Env = {
   /** Better Auth secret; never logged. */
   BETTER_AUTH_SECRET?: string;
 };
+
+/**
+ * Draft store over ReviewDraftDO (step 22): the object id is always
+ * `org:<companyId>:user:<userId>` from the verified context — never from
+ * tool input. Another person or company gets a different object.
+ * Uses the Workers runtime `env` binding (the MCP factory only receives
+ * requestInfo, not env).
+ */
+function draftsFromEnv(bindings: Env): DraftStore {
+  return {
+    async get(key: string): Promise<ReviewDraft | null> {
+      const stub = bindings.REVIEW_DRAFT.get(bindings.REVIEW_DRAFT.idFromName(key));
+      return stub.get(key);
+    },
+    async put(key: string, draft: ReviewDraft): Promise<void> {
+      const stub = bindings.REVIEW_DRAFT.get(bindings.REVIEW_DRAFT.idFromName(key));
+      await stub.put(key, draft);
+    },
+  };
+}
+
+/** Drafts for the current request's env (cloudflare:workers runtime binding). */
+function currentDrafts(): DraftStore | undefined {
+  try {
+    const runtime = cloudflareEnv as unknown as Partial<Env>;
+    if (runtime.REVIEW_DRAFT) return draftsFromEnv(runtime as Env);
+  } catch {
+    // Outside a Workers request (unit tests): fall back to memory drafts.
+  }
+  return undefined;
+}
 
 /** Process-scoped stores for the slice; Neon tables replace them after step 20. */
 const membershipStore = new MemoryMembershipStore();
@@ -85,11 +121,13 @@ const mcpHandler = createMcpHandler(
     const ctx = resolved
       ? { companyId: resolved.companyId, userId: resolved.userId, role: resolved.role }
       : { companyId: "", userId: "", role: "viewer" as const };
+    // Draft DO when running in Workers; memory drafts in unit tests.
+    const drafts = ctx.companyId && ctx.userId ? currentDrafts() : undefined;
     return createLedgerMcpServer({
       door: sliceDoor.door,
       ctx,
       approvalSecret: "",
-      execute: {},
+      execute: drafts ? { drafts } : {},
     });
   },
   { route: "/mcp" },
@@ -314,6 +352,20 @@ export default {
 
     if (request.method === "GET" && url.pathname === "/healthz") {
       return json(200, { ok: true });
+    }
+
+    // Approval-link page (step 22): same review bundle as the MCP App face.
+    // The signed token is validated by /api/v1/approvals/:token; this page
+    // only serves the UI. Customer data is never embedded in the HTML.
+    if (request.method === "GET" && url.pathname.startsWith("/approval")) {
+      const { REVIEW_BUNDLE_HTML } = await import("./screens/review-bundle");
+      return new Response(REVIEW_BUNDLE_HTML, {
+        headers: {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy":
+            "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'",
+        },
+      });
     }
 
     return json(404, { error: "not found" });

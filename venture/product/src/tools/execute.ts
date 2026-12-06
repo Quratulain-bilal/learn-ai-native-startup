@@ -12,6 +12,19 @@ import {
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
 import { parseBooksQuestion, runAskBooks } from "./ask-books";
+import {
+  applyDecision,
+  draftStoreKey,
+  mergeDraftIntoItems,
+  MemoryDraftStore,
+  type DraftStore,
+} from "../screens/draft";
+import {
+  buildReviewTextAnswer,
+  serializeScreenPayload,
+  type ReviewItem,
+  type ReviewScreenPayload,
+} from "../screens/model";
 import { TOOL_REGISTRY, type ToolName } from "./index";
 
 /**
@@ -35,6 +48,8 @@ export interface ToolResult {
 export interface ExecuteOptions {
   /** Where receipt bytes are kept; defaults to memory (tests / local). */
   evidence?: EvidenceStore;
+  /** Half-finished review drafts; defaults to memory (tests / local). */
+  drafts?: DraftStore;
 }
 
 let correlationCounter = 0;
@@ -49,6 +64,7 @@ export async function executeTool(
 ): Promise<ToolResult> {
   const correlationId = nextCorrelation();
   const evidence = options.evidence ?? new MemoryEvidenceStore();
+  const drafts = options.drafts ?? new MemoryDraftStore();
 
   // Tenant wall: no tool argument may name a company. The company is only
   // ctx.companyId from the session-resolved TenantContext (step 20).
@@ -487,6 +503,142 @@ export async function executeTool(
           ok: true,
           summary: `Approval requested for reviewer ${a.reviewerId}; the link expires in 72 hours.`,
           data: { matterId: a.matterId, intentId: result.intentId },
+          correlationId,
+        };
+      }
+      case "review_open_questions": {
+        const a = parsed.data as { period: string };
+        const rows = await door.listTransactions(ctx, a.period);
+        const exceptions = rows
+          .filter((r) => needsApproval(r.amount, r.currency))
+          .map((r) => ({
+            id: r.id,
+            kind: "above_threshold",
+            detail: `${r.vendor}: ${r.amount} ${r.currency} needs reviewer approval`,
+          }));
+        // Slice: review items are the period's exceptions (open-question
+        // store arrives with a later step). Each carries a suggestion+reason.
+        const baseItems: ReviewItem[] = exceptions.map((e) => ({
+          id: e.id,
+          prompt: e.detail,
+          suggestion: "Approve this above-threshold line",
+          reason: "At or above the approval threshold; the reviewer decides",
+          status: "pending" as const,
+        }));
+        const draft = await drafts.get(draftStoreKey(ctx.companyId, ctx.userId));
+        const items = mergeDraftIntoItems(baseItems, draft, a.period);
+        const canApprove = ctx.role === "reviewer" || ctx.role === "owner";
+        const payload: ReviewScreenPayload = {
+          period: a.period,
+          // Company display name is server-side config for the slice; never
+          // taken from tool arguments or model output.
+          companyName: ctx.companyId,
+          canApprove,
+          items,
+          ...(draft?.updatedAt ? { draftSavedAt: draft.updatedAt } : {}),
+        };
+        const textAnswer = buildReviewTextAnswer(payload);
+        let screenJson: string;
+        try {
+          screenJson = serializeScreenPayload(payload);
+        } catch (err) {
+          return {
+            ok: false,
+            summary: textAnswer,
+            error: err instanceof Error ? err.message : String(err),
+            data: { period: a.period, textAnswer, itemCount: items.length },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: textAnswer,
+          data: {
+            period: a.period,
+            textAnswer,
+            payload: JSON.parse(screenJson) as Record<string, unknown>,
+            itemCount: items.length,
+          },
+          correlationId,
+        };
+      }
+      case "save_review_draft": {
+        const a = parsed.data as {
+          period: string;
+          itemId: string;
+          decision: "accept" | "correct";
+          correctedValue?: string;
+        };
+        if (a.decision === "correct" && !a.correctedValue) {
+          return {
+            ok: false,
+            summary: "A correction needs a value.",
+            error: "decision 'correct' requires correctedValue.",
+            correlationId,
+          };
+        }
+        const key = draftStoreKey(ctx.companyId, ctx.userId);
+        const existing = await drafts.get(key);
+        const now = new Date().toISOString();
+        const next = applyDecision(
+          existing,
+          a.period,
+          {
+            itemId: a.itemId,
+            status: a.decision === "accept" ? "accepted" : "corrected",
+            ...(a.correctedValue !== undefined
+              ? { correctedValue: a.correctedValue }
+              : {}),
+          },
+          now,
+        );
+        await drafts.put(key, next);
+        return {
+          ok: true,
+          summary: `Draft saved: ${a.itemId} is ${next.decisions[a.itemId]?.status ?? "pending"}.`,
+          data: {
+            period: a.period,
+            itemId: a.itemId,
+            status: next.decisions[a.itemId]?.status ?? "pending",
+            updatedAt: next.updatedAt,
+          },
+          correlationId,
+        };
+      }
+      case "submit_review": {
+        const a = parsed.data as { period: string; idempotencyKey: string };
+        const key = draftStoreKey(ctx.companyId, ctx.userId);
+        const draft = await drafts.get(key);
+        if (!draft || draft.period !== a.period) {
+          return {
+            ok: false,
+            summary: "Nothing to submit for this period.",
+            error: `No draft for ${a.period}. Accept or correct items first, then submit.`,
+            correlationId,
+          };
+        }
+        const decisions = Object.values(draft.decisions);
+        const accepted = decisions.filter((d) => d.status === "accepted").length;
+        const corrected = decisions.filter((d) => d.status === "corrected").length;
+        // Idempotency: same key → already submitted, never twice.
+        if (draft.submittedKey === a.idempotencyKey) {
+          return {
+            ok: true,
+            summary: "This review was already submitted; nothing happened twice.",
+            data: { period: a.period, submitted: false, accepted, corrected },
+            correlationId,
+          };
+        }
+        const now = new Date().toISOString();
+        await drafts.put(key, {
+          ...draft,
+          submittedKey: a.idempotencyKey,
+          submittedAt: now,
+        });
+        return {
+          ok: true,
+          summary: `Review submitted for ${a.period}: ${accepted} accepted, ${corrected} corrected.`,
+          data: { period: a.period, submitted: true, accepted, corrected },
           correlationId,
         };
       }

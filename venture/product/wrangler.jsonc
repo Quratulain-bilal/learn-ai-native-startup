@@ -27,6 +27,10 @@
       {
         "name": "COORDINATOR",
         "class_name": "CoordinatorDO"
+      },
+      {
+        "name": "REVIEW_DRAFT",
+        "class_name": "ReviewDraftDO"
       }
     ]
   },
@@ -45,6 +49,10 @@
     {
       "tag": "v2",
       "new_sqlite_classes": ["CaseFileDO", "CoordinatorDO"]
+    },
+    {
+      "tag": "v3",
+      "new_sqlite_classes": ["ReviewDraftDO"]
     }
   ]
 }

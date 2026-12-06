@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   TOOL_REGISTRY,
   toolNames,
+  modelVisibleToolNames,
   rolesAtLeast,
   listTransactions,
   recordExpense,
@@ -9,7 +10,7 @@ import {
 } from "../src/tools";
 
 describe("shared tool layer", () => {
-  it("registers the eleven tools from the slice spec", () => {
+  it("registers the fourteen tools from the slice spec", () => {
     expect([...toolNames].sort()).toEqual(
       [
         "answer_question",
@@ -22,9 +23,21 @@ describe("shared tool layer", () => {
         "post_entries",
         "record_expense",
         "request_approval",
+        "review_open_questions",
+        "save_review_draft",
+        "submit_review",
         "suggest_category",
       ].sort(),
     );
+  });
+
+  it("hides screen-only tools from the model list but keeps them registered", () => {
+    expect(modelVisibleToolNames()).not.toContain("save_review_draft");
+    expect(modelVisibleToolNames()).not.toContain("submit_review");
+    expect(modelVisibleToolNames()).toContain("review_open_questions");
+    expect(toolNames).toContain("save_review_draft");
+    expect(TOOL_REGISTRY.save_review_draft.hidden).toBe(true);
+    expect(TOOL_REGISTRY.submit_review.hidden).toBe(true);
   });
 
   it("every tool has a description written for the model and a tight schema", () => {

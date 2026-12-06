@@ -21,6 +21,11 @@ export interface ToolDefinition<
   readOnly: boolean;
   /** Destructive tools need at least the reviewer role. */
   destructive: boolean;
+  /**
+   * Screen-only (step 22): meant for the MCP App, not the model's tool
+   * picker. Hidden is not protected — every call still runs assertRole.
+   */
+  hidden?: boolean;
   execute: (args: z.infer<Input>) => Promise<Output>;
 }
 
@@ -335,6 +340,82 @@ export const postEntries: ToolDefinition<
 };
 
 // ---------------------------------------------------------------------------
+// Review screen (step 22): one model-visible tool returns the screen and a
+// complete text answer; the action tools are screen-only (hidden) and still
+// role-checked on every call.
+// ---------------------------------------------------------------------------
+
+export const reviewOpenQuestions: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString }>,
+  {
+    period: string;
+    textAnswer: string;
+    payload: Record<string, unknown>;
+    itemCount: number;
+  }
+> = {
+  name: "review_open_questions",
+  description:
+    "Open the close review screen for a period: every open item with the worker's suggestion and reason, accept/correct controls, and — for reviewer or owner — Approve. Always returns a complete plain-text answer with the same items and the same accept/correct/submit/approve actions for hosts that show no screen. Read-only.",
+  input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
+  outputSummary: "Review items as text plus the screen payload for the MCP App.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async () => ({
+    period: "",
+    textAnswer: "",
+    payload: {},
+    itemCount: 0,
+  }),
+};
+
+export const saveReviewDraft: ToolDefinition<
+  z.ZodObject<{
+    period: z.ZodString;
+    itemId: z.ZodString;
+    decision: z.ZodEnum<{ accept: "accept"; correct: "correct" }>;
+    correctedValue: z.ZodOptional<z.ZodString>;
+  }>,
+  { period: string; itemId: string; status: string; updatedAt: string }
+> = {
+  name: "save_review_draft",
+  description:
+    "Screen-only: save one accept or correct decision into the signed-in person's own half-finished review draft, so they can close the chat and finish later. The draft key comes from the verified session, never from arguments. Viewer may draft; the server still checks the role and the company on every call.",
+  input: z.object({
+    period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+    itemId: z.string().min(1).max(200),
+    decision: z.enum(["accept", "correct"]),
+    correctedValue: z.string().min(1).max(500).optional(),
+  }),
+  outputSummary: "The saved decision and draft timestamp.",
+  role: "viewer",
+  readOnly: false,
+  destructive: false,
+  hidden: true,
+  execute: async () => ({ period: "", itemId: "", status: "", updatedAt: "" }),
+};
+
+export const submitReview: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString; idempotencyKey: z.ZodString }>,
+  { period: string; submitted: boolean; accepted: number; corrected: number }
+> = {
+  name: "submit_review",
+  description:
+    "Screen-only: submit the person's finished review draft for a period (counts accepted and corrected items). Reviewer or owner only. Requires an idempotency key so a retry never submits twice. Hidden from the model's tool list; still role-checked when called directly.",
+  input: z.object({
+    period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+    idempotencyKey: z.string().min(8).max(200),
+  }),
+  outputSummary: "Whether the review was submitted and how many items of each kind.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  hidden: true,
+  execute: async () => ({ period: "", submitted: false, accepted: 0, corrected: 0 }),
+};
+
+// ---------------------------------------------------------------------------
 // Registry
 // ---------------------------------------------------------------------------
 
@@ -350,8 +431,16 @@ export const TOOL_REGISTRY = {
   approve_close: approveClose,
   request_approval: requestApproval,
   post_entries: postEntries,
+  review_open_questions: reviewOpenQuestions,
+  save_review_draft: saveReviewDraft,
+  submit_review: submitReview,
 } as const;
 
 export type ToolName = keyof typeof TOOL_REGISTRY;
 
 export const toolNames = Object.keys(TOOL_REGISTRY) as ToolName[];
+
+/** Names the model should see; screen-only tools are omitted. */
+export function modelVisibleToolNames(): ToolName[] {
+  return toolNames.filter((n) => !TOOL_REGISTRY[n].hidden);
+}
