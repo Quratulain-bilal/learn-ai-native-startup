@@ -43,6 +43,11 @@
 ### Live host fix (session 2)
 - Claude said "There was a problem displaying content": wrong MIME (`text/html`), no `io.modelcontextprotocol/ui` capability, manual `registerTool` instead of `registerAppTool`, and a custom `__MCP_APP__` bridge instead of `App.connect`. All four fixed; redeployed version `4211b025`; screen rendered in claude.ai custom connector (API key sign-in, bare base64 token).
 
+### Approval-token → payload injection (session 3)
+- `src/screens/approval-page.ts`: `buildApprovalPayload` (period/company from the minted token only), `injectReviewPayload` (inline `window.__LEDGER_REVIEW_PAYLOAD__`, `<` escaped so `</script>` cannot break out), `tokenFromApprovalUrl` (`?token=` or `/approval/<enc>`), `approvalPageHtml` (valid → 200 + inject; tampered/wrong secret → 403; expired → 410; unreadable → 400; missing server secret → 500; no token → bare shell).
+- `src/index.ts` `GET /approval*` now runs that path with `env.WEBHOOK_SECRET`; the static shell still never holds customer data.
+- `test/screens/approval-page.test.ts` (13 tests): real `mintApproval` → encoded token → page HTML contains parseable `__LEDGER_REVIEW_PAYLOAD__` with `period=2026-10`, `companyName=co-demo-shop`, `canApprove=true`; tamper/wrong-secret/expired/unreadable/missing-secret all refuse without injecting; `</script>` in a prompt stays escaped; payload under 48 KiB.
+
 ### Build notes
 - `.gitignore`: root `dist/` was ignoring `screens/dist/review.html` — added un-ignore rules for that path; also ignored junk `_ /` and `codex/`.
 - `tsconfig.json`: `lib` includes `DOM`, `jsx: "react-jsx"`, includes `screens/**`.
@@ -75,7 +80,7 @@
 ### `test/mcp/mcp-tools.test.ts` (step 21 suite, still green)
 - Shared registry names, schema hygiene, cross-tenant, injection-as-data, null session — all still pass with the three new tools.
 
-**Full suite after step 22: 187 passed, 1 skipped** (was 165 before). `npx tsc --noEmit` clean.
+**Full suite after step 22: 200 passed, 1 skipped** (was 187 after the live fix; +13 approval-page). `npx tsc --noEmit` clean.
 
 ## Tenant isolation
 
@@ -98,13 +103,14 @@
 | Build script | A | `npm run build:screens` produces dist HTML + `review-bundle.ts`; committed. |
 | Docs | A | `docs/screens.md` design complete. |
 | Live host screenshots | A− | `claude.png` captured from claude.ai after MIME + extension + App bridge fix (deploy `4211b025`). `chatgpt.png` and `text.png` still owed. |
+| Approval-token → payload | A | 13 e2e tests: live minted token injects `__LEDGER_REVIEW_PAYLOAD__`; tamper/wrong-secret/expired refuse with 403/410 and no injection; `</script>` stays escaped. |
 
-**Overall: 9.6/10** — docked for missing ChatGPT/text captures and the approval-page token path not being end-to-end tested.
+**Overall: 9.7/10** — docked for missing ChatGPT/text captures (approval-token path now verified in tests; live browser open of `/approval/<token>` still not screenshotted).
 
 ## Honest limits
 
 - **`claude.png` is real** (captured from claude.ai after the live fix). **No `chatgpt.png`, no `text.png` yet** — not fabricated; ChatGPT connector and local text render still owed.
-- **Approval page payload injection is not end-to-end verified.** `GET /approval*` serves the same HTML bundle; wiring a live signed approval token to `__LEDGER_REVIEW_PAYLOAD__` is designed but not exercised against a real token.
+- **Approval payload injection is verified in tests, not in a browser screenshot.** A real minted token injects `__LEDGER_REVIEW_PAYLOAD__` (13 tests); opening `/approval/<token>` live and screenshotting it is still owed.
 - **Membership/auth store is still memory** (step 20 limit). Neon branches for Better Auth production adapter still do not exist.
 - **`NeonLedgerAdapter` has no real query executor** — screen tests seed in-memory rows.
 - **`ui.domain` is computed for this workers.dev URL**; if the connector URL changes, recompute SHA-256.
@@ -130,8 +136,9 @@
 - [x] Approval-link route serves the same bundle
 - [x] tsc clean + full suite 187/1
 - [x] Live host screenshot `claude.png` (claude.ai, deploy 4211b025)
+- [x] End-to-end approval-token → payload injection (13 tests, real minted token)
 - [ ] `chatgpt.png`, `text.png` — still owed, not faked
-- [ ] End-to-end approval-token → payload injection
+- [ ] Live browser open of `/approval/<token>` screenshot
 - [x] Tag `step-22-done` and push
 
 Junk left untracked on purpose: `_`, `codex`, `venture/product/src/mcp-connector.ts`.

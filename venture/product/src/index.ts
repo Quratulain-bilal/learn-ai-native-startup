@@ -386,11 +386,21 @@ export default {
     }
 
     // Approval-link page (step 22): same review bundle as the MCP App face.
-    // The signed token is validated by /api/v1/approvals/:token; this page
-    // only serves the UI. Customer data is never embedded in the HTML.
+    // A valid signed token injects __LEDGER_REVIEW_PAYLOAD__; the static
+    // shell never holds customer data. Actions still go through /api/v1
+    // with a signed-in session (openApprovalForSession).
     if (request.method === "GET" && url.pathname.startsWith("/approval")) {
       const { REVIEW_BUNDLE_HTML } = await import("./screens/review-bundle");
-      return new Response(REVIEW_BUNDLE_HTML, {
+      const { approvalPageHtml, tokenFromApprovalUrl } = await import(
+        "./screens/approval-page"
+      );
+      const result = await approvalPageHtml({
+        bundleHtml: REVIEW_BUNDLE_HTML,
+        tokenEncoded: tokenFromApprovalUrl(url),
+        secret: env.WEBHOOK_SECRET ?? "",
+      });
+      return new Response(result.html, {
+        status: result.status,
         headers: {
           "content-type": "text/html; charset=utf-8",
           "content-security-policy":
