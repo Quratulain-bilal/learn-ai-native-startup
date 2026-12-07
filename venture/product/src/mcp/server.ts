@@ -1,4 +1,10 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import {
+  EXTENSION_ID,
+  RESOURCE_MIME_TYPE,
+  registerAppResource,
+  registerAppTool,
+} from "@modelcontextprotocol/ext-apps/server";
 import { z } from "zod";
 import type { DsorDoor } from "../dsor/door";
 import type { TenantContext } from "../dsor/port";
@@ -13,6 +19,10 @@ import { REVIEW_BUNDLE_HTML } from "../screens/review-bundle";
  * and the prompt all resolve person, company and role from the verified
  * TenantContext — never from tool arguments. Every call is logged with the
  * company, the tool and a correlation ID; never record contents.
+ *
+ * Step 22 screen: registered with the MCP Apps helpers so the host gets the
+ * correct MIME type, dual `_meta.ui` keys, and the `io.modelcontextprotocol/ui`
+ * extension capability on initialize.
  */
 
 export interface McpToolCallResult {
@@ -28,6 +38,14 @@ export interface CreateLedgerMcpServerOptions {
   approvalSecret: string;
   execute?: ExecuteOptions;
 }
+
+/**
+ * Claude sandbox origin for this connector: first 32 hex of SHA-256 of the
+ * server URL + `.claudemcpcontent.com`. Hosts that ignore `ui.domain` use
+ * their default per-conversation origin; Claude validates this value when set.
+ */
+export const CLAUDE_APP_DOMAIN =
+  "521a4c028602f727ef1ab6cd12f2424e.claudemcpcontent.com";
 
 function logCall(ctx: TenantContext, name: string, correlationId: string, ok: boolean): void {
   // Company + tool + correlation only — no record contents.
@@ -98,70 +116,101 @@ export function createLedgerMcpServer(
   options: CreateLedgerMcpServerOptions,
 ): McpServer {
   const { door, ctx, execute } = options;
-  const server = new McpServer({
-    name: "ledger-desk",
-    version: "0.1.0",
-  });
+  const server = new McpServer(
+    {
+      name: "ledger-desk",
+      version: "0.1.0",
+    },
+    {
+      // Negotiation: hosts only render MCP Apps when both sides declare support.
+      capabilities: {
+        extensions: {
+          [EXTENSION_ID]: {
+            mimeTypes: [RESOURCE_MIME_TYPE],
+          },
+        },
+      },
+    },
+  );
 
   for (const name of toolNames) {
     const tool = TOOL_REGISTRY[name];
     const isScreenTool = name === "review_open_questions";
-    server.registerTool(
-      name,
-      {
-        title: name,
-        description: tool.description,
-        inputSchema: tool.input,
-        annotations: {
-          readOnlyHint: tool.readOnly,
-          destructiveHint: tool.destructive,
-          idempotentHint: !tool.destructive,
-          openWorldHint: false,
-        },
-        // MCP Apps: the host preloads this ui:// resource for the tool.
-        // Screen-only tools stay registered (hidden is not protected) but
-        // are marked so hosts may omit them from the model's picker.
-        _meta: {
-          ...(isScreenTool
-            ? { ui: { resourceUri: REVIEW_UI_URI } }
-            : {}),
-          ...(tool.hidden ? { "ui/hidden": true } : {}),
-        },
+    const config = {
+      title: name,
+      description: tool.description,
+      inputSchema: tool.input,
+      annotations: {
+        readOnlyHint: tool.readOnly,
+        destructiveHint: tool.destructive,
+        idempotentHint: !tool.destructive,
+        openWorldHint: false,
       },
-      async (args: unknown) => {
-        const result = await executeTool(
-          door,
-          ctx,
-          name,
-          (args ?? {}) as Record<string, unknown>,
-          execute ?? {},
-        );
-        logCall(ctx, name, result.correlationId, result.ok);
-        const mcp = toMcpResult(result);
-        return {
-          ...(mcp.isError ? { isError: true as const } : {}),
-          content: mcp.content,
-          ...(mcp.structuredContent ? { structuredContent: mcp.structuredContent } : {}),
-        };
+      // MCP Apps: the host preloads this ui:// resource for the tool.
+      // Screen-only tools stay registered (hidden is not protected) but
+      // are marked so hosts may omit them from the model's picker.
+      _meta: {
+        ...(isScreenTool
+          ? { ui: { resourceUri: REVIEW_UI_URI } }
+          : {}),
+        ...(tool.hidden
+          ? {
+              ui: {
+                ...(isScreenTool ? { resourceUri: REVIEW_UI_URI } : {}),
+                visibility: ["app"] as Array<"model" | "app">,
+              },
+              "ui/hidden": true,
+            }
+          : {}),
       },
-    );
+    };
+    const handler = async (args: unknown) => {
+      const result = await executeTool(
+        door,
+        ctx,
+        name,
+        (args ?? {}) as Record<string, unknown>,
+        execute ?? {},
+      );
+      logCall(ctx, name, result.correlationId, result.ok);
+      const mcp = toMcpResult(result);
+      return {
+        ...(mcp.isError ? { isError: true as const } : {}),
+        content: mcp.content,
+        ...(mcp.structuredContent ? { structuredContent: mcp.structuredContent } : {}),
+      };
+    };
+    // registerAppTool normalizes `_meta.ui.resourceUri` and the legacy
+    // `_meta["ui/resourceUri"]` so older hosts still find the screen.
+    if (isScreenTool) {
+      registerAppTool(server, name, config, handler);
+    } else {
+      server.registerTool(name, config, handler);
+    }
   }
 
   // The review screen bundle (step 22): self-contained HTML for ui://.
-  server.registerResource(
-    "review-screen",
+  // MIME is `text/html;profile=mcp-app` — plain text/html is not an MCP App.
+  registerAppResource(
+    server,
+    "Close review screen",
     REVIEW_UI_URI,
     {
       title: "Close review screen",
       description: "Interactive review UI for review_open_questions.",
-      mimeType: "text/html",
     },
     async () => ({
       contents: [
         {
           uri: REVIEW_UI_URI,
-          mimeType: "text/html",
+          mimeType: RESOURCE_MIME_TYPE,
           text: REVIEW_BUNDLE_HTML,
+          _meta: {
+            ui: {
+              // Claude validates this sandbox origin when present.
+              domain: CLAUDE_APP_DOMAIN,
+            },
+          },
         },
       ],
     }),

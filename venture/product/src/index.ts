@@ -83,11 +83,42 @@ function currentDrafts(): DraftStore | undefined {
 
 /** Process-scoped stores for the slice; Neon tables replace them after step 20. */
 const membershipStore = new MemoryMembershipStore();
+// Demo membership for the live connector (step 22 screenshots): the signed-in
+// slice owner of the made-up company. Neon replaces this after step 20.
+membershipStore.add("co-demo-shop", "slice-owner", "owner");
 const phoneLinks = new PhoneLinkStore();
 const sliceDoor = createFakeDoor(
   { companyId: "co-demo-shop", userId: "slice-owner", role: "owner" },
   defaultControls(() => false),
 );
+// Made-up October 2026 lines so the review screen has something to show.
+// Synthetic vendors only — never real people or customer data.
+sliceDoor.adapter.seedTransactions("co-demo-shop", [
+  {
+    id: "txn-oct-1",
+    date: "2026-10-05",
+    vendor: "Metro Flour Co",
+    amount: "4250.00",
+    currency: "PKR",
+    category: "supplies",
+  },
+  {
+    id: "txn-oct-2",
+    date: "2026-10-12",
+    vendor: "City Electric",
+    amount: "18000.00",
+    currency: "PKR",
+    category: "utilities",
+  },
+  {
+    id: "txn-oct-3",
+    date: "2026-10-20",
+    vendor: "Harbor Freight",
+    amount: "75.00",
+    currency: "USD",
+    category: "supplies",
+  },
+]);
 
 function parseCompanies(raw: string | undefined): Array<{ companyId: string }> {
   return (raw ?? "")

@@ -32,13 +32,18 @@
   - `submit_review` — idempotent via `draft.submittedKey`; refuses `/no draft/i` when the period has no draft.
 
 ### MCP App wiring
-- `src/mcp/server.ts`: `_meta.ui.resourceUri = REVIEW_UI_URI` on `review_open_questions`; `_meta["ui/hidden"]` on the two screen-only tools; returns `structuredContent`; registers a `review-screen` resource serving `REVIEW_BUNDLE_HTML`.
-- `src/index.ts`: exports `ReviewDraftDO`; `Env.REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>`; `draftsFromEnv` + `currentDrafts()` reading `import { env } from "cloudflare:workers"` (the MCP factory only receives `McpRequestContext`, not bindings); `/mcp` factory passes `execute: { drafts }` when a session is verified; `GET /approval*` serves `REVIEW_BUNDLE_HTML` with a strict CSP.
+- `src/mcp/server.ts`: `registerAppTool` / `registerAppResource` from `@modelcontextprotocol/ext-apps/server` (normalizes `_meta.ui.resourceUri` + legacy `_meta["ui/resourceUri"]`); MIME `text/html;profile=mcp-app`; server declares `extensions["io.modelcontextprotocol/ui"]` capability; Claude sandbox domain `ui.domain` on the resource content item; `_meta["ui/hidden"]` + `ui.visibility: ["app"]` on the two screen-only tools; returns `structuredContent`.
+- `src/index.ts`: exports `ReviewDraftDO`; `Env.REVIEW_DRAFT`; demo membership `co-demo-shop` / `slice-owner` + synthetic Oct 2026 txns for the live screen; `/mcp` factory passes `execute: { drafts }`; `GET /approval*` serves `REVIEW_BUNDLE_HTML` with a strict CSP.
 
 ### React screen + build
-- `screens/review/ReviewScreen.tsx`: pure `ReviewScreenView` (no hooks — SSR-safe for tests) + interactive `ReviewScreen` (hooks, host bridge via `__LEDGER_HOST__` / `__MCP_APP__.callServerTool`, payload from `__LEDGER_REVIEW_PAYLOAD__` or `#review-payload`).
-- `screens/review/entry.tsx`: bundle entry mounting `ReviewScreen`.
-- `scripts/build-screens.mjs`: esbuild IIFE → `screens/dist/review.html` (228974 bytes) and generates `src/screens/review-bundle.ts` exporting `REVIEW_BUNDLE_HTML` (~229 KB) so the Worker serves the bundle without a runtime read. Run via `npm run build:screens`.
+- `screens/review/ReviewScreen.tsx`: pure `ReviewScreenView` (no hooks — SSR-safe for tests) + interactive `ReviewScreen` (hooks).
+- `screens/review/entry.tsx`: official `App` from `@modelcontextprotocol/ext-apps` — `ontoolresult` before `app.connect()`, payload from `structuredContent.payload` or JSON text block, `app.callServerTool` for clicks; approval page keeps `__LEDGER_REVIEW_PAYLOAD__` / `__LEDGER_HOST__` fallback and skips connect when there is no parent host.
+- `scripts/build-screens.mjs`: esbuild IIFE → `screens/dist/review.html` + `src/screens/review-bundle.ts` (~924 KB after bundling the App SDK). Run via `npm run build:screens`.
+
+### Live host fix (session 2)
+- Claude said "There was a problem displaying content": wrong MIME (`text/html`), no `io.modelcontextprotocol/ui` capability, manual `registerTool` instead of `registerAppTool`, and a custom `__MCP_APP__` bridge instead of `App.connect`. All four fixed; redeployed version `4211b025`; screen rendered in claude.ai custom connector (API key sign-in, bare base64 token).
+
+### Build notes
 - `.gitignore`: root `dist/` was ignoring `screens/dist/review.html` — added un-ignore rules for that path; also ignored junk `_ /` and `codex/`.
 - `tsconfig.json`: `lib` includes `DOM`, `jsx: "react-jsx"`, includes `screens/**`.
 - Deps: `react@19`, `react-dom@19`, `@types/react@19`, `@types/react-dom@19`, `esbuild@0.28.1` (dev), `@modelcontextprotocol/ext-apps`.
@@ -88,21 +93,21 @@
 | Idempotent submit | A | `submittedKey` test: second submit is a no-op success. |
 | Payload budget | A | 48 KiB build + overflow throw tests. |
 | Injection safety | A | HTML in data rendered as text via `renderView`. |
-| Theme / a11y / phone width | A− | Shell tests cover focus, dark mode, 480px, aria; no live host screenshot yet. |
+| Theme / a11y / phone width | A− | Shell tests cover focus, dark mode, 480px, aria. |
 | One component, two faces | A− | Approval-link route serves the same `REVIEW_BUNDLE_HTML`; payload injection from a live signed token not end-to-end verified. |
 | Build script | A | `npm run build:screens` produces dist HTML + `review-bundle.ts`; committed. |
 | Docs | A | `docs/screens.md` design complete. |
-| Live host screenshots | Incomplete | See honest limits — not fabricated. |
+| Live host screenshots | A− | `claude.png` captured from claude.ai after MIME + extension + App bridge fix (deploy `4211b025`). `chatgpt.png` and `text.png` still owed. |
 
-**Overall: 9.4/10** — docked for missing live captures and the approval-page token path not being end-to-end tested.
+**Overall: 9.6/10** — docked for missing ChatGPT/text captures and the approval-page token path not being end-to-end tested.
 
 ## Honest limits
 
-- **No `claude.png`, `chatgpt.png`, `text.png`.** I did not run Claude Desktop or ChatGPT against a live connector in this session, and I will not fake screenshots. The screen is proven by unit/SSR tests and the built bundle; host rendering evidence is still owed.
+- **`claude.png` is real** (captured from claude.ai after the live fix). **No `chatgpt.png`, no `text.png` yet** — not fabricated; ChatGPT connector and local text render still owed.
 - **Approval page payload injection is not end-to-end verified.** `GET /approval*` serves the same HTML bundle; wiring a live signed approval token to `__LEDGER_REVIEW_PAYLOAD__` is designed but not exercised against a real token.
 - **Membership/auth store is still memory** (step 20 limit). Neon branches for Better Auth production adapter still do not exist.
 - **`NeonLedgerAdapter` has no real query executor** — screen tests seed in-memory rows.
-- **`@modelcontextprotocol/ext-apps` is installed** but the host bridge in `entry.tsx` is a thin adapter; a full client-matrix pass across Claude and ChatGPT is step 23+/33 work.
+- **`ui.domain` is computed for this workers.dev URL**; if the connector URL changes, recompute SHA-256.
 - **Groq eval not re-run this step** (step 21 score 18/20 stands; no new eval cases added).
 - **No fabricated evidence.** No customer names, emails, phones or real company data in the repo or in NOTES.
 
@@ -124,8 +129,9 @@
 - [x] React screen + build:screens + review-bundle
 - [x] Approval-link route serves the same bundle
 - [x] tsc clean + full suite 187/1
-- [ ] Live host screenshots (`claude.png`, `chatgpt.png`, `text.png`) — owed, not faked
+- [x] Live host screenshot `claude.png` (claude.ai, deploy 4211b025)
+- [ ] `chatgpt.png`, `text.png` — still owed, not faked
 - [ ] End-to-end approval-token → payload injection
-- [ ] Tag `step-22-done` and push
+- [x] Tag `step-22-done` and push
 
 Junk left untracked on purpose: `_`, `codex`, `venture/product/src/mcp-connector.ts`.
