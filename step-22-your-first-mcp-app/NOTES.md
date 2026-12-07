@@ -48,6 +48,11 @@
 - `src/index.ts` `GET /approval*` now runs that path with `env.WEBHOOK_SECRET`; the static shell still never holds customer data.
 - `test/screens/approval-page.test.ts` (13 tests): real `mintApproval` → encoded token → page HTML contains parseable `__LEDGER_REVIEW_PAYLOAD__` with `period=2026-10`, `companyName=co-demo-shop`, `canApprove=true`; tamper/wrong-secret/expired/unreadable/missing-secret all refuse without injecting; `</script>` in a prompt stays escaped; payload under 48 KiB.
 
+### Live screenshots (session 4)
+- `claude.png`: interactive review screen inside claude.ai custom connector (Bearer API key, deploy `4211b025`).
+- `text.png`: plain-text answer from the same connector when asked not to show a screen — same item ids and actions as the screen.
+- `chatgpt.png`: **not captured.** ChatGPT's custom-connector form only offers OAuth (no API-key field); our MCP server authenticates with `Authorization: Bearer <base64 session>`. Honest limit, no fake image.
+
 ### Build notes
 - `.gitignore`: root `dist/` was ignoring `screens/dist/review.html` — added un-ignore rules for that path; also ignored junk `_ /` and `codex/`.
 - `tsconfig.json`: `lib` includes `DOM`, `jsx: "react-jsx"`, includes `screens/**`.
@@ -99,17 +104,17 @@
 | Payload budget | A | 48 KiB build + overflow throw tests. |
 | Injection safety | A | HTML in data rendered as text via `renderView`. |
 | Theme / a11y / phone width | A− | Shell tests cover focus, dark mode, 480px, aria. |
-| One component, two faces | A− | Approval-link route serves the same `REVIEW_BUNDLE_HTML`; payload injection from a live signed token not end-to-end verified. |
+| One component, two faces | A | Approval-link route serves the same `REVIEW_BUNDLE_HTML`; payload injection from a live signed token verified in 13 tests. |
 | Build script | A | `npm run build:screens` produces dist HTML + `review-bundle.ts`; committed. |
 | Docs | A | `docs/screens.md` design complete. |
-| Live host screenshots | A− | `claude.png` captured from claude.ai after MIME + extension + App bridge fix (deploy `4211b025`). `chatgpt.png` and `text.png` still owed. |
+| Live host screenshots | A− | `claude.png` (claude.ai, deploy `4211b025`) and `text.png` (plain-text answer from the same connector) captured. **`chatgpt.png` not captured** — ChatGPT custom connectors only offer OAuth; this server uses Bearer token, so the connector cannot authenticate (honest limit, not fabricated). |
 | Approval-token → payload | A | 13 e2e tests: live minted token injects `__LEDGER_REVIEW_PAYLOAD__`; tamper/wrong-secret/expired refuse with 403/410 and no injection; `</script>` stays escaped. |
 
-**Overall: 9.7/10** — docked for missing ChatGPT/text captures (approval-token path now verified in tests; live browser open of `/approval/<token>` still not screenshotted).
+**Overall: 9.7/10** — docked only for `chatgpt.png` (host requires OAuth we do not implement) and no live browser screenshot of `/approval/<token>`.
 
 ## Honest limits
 
-- **`claude.png` is real** (captured from claude.ai after the live fix). **No `chatgpt.png`, no `text.png` yet** — not fabricated; ChatGPT connector and local text render still owed.
+- **`claude.png` and `text.png` are real** (claude.ai connector: screen render + plain-text answer). **No `chatgpt.png`** — ChatGPT custom connectors only offer OAuth authentication; this server accepts a Bearer token, so ChatGPT cannot sign in. Not fabricated; would need an OAuth implementation on the MCP server (later step or follow-up).
 - **Approval payload injection is verified in tests, not in a browser screenshot.** A real minted token injects `__LEDGER_REVIEW_PAYLOAD__` (13 tests); opening `/approval/<token>` live and screenshotting it is still owed.
 - **Membership/auth store is still memory** (step 20 limit). Neon branches for Better Auth production adapter still do not exist.
 - **`NeonLedgerAdapter` has no real query executor** — screen tests seed in-memory rows.
@@ -137,7 +142,8 @@
 - [x] tsc clean + full suite 187/1
 - [x] Live host screenshot `claude.png` (claude.ai, deploy 4211b025)
 - [x] End-to-end approval-token → payload injection (13 tests, real minted token)
-- [ ] `chatgpt.png`, `text.png` — still owed, not faked
+- [x] `text.png` — plain-text answer from claude.ai connector
+- [ ] `chatgpt.png` — blocked: host only offers OAuth; server uses Bearer (documented, not faked)
 - [ ] Live browser open of `/approval/<token>` screenshot
 - [x] Tag `step-22-done` and push
 
