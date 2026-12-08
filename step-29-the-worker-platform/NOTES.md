@@ -32,7 +32,7 @@
 | Role contracts in code, a test each | `src/platform/contracts.ts` + `definitions.test.ts` | ✅ |
 | Context planner + routing report | `src/platform/context.ts`, `routing-report.ts` | ✅ |
 | Public API: hashed scoped keys, OpenAPI, signed webhooks | `api-keys.ts`, `openapi.ts`, `webhooks.ts`, `index.ts` + integration test | ✅ |
-| Open-weight trial with my decision | `venture/docs/model-trial.md` | 🟡 framework; run pending |
+| Open-weight trial with my decision | `venture/docs/model-trial.md` (2026-12-09 run) | ✅ keep 120b; qwen3.8-27b 0/5 |
 | Tenant isolation in the platform | platform + API tests | ✅ |
 
 ## Reflection
