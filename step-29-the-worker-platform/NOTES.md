@@ -4,11 +4,22 @@
 
 ## What I did
 
-_(filling in)_
+1. **Policy** (`venture/product/docs/platform-policy.md`): data classes (`public`, `customer-financial`, `personal`), three workers and their tools, which models each class may go to, API scopes per role, and the events a customer may subscribe to.
+2. **Control plane** (`src/platform/workers.ts`): versioned worker definitions, lifecycle (suspend, resume, retire - retire is final), an assignment router that refuses a non-active worker, and usage charged to one worker and one company. Per-company worker instances, so memory never crosses companies.
+3. **Model router** (`src/platform/models.ts`): a registry with prices, limits and allowed data classes; routing by activity and data class; fallbacks recorded and always inside the class; refusal when nothing is allowed; exact cost in micro-USD.
+4. **Governance** (`src/platform/contracts.ts`): a role contract checked in code for every tool call and process start.
+5. **Public API keys** (`src/platform/api-keys.ts`): per company and role, scoped, hashed (only the hash is stored), shown once, revoked at once.
+6. **OpenAPI** (`src/platform/openapi.ts`): generated from the one tool layer, hidden tools omitted.
+7. **Signed webhooks** (`src/platform/webhooks.ts`): HMAC-SHA256 signature, constant-time check, and a delivery inbox so a retry is never acted on twice.
+8. **Context planner + routing report** (`src/platform/context.ts`, `routing-report.ts`): instructions first and never dropped, memory dropped first; calls and fallbacks per worker, activity and company.
+9. **Model trial** (`venture/docs/model-trial.md`): framework ready; the side-by-side run needs a key so it is not filled or claimed yet.
+
+**Still to do:** wire `/api/v1` endpoints to API keys in `src/index.ts`, migrate the existing workers to definitions, and run the open-weight trial.
 
 ## Tests
 
-_(filling in)_
+- `npx vitest run test/platform/` → **25/25 pass**: suspended worker takes no assignment; retire is final; versions increment; company A never shares an instance with B and usage is charged once each; customer-financial data never goes to a disallowed model even on fallback; refusal when nothing is allowed; exact micro-USD cost; tool/data-class outside a contract refused; key stored as a hash only; A's key never reads B; revoked key refused at once; scopes per role; webhook signature and no double delivery; OpenAPI has visible tools and hides screen-only ones.
+- `npx tsc --noEmit` → clean.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
