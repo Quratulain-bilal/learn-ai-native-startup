@@ -8,8 +8,14 @@ import {
   recordExpense,
   postEntries,
 } from "../src/tools";
+import { ROLE_CAN } from "../src/tenant";
 
 describe("shared tool layer", () => {
+  it("every visible tool is allowed for at least one role (a new tool must never be silently denied)", () => {
+    const allowed = new Set(Object.values(ROLE_CAN).flatMap((s) => [...s]));
+    for (const name of modelVisibleToolNames()) expect(allowed.has(name), name).toBe(true);
+    expect(ROLE_CAN.viewer.has("search_documents")).toBe(true);
+  });
   it("registers the seventeen tools from the slice spec", () => {
     expect([...toolNames].sort()).toEqual(
       [
@@ -127,4 +133,5 @@ describe("input validation", () => {
     expect(bad.success).toBe(false);
   });
 });
+
 

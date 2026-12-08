@@ -1,9 +1,9 @@
-import type { Role } from "../dsor/port";
+﻿import type { Role } from "../dsor/port";
 
 /**
  * Tenant module (step 20): the ONE place that works out who is calling and
  * for which company. The company comes from the signed-in session (or an
- * assignment the server made) — never from a tool argument, body, header,
+ * assignment the server made) â€” never from a tool argument, body, header,
  * document or the model. Membership is re-checked on every resolve.
  */
 
@@ -84,7 +84,7 @@ export async function resolveTenant(
 }
 
 // ---------------------------------------------------------------------------
-// Role contract: which role may do what — checked in code, never by the model.
+// Role contract: which role may do what â€” checked in code, never by the model.
 // ---------------------------------------------------------------------------
 
 export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
@@ -100,6 +100,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "list_exceptions",
     "review_open_questions",
     "save_review_draft",
+    "search_documents",
   ]),
   reviewer: new Set([
     "list_transactions",
@@ -113,6 +114,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "list_exceptions",
     "review_open_questions",
     "save_review_draft",
+    "search_documents",
     "record_expense",
     "attach_document",
     "request_approval",
@@ -135,6 +137,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "list_exceptions",
     "review_open_questions",
     "save_review_draft",
+    "search_documents",
     "record_expense",
     "attach_document",
     "request_approval",
@@ -164,7 +167,7 @@ export class RoleDenied extends Error {
 /** Throw unless the role may perform the action (single source of truth). */
 export function assertRole(role: Role, action: string): void {
   const allowed = ROLE_CAN[role];
-  // SEC-11: unknown role fails closed — never assume owner.
+  // SEC-11: unknown role fails closed â€” never assume owner.
   if (!allowed || !allowed.has(action)) {
     throw new RoleDenied(role, action);
   }
@@ -186,3 +189,4 @@ export function stripForeignCompany(
   if (candidate.companyId !== resolved.companyId) return null;
   return { companyId: resolved.companyId };
 }
+
