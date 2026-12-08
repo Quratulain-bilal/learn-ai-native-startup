@@ -35,6 +35,8 @@
 | − Expenses | 103,100.00 |
 | **Cash now** | **126,900.00** |
 | Sales on credit (to collect, 3 customers) | 70,000.00 |
+
+Receivables (codes only, names outside Git): A 35,000.00, B 20,000.00, C 15,000.00.
 | **Profit** (250,000 sales − 103,100 expenses) | **146,900.00** |
 
 Checks: expense total by exact addition (18,500 + 42,000 + 600 + 42,000 = 103,100). Cash is opening + cash sales − expenses (50,000 + 180,000 − 103,100 = 126,900). Profit counts all sales; cash does not count the 70,000 still owed.

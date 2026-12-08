@@ -18,11 +18,15 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 2
 
-- **Week:** week-02  
-- **What we heard:** _(pending)_  
-- **What I changed:** _(pending)_  
-- **What happened:** _(pending)_  
-- **Contract of success impact:** _(pending)_  
+- **Week:** week-02
+- **What we heard:** (pilot-01, week 2)
+  - Easy: asking "how much to Mehran" gives a straight answer - no need to flip the register.
+  - Hard: the way to enter **sales** was not clear.
+  - Hard: **credit (udhaar)** had to be remembered separately - who owes how much.
+  - Hard: expenses with **no receipt** (rickshaw, chai) were awkward to record.
+- **What I changed:** Built an exact udhaar khata (`src/receivables.ts`: per-customer balance, payments, overpayment shown not hidden, biggest debt first; 6/6 tests) and an owner sheet (`udhaar-khata.md`). December credit (70,000 across 3 customers) is recorded in the close with codes only.
+- **What happened:** _(pending - owner uses the sheet for a week; measure against `metrics.md`)_
+- **Contract of success impact:** _(pending)_
 
 ## Cycle 3
 
