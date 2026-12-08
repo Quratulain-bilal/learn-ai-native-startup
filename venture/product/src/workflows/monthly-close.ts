@@ -12,6 +12,23 @@ import {
   assertStillAuthorized,
   type CurrentMembership,
 } from "../long-work/authority";
+import {
+  MemoryUsageStore,
+  newCorrelationId,
+  recordUsage,
+  type UsageStore,
+} from "../usage";
+
+/**
+ * Step 25: every close job writes usage rows with one correlation ID
+ * (book 35.6). A module-level memory store stands in until Neon + RLS.
+ */
+const workflowUsage: UsageStore = new MemoryUsageStore();
+
+/** Exposed for tests and the weekly report. */
+export function workflowUsageStore(): UsageStore {
+  return workflowUsage;
+}
 
 export type MonthlyCloseParams = {
   companyId: string;
@@ -146,6 +163,21 @@ export class MonthlyClose extends WorkflowEntrypoint<
     const matterId = "company:" + companyId + ":close:" + period;
     const scope = { companyId };
     const lookup = this.authorityLookup;
+    const correlationId = newCorrelationId();
+
+    // One usage row for the job itself (step 25); best-effort, never fails the run.
+    try {
+      await recordUsage(workflowUsage, {
+        correlationId,
+        companyId,
+        jobId: matterId,
+        kind: "close",
+        name: "monthly_close",
+        outcome: "unknown",
+      });
+    } catch {
+      // usage must never break the workflow
+    }
 
     // Mid-run authority (step 23): before any consequential step that can
     // post, lock or deliver, re-check the starter's current membership.
@@ -518,6 +550,18 @@ export class MonthlyClose extends WorkflowEntrypoint<
           validFrom: at,
         });
         await caseFile.updateStatus(matterId, "closed", scope);
+        try {
+          await recordUsage(workflowUsage, {
+            correlationId,
+            companyId,
+            jobId: matterId,
+            kind: "close",
+            name: "monthly_close_complete",
+            outcome: "accepted",
+          });
+        } catch {
+          // best-effort
+        }
         return {
           matterId: open.matterId,
           status: "closed" as const,

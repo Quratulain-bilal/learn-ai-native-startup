@@ -41,6 +41,12 @@ import {
 } from "../long-work/tasks";
 import { publicEventView, type EventLog } from "../long-work/events";
 import type { WorkflowStarter } from "../start-once";
+import {
+  MemoryUsageStore,
+  newCorrelationId,
+  recordUsage,
+  type UsageStore,
+} from "../usage";
 
 /**
  * The one dispatcher: every tool call runs through the DSoR door.
@@ -73,11 +79,15 @@ export interface ExecuteOptions {
   tasks?: TaskStore;
   /** Company-scoped event log for get_job_status recentEvents. */
   events?: EventLog;
+  /** Usage rows (step 25); defaults to a fresh memory store per call. */
+  usage?: UsageStore;
 }
 
-let correlationCounter = 0;
-const nextCorrelation = (): string => `corr-${Date.now()}-${(correlationCounter += 1)}`;
-
+/**
+ * Every tool call writes exactly one usage row with the same correlation ID
+ * that rides on the result and the logs (step 25 / book 35.6). Usage never
+ * breaks the tool path.
+ */
 export async function executeTool(
   door: DsorDoor,
   ctx: TenantContext,
@@ -85,7 +95,47 @@ export async function executeTool(
   args: Record<string, unknown>,
   options: ExecuteOptions = {},
 ): Promise<ToolResult> {
-  const correlationId = nextCorrelation();
+  const usage = options.usage ?? new MemoryUsageStore();
+  let result: ToolResult;
+  try {
+    result = await runToolCall(door, ctx, name, args, options);
+  } catch (error) {
+    const correlationId = newCorrelationId();
+    try {
+      await recordUsage(usage, {
+        correlationId,
+        companyId: ctx.companyId,
+        kind: "tool_call",
+        name,
+        outcome: "unknown",
+      });
+    } catch {
+      // best-effort
+    }
+    throw error;
+  }
+  try {
+    await recordUsage(usage, {
+      correlationId: result.correlationId,
+      companyId: ctx.companyId,
+      kind: "tool_call",
+      name,
+      outcome: result.ok ? "accepted" : "refused",
+    });
+  } catch {
+    // best-effort: usage must never break the tool path
+  }
+  return result;
+}
+
+async function runToolCall(
+  door: DsorDoor,
+  ctx: TenantContext,
+  name: ToolName,
+  args: Record<string, unknown>,
+  options: ExecuteOptions = {},
+): Promise<ToolResult> {
+  const correlationId = newCorrelationId();
   const evidence = options.evidence ?? new MemoryEvidenceStore();
   const drafts = options.drafts ?? new MemoryDraftStore();
 

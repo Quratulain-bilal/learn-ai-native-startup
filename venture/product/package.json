@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "cf-typegen": "wrangler types",
     "eval": "promptfoo eval -c evals/promptfooconfig.yaml",
-    "build:screens": "node scripts/build-screens.mjs"
+    "build:screens": "node scripts/build-screens.mjs",
+    "report:weekly": "node --experimental-strip-types scripts/weekly-report.mjs"
   },
   "dependencies": {
     "@earendil-works/chord": "1.6.1",
