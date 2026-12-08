@@ -1,9 +1,9 @@
-# Contract of success — pilot-01 (DRAFT)
+# Contract of success — pilot-01
 
-> Status: **DRAFT / TEST values** (2026-12-08). Replace "TEST" names with the real shop and owner before signing. Signed original stays outside Git; this copy is redacted.
+> Status: **APPROVED for the free pilot on 2026-12-09.** The signed copy with names and contact is kept outside Git; this copy is redacted. Owner accepted the one-page terms for a 4-week free pilot.
 
 **Pilot ID:** `pilot-01`
-**Date agreed:** ____ (2026-12-08 draft)
+**Date agreed:** 2026-12-09
 **Segment:** independent general store, 1 shop
 
 ## Parties (by role)
@@ -19,7 +19,7 @@
 
 ## By when
 
-Pilot window: 2026-12-08 to 2027-01-05 (4 weeks, one month-end close).
+Pilot window: 2026-12-09 to 2027-01-06 (4 weeks, one month-end close).
 
 ## How it is measured
 
