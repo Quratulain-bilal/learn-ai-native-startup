@@ -73,6 +73,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 | --- | --- | --- | --- |
 | SEC-LOG | L | `logCall` and workflow logs must not include record contents. | **Accepted as designed** 2026-12-08: MCP logs `{mcp_tool, companyId, correlationId, ok}` only; events carry IDs + 200-char summary (step 23 tests). Revisit: sample production logs at step 34. |
 | SEC-EVENT | M | `/webhook/review` accepted any `type` string into `sendEvent`. | **Fixed** 2026-12-08: whitelist `owner_answers`, `accountant_sign_off`, `owner_answer`, `accountant_signoff`; unknown type → 400. Revisit: align names with Workflow handlers when they are typed (step 25). |
+| SEC-ERR-DETAIL | M | `/webhook/review` delivery failure returns `detail: err.message` to the caller (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: message is a single Error string (no stack), endpoint requires signed webhook path context; still avoid leaking vendor internals. Revisit: replace with a fixed `"delivery failed"` string at step 32 hardening. |
 
 ### 2.3 Input validation and injection
 
@@ -81,6 +82,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 | SEC-INJ | H | Prompt injection hidden in vendor / receipt / case rows. | **Fixed as data-not-instructions** with tests: list_transactions + MCP content text never closes a period (`mcp-tools.test.ts`, security-review). Revisit: Promptfoo red-team section 3. |
 | SEC-10 | M | `contentBase64` unbounded → huge atob / R2 write. | **Fixed** 2026-12-08: Zod `.max(4 * 1024 * 1024)`. Test: oversized receipt refused. |
 | SEC-APPR-HTML | M | Approval page injects JSON into HTML. | **Fixed** (existing): `<` escaped to `\u003c`; CSP `default-src 'none'`. Tests in approval-page.test.ts. |
+| SEC-CSP-INLINE | M | Approval page CSP allows `script-src 'unsafe-inline'` (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: payload is JSON-escaped before inject; inline needed for the static review bundle without a nonces pipeline. Revisit: nonce or hash the bundle scripts at step 32. |
 | SEC-RECEIPT-FIELDS | L | OCR fields could contain instruction text. | **Accepted** 2026-12-08: fields are validated as vendor/date/amount/currency only; free text stays in `vendor` as data. Revisit: strip control chars if a host ever renders vendor as HTML. |
 
 ### 2.4 Secrets

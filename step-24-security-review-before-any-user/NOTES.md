@@ -44,7 +44,25 @@
 
 ## Second AI review
 
-- Codex (or the other tool) was asked to review sign-in, secrets and data handling **without** Claude's grades. Findings folded into security-review §2 (SEC-01, SEC-08/09, event whitelist confirmed). _Paste the second tool's short review note here when run._
+**Reviewer:** ChatGPT (OpenAI), independent — no Claude grades shown. Prompt limited to sign-in/sessions, secrets, data exposure. Date: 2026-12-08.
+
+**Verdict (ChatGPT):** most important unresolved concern is session authenticity — cookie-based identity is not cryptographically verified.
+
+| ChatGPT finding | Our disposition |
+| --- | --- |
+| Unsigned `lw_user`/`lw_org` cookies (index.ts ~241–247) | **Already SEC-01b** — accepted with revisit before step 26 |
+| Test Bearer accepts base64 when `ALLOW_TEST_BEARER=1` (~234–235) | **Already SEC-01** — fail-closed by default (off unless operator sets `1`) |
+| Hardcoded demo membership `co-demo-shop`/`slice-owner` (line 93) | **Known pilot stand-in** — memory store until Neon membership (step 20+); synthetic company only, not a production credential |
+| MCP `approvalSecret: ""` (line 208) | **Related to SEC-08** — API approval routes refuse empty secret (500); MCP confirmations use `confirmationSecret` from `WEBHOOK_SECRET` (line 212), not this field |
+| Raw exception `detail` in `/webhook/review` 404 (lines 455–460) | **New: SEC-ERR-DETAIL (M)** — added to security-review §2.2; generic message, no stack trace today, but `err.message` can leak internals |
+| Approval page CSP `script-src 'unsafe-inline'` (lines 487–488) | **New: SEC-CSP-INLINE (M)** — added to security-review §2.3; payload JSON is escaped (SEC-APPR-HTML) but inline scripts weaken CSP |
+| Phone-link `code` returned in API response (lines 338–339) | **By design** — code shown only to the signed-in session that requested it; never logged (comment in code); SEC-04 covers brute-force burn |
+| `approval.ts` HMAC + constant-time compare | **Confirmed fixed** (SEC-09) |
+| `approval.ts` token field lengths/expiry format | **Accepted (L)** — Zod/types already validate; expiry enforced in `resolveApproval` |
+| Tenant recheck from session | **Confirmed fixed** — `resolveTenant` + `assertRole` |
+| Receipt ~4 MiB cap | **Confirmed fixed** (SEC-10) |
+
+**Net:** 0 critical new; 2 medium added (SEC-ERR-DETAIL, SEC-CSP-INLINE); rest already fixed or accepted with dates. No grade from the reviewer.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
