@@ -20,15 +20,27 @@
 - **Exact money?** Every amount is an exact decimal with a currency; total by exact addition.
 - **Unreadable/wrong?** None.
 
-## What is missing for a real close
+## Owner's answers (2026-12-09)
 
-- **Sales (bikri) for December** — without it we cannot show profit or the cash balance. The owner said this matters most.
-- **Opening cash** on 2026-12-01.
-- Any income (sales, other) in the month.
+- **Mehran 42,000 twice:** a real second purchase (2 December first goods, 5 December same amount again). Not a typo. Both rows kept.
+- **December sales so far:** PKR 250,000.
+- **Cash on 1 December:** PKR 50,000.
+
+## The close (exact decimals)
+
+| Line | Amount (PKR) |
+| --- | --- |
+| Opening cash (1 Dec) | 50,000.00 |
+| + Sales | 250,000.00 |
+| − Expenses | 103,100.00 |
+| **Profit** (sales − expenses) | **146,900.00** |
+| **Cash now** (opening + profit) | **196,900.00** |
+
+Checks: expenses total by exact addition (18,500 + 42,000 + 600 + 42,000 = 103,100). Profit is not cash until receivables are counted — if any sales are on credit, cash is lower. **Question: is all 250,000 sales received in cash, or some on credit?**
 
 ## Summary for the owner (plain words)
 
-> December me 4 kharche, kul **103,100 rupay**: bijli 18,500, maal 84,000, rickshaw 600. Isme Mehran wale 42,000 do baar hain. Cash aur faida batane ke liye December ki bikri aur shuru ka cash bhi chahiye. Aap in teen cheezon ka jawab dein: (1) Mehran dobara khareed tha? (2) December ki bikri kitni? (3) 1 December ko cash kitna tha?
+> December me bikri 2,50,000 aur kharche 1,03,100, to faida **1,46,900 rupay**. Shuru ka cash 50,000 tha, is liye cash ab **1,96,900** hona chahiye — agar saari bikri nagad aayi ho. Agar kuch udhaar par biki ho to cash kam hoga, bata dein.
 
 ## Sign-off
 

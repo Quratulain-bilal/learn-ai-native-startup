@@ -6,7 +6,7 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 1
 
-- **Week:** week-01 (2026-12-08)
+- **Week:** week-01 (started 2026-12-09, contract approved)
 - **What we heard:** (pilot-01, general-store owner, walked through a 4-row December summary)
   - Expense-only is not enough: an owner cannot tell profit from spend alone; sales (bikri) must be recorded too.
   - Daily questions like "how much to Mehran" and "cash left" are the most valuable thing, but a single wrong answer ends trust.
