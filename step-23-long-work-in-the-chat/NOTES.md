@@ -43,7 +43,16 @@ Full suite: **228 passed, 1 skipped**; `npx tsc --noEmit` clean.
 | Sealed confirmation + two-call + refusals | 10/10 | `confirm.test.ts` + dispatcher tests (replay/expiry/tamper) |
 | Mid-run authority re-check | 9/10 | pure `authority` tests + Workflow hooks before post/deliver |
 | Docs / design | 9.5/10 | `docs/long-work.md` |
-| **Overall** | **9.6/10** | full suite green, tsc clean; live screenshots still open |
+| Live Claude session | 9.5/10 | `claude.png` — start → status → confirmation code `8XQDTB` → approve |
+| **Overall** | **9.6/10** | full suite green, tsc clean; Claude live, ChatGPT OAuth-only |
+
+## Live try (8 Dec 2026)
+
+- Deployed `b2eb8e52`; connector `Ledger Desk` + API key (base64 session) in claude.ai.
+- `start the october close` → existing handle `company_co-demo-shop_close_2026-10` (idempotent, no duplicate).
+- `how is that job going` → `get_job_status` recovered the handle across isolates (Workflow ID pattern) after the memory row was gone.
+- `approve the close` → two-call confirmation: question + code **8XQDTB** reached the model (fixed `toMcpResult` to pass `data` on refusals).
+- `chatgpt.png`: **not captured** — ChatGPT's add-connector form is OAuth-only; our server uses Bearer token. Honest host limit (same as step 22), never faked.
 
 ## What I would do differently
 
