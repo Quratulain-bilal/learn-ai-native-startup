@@ -112,7 +112,8 @@ export const askBooks: ToolDefinition<
 // ---------------------------------------------------------------------------
 
 const receiptInput = z.object({
-  contentBase64: z.string().min(1),
+  // SEC-10: refuse oversized blobs before atob / evidence.put (≈4 MiB base64).
+  contentBase64: z.string().min(1).max(4 * 1024 * 1024),
   contentType: z.enum(["image/jpeg", "image/png", "application/pdf"]),
   extracted: z
     .object({

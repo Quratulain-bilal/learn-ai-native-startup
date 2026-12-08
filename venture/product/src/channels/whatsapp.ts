@@ -24,6 +24,18 @@ export interface PendingLinkCode {
   role: Role;
   code: string;
   expiresAt: number;
+  /** SEC-04: wrong tries before the code is burned. */
+  attempts: number;
+}
+
+const MAX_CODE_ATTEMPTS = 5;
+
+function randomSixDigit(): string {
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
+  let n = 0;
+  for (const b of bytes) n = (n * 256 + b) % 1000000;
+  return String(n).padStart(6, "0");
 }
 
 /** In-memory link store for the slice; Neon replaces it after step 20. */
@@ -41,7 +53,7 @@ export class PhoneLinkStore {
     now?: number;
   }): PendingLinkCode {
     const now = input.now ?? Date.now();
-    const code = String(Math.floor(100000 + Math.random() * 900000));
+    const code = randomSixDigit();
     const pending: PendingLinkCode = {
       phoneE164: input.phoneE164,
       companyId: input.companyId,
@@ -49,12 +61,13 @@ export class PhoneLinkStore {
       role: input.role,
       code,
       expiresAt: now + 10 * 60 * 1000,
+      attempts: 0,
     };
     this.codes.set(input.phoneE164, pending);
     return pending;
   }
 
-  /** Confirm from the signed-in app: code must match and not be expired. */
+  /** Confirm from the signed-in app: code must match, not be expired, and not be burned. */
   confirmCode(
     phoneE164: string,
     code: string,
@@ -66,7 +79,13 @@ export class PhoneLinkStore {
       this.codes.delete(phoneE164);
       return null;
     }
-    if (pending.code !== code) return null;
+    if (pending.code !== code) {
+      pending.attempts += 1;
+      if (pending.attempts >= MAX_CODE_ATTEMPTS) {
+        this.codes.delete(phoneE164);
+      }
+      return null;
+    }
     const link: PhoneLink = {
       phoneE164,
       companyId: pending.companyId,

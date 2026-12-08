@@ -163,13 +163,16 @@ export class RoleDenied extends Error {
 
 /** Throw unless the role may perform the action (single source of truth). */
 export function assertRole(role: Role, action: string): void {
-  if (!ROLE_CAN[role].has(action)) {
+  const allowed = ROLE_CAN[role];
+  // SEC-11: unknown role fails closed — never assume owner.
+  if (!allowed || !allowed.has(action)) {
     throw new RoleDenied(role, action);
   }
 }
 
 export function can(role: Role, action: string): boolean {
-  return ROLE_CAN[role].has(action);
+  const allowed = ROLE_CAN[role];
+  return Boolean(allowed && allowed.has(action));
 }
 
 /**

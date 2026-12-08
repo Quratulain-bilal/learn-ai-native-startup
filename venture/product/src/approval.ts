@@ -4,8 +4,11 @@
  * expiry are the only three outcomes, and a rejection changes nothing.
  *
  * Signing is HMAC-SHA256 over the payload with a server-held secret. The
- * secret never appears in a link, a log or a tool argument.
+ * secret never appears in a link, a log or a tool argument. Comparison is
+ * constant-time (step 24 SEC-09).
  */
+
+import { timingSafeEqual } from "node:crypto";
 
 export type ApprovalOutcome = "approved" | "rejected" | "expired" | "pending";
 
@@ -105,8 +108,13 @@ export async function resolveApproval(
   token: ApprovalToken,
   now: Date = new Date(),
 ): Promise<ApprovalResult> {
+  if (!secret) {
+    return { status: "invalid", reason: "Approval secret is not configured." };
+  }
   const expected = await hmac(secret, payloadLine(token));
-  if (expected !== token.sig) {
+  const a = Buffer.from(expected, "utf8");
+  const b = Buffer.from(token.sig, "utf8");
+  if (a.length !== b.length || !timingSafeEqual(a, b)) {
     return { status: "invalid", reason: "The signature does not match this link." };
   }
   if (now.getTime() > Date.parse(token.expiresAt)) {

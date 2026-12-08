@@ -51,6 +51,8 @@ type Env = {
   WHATSAPP_APP_SECRET?: string;
   /** Better Auth secret; never logged. */
   BETTER_AUTH_SECRET?: string;
+  /** Step 24 SEC-01: set to "1" only in local/demo to accept unsigned Bearer sessions. */
+  ALLOW_TEST_BEARER?: string;
 };
 
 /**
@@ -189,7 +191,8 @@ function json(status: number, body: unknown): Response {
 const mcpHandler = createMcpHandler(
   async (mcpCtx) => {
     const request = mcpCtx.requestInfo;
-    const session = request ? sessionFromRequest(request) : null;
+    const runtimeEnv = ((cloudflareEnv ?? {}) as Partial<Env>) ?? {};
+    const session = request ? sessionFromRequest(request, runtimeEnv) : null;
     const resolved = session
       ? await resolveTenant(session, membershipStore)
       : null;
@@ -206,10 +209,9 @@ const mcpHandler = createMcpHandler(
       execute: {
         ...(drafts ? { drafts } : {}),
         // Step 23: sealed confirmations + task handle + company events.
-        confirmationSecret:
-          (cloudflareEnv as unknown as Partial<Env>).WEBHOOK_SECRET ?? "",
+        confirmationSecret: runtimeEnv.WEBHOOK_SECRET ?? "",
         workflows: workflowsFromBinding(
-          (cloudflareEnv as unknown as Partial<Env>).MONTHLY_CLOSE as WorkflowBinding,
+          runtimeEnv.MONTHLY_CLOSE as WorkflowBinding,
         ),
         tasks: taskStore,
         events: eventLog,
@@ -219,16 +221,22 @@ const mcpHandler = createMcpHandler(
   { route: "/mcp" },
 );
 
-/** Session from Better Auth cookie or a test bearer header (never from body). */
-function sessionFromRequest(request: Request): Session | null {
+/** Session from Better Auth cookie, or a test bearer only when
+ * `ALLOW_TEST_BEARER=1` (step 24 SEC-01: unsigned base64 is fail-closed
+ * by default; never from the body).
+ */
+function sessionFromRequest(request: Request, env: Partial<Env> | undefined): Session | null {
   const auth = request.headers.get("authorization");
   if (auth?.startsWith("Bearer ")) {
+    // Fail closed: unsigned demo tokens only when the operator opts in.
+    if (env?.ALLOW_TEST_BEARER !== "1") return null;
     try {
       const parsed = JSON.parse(atob(auth.slice("Bearer ".length))) as Session;
-      if (parsed?.userId) return parsed;
+      if (parsed?.userId && typeof parsed.userId === "string") return parsed;
     } catch {
       return null;
     }
+    return null;
   }
   const cookie = request.headers.get("cookie") ?? "";
   const user = /(?:^|;\s*)lw_user=([^;]+)/.exec(cookie)?.[1];
@@ -291,7 +299,7 @@ export default {
 
     // Number linking: issue / confirm one-time codes (signed-in session only).
     if (request.method === "POST" && url.pathname === "/api/v1/phone/link") {
-      const session = sessionFromRequest(request);
+      const session = sessionFromRequest(request, env);
       if (!session?.userId || !session.activeCompanyId) {
         return json(401, { error: "Sign in with an active company first." });
       }
@@ -317,6 +325,10 @@ export default {
       if (role !== "owner" && role !== "reviewer") {
         return json(403, { error: "permission_denied: only owner or reviewer may link a phone" });
       }
+      // SEC-04: never silently overwrite an already-linked number.
+      if (phoneLinks.get(body.phoneE164)) {
+        return json(409, { error: "That number is already linked. Unlink it first." });
+      }
       const pending = phoneLinks.issueCode({
         phoneE164: body.phoneE164,
         companyId: session.activeCompanyId,
@@ -329,7 +341,7 @@ export default {
 
     // --- Small API (step 20) ---
     if (url.pathname.startsWith("/api/v1/")) {
-      const session = sessionFromRequest(request);
+      const session = sessionFromRequest(request, env);
       let body: unknown = undefined;
       if (request.method !== "GET") {
         body = await request.json().catch(() => undefined);
@@ -338,6 +350,10 @@ export default {
       url.searchParams.forEach((v, k) => {
         query[k] = v;
       });
+      // SEC-08: approval routes fail closed without a configured secret.
+      if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
+        return json(500, { error: "WEBHOOK_SECRET not configured" });
+      }
       const result = await handleApi(
         {
           door: sliceDoor.door,
@@ -398,6 +414,16 @@ export default {
       }
       if (!body.companyId || !body.period || !body.type || !body.payload) {
         return json(400, { error: "companyId, period, type and payload are required" });
+      }
+      // SEC-03: only the review event types the Workflow understands.
+      const ALLOWED_REVIEW_EVENTS = new Set([
+        "owner_answers",
+        "accountant_sign_off",
+        "owner_answer",
+        "accountant_signoff",
+      ]);
+      if (!ALLOWED_REVIEW_EVENTS.has(body.type)) {
+        return json(400, { error: "unknown review event type" });
       }
       if (
         body.payload.companyId !== body.companyId ||

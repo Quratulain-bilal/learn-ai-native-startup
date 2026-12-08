@@ -45,12 +45,14 @@ function sign(secret: string, payload: string): string {
   return createHmac("sha256", secret).update(payload).digest("base64url");
 }
 
-/** Short code the person types back (two-call fallback). */
+/** Short code the person types back (two-call fallback). CSPRNG (SEC-02). */
 export function confirmationCode(): string {
   const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(6);
+  crypto.getRandomValues(bytes);
   let out = "";
   for (let i = 0; i < 6; i += 1) {
-    out += alphabet[Math.floor(Math.random() * alphabet.length)];
+    out += alphabet[bytes[i]! % alphabet.length];
   }
   return out;
 }

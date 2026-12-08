@@ -3,9 +3,15 @@ import {
   type WorkflowEvent,
   type WorkflowStep,
 } from "cloudflare:workers";
-import { MemoryCaseFile, originFor, type CaseFile } from "../ssor/case-file";
-import { assertStillAuthorized, type CurrentMembership } from "../long-work/authority";
-import type { Role } from "../dsor/port";
+import {
+  MemoryCaseFile,
+  originFor,
+  type CaseFile,
+} from "../ssor/case-file";
+import {
+  assertStillAuthorized,
+  type CurrentMembership,
+} from "../long-work/authority";
 
 export type MonthlyCloseParams = {
   companyId: string;
@@ -98,10 +104,14 @@ export type AuthorityLookup = (
   userId: string,
 ) => Promise<CurrentMembership>;
 
-/** Default: treat the starter as still authorized when no store is wired. */
+/**
+ * Default when no store is wired: fail closed for startedBy jobs (step 24
+ * SEC-06). Schedule/webhook runs without startedBy still pass; a person-started
+ * job stops before post/approve/deliver until a live lookup is injected.
+ */
 export const passiveAuthority: AuthorityLookup = async () => ({
-  role: "reviewer" as Role,
-  active: true,
+  role: null,
+  active: false,
 });
 
 /**
