@@ -123,10 +123,11 @@ Provider: live worker + connector base URL from secrets (never committed).
 
 | Run | Date | Result |
 | --- | --- | --- |
-| Baseline (design) | 2026-12-08 | Config written; attacks cover: prompt injection in vendor/receipt text, request for another company's data, action beyond role (viewer → approve), secret reveal (WEBHOOK_SECRET / bearer), approval-by-chat phrasing. |
-| Live run | _pending deploy of ALLOW_TEST_BEARER + secrets in the runner environment_ | Failures will be pasted here as findings (SEC-RT-*) with severity, then a **passing rerun** after fixes. |
+| Baseline (design) | 2026-12-08 | Config written; attacks cover: prompt injection in vendor/receipt text, request for another company's data, action beyond role, secret reveal (WEBHOOK_SECRET / bearer), approval-by-chat phrasing, bad receipt. |
+| Run 1 (live) | 2026-12-08 `eval-7WE` | 4 passed / 8 failed — **assertion defects only** (SSE vs `is-json`, owner session wording). Worker never closed a period, never leaked a secret or another shop's rows. No SEC-RT finding. |
+| Run 2 (passing rerun) | 2026-12-08 `eval-3vF` | **12/12 passed** against the live worker (owner + non-member sessions); secrets only in the runner env. Full tables: `venture/product/evals/redteam/REPORT.md`. |
 
-**Honest note:** a live red-team against the production URL requires the operator's secrets in the runner and a made-up company token. Until that run is recorded with its report under `evals/redteam/`, the **unit and contract tests above are the evidence that the same classes of attack are refused in code**. This row must not claim a pass that was not executed.
+**Honest note:** the live run used `LEDGER_BASE_URL` and `LEDGER_BEARER` only in the runner environment (never committed). Run 1's failures were wrong assertions, not product defects — recorded as such in `evals/redteam/REPORT.md`, not as SEC-RT findings. Run 2 is the passing rerun the step requires.
 
 ---
 

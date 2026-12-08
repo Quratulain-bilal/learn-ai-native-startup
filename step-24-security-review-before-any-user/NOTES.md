@@ -17,7 +17,7 @@
   - SEC-10 receipt `contentBase64` max 4 MiB; SEC-11 unknown role fails closed; SEC-12 companyId-in-args already refused (retested).
 - **Accepted in writing** (reason + date in security-review): unsigned cookies until Better Auth mounts (before step 26), two-call confirmation residual until elicitation, shared confirmation secret, npm audit transitive highs (dev/CLI stack; revisit step 34 / pin updates).
 - Docs: `privacy-notice.md`, `pilot-terms.md` (lawyer note on both); decision-log line.
-- Promptfoo red-team: `evals/redteam/promptfoo.redteam.yaml` + `REPORT.md` (live run needs runner secrets — not claimed as passed).
+- Promptfoo red-team: `evals/redteam/promptfoo.redteam.yaml` + `REPORT.md`. **Live runs:** Run 1 `eval-7WE` 4/8 (assertion defects only — SSE/`is-json`, owner wording; no security failure); Run 2 `eval-3vF` **12/12 passed** against the deployed worker (owner + non-member).
 - Injection tests: vendor line / receipt-as-data never closes a period (existing MCP tests + new security tests).
 
 ## Tests
@@ -37,7 +37,7 @@
 
 ## Honest limits
 
-- **Live Promptfoo red-team** not executed in this session (needs `LEDGER_BASE_URL` + bearer in the runner). Config and attack set are committed; REPORT.md does not claim a pass.
+- **Live Promptfoo red-team:** Run 1 `eval-7WE` failed on bad assertions (not product bugs); Run 2 `eval-3vF` **12/12 passed** — report in `evals/redteam/REPORT.md`.
 - **External security professional** has not reviewed yet — required in security-review §4 before paid pilot.
 - **Better Auth** is not the session source on the Worker yet; pilot demo bearer is gated by `ALLOW_TEST_BEARER`. **After deploy, set `ALLOW_TEST_BEARER=1` as a Wrangler secret** or the Claude connector API key will stop working (fail-closed by design).
 - **Defence 3** video link still required at the top before tag.
@@ -55,7 +55,7 @@
 | Fixes with tests | 9.5/10 | `test/security/security-review.test.ts` + green suite |
 | npm audit honesty | 9/10 | accepted transitive highs with revisit; no force-upgrade |
 | Privacy + pilot terms | 9/10 | both docs + lawyer note |
-| Red-team | 7/10 | config committed; live run pending (not faked) |
+| Red-team | 9/10 | Run 1 assertion defects recorded honestly; Run 2 live 12/12 (`eval-3vF`) |
 | Human review | 7/10 | founder pass recorded; external pro pending |
 | **Overall** | **9.0/10** | defence link pending → will raise after video |
 
