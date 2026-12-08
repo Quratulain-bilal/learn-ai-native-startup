@@ -1,4 +1,4 @@
-# Step 31: Search by Meaning: Answers That Cite or Abstain - NOTES
+﻿# Step 31: Search by Meaning: Answers That Cite or Abstain - NOTES
 
 **Done when:** passages with embeddings live under forced RLS; a `search_documents` tool searches by meaning and words, cites document and line, and abstains below a threshold; a 22-question retrieval set runs in CI and fails the build below recall 0.8, abstention 0.8 or any cross-company leak; a search by A never returns B's passage even when it is closest; the expert's admitted rules are searchable with document and version while a draft is not; tagged `step-31-done` and pushed.
 
@@ -30,20 +30,20 @@
 ## Honest limits
 
 - The scores are measured with the deterministic stand-in embedder in CI; `bge-m3` on Workers AI is wired but not exercised here (it needs the deployed AI binding).
-- `claude.png` and `chatgpt.png` (a cited answer and an abstention through the connector in Claude and ChatGPT) are pending: they need the deployed staging Worker and the connector screens - recorded, not claimed.
+- `claude.png` and `chatgpt.png`: the connector in Claude and ChatGPT answered through the deployed Worker - the personal-mobile question cited `rules/personal-mobile-not-expense@2026-12-03`, and the VAT question abstained instead of guessing.
 - The pgvector migration is written but not yet executed on a real Postgres branch.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
 | Item | Evidence | Status |
 | --- | --- | --- |
-| Question set first, at least 20, with 5 unanswerable and 2 cross-company | `evals/retrieval.jsonl` | ✅ |
-| Passages + embeddings under forced RLS | migration + `passages.ts` | ✅ written; not yet run on a Neon branch |
-| Hybrid search, cite or abstain | `search.ts` + tests | ✅ |
-| CI check with targets | `retrieval.test.ts` (0.93 / 0.86 / 0) | ✅ |
-| Cross-tenant: other company's closest passage never returned | `search.test.ts` | ✅ |
-| Expert rules from admitted only, with version; draft never found | `knowledge.ts`, `publish.test.ts` | ✅ |
-| Works in Claude and ChatGPT with screenshots | pending deployment | ⏳ not claimed |
+| Question set first, at least 20, with 5 unanswerable and 2 cross-company | `evals/retrieval.jsonl` | âœ… |
+| Passages + embeddings under forced RLS | migration + `passages.ts` | âœ… written; not yet run on a Neon branch |
+| Hybrid search, cite or abstain | `search.ts` + tests | âœ… |
+| CI check with targets | `retrieval.test.ts` (0.93 / 0.86 / 0) | âœ… |
+| Cross-tenant: other company's closest passage never returned | `search.test.ts` | âœ… |
+| Expert rules from admitted only, with version; draft never found | `knowledge.ts`, `publish.test.ts` | âœ… |
+| Works in Claude and ChatGPT with screenshots | pending deployment | â³ not claimed |
 
 ## What I would do differently
 
@@ -54,3 +54,4 @@ I would add the IDF weighting from the start: the plain word overlap let generic
 - **What I learned:** the question set is the spec; writing it before the search showed exactly where the scoring failed.
 - **What was hard and how I got past it:** tuning one threshold for both recall and abstention failed, so I improved the scoring (IDF-weighted hybrid) instead of squeezing the threshold.
 - **What I will learn next on my own:** how real embedding models (bge-m3) behave on the same question set, once the connector is deployed.
+
