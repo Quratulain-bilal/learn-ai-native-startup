@@ -12,8 +12,8 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
   - Daily questions like "how much to Mehran" and "cash left" are the most valuable thing, but a single wrong answer ends trust.
   - A repeated supplier row can be a real second purchase; the system must **ask** ("is this again?"), never decide alone. Suspects date-based matching would miss it.
   - Most expenses are written in a register at night; receipts are optional (rickshaw, chai have none). Expenses must be accepted without a receipt.
-- **What I changed:** _(pending)_
-- **What happened:** _(pending - measure against `metrics.md`)_
+- **What I changed:** First hand-made close for pilot-01 (December): 4 entries categorized, exact total PKR 103,100, duplicate question raised, missing sales/opening cash listed (`pilot-01-close-2026-12.md`). Owner committed to 4 weeks of feedback.
+- **What happened:** _(pending - owner answers the 3 questions and signs; measure against `metrics.md`)_
 - **Contract of success impact:** _(pending)_
 
 ## Cycle 2
