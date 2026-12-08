@@ -4,10 +4,14 @@ import {
   type WorkflowStep,
 } from "cloudflare:workers";
 import { MemoryCaseFile, originFor, type CaseFile } from "../ssor/case-file";
+import { assertStillAuthorized, type CurrentMembership } from "../long-work/authority";
+import type { Role } from "../dsor/port";
 
 export type MonthlyCloseParams = {
   companyId: string;
   period: string;
+  /** Person who started the job; re-checked before consequential steps (step 23). */
+  startedBy?: string;
 };
 
 export type Env = {
@@ -86,6 +90,21 @@ type CoordinatorRpc = {
 };
 
 /**
+ * Live membership lookup for mid-run authority (step 23).
+ * Production wires Neon here; tests inject a store via `authorityLookup`.
+ */
+export type AuthorityLookup = (
+  companyId: string,
+  userId: string,
+) => Promise<CurrentMembership>;
+
+/** Default: treat the starter as still authorized when no store is wired. */
+export const passiveAuthority: AuthorityLookup = async () => ({
+  role: "reviewer" as Role,
+  active: true,
+});
+
+/**
  * MonthlyClose: the fixed business process for one shop's month.
  * Decision lives in the worker; this Workflow only executes.
  * Instance ID is the Workflow-safe form of company:<cid>:close:<yyyy-mm>
@@ -95,19 +114,42 @@ export class MonthlyClose extends WorkflowEntrypoint<
   Env,
   MonthlyCloseParams
 > {
+  private authorityLookup: AuthorityLookup = passiveAuthority;
+
+  /** Tests (and a future Neon store) inject the live membership reader. */
+  setAuthorityLookup(lookup: AuthorityLookup): void {
+    this.authorityLookup = lookup;
+  }
+
   override async run(
     event: WorkflowEvent<MonthlyCloseParams>,
     step: WorkflowStep,
   ): Promise<
     | { matterId: string; status: "timed_out"; matched: number; exceptions: number }
     | { matterId: string; status: "closed"; matched: number; exceptions: number; posted: number }
+    | { matterId: string; status: "stopped"; reason: string; matched: number; exceptions: number }
   > {
-    const { companyId, period } = event.payload;
+    const { companyId, period, startedBy } = event.payload;
     if (!companyId || !period) {
       throw new Error("MonthlyClose requires companyId and period");
     }
     const matterId = "company:" + companyId + ":close:" + period;
     const scope = { companyId };
+    const lookup = this.authorityLookup;
+
+    // Mid-run authority (step 23): before any consequential step that can
+    // post, lock or deliver, re-check the starter's current membership.
+    const recheck = (action: string) =>
+      step.do("recheck-authority-" + action, async () => {
+        if (!startedBy) return { ok: true as const };
+        await assertStillAuthorized({
+          lookup: () => lookup(companyId, startedBy),
+          required: "reviewer",
+          action,
+          who: startedBy,
+        });
+        return { ok: true as const };
+      });
 
     const caseFile = this.env.CASE_FILE.getByName(
       matterId,
@@ -209,6 +251,8 @@ export class MonthlyClose extends WorkflowEntrypoint<
         }
       },
     );
+
+    await recheck("post matches");
 
     const posted = await step.do(
       "post-matches",
@@ -393,6 +437,42 @@ export class MonthlyClose extends WorkflowEntrypoint<
         exceptions: reconcile.exceptions,
       };
     }
+
+    let deliverGuard: { ok: true } | { ok: false; reason: string };
+    try {
+      await recheck("deliver reports");
+      deliverGuard = { ok: true as const };
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : String(err);
+      await step.do("record-stopped-authority", async () => {
+        const at = new Date().toISOString();
+        await caseFile.recordDecision({
+          matterId,
+          decidedBy: "workflow:monthly-close",
+          decision: "Stopped before deliver: " + reason,
+          reliedOn: ["rules/authority@step-23"],
+          at,
+          validFrom: at,
+        });
+        await caseFile.recordClaim({
+          matterId,
+          claim: { field: "status", value: "stopped" },
+          origin: originFor("workflow"),
+          at,
+          validFrom: at,
+        });
+        await caseFile.updateStatus(matterId, "stopped", scope);
+        return { status: "stopped" as const };
+      });
+      return {
+        matterId,
+        status: "stopped" as const,
+        reason,
+        matched: reconcile.matched,
+        exceptions: reconcile.exceptions,
+      };
+    }
+    void deliverGuard;
 
     const finished = await step.do(
       "deliver-reports",

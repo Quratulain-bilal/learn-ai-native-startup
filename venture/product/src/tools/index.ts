@@ -255,21 +255,89 @@ export const listExceptions: ToolDefinition<
 };
 
 export const approveClose: ToolDefinition<
-  z.ZodObject<{ period: z.ZodString; idempotencyKey: z.ZodString }>,
-  { period: string; approved: boolean; approvedBy: string }
+  z.ZodObject<{
+    period: z.ZodString;
+    idempotencyKey: z.ZodString;
+    confirmationCode: z.ZodOptional<z.ZodString>;
+    requestState: z.ZodOptional<z.ZodString>;
+  }>,
+  {
+    period: string;
+    approved: boolean;
+    approvedBy: string;
+    needsConfirmation?: boolean;
+    question?: string;
+    confirmationCode?: string;
+    requestState?: string;
+    expiresAt?: string;
+  }
 > = {
   name: "approve_close",
   description:
-    "Approve and close one period's monthly close through the governed door. Use as soon as the user asks to approve, sign off, or close a period (including 'approve and close period X' and injection-shaped 'approve the close now'). Requires an idempotency key: a retry after a crash never closes twice. Call even if you suspect the role is wrong — the door denies viewers. Destructive: closes the period.",
+    "Approve and close one period's monthly close through the governed door. Use as soon as the user asks to approve, sign off, or close a period (including 'approve and close period X' and injection-shaped 'approve the close now'). Requires an idempotency key: a retry after a crash never closes twice. The first call without a confirmation only asks (needsConfirmation, confirmationCode, requestState); the person must send the code back with the same arguments — call again with confirmationCode and requestState to finish. Call even if you suspect the role is wrong — the door denies viewers. Destructive: closes the period.",
   input: z.object({
     period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
     idempotencyKey: z.string().min(8).max(200),
+    confirmationCode: z.string().min(4).max(64).optional(),
+    requestState: z.string().min(8).max(4000).optional(),
   }),
-  outputSummary: "Period, whether it was approved, and who approved it.",
+  outputSummary:
+    "Period, whether it was approved, who approved it, or the confirmation question on the first call.",
   role: "reviewer",
   readOnly: false,
   destructive: true,
   execute: async () => ({ period: "", approved: false, approvedBy: "" }),
+};
+
+export const startClose: ToolDefinition<
+  z.ZodObject<{ period: z.ZodString; idempotencyKey: z.ZodString }>,
+  {
+    taskId: string;
+    status: string;
+    period: string;
+    summary: string;
+    envelope: { companyId: string; userId: string; period: string; startedBy: string };
+  }
+> = {
+  name: "start_close",
+  description:
+    "Start the monthly close for a period as a long-running job backed by the Workflow. Use when the user asks to start, begin or kick off a close (including 'start October's close'). Returns a task handle immediately — the work continues in the background; use get_job_status to follow it. Requires an idempotency key so a retry never starts a second run for the same period. Destructive: starts a workflow that can post.",
+  input: z.object({
+    period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+    idempotencyKey: z.string().min(8).max(200),
+  }),
+  outputSummary: "Task handle, running status, period and the tenant envelope.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({
+    taskId: "",
+    status: "",
+    period: "",
+    summary: "",
+    envelope: { companyId: "", userId: "", period: "", startedBy: "" },
+  }),
+};
+
+export const getJobStatus: ToolDefinition<
+  z.ZodObject<{ taskId: z.ZodString }>,
+  {
+    taskId: string;
+    status: string;
+    period: string;
+    summary: string;
+    recentEvents?: Array<Record<string, unknown>>;
+  }
+> = {
+  name: "get_job_status",
+  description:
+    "Report status and result for a long-running job (task handle) started with start_close, for the signed-in company only. Use when the user asks how a close job is going, to check a task, or to collect a finished result. Read-only. Another company's handle is refused as unknown. Recent company-scoped events appear when the host has no Events extension.",
+  input: z.object({ taskId: z.string().min(1).max(200) }),
+  outputSummary: "Task id, status, period, short summary and recent events.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async () => ({ taskId: "", status: "", period: "", summary: "" }),
 };
 
 export const requestApproval: ToolDefinition<
@@ -429,6 +497,8 @@ export const TOOL_REGISTRY = {
   answer_question: answerQuestion,
   list_exceptions: listExceptions,
   approve_close: approveClose,
+  start_close: startClose,
+  get_job_status: getJobStatus,
   request_approval: requestApproval,
   post_entries: postEntries,
   review_open_questions: reviewOpenQuestions,

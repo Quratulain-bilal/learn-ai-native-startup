@@ -26,6 +26,21 @@ import {
   type ReviewScreenPayload,
 } from "../screens/model";
 import { TOOL_REGISTRY, type ToolName } from "./index";
+import {
+  confirmationPrompt,
+  defaultExpiry,
+  hashArgs,
+  sealRequestState,
+  verifyRequestState,
+} from "../long-work/confirm";
+import {
+  getJobStatus,
+  startCloseTask,
+  MemoryTaskStore,
+  type TaskStore,
+} from "../long-work/tasks";
+import { publicEventView, type EventLog } from "../long-work/events";
+import type { WorkflowStarter } from "../start-once";
 
 /**
  * The one dispatcher: every tool call runs through the DSoR door.
@@ -50,6 +65,14 @@ export interface ExecuteOptions {
   evidence?: EvidenceStore;
   /** Half-finished review drafts; defaults to memory (tests / local). */
   drafts?: DraftStore;
+  /** HMAC secret for sealed confirmations; required for approve_close. */
+  confirmationSecret?: string;
+  /** Workflow starter for start_close; defaults to a refusal without it. */
+  workflows?: WorkflowStarter;
+  /** Task handle store; defaults to a fresh memory store per call. */
+  tasks?: TaskStore;
+  /** Company-scoped event log for get_job_status recentEvents. */
+  events?: EventLog;
 }
 
 let correlationCounter = 0;
@@ -217,7 +240,81 @@ export async function executeTool(
         };
       }
       case "approve_close": {
-        const a = parsed.data as { period: string; idempotencyKey: string };
+        const a = parsed.data as {
+          period: string;
+          idempotencyKey: string;
+          confirmationCode?: string;
+          requestState?: string;
+        };
+        const secret = options.confirmationSecret;
+        const confirmArgs = {
+          period: a.period,
+          idempotencyKey: a.idempotencyKey,
+        };
+        const argsHash = hashArgs(confirmArgs);
+
+        // Two-call fallback: first call only asks; nothing is closed yet.
+        if (!a.requestState || !a.confirmationCode) {
+          if (!secret) {
+            return {
+              ok: false,
+              summary: "Confirmation is not configured.",
+              error:
+                "approve_close needs a confirmation secret on the server; ask an operator to configure it.",
+              correlationId,
+            };
+          }
+          const seal = sealRequestState(secret, {
+            companyId: ctx.companyId,
+            userId: ctx.userId,
+            tool: "approve_close",
+            argsHash,
+            expiresAt: defaultExpiry(),
+          });
+          const prompt = confirmationPrompt({
+            companyId: ctx.companyId,
+            period: a.period,
+            tool: "approve_close",
+            seal,
+          });
+          return {
+            ok: false,
+            summary: prompt.question,
+            error:
+              "Confirmation required. Call approve_close again with the same period and idempotencyKey plus confirmationCode and requestState.",
+            data: prompt,
+            correlationId,
+          };
+        }
+
+        if (!secret) {
+          return {
+            ok: false,
+            summary: "Confirmation is not configured.",
+            error: "approve_close needs a confirmation secret on the server.",
+            correlationId,
+          };
+        }
+        const check = verifyRequestState({
+          secret,
+          sealed: a.requestState,
+          confirmationCode: a.confirmationCode,
+          expected: {
+            companyId: ctx.companyId,
+            userId: ctx.userId,
+            tool: "approve_close",
+            argsHash,
+          },
+        });
+        if (!check.ok) {
+          return {
+            ok: false,
+            summary: "The confirmation was refused.",
+            error: `${check.reason}: ${check.message}`,
+            correlationId,
+          };
+        }
+
         const result = await door.closePeriod(ctx, a.period, a.idempotencyKey);
         if (result.outcome === "refused") {
           return {
@@ -246,6 +343,71 @@ export async function executeTool(
             approved: result.outcome === "posted",
             approvedBy: ctx.userId,
             outcome: result.outcome,
+          },
+          correlationId,
+        };
+      }
+      case "start_close": {
+        const a = parsed.data as { period: string; idempotencyKey: string };
+        if (!options.workflows) {
+          return {
+            ok: false,
+            summary: "The Workflow binding is not available.",
+            error: "start_close needs a Workflow starter; it is not configured here.",
+            correlationId,
+          };
+        }
+        const store = options.tasks ?? new MemoryTaskStore();
+        const started = await startCloseTask({
+          companyId: ctx.companyId,
+          userId: ctx.userId,
+          period: a.period,
+          workflows: options.workflows,
+          store,
+        });
+        return {
+          ok: true,
+          summary: started.summary,
+          data: {
+            taskId: started.taskId,
+            status: started.status,
+            period: a.period,
+            summary: started.summary,
+            created: started.created,
+          },
+          correlationId,
+        };
+      }
+      case "get_job_status": {
+        const a = parsed.data as { taskId: string };
+        const store = options.tasks ?? new MemoryTaskStore();
+        const recent = options.events
+          ? (await options.events.listForCompany(ctx.companyId)).map(publicEventView)
+          : undefined;
+        const status = await getJobStatus({
+          taskId: a.taskId,
+          companyId: ctx.companyId,
+          store,
+          ...(recent ? { recentEvents: recent } : {}),
+        });
+        if (!status.ok) {
+          return {
+            ok: false,
+            summary: "No job with that handle for this company.",
+            error: status.error ?? "Unknown job.",
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: status.summary ?? `Job ${status.taskId}: ${status.status}.`,
+          data: {
+            taskId: status.taskId,
+            status: status.status,
+            period: status.period,
+            summary: status.summary,
+            ...(status.result ? { result: status.result } : {}),
+            ...(status.recentEvents ? { recentEvents: status.recentEvents } : {}),
           },
           correlationId,
         };

@@ -19,6 +19,9 @@ import { env as cloudflareEnv } from "cloudflare:workers";
 import { createLedgerMcpServer } from "./mcp/server";
 import { ReviewDraftDO } from "./screens/review-draft-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
+import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
+import { MemoryEventLog, MemoryEventQueue, publishCloseEvent, type EventLog } from "./long-work/events";
+import type { WorkflowStarter } from "./start-once";
 
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
@@ -87,6 +90,11 @@ const membershipStore = new MemoryMembershipStore();
 // slice owner of the made-up company. Neon replaces this after step 20.
 membershipStore.add("co-demo-shop", "slice-owner", "owner");
 const phoneLinks = new PhoneLinkStore();
+// Long-work stores (step 23): task handles and company-scoped events.
+// Memory is the honest local stand-in until a DO/Queue binding lands.
+const taskStore: TaskStore = new MemoryTaskStore();
+const eventLog: EventLog = new MemoryEventLog();
+const eventQueue = new MemoryEventQueue(eventLog);
 const sliceDoor = createFakeDoor(
   { companyId: "co-demo-shop", userId: "slice-owner", role: "owner" },
   defaultControls(() => false),
@@ -128,6 +136,43 @@ function parseCompanies(raw: string | undefined): Array<{ companyId: string }> {
     .map((companyId) => ({ companyId }));
 }
 
+/** Wrap the Workflow binding as the start_close WorkflowStarter. */
+function workflowsFromBinding(binding: WorkflowBinding): WorkflowStarter {
+  return {
+    async create(id, params) {
+      const inst = await binding.create({ id, params });
+      return { id: inst.id, status: "running" as const };
+    },
+    async get(id) {
+      const inst = await binding.get(id);
+      let status:
+        | "queued"
+        | "running"
+        | "paused"
+        | "errored"
+        | "terminated"
+        | "complete"
+        | "waiting"
+        | "unknown" = "running";
+      if (typeof inst.status === "function") {
+        const s = await inst.status();
+        const raw = String(s?.status ?? "unknown");
+        status =
+          raw === "complete" ||
+          raw === "queued" ||
+          raw === "paused" ||
+          raw === "errored" ||
+          raw === "terminated" ||
+          raw === "waiting" ||
+          raw === "running"
+            ? raw
+            : "unknown";
+      }
+      return { id: inst.id, status };
+    },
+  };
+}
+
 function json(status: number, body: unknown): Response {
   return new Response(JSON.stringify(body), {
     status,
@@ -158,7 +203,17 @@ const mcpHandler = createMcpHandler(
       door: sliceDoor.door,
       ctx,
       approvalSecret: "",
-      execute: drafts ? { drafts } : {},
+      execute: {
+        ...(drafts ? { drafts } : {}),
+        // Step 23: sealed confirmations + task handle + company events.
+        confirmationSecret:
+          (cloudflareEnv as unknown as Partial<Env>).WEBHOOK_SECRET ?? "",
+        workflows: workflowsFromBinding(
+          (cloudflareEnv as unknown as Partial<Env>).MONTHLY_CLOSE as WorkflowBinding,
+        ),
+        tasks: taskStore,
+        events: eventLog,
+      },
     });
   },
   { route: "/mcp" },

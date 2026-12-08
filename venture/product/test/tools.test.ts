@@ -10,13 +10,14 @@ import {
 } from "../src/tools";
 
 describe("shared tool layer", () => {
-  it("registers the fourteen tools from the slice spec", () => {
+  it("registers the sixteen tools from the slice spec", () => {
     expect([...toolNames].sort()).toEqual(
       [
         "answer_question",
         "approve_close",
         "ask_books",
         "get_close_status",
+        "get_job_status",
         "list_exceptions",
         "list_open_questions",
         "list_transactions",
@@ -25,6 +26,7 @@ describe("shared tool layer", () => {
         "request_approval",
         "review_open_questions",
         "save_review_draft",
+        "start_close",
         "submit_review",
         "suggest_category",
       ].sort(),
