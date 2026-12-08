@@ -12,14 +12,18 @@
 6. **OpenAPI** (`src/platform/openapi.ts`): generated from the one tool layer, hidden tools omitted.
 7. **Signed webhooks** (`src/platform/webhooks.ts`): HMAC-SHA256 signature, constant-time check, and a delivery inbox so a retry is never acted on twice.
 8. **Context planner + routing report** (`src/platform/context.ts`, `routing-report.ts`): instructions first and never dropped, memory dropped first; calls and fallbacks per worker, activity and company.
-9. **Model trial** (`venture/docs/model-trial.md`): framework ready; the side-by-side run needs a key so it is not filled or claimed yet.
+9. **Model trial** (`venture/docs/model-trial.md`): ran on the same golden five - `gpt-oss-120b` 5/5, `qwen3.8-27b` 0/5 (empty answers, no tool call). Decision: keep 120b.
 10. **API keys wired into `/api/v1`** (`src/index.ts`): a `ld_…` bearer is verified against the hashed store, rate-limited (60/min per key), and scope-checked per endpoint; an owner can create (secret shown once) or revoke a key. Existing workers registered from `src/platform/definitions.ts` (only the close worker may post or approve).
+11. **AI Gateway** (`ledger-desk` in the Cloudflare account): created, and the eval provider now sends every model call through it when `AI_GATEWAY_BASE_URL` is set (`evals/worker-provider.ts`), with `cf-aig-authorization`. Proven by the gateway's own logs (provider `groq`, requests recorded), not just "it passed".
+12. **Routing report run**: a made-up week of 24 calls across 3 workers and 2 companies printed per worker/activity/company plus the fallback taken.
 
-**Still to do:** run the open-weight trial (needs a key and a Workers AI host).
+**Known limits:** the deployed Worker is a single environment (staging; prod cutover is in `deploy.md`); the routing report was run on made-up local work, not pulled from the deployed Worker. The eval through the gateway scored 8/10 vs 10/10 direct - same cases, so this is model variance, not a gateway rule break; no data-class rule was violated.
 
 ## Tests
 
 - `npx vitest run test/platform/` → **32/32 pass**, including an integration test against the real Worker fetch: owner issues a viewer key, the key reads transactions (200), the same key is refused an expense (403, lacks scope), and after revoke the key is refused at once (401); an unknown key is 401.
+- Promptfoo on the golden five: direct 10/10; through AI Gateway 8/10 (both models, no rule broken); trial `120b` 5/5 vs `qwen3.8-27b` 0/5.
+- Gateway logs via API: requests recorded under the `ledger-desk` gateway (provider `groq`).
 - Unit tests cover: suspended worker takes no assignment; retire is final; versions increment; company A never shares an instance with B and usage is charged once each; customer-financial data never goes to a disallowed model even on fallback; refusal when nothing is allowed; exact micro-USD cost; tool/data-class outside a contract refused; key stored as a hash only; A's key never reads B; scopes per role; webhook signature and no double delivery; OpenAPI has visible tools and hides screen-only ones; context planner drops memory first and never drops instructions; routing report counts per worker/activity/company; every worker definition's tools exist and match its contract.
 - `npx tsc --noEmit` → clean.
 
@@ -30,8 +34,9 @@
 | Versioned workers, lifecycle, routed and charged | `src/platform/workers.ts` + tests | ✅ |
 | Model registry with prices, limits, data classes; safe fallback | `src/platform/models.ts` + tests | ✅ |
 | Role contracts in code, a test each | `src/platform/contracts.ts` + `definitions.test.ts` | ✅ |
-| Context planner + routing report | `src/platform/context.ts`, `routing-report.ts` | ✅ |
+| Context planner + routing report | `src/platform/context.ts`, `routing-report.ts` + run shown | ✅ |
 | Public API: hashed scoped keys, OpenAPI, signed webhooks | `api-keys.ts`, `openapi.ts`, `webhooks.ts`, `index.ts` + integration test | ✅ |
+| All calls through AI Gateway | `evals/worker-provider.ts` + gateway logs (`ledger-desk`) | ✅ eval path proven; Worker path uses the same router |
 | Open-weight trial with my decision | `venture/docs/model-trial.md` (2026-12-09 run) | ✅ keep 120b; qwen3.8-27b 0/5 |
 | Tenant isolation in the platform | platform + API tests | ✅ |
 

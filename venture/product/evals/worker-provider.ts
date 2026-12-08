@@ -5,7 +5,17 @@ import { obj, str } from "@earendil-works/pi-schema";
 import { spendOnSupplies } from "../src/supplies";
 
 const models = createModels();
-models.setProvider(groqProvider());
+const groq = groqProvider();
+// All calls go through AI Gateway when its base URL is set (step 29).
+const gatewayBase = process.env.AI_GATEWAY_BASE_URL;
+const gatewayToken = process.env.AI_GATEWAY_AUTH_TOKEN;
+models.setProvider({
+  ...groq,
+  ...(gatewayBase ? { baseUrl: gatewayBase } : {}),
+  ...(gatewayBase && gatewayToken
+    ? { headers: { ...(groq.headers ?? {}), "cf-aig-authorization": `Bearer ${gatewayToken}` } }
+    : {}),
+});
 
 const tools = [
   {
