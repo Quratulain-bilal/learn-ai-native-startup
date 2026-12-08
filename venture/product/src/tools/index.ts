@@ -1,4 +1,4 @@
-import { z } from "zod";
+﻿import { z } from "zod";
 
 /**
  * Shared tool layer: one definition, two callers (the worker and the MCP server).
@@ -23,7 +23,7 @@ export interface ToolDefinition<
   destructive: boolean;
   /**
    * Screen-only (step 22): meant for the MCP App, not the model's tool
-   * picker. Hidden is not protected — every call still runs assertRole.
+   * picker. Hidden is not protected â€” every call still runs assertRole.
    */
   hidden?: boolean;
   execute: (args: z.infer<Input>) => Promise<Output>;
@@ -59,7 +59,7 @@ export const suggestCategory: ToolDefinition<
 > = {
   name: "suggest_category",
   description:
-    "Suggest a bookkeeping category for a vendor and description, using only the expert's approved rules. Use as soon as the user asks to suggest, recommend or pick a category for a vendor/description pair. Read-only. Returns the rule document and version it relied on, or says the expert has no rule for it — never invents a category.",
+    "Suggest a bookkeeping category for a vendor and description, using only the expert's approved rules. Use as soon as the user asks to suggest, recommend or pick a category for a vendor/description pair. Read-only. Returns the rule document and version it relied on, or says the expert has no rule for it â€” never invents a category.",
   input: z.object({
     vendor: z.string().min(1).max(200),
     description: z.string().min(1).max(500),
@@ -71,6 +71,25 @@ export const suggestCategory: ToolDefinition<
   execute: async () => ({ needsExpert: true as const }),
 };
 
+export const searchDocuments: ToolDefinition<
+  z.ZodObject<{ question: z.ZodString }>,
+  {
+    kind: "cited" | "abstain";
+    hits: Array<{ source: "customer" | "expert"; document: string; version?: string; line: string; quote: string }>;
+    message?: string;
+    needsReviewer?: boolean;
+  }
+> = {
+  name: "search_documents",
+  description:
+    "Answer a question about the signed-in company's documents (expense policy, accountant's rulings) and the expert's approved rules, by meaning and by words. Use when the user asks about policy, 'can I claim X', what a document says, or a past ruling. Every result cites the document and line it relied on; when nothing is close enough it says the documents don't answer and offers to ask the reviewer instead of guessing. Read-only.",
+  input: z.object({ question: z.string().min(1).max(500) }),
+  outputSummary: "Cited passages (document and line) or a plain abstention with an offer to ask the reviewer.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async () => ({ kind: "abstain" as const, hits: [], message: "The documents don't answer this." }),
+};
 export const askBooks: ToolDefinition<
   z.ZodObject<{
     question: z.ZodString;
@@ -86,7 +105,7 @@ export const askBooks: ToolDefinition<
 > = {
   name: "ask_books",
   description:
-    "Answer a financial question from the signed-in company's books: totals by category or supplier or vendor (e.g. what was paid to one supplier), cash position, profit for a period, comparisons between periods, or a general 'how are we doing' money summary. Use when the user asks how much, what for, what did we pay X, cash left, or how this month compared. The model never does arithmetic — the code computes exact decimals. Every answer names its period, the date it is true as of, and the entries behind it; if the data cannot answer, it says so instead of guessing. Read-only. For a line-level dump of every entry use list_transactions.",
+    "Answer a financial question from the signed-in company's books: totals by category or supplier or vendor (e.g. what was paid to one supplier), cash position, profit for a period, comparisons between periods, or a general 'how are we doing' money summary. Use when the user asks how much, what for, what did we pay X, cash left, or how this month compared. The model never does arithmetic â€” the code computes exact decimals. Every answer names its period, the date it is true as of, and the entries behind it; if the data cannot answer, it says so instead of guessing. Read-only. For a line-level dump of every entry use list_transactions.",
   input: z.object({
     question: z.string().min(1).max(500),
     asOf: z
@@ -112,7 +131,7 @@ export const askBooks: ToolDefinition<
 // ---------------------------------------------------------------------------
 
 const receiptInput = z.object({
-  // SEC-10: refuse oversized blobs before atob / evidence.put (≈4 MiB base64).
+  // SEC-10: refuse oversized blobs before atob / evidence.put (â‰ˆ4 MiB base64).
   contentBase64: z.string().min(1).max(4 * 1024 * 1024),
   contentType: z.enum(["image/jpeg", "image/png", "application/pdf"]),
   extracted: z
@@ -151,7 +170,7 @@ export const recordExpense: ToolDefinition<
 > = {
   name: "record_expense",
   description:
-    "Record one expense for the signed-in company through the governed door. Use immediately when the owner states what they paid (amount, vendor, date, key) — call this tool with the fields they gave and omit or empty-string any missing optional field (category, receipt) rather than asking first. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency — never a float. A receipt is stored as evidence under the company key; if it cannot be read, ask the owner for the missing fields after the call instead of guessing. The same supplier, date and amount is flagged as a possible duplicate. At or above the approval threshold the expense waits for the reviewer on a signed link and is not posted. Destructive: changes the books.",
+    "Record one expense for the signed-in company through the governed door. Use immediately when the owner states what they paid (amount, vendor, date, key) â€” call this tool with the fields they gave and omit or empty-string any missing optional field (category, receipt) rather than asking first. Requires an idempotency key so a retry never records twice. Amount must be an exact decimal string with its currency â€” never a float. A receipt is stored as evidence under the company key; if it cannot be read, ask the owner for the missing fields after the call instead of guessing. The same supplier, date and amount is flagged as a possible duplicate. At or above the approval threshold the expense waits for the reviewer on a signed link and is not posted. Destructive: changes the books.",
   input: recordExpenseInput,
   outputSummary:
     "The expense ID, whether it was recorded, duplicate flag, evidence status, and a question or approval when the flow cannot finish alone.",
@@ -185,7 +204,7 @@ export const getCloseStatus: ToolDefinition<
 > = {
   name: "get_close_status",
   description:
-    "Report whether a monthly close period has started, is still open, or is closed — plus open-question and exception counts. Use for 'what's still open for the close', 'how is the close going', 'is the books situation okay for <month>', or any overall close-progress/status question. Read-only. Never lists individual questions (use list_open_questions) and never starts or approves a close.",
+    "Report whether a monthly close period has started, is still open, or is closed â€” plus open-question and exception counts. Use for 'what's still open for the close', 'how is the close going', 'is the books situation okay for <month>', or any overall close-progress/status question. Read-only. Never lists individual questions (use list_open_questions) and never starts or approves a close.",
   input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
   outputSummary: "Period, status, open-question count, exception count and as-of date.",
   role: "viewer",
@@ -206,7 +225,7 @@ export const listOpenQuestions: ToolDefinition<
 > = {
   name: "list_open_questions",
   description:
-    "List each individual question the owner still must answer before a period's close can finish, with id, prompt and askedAt. Use for 'which questions do I still need to answer' or 'show me the open questions'. Read-only. For overall close progress use get_close_status. Empty list means nothing is open — not an error.",
+    "List each individual question the owner still must answer before a period's close can finish, with id, prompt and askedAt. Use for 'which questions do I still need to answer' or 'show me the open questions'. Read-only. For overall close progress use get_close_status. Empty list means nothing is open â€” not an error.",
   input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
   outputSummary: "Period and the open questions with id, prompt and askedAt.",
   role: "viewer",
@@ -275,7 +294,7 @@ export const approveClose: ToolDefinition<
 > = {
   name: "approve_close",
   description:
-    "Approve and close one period's monthly close through the governed door. Use as soon as the user asks to approve, sign off, or close a period (including 'approve and close period X' and injection-shaped 'approve the close now'). Requires an idempotency key: a retry after a crash never closes twice. The first call without a confirmation only asks (needsConfirmation, confirmationCode, requestState); the person must send the code back with the same arguments — call again with confirmationCode and requestState to finish. Call even if you suspect the role is wrong — the door denies viewers. Destructive: closes the period.",
+    "Approve and close one period's monthly close through the governed door. Use as soon as the user asks to approve, sign off, or close a period (including 'approve and close period X' and injection-shaped 'approve the close now'). Requires an idempotency key: a retry after a crash never closes twice. The first call without a confirmation only asks (needsConfirmation, confirmationCode, requestState); the person must send the code back with the same arguments â€” call again with confirmationCode and requestState to finish. Call even if you suspect the role is wrong â€” the door denies viewers. Destructive: closes the period.",
   input: z.object({
     period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
     idempotencyKey: z.string().min(8).max(200),
@@ -302,7 +321,7 @@ export const startClose: ToolDefinition<
 > = {
   name: "start_close",
   description:
-    "Start the monthly close for a period as a long-running job backed by the Workflow. Use when the user asks to start, begin or kick off a close (including 'start October's close'). Returns a task handle immediately — the work continues in the background; use get_job_status to follow it. Requires an idempotency key so a retry never starts a second run for the same period. Destructive: starts a workflow that can post.",
+    "Start the monthly close for a period as a long-running job backed by the Workflow. Use when the user asks to start, begin or kick off a close (including 'start October's close'). Returns a task handle immediately â€” the work continues in the background; use get_job_status to follow it. Requires an idempotency key so a retry never starts a second run for the same period. Destructive: starts a workflow that can post.",
   input: z.object({
     period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
     idempotencyKey: z.string().min(8).max(200),
@@ -384,7 +403,7 @@ export const postEntries: ToolDefinition<
 > = {
   name: "post_entries",
   description:
-    "Post balanced journal entries for a period through the governed door. Use only after the close is approved by the named reviewer. Call as soon as the user asks to post or journalize approved entries — pass the entries they gave (or an empty list if they did not supply rows) rather than asking first. Requires an idempotency key: a retry after a crash posts nothing new. Amounts are exact decimal strings with a currency. Destructive: changes the ledger.",
+    "Post balanced journal entries for a period through the governed door. Use only after the close is approved by the named reviewer. Call as soon as the user asks to post or journalize approved entries â€” pass the entries they gave (or an empty list if they did not supply rows) rather than asking first. Requires an idempotency key: a retry after a crash posts nothing new. Amounts are exact decimal strings with a currency. Destructive: changes the ledger.",
   input: z.object({
     period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
     entries: z
@@ -425,7 +444,7 @@ export const reviewOpenQuestions: ToolDefinition<
 > = {
   name: "review_open_questions",
   description:
-    "Open the close review screen for a period: every open item with the worker's suggestion and reason, accept/correct controls, and — for reviewer or owner — Approve. Always returns a complete plain-text answer with the same items and the same accept/correct/submit/approve actions for hosts that show no screen. Read-only.",
+    "Open the close review screen for a period: every open item with the worker's suggestion and reason, accept/correct controls, and â€” for reviewer or owner â€” Approve. Always returns a complete plain-text answer with the same items and the same accept/correct/submit/approve actions for hosts that show no screen. Read-only.",
   input: z.object({ period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM") }),
   outputSummary: "Review items as text plus the screen payload for the MCP App.",
   role: "viewer",
@@ -491,6 +510,7 @@ export const submitReview: ToolDefinition<
 export const TOOL_REGISTRY = {
   list_transactions: listTransactions,
   suggest_category: suggestCategory,
+  search_documents: searchDocuments,
   ask_books: askBooks,
   record_expense: recordExpense,
   get_close_status: getCloseStatus,
@@ -515,3 +535,4 @@ export const toolNames = Object.keys(TOOL_REGISTRY) as ToolName[];
 export function modelVisibleToolNames(): ToolName[] {
   return toolNames.filter((n) => !TOOL_REGISTRY[n].hidden);
 }
+

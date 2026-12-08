@@ -1,8 +1,8 @@
-import type { DsorDoor } from "../dsor/door";
+﻿import type { DsorDoor } from "../dsor/door";
 import { DsorRefusal, type TenantContext } from "../dsor/port";
 import type { EvidenceStore } from "../evidence";
 import { MemoryEvidenceStore } from "../evidence";
-import { cite, findCategoryRule } from "../ksor";
+import { cite, findCategoryRule, listRules } from "../ksor";
 import {
   contentHash,
   isDuplicate,
@@ -51,7 +51,7 @@ import {
 /**
  * The one dispatcher: every tool call runs through the DSoR door.
  * Tools never query a database or a vendor API directly, and the company
- * always comes from the verified TenantContext — never from the arguments.
+ * always comes from the verified TenantContext â€” never from the arguments.
  */
 
 export interface ToolResult {
@@ -488,6 +488,49 @@ async function runToolCall(
           correlationId,
         };
       }
+      case "search_documents": {
+        const a = parsed.data as { question: string };
+        const words = a.question.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
+        const scored = listRules()
+          .map((r) => {
+            const text = `${r.title} ${r.description} ${r.body}`.toLowerCase();
+            const hits = words.filter((w) => text.includes(w)).length;
+            return { r, score: words.length ? hits / words.length : 0 };
+          })
+          .filter((s) => s.score > 0)
+          .sort((x, y) => y.score - x.score);
+        const best = scored[0];
+        if (!best || best.score < 0.2) {
+          return {
+            ok: true,
+            summary: "The documents don't answer this.",
+            data: {
+              kind: "abstain",
+              hits: [],
+              message: "The documents don't answer this.",
+              offer: "I can ask your accountant or reviewer instead.",
+            },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: `Found ${cite(best.r)}.`,
+          data: {
+            kind: "cited",
+            hits: [
+              {
+                source: "expert",
+                document: best.r.id,
+                version: cite(best.r),
+                line: "approved rule",
+                quote: best.r.description,
+              },
+            ],
+          },
+          correlationId,
+        };
+      }
       case "record_expense": {
         const a = parsed.data as {
           amount: string;
@@ -833,7 +876,7 @@ async function runToolCall(
         const decisions = Object.values(draft.decisions);
         const accepted = decisions.filter((d) => d.status === "accepted").length;
         const corrected = decisions.filter((d) => d.status === "corrected").length;
-        // Idempotency: same key → already submitted, never twice.
+        // Idempotency: same key â†’ already submitted, never twice.
         if (draft.submittedKey === a.idempotencyKey) {
           return {
             ok: true,
@@ -877,3 +920,5 @@ async function runToolCall(
     throw error;
   }
 }
+
+

@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import {
   TOOL_REGISTRY,
   toolNames,
@@ -10,7 +10,7 @@ import {
 } from "../src/tools";
 
 describe("shared tool layer", () => {
-  it("registers the sixteen tools from the slice spec", () => {
+  it("registers the seventeen tools from the slice spec", () => {
     expect([...toolNames].sort()).toEqual(
       [
         "answer_question",
@@ -28,6 +28,7 @@ describe("shared tool layer", () => {
         "save_review_draft",
         "start_close",
         "submit_review",
+        "search_documents",
         "suggest_category",
       ].sort(),
     );
@@ -126,3 +127,4 @@ describe("input validation", () => {
     expect(bad.success).toBe(false);
   });
 });
+
