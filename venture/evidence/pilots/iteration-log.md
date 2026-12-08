@@ -6,11 +6,15 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 1
 
-- **Week:** week-01  
-- **What we heard:** _(pending — anonymized feedback + usage)_  
-- **What I changed:** _(pending)_  
-- **What happened:** _(pending — measure against `metrics.md`)_  
-- **Contract of success impact:** _(pending)_  
+- **Week:** week-01 (2026-12-08)
+- **What we heard:** (pilot-01, general-store owner, walked through a 4-row December summary)
+  - Expense-only is not enough: an owner cannot tell profit from spend alone; sales (bikri) must be recorded too.
+  - Daily questions like "how much to Mehran" and "cash left" are the most valuable thing, but a single wrong answer ends trust.
+  - A repeated supplier row can be a real second purchase; the system must **ask** ("is this again?"), never decide alone. Suspects date-based matching would miss it.
+  - Most expenses are written in a register at night; receipts are optional (rickshaw, chai have none). Expenses must be accepted without a receipt.
+- **What I changed:** _(pending)_
+- **What happened:** _(pending - measure against `metrics.md`)_
+- **Contract of success impact:** _(pending)_
 
 ## Cycle 2
 

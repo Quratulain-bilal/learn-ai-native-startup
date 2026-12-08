@@ -9,7 +9,7 @@ From invitation to the first finished job. Native-first route (step 7): records 
 | 1 | **Invitation** | Founder creates the company + invites the sponsor by email/WhatsApp | Sponsor receives a sign-in link; company exists under RLS |
 | 2 | **Sign-in** | Sponsor (and optional reviewer/viewer) | Better Auth session; active company set from the membership, never from a URL |
 | 3 | **Data permission** | Sponsor confirms what we may import and for which months | Written yes in the pilot agreement / contract of success |
-| 4 | **Bring in existing records** | Founder (or sponsor exports) | Bank CSV + chart of accounts pass the import validator; rows land via the DSoR door with evidence IDs; malformed file is **refused** (test: bad CSV → no rows) |
+| 4 | **Bring in existing records** | Founder (or sponsor exports) | Bank CSV + chart of accounts pass the import validator; rows land via the DSoR door with evidence IDs; malformed file is **refused** (test: bad CSV → no rows); a repeated vendor+amount row is **confirmed with the sponsor before it posts**, never decided by the system |
 | 5 | **First job** | Sponsor or founder starts a close for a test period | `start_close` runs; usage row with one correlation ID |
 | 6 | **Questions and exceptions** | Sponsor answers open questions | Review path works; owner can sign off |
 | 7 | **MCP connector (optional)** | If they use Claude or ChatGPT | Connector installed with OAuth; tools role-gated; they never see another tenant |

@@ -11,6 +11,8 @@ export {
   importBankCsv,
   parseBankCsv,
   IMPORT_HEADER,
+  type DuplicateCandidate,
+  type ImportOptions,
   type ImportOutcome,
   type ImportParse,
 } from "./import";

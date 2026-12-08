@@ -2,6 +2,8 @@
 
 **Done when:** production and staging deployed on my own accounts with a deploy checklist in `venture/product/docs/deploy.md`; at least two pilot companies each with a sponsor (by role) and a signed contract of success (redacted copies in `venture/evidence/pilots/`); pilot data stays in production and out of Git; each pilot's records came in through the governed door with a malformed-import refusal test; at least three iteration cycles in `venture/evidence/pilots/iteration-log.md`; tenant isolation holds with two real companies on one platform and the cross-tenant suite passes against production with test users; NOTES records what I did, grades with evidence, what I would do differently, and three reflection lines; tagged `step-26-done` and pushed.
 
+> **HOLD (2026-12-08):** a real pilot client is not available yet. The repo-side work is done (deploy checklist, contract template, onboarding, feedback intake, bank-CSV import + refusal test). The pilot itself is honestly pending, so `step-26-done` is not tagged yet. Moving on to the next step and returning here when a real shop is found. Nothing here is invented.
+
 ## What I did
 
 1. **Deploy checklist** — `venture/product/docs/deploy.md`: staging (`ledger-desk-staging`, Neon `dev`) before production (`ledger-desk-prod`, Neon `production`); full suite + `tsc` first; `wrangler secret put` commands listed for you to run (never committed); migration log with `0025_usage_rows.sql` ready for the production branch; smoke checks after each deploy.
@@ -23,7 +25,7 @@
 ## Tests
 
 - `npx vitest run test/usage.test.ts test/tenant/cross-tenant.test.ts` → **22/22 passed** (2026-12-08) after step 26 scaffolding.
-- `npx vitest run test/dsor/import.test.ts` → **8/8 passed** (2026-12-08): valid file posts through the door; a malformed row (bad date, bad amount, bad currency, wrong header, empty file) is refused and **writes zero rows**; a re-import with the same key reports `duplicate` and does not double the books; another tenant sees nothing.
+- `npx vitest run test/dsor/import.test.ts` → **9/9 passed** (2026-12-08): valid file posts through the door; a malformed row (bad date, bad amount, bad currency, wrong header, empty file) is refused and **writes zero rows**; a repeated vendor+amount row is **returned for the owner's confirmation and nothing is written until they say yes**; a re-import with the same key reports `duplicate` and does not double the books; another tenant sees nothing.
 - Full suite and `tsc --noEmit` were green at step 25 tag (`step-25-done`); re-run before every deploy per `deploy.md`.
 - `npx tsc --noEmit` → clean (2026-12-08) with `src/dsor/import.ts` exported from `src/dsor/index.ts`.
 
@@ -34,7 +36,7 @@
 | Production + staging deploy checklist | `venture/product/docs/deploy.md` | ✅ written; **deploys pending your commands** |
 | ≥2 pilots, sponsor by role, signed contracts (redacted) | `venture/evidence/pilots/` | ⏳ needs real customers |
 | Pilot data out of Git; intake has no personal details | `0026_feedback_items.sql` + privacy rules | ✅ schema; **enforced when pilots run** |
-| Records via governed door; malformed import refused | `src/dsor/import.ts` + `test/dsor/import.test.ts` (8/8) | ✅ validator; **real file pending** |
+| Records via governed door; malformed import refused | `src/dsor/import.ts` + `test/dsor/import.test.ts` (9/9) | ✅ validator + duplicate confirmation; **real file pending** |
 | ≥3 iteration cycles | `iteration-log.md` | ⏳ template ready; **real weeks pending** |
 | Two real companies, cross-tenant suite vs production | — | ⏳ after first two pilots |
 | NOTES + reflection | this file | ✅ |

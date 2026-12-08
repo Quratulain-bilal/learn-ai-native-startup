@@ -115,13 +115,42 @@ export function parseBankCsv(csv: string): ImportParse {
   return errors.length > 0 ? { ok: false, errors } : { ok: true, entries };
 }
 
+export interface DuplicateCandidate {
+  /** CSV line of the row we are unsure about (header is line 1). */
+  line: number;
+  vendor: string;
+  amount: string;
+  currency: string;
+  /** Why we are asking: it repeats in this file, or it is already recorded. */
+  reason: "twice_in_file" | "already_recorded";
+  /** The earlier line it matches, for twice_in_file. */
+  matchesLine?: number;
+}
+
 export type ImportOutcome =
   | { posted: false; errors: string[] }
+  | { posted: false; needsConfirmation: true; duplicates: DuplicateCandidate[] }
   | { posted: true; result: PostResult };
 
+export interface ImportOptions {
+  /**
+   * The owner has seen the duplicate list and said yes. Only then do the rows
+   * post. The default is to ask, never to decide alone.
+   */
+  confirmDuplicates?: boolean;
+}
+
+const duplicateKey = (vendor: string, amount: string, currency: string): string =>
+  `${vendor}\u0000${amount}\u0000${currency}`;
+
 /**
- * Validate the whole file, then post it once as a single journal through
- * the door. A malformed file never reaches the door, so it writes no rows.
+ * Validate the whole file, then either ask about likely duplicates or post
+ * it once as a single journal through the door. A malformed file never
+ * reaches the door, so it writes no rows.
+ *
+ * A likely duplicate is the same vendor, amount and currency - not the same
+ * date, because a real repeat purchase often has another date. The owner
+ * decides; this function never treats a repeat as an error on its own.
  */
 export async function importBankCsv(
   door: DsorDoor,
@@ -129,11 +158,54 @@ export async function importBankCsv(
   period: string,
   csv: string,
   idempotencyKey: string,
+  options: ImportOptions = {},
 ): Promise<ImportOutcome> {
   const parsed = parseBankCsv(csv);
   if (!parsed.ok) {
     return { posted: false, errors: parsed.errors };
   }
+
+  if (!options.confirmDuplicates) {
+    const existing = await door.listTransactions(ctx, period);
+    const seen = new Map<string, number>();
+    const duplicates: DuplicateCandidate[] = [];
+
+    parsed.entries.forEach((entry, i) => {
+      const line = i + 2;
+      const amount = entry.debit ?? entry.credit ?? "";
+      const key = duplicateKey(entry.vendor ?? entry.account, amount, entry.currency);
+      const earlier = seen.get(key);
+      if (earlier !== undefined) {
+        duplicates.push({
+          line,
+          vendor: entry.vendor ?? entry.account,
+          amount,
+          currency: entry.currency,
+          reason: "twice_in_file",
+          matchesLine: earlier,
+        });
+      } else {
+        seen.set(key, line);
+      }
+      const already = existing.some(
+        (t) => t.vendor === (entry.vendor ?? entry.account) && t.amount === amount,
+      );
+      if (already) {
+        duplicates.push({
+          line,
+          vendor: entry.vendor ?? entry.account,
+          amount,
+          currency: entry.currency,
+          reason: "already_recorded",
+        });
+      }
+    });
+
+    if (duplicates.length > 0) {
+      return { posted: false, needsConfirmation: true, duplicates };
+    }
+  }
+
   const result = await door.postEntries(ctx, period, parsed.entries, idempotencyKey);
   return { posted: true, result };
 }
