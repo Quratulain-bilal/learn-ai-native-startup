@@ -1,6 +1,6 @@
-/**
+﻿/**
  * Half-finished review drafts (step 22): one draft per verified person and
- * company. The key is built only from TenantContext — never from tool input.
+ * company. The key is built only from TenantContext â€” never from tool input.
  */
 
 import type { ReviewItem, ReviewItemStatus } from "./model";
@@ -31,6 +31,8 @@ export function draftStoreKey(companyId: string, userId: string): string {
 export interface DraftStore {
   get(key: string): Promise<ReviewDraft | null>;
   put(key: string, draft: ReviewDraft): Promise<void>;
+  /** Used by deletion (step 30). */
+  delete(key: string): Promise<void>;
 }
 
 /** In-memory store for tests and local until the DO binding is used. */
@@ -44,6 +46,10 @@ export class MemoryDraftStore implements DraftStore {
 
   async put(key: string, draft: ReviewDraft): Promise<void> {
     this.rows.set(key, structuredClone(draft));
+  }
+
+  async delete(key: string): Promise<void> {
+    this.rows.delete(key);
   }
 }
 
@@ -83,3 +89,4 @@ export function mergeDraftIntoItems(
     };
   });
 }
+

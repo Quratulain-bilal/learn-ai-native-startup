@@ -1,5 +1,5 @@
-/**
- * Case file (SSoR for the founder's own matters — step 19).
+﻿/**
+ * Case file (SSoR for the founder's own matters â€” step 19).
  *
  * Append-only: corrections supersede, never rewrite. Origins are assigned by
  * this server (observed / confirmed / reported / inferred), never by the
@@ -63,6 +63,7 @@ export interface EnsureMatterInput {
 
 export interface RecordEpisodeInput {
   matterId: string;
+  scope?: TenantScope;
   episode: string;
   origin?: RecordOrigin;
   at: string;
@@ -72,6 +73,7 @@ export interface RecordEpisodeInput {
 
 export interface RecordClaimInput {
   matterId: string;
+  scope?: TenantScope;
   claim: { field: string; value: string };
   origin?: RecordOrigin;
   at: string;
@@ -82,6 +84,7 @@ export interface RecordClaimInput {
 
 export interface RecordDecisionInput {
   matterId: string;
+  scope?: TenantScope;
   decidedBy: string;
   decision: string;
   reliedOn: string[];
@@ -199,7 +202,7 @@ export class MemoryCaseFile implements CaseFile {
   }
 
   recordEpisode(input: RecordEpisodeInput): CaseRecord {
-    const matter = this.getMatter(input.matterId);
+    const matter = this.getMatter(input.matterId, input.scope);
     if (!matter) throw new Error("unknown matter " + input.matterId);
     const record: CaseRecord = {
       recordId: nextId("ep"),
@@ -217,7 +220,7 @@ export class MemoryCaseFile implements CaseFile {
   }
 
   recordClaim(input: RecordClaimInput): CaseRecord {
-    const matter = this.getMatter(input.matterId);
+    const matter = this.getMatter(input.matterId, input.scope);
     if (!matter) throw new Error("unknown matter " + input.matterId);
     const record: CaseRecord = {
       recordId: nextId("cl"),
@@ -256,7 +259,7 @@ export class MemoryCaseFile implements CaseFile {
   }
 
   recordDecision(input: RecordDecisionInput): CaseRecord {
-    const matter = this.getMatter(input.matterId);
+    const matter = this.getMatter(input.matterId, input.scope);
     if (!matter) throw new Error("unknown matter " + input.matterId);
     const record: CaseRecord = {
       recordId: nextId("dc"),
@@ -354,3 +357,4 @@ export const recordDecision = (
   cf: CaseFile,
   input: RecordDecisionInput,
 ): CaseRecord => cf.recordDecision(input);
+

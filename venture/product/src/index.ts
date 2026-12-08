@@ -1,4 +1,4 @@
-import { handleWebhook, webhookEventStore } from "./webhook";
+﻿import { handleWebhook, webhookEventStore } from "./webhook";
 import { runScheduledCloses, periodFor, isFirstWorkingDayOfMonth } from "./schedule";
 import { processInstanceId } from "./process-id";
 import { handleApi } from "./api/v1";
@@ -63,7 +63,7 @@ type Env = {
 
 /**
  * Draft store over ReviewDraftDO (step 22): the object id is always
- * `org:<companyId>:user:<userId>` from the verified context — never from
+ * `org:<companyId>:user:<userId>` from the verified context â€” never from
  * tool input. Another person or company gets a different object.
  * Uses the Workers runtime `env` binding (the MCP factory only receives
  * requestInfo, not env).
@@ -73,6 +73,10 @@ function draftsFromEnv(bindings: Env): DraftStore {
     async get(key: string): Promise<ReviewDraft | null> {
       const stub = bindings.REVIEW_DRAFT.get(bindings.REVIEW_DRAFT.idFromName(key));
       return stub.get(key);
+    },
+    async delete(key: string): Promise<void> {
+      const stub = bindings.REVIEW_DRAFT.get(bindings.REVIEW_DRAFT.idFromName(key));
+      await stub.delete(key);
     },
     async put(key: string, draft: ReviewDraft): Promise<void> {
       const stub = bindings.REVIEW_DRAFT.get(bindings.REVIEW_DRAFT.idFromName(key));
@@ -108,7 +112,7 @@ const sliceDoor = createFakeDoor(
   defaultControls(() => false),
 );
 // Made-up October 2026 lines so the review screen has something to show.
-// Synthetic vendors only — never real people or customer data.
+// Synthetic vendors only â€” never real people or customer data.
 sliceDoor.adapter.seedTransactions("co-demo-shop", [
   {
     id: "txn-oct-1",
@@ -212,8 +216,8 @@ function scopeFor(method: string, path: string): string | undefined {
 /**
  * Stateless MCP handler (step 21): created once at module level, never
  * McpAgent. Each request builds a fresh server from the verified session
- * (cookie or bearer) through the step 20 tenant module. No session → no
- * company → every tool refuses at the door.
+ * (cookie or bearer) through the step 20 tenant module. No session â†’ no
+ * company â†’ every tool refuses at the door.
  */
 const mcpHandler = createMcpHandler(
   async (mcpCtx) => {
@@ -594,3 +598,4 @@ export default {
     );
   },
 };
+

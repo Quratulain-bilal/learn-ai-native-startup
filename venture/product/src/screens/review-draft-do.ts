@@ -1,4 +1,4 @@
-import { DurableObject } from "cloudflare:workers";
+﻿import { DurableObject } from "cloudflare:workers";
 import {
   type DraftStore,
   type ReviewDraft,
@@ -16,7 +16,7 @@ export class ReviewDraftDO extends DurableObject<Record<string, never>> implemen
     super(ctx, env);
   }
 
-  /** Id from verified ids — callers must not pass tool-input ids. */
+  /** Id from verified ids â€” callers must not pass tool-input ids. */
   static idFor(companyId: string, userId: string): string {
     return draftStoreKey(companyId, userId);
   }
@@ -30,4 +30,9 @@ export class ReviewDraftDO extends DurableObject<Record<string, never>> implemen
   async put(_key: string, draft: ReviewDraft): Promise<void> {
     await this.ctx.storage.put("draft", draft);
   }
+
+  async delete(_key: string): Promise<void> {
+    await this.ctx.storage.delete("draft");
+  }
 }
+

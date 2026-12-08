@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+﻿import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Session } from "../tenant";
 import type { Role } from "../dsor/port";
 import type { TenantContext } from "../dsor/port";
@@ -101,6 +101,13 @@ export class PhoneLinkStore {
   get(phoneE164: string): PhoneLink | null {
     const link = this.links.get(phoneE164);
     return link && link.active ? { ...link } : null;
+  }
+
+  /** Active links of one company (used by deletion, step 30). */
+  forCompany(companyId: string): PhoneLink[] {
+    return [...this.links.values()]
+      .filter((l) => l.active && l.companyId === companyId)
+      .map((l) => ({ ...l }));
   }
 
   unlink(phoneE164: string): void {
@@ -218,7 +225,7 @@ export function handleWhatsAppMessage(
     companyId: tenant.companyId,
     userId: tenant.userId,
     role: tenant.role,
-    text: "Got it — recording that for your company.",
+    text: "Got it â€” recording that for your company.",
     payload: {
       messageId: message.messageId,
       text,
@@ -227,7 +234,8 @@ export function handleWhatsAppMessage(
   };
 }
 
-/** Session for the linked member — what the tenant module expects. */
+/** Session for the linked member â€” what the tenant module expects. */
 export function sessionForLink(link: PhoneLink): Session {
   return { userId: link.userId, activeCompanyId: link.companyId };
 }
+

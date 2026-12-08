@@ -1,0 +1,68 @@
+{
+  "request": {
+    "companyId": "co-demo-shop",
+    "conversationId": "conv-demo-1",
+    "requestedBy": "demo-owner",
+    "at": "2026-12-08T22:37:44.772Z"
+  },
+  "lineage": [
+    {
+      "store": "case-file (SSoR)",
+      "key": "conversation:conv-demo-1",
+      "action": "erased personal content in place; history kept",
+      "deleted": 1,
+      "verified": true
+    },
+    {
+      "store": "review drafts (DO)",
+      "key": "org:co-demo-shop:user:*",
+      "action": "deleted",
+      "deleted": 1,
+      "verified": true
+    },
+    {
+      "store": "messaging phone links",
+      "key": "company:co-demo-shop",
+      "action": "unlinked",
+      "deleted": 0,
+      "verified": true
+    },
+    {
+      "store": "receipt files (org:<orgId> prefix)",
+      "key": "org:co-demo-shop/",
+      "action": "deleted objects",
+      "deleted": 0,
+      "verified": true
+    }
+  ],
+  "erasedRecordIds": [
+    "ep-1-mxfa5byc"
+  ],
+  "erasureRecordIds": [
+    "cl-3-mxfa5bye"
+  ],
+  "keptByLaw": [
+    "case-file matter and decision records, with their IDs (history kept; erasure record appended)",
+    "the door's decision and intent records (kept by contract; personal content erased)",
+    "invoice and ledger records a tax law requires (see docs/deletion.md)"
+  ],
+  "notDeleted": [
+    {
+      "store": "AI Gateway logs",
+      "why": "account-level retention; purge in the dashboard's log settings"
+    },
+    {
+      "store": "Worker observability logs",
+      "why": "platform log retention; we keep customer text out of logs"
+    },
+    {
+      "store": "model providers (Groq / Workers AI)",
+      "why": "their copies follow their own terms; we cannot delete them"
+    },
+    {
+      "store": "messaging platform (Meta / WhatsApp)",
+      "why": "it keeps copies of messages under its own terms"
+    }
+  ],
+  "verified": true
+}
