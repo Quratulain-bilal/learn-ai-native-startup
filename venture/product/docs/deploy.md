@@ -68,3 +68,7 @@ npx wrangler secret put CLOSE_BUDGET_MICRO_USD
 - Connection strings, API keys, webhook secrets
 - Pilot customers' data (stays in Neon under RLS)
 - Signed originals of contracts (redacted copies only in `evidence/pilots/`)
+
+## Before each release
+
+Check whether the change affects the security page, the subprocessor list or the questionnaire (enture/docs/security/), and update them if it does (step 32).

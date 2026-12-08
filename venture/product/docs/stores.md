@@ -7,6 +7,7 @@ Every place customer data lives or passes through, its tenant key, and how it is
 | 1 | Neon Postgres (`migrations/0025_usage_rows.sql`, `0026_feedback_items.sql`) | usage rows, feedback items; in production also the platform tables | `company_id` + RLS on `app.current_company_id` | `DELETE ... WHERE company_id = $1` as `ledger_worker`; verify count = 0 |
 | 1b | Neon Postgres: `documents` and `passages` (`migrations/0031_documents_passages.sql`) | uploaded policies and rulings split into passages, with embeddings (pgvector) | `org_id` + forced RLS on `app.current_company_id` | delete by `org_id`; passages cascade from their document |
 | 1c | Neon Postgres: `knowledge_passages` | the expert's approved rules (not customer data) | none - the same for every company; read-only for the app | not a customer's data; republished from the admitted rules only |
+| 1d | Neon Postgres: `audit_log` (`migrations/0032_audit_log.sql`) | sign-ins, role changes, approvals, exports, deletions, admin actions (append-only) | `company_id` + forced RLS; owner-only read | never updated or deleted; ages out by retention |
 | 2 | Case file Durable Object (`CASE_FILE`, `CaseFileDO`) | matters and case records (append-only) | one DO per company/matter (`company:` prefix) | erase personal columns, **append an erasure record**; keep the matter's shape and decisions |
 | 3 | Coordinator Durable Object (`COORDINATOR`) | budget, lock, stop switch | one DO per company | `deleteAll()` on the company's DO |
 | 4 | Review-draft Durable Object (`REVIEW_DRAFT`) | half-finished reviews | `org:<companyId>:user:<userId>` | `deleteAll()` for each object of the company |
@@ -31,4 +32,5 @@ Every place customer data lives or passes through, its tenant key, and how it is
 ## Rule
 
 Every store we own has a tenant key and a deletion path. Every store we do not own is named, with what we can and cannot do.
+
 
