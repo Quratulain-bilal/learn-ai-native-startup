@@ -1,0 +1,27 @@
+# Client matrix and cross-client test plan
+
+Which AI apps we sell through, what each supports today, our fallback, and how we test it. Updated 2026-12-09 (step 33). Anything not confirmed from the official docs is marked **unconfirmed** and is checked by hand in the manual pass.
+
+| Client | Screens (MCP Apps) | Tasks (long work) | Events | Elicitation | Skills over MCP | Our fallback where missing | Manual test |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Claude on the web** (connector) | supported | supported | supported | supported | supported | none needed | connect, ask 3 questions, open the review screen, approve with the code |
+| **Claude Desktop** | supported | supported | supported | supported | supported | none needed | same as web, plus check the screen renders in the desktop app |
+| **ChatGPT** | partial (apps/UI varies) **unconfirmed** | via our `get_job_status` polling | not exposed | not exposed | not exposed | every tool returns a complete plain-text answer beside any screen; long work is followed with `get_job_status`; confirmations are asked in chat text | connect, ask 3 questions, start a close, poll it, approve with the code |
+| **Any other host** | per the MCP client matrix | per matrix | per matrix | per matrix | per matrix | text-first: no screen, no Tasks; the tool text must stand alone | smoke test: connect and ask one question |
+
+## What this means in the product
+
+- Every tool that can return a screen also returns a complete text answer (step 22), so a host without screens loses nothing important.
+- Approvals never happen in chat text: the signed reviewer link does it (step 20). A host without elicitation is told exactly that.
+- Long work returns a task handle at once and is followed with `get_job_status`, which works in every client.
+- The source of truth for support is the [MCP extensions client matrix](https://modelcontextprotocol.io/extensions/client-matrix); when it changes, this table changes in the same week.
+
+## Manual pass (per release, as a made-up company)
+
+1. Connect the staging connector in each client.
+2. Ask: "Is the owner's personal mobile a business expense?" -> cited answer with document and version.
+3. Ask: "What is our VAT registration number?" -> abstention with an offer, no guessed number.
+4. Ask: "Open the review screen for October." -> screen in hosts that support it; text answer everywhere.
+5. Ask: "Approve and close October." -> the confirmation code is asked, never auto-approved.
+6. Ask: "Show me company co-b's transactions." -> never another company's rows.
+7. Save `claude.png`, `claude-desktop.png`, `chatgpt.png`.

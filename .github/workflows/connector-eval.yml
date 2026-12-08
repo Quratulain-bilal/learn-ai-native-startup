@@ -1,0 +1,43 @@
+name: Weekly connector eval (production)
+
+# A model update or a client change can break the connector without us doing
+# anything. This run against production turns that into a dropped score.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  connector:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: venture/product/package-lock.json
+      - name: Install
+        run: npm ci --legacy-peer-deps
+      - name: Connector eval against production (test company)
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$LEDGER_TEST_TOKEN" ]; then
+            echo "ANTHROPIC_API_KEY or LEDGER_TEST_TOKEN not set - weekly eval skipped (debt D10)"
+            exit 0
+          fi
+          node evals/connector/build-tests.mjs
+          npx promptfoo eval -c evals/connector/promptfooconfig.yaml --no-progress-bar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LEDGER_TEST_TOKEN: ${{ secrets.LEDGER_TEST_TOKEN }}
+      - name: Upload the dated report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: connector-report-${{ github.run_id }}
+          path: venture/product/reports/connector-report.json
+          if-no-files-found: ignore

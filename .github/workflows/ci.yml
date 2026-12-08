@@ -23,12 +23,17 @@ jobs:
         run: npm ci --legacy-peer-deps
       - name: Type check
         run: npx tsc --noEmit
-      - name: Tests (includes the cross-tenant suite)
+      - name: Tests (includes the cross-tenant suite and the connector contract gate)
         run: npx vitest run
         env:
           # Set these in the fork's Settings > Secrets, never in the repo.
           NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: ksoR build (fails on a malformed or unapproved rule)
+        working-directory: venture/ksor
+        run: |
+          npm ci
+          npx ksor build
       - name: Tool-selection eval (needs GROQ_API_KEY; skipped without it)
         run: |
           if [ -z "$GROQ_API_KEY" ]; then
@@ -38,3 +43,14 @@ jobs:
           npm run eval
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      - name: Connector eval against staging (needs ANTHROPIC_API_KEY and LEDGER_TEST_TOKEN; skipped without them)
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ] || [ -z "$LEDGER_TEST_TOKEN" ]; then
+            echo "ANTHROPIC_API_KEY or LEDGER_TEST_TOKEN not set - connector eval skipped (debt D10)"
+            exit 0
+          fi
+          node evals/connector/build-tests.mjs
+          npx promptfoo eval -c evals/connector/promptfooconfig.yaml --no-progress-bar
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LEDGER_TEST_TOKEN: ${{ secrets.LEDGER_TEST_TOKEN }}
