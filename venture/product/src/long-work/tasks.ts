@@ -125,29 +125,96 @@ export interface JobStatusResult {
 /**
  * Status for the signed-in company only. A handle from another company
  * is indistinguishable from an unknown handle (no existence leak).
+ * When the in-memory row is gone (new isolate), the Workflow instance
+ * ID pattern `company_<cid>_close_<yyyy-mm>` recovers status without
+ * leaking another tenant's handle.
  */
 export async function getJobStatus(input: {
   taskId: string;
   companyId: string;
   store: TaskStore;
   recentEvents?: Array<Record<string, unknown>>;
+  /** Optional live Workflow reader used when the memory row is missing. */
+  workflows?: { get(id: string): Promise<{ id: string; status?: unknown }> };
 }): Promise<JobStatusResult> {
   const task = await input.store.get(input.taskId);
-  if (!task || task.companyId !== input.companyId) {
+  if (task) {
+    if (task.companyId !== input.companyId) {
+      return {
+        ok: false,
+        error: "No job with that handle for this company. Check the id you were given.",
+      };
+    }
+    return {
+      ok: true,
+      taskId: task.taskId,
+      status: task.status,
+      period: task.period,
+      summary: task.summary,
+      ...(task.result ? { result: task.result } : {}),
+      ...(input.recentEvents ? { recentEvents: input.recentEvents } : {}),
+    };
+  }
+
+  // Recover from the deterministic handle: company_<cid>_close_<yyyy-mm>
+  // only when the embedded company matches the caller (no cross-tenant leak).
+  const recovered = parseCloseTaskId(input.taskId);
+  if (!recovered || recovered.companyId !== input.companyId) {
     return {
       ok: false,
       error: "No job with that handle for this company. Check the id you were given.",
     };
   }
+  let status: TaskStatus = "running";
+  if (input.workflows) {
+    try {
+      const inst = await input.workflows.get(input.taskId);
+      const raw = String(
+        typeof inst.status === "function"
+          ? (await (inst.status as () => Promise<{ status?: string }>)())?.status
+          : inst.status ?? "running",
+      );
+      status =
+        raw === "complete"
+          ? "complete"
+          : raw === "failed" || raw === "errored" || raw === "terminated"
+            ? "failed"
+            : raw === "paused" || raw === "waiting"
+              ? "waiting_for_you"
+              : "running";
+    } catch {
+      status = "running";
+    }
+  }
+  const summary = `Close ${recovered.period} job ${input.taskId}: ${status}.`;
+  // Rehydrate the store so the next call is cheap.
+  await input.store.put({
+    taskId: input.taskId,
+    companyId: input.companyId,
+    startedBy: "",
+    period: recovered.period,
+    status,
+    startedAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    summary,
+  });
   return {
     ok: true,
-    taskId: task.taskId,
-    status: task.status,
-    period: task.period,
-    summary: task.summary,
-    ...(task.result ? { result: task.result } : {}),
+    taskId: input.taskId,
+    status,
+    period: recovered.period,
+    summary,
     ...(input.recentEvents ? { recentEvents: input.recentEvents } : {}),
   };
+}
+
+/** Parse `company_<cid>_close_<yyyy-mm>` (colons already hyphenated). */
+export function parseCloseTaskId(
+  taskId: string,
+): { companyId: string; period: string } | null {
+  const m = /^company_(.+)_close_(\d{4}-\d{2})$/.exec(taskId);
+  if (!m || !m[1] || !m[2]) return null;
+  return { companyId: m[1], period: m[2] };
 }
 
 /** Update status (Workflow / event listeners). Refuses cross-tenant writes. */

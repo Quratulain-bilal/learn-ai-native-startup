@@ -117,11 +117,18 @@ describe("get_job_status", () => {
   it("refuses an unknown handle without leaking existence across companies", async () => {
     const store = new MemoryTaskStore();
     const missing = await getJobStatus({
-      taskId: "company_co-a_close_2026-10",
+      taskId: "not-a-real-handle-xyz",
       companyId: "co-a",
       store,
     });
     expect(missing.ok).toBe(false);
+    // A well-formed handle for another company is also refused.
+    const foreign = await getJobStatus({
+      taskId: "company_co-b_close_2026-10",
+      companyId: "co-a",
+      store,
+    });
+    expect(foreign.ok).toBe(false);
   });
 
   it("refuses a cross-tenant status update", async () => {

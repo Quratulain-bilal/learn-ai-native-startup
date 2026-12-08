@@ -84,14 +84,28 @@ export async function callMcpTool(
 
 function toMcpResult(result: ToolResult): McpToolCallResult {
   if (!result.ok) {
+    // Confirmation-needed (and similar) refusals still carry a structured
+    // payload the model must see (confirmationCode, requestState, …).
+    const structured =
+      result.data && typeof result.data === "object"
+        ? (result.data as Record<string, unknown>)
+        : undefined;
+    const payload = structured ? JSON.stringify(structured) : "";
+    // Confirmation questions lead with the question; plain refusals lead
+    // with the reason the model must act on (permission_denied, …).
+    const text = structured
+      ? result.summary || result.error || "Refused."
+      : result.error || result.summary || "Refused.";
+    const second =
+      structured && result.error && result.error !== text ? result.error : "";
     return {
       isError: true,
       content: [
-        {
-          type: "text",
-          text: result.error ?? result.summary,
-        },
+        { type: "text", text },
+        ...(second ? [{ type: "text" as const, text: second }] : []),
+        ...(payload ? [{ type: "text" as const, text: payload }] : []),
       ],
+      ...(structured ? { structuredContent: structured } : {}),
     };
   }
   const structured =

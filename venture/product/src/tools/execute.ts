@@ -389,6 +389,7 @@ export async function executeTool(
           companyId: ctx.companyId,
           store,
           ...(recent ? { recentEvents: recent } : {}),
+          ...(options.workflows ? { workflows: options.workflows } : {}),
         });
         if (!status.ok) {
           return {
