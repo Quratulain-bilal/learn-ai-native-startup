@@ -14,15 +14,18 @@
 
 5. **Pilot evidence skeleton** — `venture/evidence/pilots/README.md` + `iteration-log.md` with three cycle slots (hear → change → measure). Empty cycles are marked pending; inventing a cycle is forbidden.
 
-6. **NOTES** — this file, with the "Done when" sentence at the top.
+6. **Bank-CSV import through the door** — `venture/product/src/dsor/import.ts`: `parseBankCsv` validates header `date,vendor,amount,currency,account` and every row (real date, exact decimal, PKR/USD, account, vendor) and collects one error per bad line; `importBankCsv` posts valid rows as one journal with a single idempotency key and **never calls the door when any row is malformed**. Exported from `src/dsor/index.ts`; tested in `test/dsor/import.test.ts`.
 
-**Still needs me (real people — never faked):** deploy commands run by you; two pilot companies with sponsors; signed contracts (redacted copies here); three real iteration weeks; cross-tenant suite pointed at production with test users.
+7. **NOTES** — this file, with the "Done when" sentence at the top.
+
+**Still needs me (real people — never faked):** deploy commands run by you; two pilot companies with sponsors; signed contracts (redacted copies here); a real bank export from each pilot; three real iteration weeks; cross-tenant suite pointed at production with test users.
 
 ## Tests
 
 - `npx vitest run test/usage.test.ts test/tenant/cross-tenant.test.ts` → **22/22 passed** (2026-12-08) after step 26 scaffolding.
+- `npx vitest run test/dsor/import.test.ts` → **8/8 passed** (2026-12-08): valid file posts through the door; a malformed row (bad date, bad amount, bad currency, wrong header, empty file) is refused and **writes zero rows**; a re-import with the same key reports `duplicate` and does not double the books; another tenant sees nothing.
 - Full suite and `tsc --noEmit` were green at step 25 tag (`step-25-done`); re-run before every deploy per `deploy.md`.
-- Malformed-import refusal test: **pending** the import validator (onboarding step 4) — will live with the DSoR import path before the first real pilot import.
+- `npx tsc --noEmit` → clean (2026-12-08) with `src/dsor/import.ts` exported from `src/dsor/index.ts`.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
@@ -31,7 +34,7 @@
 | Production + staging deploy checklist | `venture/product/docs/deploy.md` | ✅ written; **deploys pending your commands** |
 | ≥2 pilots, sponsor by role, signed contracts (redacted) | `venture/evidence/pilots/` | ⏳ needs real customers |
 | Pilot data out of Git; intake has no personal details | `0026_feedback_items.sql` + privacy rules | ✅ schema; **enforced when pilots run** |
-| Records via governed door; malformed import refused | `onboarding.md` step 4 | ⏳ validator + test pending |
+| Records via governed door; malformed import refused | `src/dsor/import.ts` + `test/dsor/import.test.ts` (8/8) | ✅ validator; **real file pending** |
 | ≥3 iteration cycles | `iteration-log.md` | ⏳ template ready; **real weeks pending** |
 | Two real companies, cross-tenant suite vs production | — | ⏳ after first two pilots |
 | NOTES + reflection | this file | ✅ |

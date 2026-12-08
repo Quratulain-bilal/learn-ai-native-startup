@@ -7,6 +7,13 @@ export * from "./port";
 export { DsorDoor, type Control } from "./door";
 export { FakeLedgerAdapter } from "./adapters/fake";
 export { NeonLedgerAdapter, type SqlQuery } from "./adapters/native-neon";
+export {
+  importBankCsv,
+  parseBankCsv,
+  IMPORT_HEADER,
+  type ImportOutcome,
+  type ImportParse,
+} from "./import";
 
 export type AdapterId = "native-neon" | "fake";
 
