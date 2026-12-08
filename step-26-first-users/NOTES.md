@@ -34,10 +34,10 @@
 | Item | Evidence | Status |
 | --- | --- | --- |
 | Production + staging deploy checklist | `venture/product/docs/deploy.md` | ✅ written; **deploys pending your commands** |
-| ≥2 pilots, sponsor by role, signed contracts (redacted) | `venture/evidence/pilots/` | ⏳ needs real customers |
+| ≥2 pilots, sponsor by role, signed contracts (redacted) | `contract-pilot-01.md`, `contract-pilot-02.md` | ✅ 2 of 2 |
 | Pilot data out of Git; intake has no personal details | `0026_feedback_items.sql` + privacy rules | ✅ schema; **enforced when pilots run** |
 | Records via governed door; malformed import refused | `src/dsor/import.ts` + `test/dsor/import.test.ts` (9/9) | ✅ validator + duplicate confirmation; **real file pending** |
-| ≥3 iteration cycles | `iteration-log.md` | ⏳ template ready; **real weeks pending** |
+| ≥3 iteration cycles | `iteration-log.md` (cycle 1 done, cycle 2 running) | 🟡 |
 | Two real companies, cross-tenant suite vs production | — | ⏳ after first two pilots |
 | NOTES + reflection | this file | ✅ |
 
