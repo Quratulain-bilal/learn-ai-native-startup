@@ -2,6 +2,12 @@ import { handleWebhook, webhookEventStore } from "./webhook";
 import { runScheduledCloses, periodFor, isFirstWorkingDayOfMonth } from "./schedule";
 import { processInstanceId } from "./process-id";
 import { handleApi } from "./api/v1";
+import {
+  ApiKeyStore,
+  type ApiKeyRecord,
+  type ToolRole,
+} from "./platform/api-keys";
+import { FixedWindowLimiter } from "./platform/rate-limit";
 import { createFakeDoor } from "./dsor";
 import { defaultControls } from "./ksor/controls";
 import {
@@ -182,6 +188,27 @@ function json(status: number, body: unknown): Response {
   });
 }
 
+// --- Public API keys (step 29): hashed, scoped, revocable, rate-limited ---
+// In-memory until the Neon tables land (same stand-in as the other stores).
+const apiKeys = new ApiKeyStore();
+const apiLimiter = new FixedWindowLimiter(60, 60_000);
+
+async function keyFromRequest(request: Request): Promise<ApiKeyRecord | null> {
+  const auth = request.headers.get("authorization");
+  if (!auth?.startsWith("Bearer ld_")) return null;
+  return apiKeys.verify(auth.slice("Bearer ".length));
+}
+
+/** The scope an endpoint needs, or undefined for an open route. */
+function scopeFor(method: string, path: string): string | undefined {
+  if (path === "/api/v1/keys") return "admin:keys";
+  if (method === "GET" && path === "/api/v1/transactions") return "read:transactions";
+  if (method === "POST" && path === "/api/v1/expenses") return "write:expenses";
+  if (method === "POST" && path === "/api/v1/approvals") return "write:close";
+  if (method === "GET" && path.startsWith("/api/v1/approvals/")) return "read:close";
+  return undefined;
+}
+
 /**
  * Stateless MCP handler (step 21): created once at module level, never
  * McpAgent. Each request builds a fresh server from the verified session
@@ -339,9 +366,12 @@ export default {
       return json(200, { issued: true, code: pending.code, expiresInMs: pending.expiresAt - Date.now() });
     }
 
-    // --- Small API (step 20) ---
+    // --- Small API (step 20), now also a public API with company keys (step 29) ---
     if (url.pathname.startsWith("/api/v1/")) {
-      const session = sessionFromRequest(request, env);
+      const keyRecord = await keyFromRequest(request);
+      const session = keyRecord
+        ? { userId: keyRecord.createdBy, activeCompanyId: keyRecord.companyId }
+        : sessionFromRequest(request, env);
       let body: unknown = undefined;
       if (request.method !== "GET") {
         body = await request.json().catch(() => undefined);
@@ -350,6 +380,49 @@ export default {
       url.searchParams.forEach((v, k) => {
         query[k] = v;
       });
+
+      // A key is rate-limited and may only call what its scope allows.
+      if (keyRecord) {
+        const limit = apiLimiter.check(keyRecord.id, Date.now());
+        if (!limit.allowed) {
+          return new Response(JSON.stringify({ error: "rate limit exceeded" }), {
+            status: 429,
+            headers: { "content-type": "application/json", "retry-after": String(limit.retryAfter) },
+          });
+        }
+        const need = scopeFor(request.method, url.pathname);
+        if (need && !apiKeys.hasScope(keyRecord, need)) {
+          return json(403, { error: `API key lacks scope '${need}'.` });
+        }
+      }
+
+      // Owner manages keys: create (secret shown once) or revoke.
+      if (url.pathname === "/api/v1/keys" && (request.method === "POST" || request.method === "DELETE")) {
+        const ctx = session
+          ? keyRecord
+            ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
+            : await resolveTenant(session, membershipStore)
+          : null;
+        if (!ctx) return json(401, { error: "Sign in required." });
+        if (ctx.role !== "owner") return json(403, { error: "Only an owner may manage API keys." });
+        if (request.method === "POST") {
+          const wanted = (body as { role?: string } | undefined)?.role;
+          const role: ToolRole =
+            wanted === "viewer" || wanted === "reviewer" || wanted === "owner" ? wanted : "viewer";
+          const { record, secret } = await apiKeys.issue(ctx.companyId, role, ctx.userId);
+          return json(201, {
+            id: record.id,
+            role: record.role,
+            scopes: record.scopes,
+            secret,
+            note: "Store this secret now; it is shown once.",
+          });
+        }
+        const id = (body as { id?: string } | undefined)?.id ?? "";
+        const revoked = apiKeys.revokeForCompany(id, ctx.companyId);
+        return revoked ? json(200, { ok: true, id }) : json(404, { error: "unknown key" });
+      }
+
       // SEC-08: approval routes fail closed without a configured secret.
       if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
         return json(500, { error: "WEBHOOK_SECRET not configured" });
@@ -358,7 +431,14 @@ export default {
         {
           door: sliceDoor.door,
           approvalSecret: env.WEBHOOK_SECRET ?? "",
-          resolve: (s) => resolveTenant(s, membershipStore),
+          resolve: (s) =>
+            keyRecord
+              ? Promise.resolve({
+                  companyId: keyRecord.companyId,
+                  userId: s.userId,
+                  role: keyRecord.role,
+                })
+              : resolveTenant(s, membershipStore),
         },
         {
           method: request.method,

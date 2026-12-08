@@ -23,6 +23,8 @@ export interface ApiKeyRecord {
   companyId: string;
   role: ToolRole;
   scopes: string[];
+  /** The member who issued it; the key acts as this user with the key's role. */
+  createdBy: string;
   /** SHA-256 hex of the secret. The secret itself is never stored. */
   hash: string;
   createdAt: string;
@@ -44,6 +46,7 @@ export class ApiKeyStore {
   async issue(
     companyId: string,
     role: ToolRole,
+    createdBy = "key-issuer",
   ): Promise<{ record: ApiKeyRecord; secret: string }> {
     const secret = `ld_${crypto.randomUUID().replace(/-/g, "")}`;
     const hash = await sha256Hex(secret);
@@ -53,6 +56,7 @@ export class ApiKeyStore {
       companyId,
       role,
       scopes: [...ROLE_SCOPES[role]],
+      createdBy,
       hash,
       createdAt: new Date().toISOString(),
     };
@@ -73,6 +77,14 @@ export class ApiKeyStore {
   revoke(id: string): void {
     const record = this.byId.get(id);
     if (record) record.revokedAt = new Date().toISOString();
+  }
+
+  /** Revoke only if the key belongs to this company. */
+  revokeForCompany(id: string, companyId: string): boolean {
+    const record = this.byId.get(id);
+    if (!record || record.companyId !== companyId) return false;
+    record.revokedAt = new Date().toISOString();
+    return true;
   }
 
   hasScope(record: ApiKeyRecord, scope: string): boolean {

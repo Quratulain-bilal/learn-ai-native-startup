@@ -13,13 +13,33 @@
 7. **Signed webhooks** (`src/platform/webhooks.ts`): HMAC-SHA256 signature, constant-time check, and a delivery inbox so a retry is never acted on twice.
 8. **Context planner + routing report** (`src/platform/context.ts`, `routing-report.ts`): instructions first and never dropped, memory dropped first; calls and fallbacks per worker, activity and company.
 9. **Model trial** (`venture/docs/model-trial.md`): framework ready; the side-by-side run needs a key so it is not filled or claimed yet.
+10. **API keys wired into `/api/v1`** (`src/index.ts`): a `ld_…` bearer is verified against the hashed store, rate-limited (60/min per key), and scope-checked per endpoint; an owner can create (secret shown once) or revoke a key. Existing workers registered from `src/platform/definitions.ts` (only the close worker may post or approve).
 
-**Still to do:** wire `/api/v1` endpoints to API keys in `src/index.ts`, migrate the existing workers to definitions, and run the open-weight trial.
+**Still to do:** run the open-weight trial (needs a key and a Workers AI host).
 
 ## Tests
 
-- `npx vitest run test/platform/` → **25/25 pass**: suspended worker takes no assignment; retire is final; versions increment; company A never shares an instance with B and usage is charged once each; customer-financial data never goes to a disallowed model even on fallback; refusal when nothing is allowed; exact micro-USD cost; tool/data-class outside a contract refused; key stored as a hash only; A's key never reads B; revoked key refused at once; scopes per role; webhook signature and no double delivery; OpenAPI has visible tools and hides screen-only ones.
+- `npx vitest run test/platform/` → **32/32 pass**, including an integration test against the real Worker fetch: owner issues a viewer key, the key reads transactions (200), the same key is refused an expense (403, lacks scope), and after revoke the key is refused at once (401); an unknown key is 401.
+- Unit tests cover: suspended worker takes no assignment; retire is final; versions increment; company A never shares an instance with B and usage is charged once each; customer-financial data never goes to a disallowed model even on fallback; refusal when nothing is allowed; exact micro-USD cost; tool/data-class outside a contract refused; key stored as a hash only; A's key never reads B; scopes per role; webhook signature and no double delivery; OpenAPI has visible tools and hides screen-only ones; context planner drops memory first and never drops instructions; routing report counts per worker/activity/company; every worker definition's tools exist and match its contract.
 - `npx tsc --noEmit` → clean.
+
+## Grades (Gilsdorf rubric, with evidence)
+
+| Item | Evidence | Status |
+| --- | --- | --- |
+| Versioned workers, lifecycle, routed and charged | `src/platform/workers.ts` + tests | ✅ |
+| Model registry with prices, limits, data classes; safe fallback | `src/platform/models.ts` + tests | ✅ |
+| Role contracts in code, a test each | `src/platform/contracts.ts` + `definitions.test.ts` | ✅ |
+| Context planner + routing report | `src/platform/context.ts`, `routing-report.ts` | ✅ |
+| Public API: hashed scoped keys, OpenAPI, signed webhooks | `api-keys.ts`, `openapi.ts`, `webhooks.ts`, `index.ts` + integration test | ✅ |
+| Open-weight trial with my decision | `venture/docs/model-trial.md` | 🟡 framework; run pending |
+| Tenant isolation in the platform | platform + API tests | ✅ |
+
+## Reflection
+
+- **What I learned:** A platform is mostly rules made into data: once a worker is a definition and a model is a registry entry, "who may see what" becomes something a test can prove instead of a promise.
+- **What was hard and how I got past it:** The key-auth integration first failed 403 because a key had no membership in the door's database check; the fix was to make a key act as the member who issued it, with the key's role - a small change that the failing test pointed to exactly.
+- **What I will learn next on my own:** How to run the open-weight trial honestly (same golden set, held-out included) and decide by cost per successful job, not price per token.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
