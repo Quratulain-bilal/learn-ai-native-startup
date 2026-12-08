@@ -43,6 +43,12 @@ Question asked of every item: **what happens at ten times today's customers?**
 - **Evidence:** pilot-01 (2026-12-08): "sirf kharcha dekh kar pata nahi chalta ke faida hua ya nuqsan".
 - **Type:** product scope gap, not a bug. Scheduled as a feature after the pilot, not sprint-1 debt.
 
+### D9. The tool-selection eval is not key-free
+- **Evidence:** `evals/promptfooconfig.yaml` and `evals/worker-provider.ts` call the live Groq model; without `GROQ_API_KEY` it scores 0/10 (seen locally 2026-12-08). So it cannot block a merge yet.
+- **Risk at 10x:** the model behaviour the eval protects is unchecked on every push.
+- **Fix cost:** medium; record the model's answers once, then score offline with no key.
+- **CI for now:** the eval step skips cleanly when the key is absent, instead of failing everything.
+
 ## Checked and found clean
 - Money is exact decimal strings with a currency; no float arithmetic in the money path.
 - Every tool call writes exactly one usage row (`src/tools/execute.ts` wrapper).

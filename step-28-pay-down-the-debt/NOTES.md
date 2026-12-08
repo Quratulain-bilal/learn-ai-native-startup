@@ -25,7 +25,7 @@
 | Audit with evidence | `debt-audit.md` (file:line per finding) | ✅ |
 | Triage + sprint sequence | `debt-plan.md` | ✅ |
 | Sprint 1 fix with a test that failed first | `test/dsor/import.test.ts` (2 failed → 9/9) | ✅ |
-| CI that blocks a bad merge | `.github/workflows/ci.yml` | ✅ added; **first green run pending push** |
+| CI that blocks a bad merge | `.github/workflows/ci.yml` | 🟡 added; eval step skips without the key (D9), first green run pending |
 | Decisions written down | `decision-log.md` + `debt-plan.md` | ✅ |
 
 ## What I would do differently

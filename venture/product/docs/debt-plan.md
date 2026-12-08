@@ -16,6 +16,7 @@ Rule: pay the riskiest first; a check that blocks keeps new debt out.
 | --- | --- | --- |
 | D2 Neon-backed usage/evidence/case stores | memory is the biggest real debt | step 29 |
 | D4 tenant wall proven on real Postgres | isolation must hold with two real companies | step 30 |
+| D9 key-free tool-selection eval | an eval that needs a live key cannot block merges | next sprint |
 
 ## Acceptable debt (in writing)
 
