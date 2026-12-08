@@ -63,3 +63,11 @@ npx promptfoo eval -c evals/promptfooconfig.yaml
 - Never report `OUTCOME_UNKNOWN` as success or failure; settle it by reconciliation.
 - Never retry a money action blindly; the door settles it, not the agent.
 - Never invent evidence: no fake interviews, users, payments or achievements.
+
+## Decisions from the step 28 audit (2026-12-08)
+
+- **Bulk import asks, never decides.** A whole CSV is validated first; if any row is malformed nothing is written. A repeated vendor+amount+currency row (not necessarily the same date) is returned for the owner's confirmation and posts only with `confirmDuplicates`. Reason: a real repeat purchase can look identical, and the owner's trust dies on one silent wrong entry.
+- **In-memory stores are a known stand-in, not production-safe.** `MemoryUsageStore`, `MemoryEvidenceStore` and the case store lose data on restart and do not share between isolates. Do not treat them as the tenant wall; move them to Neon + RLS in steps 29-30.
+- **Money answers must be exact and cited.** Pilot-01: "ek baar bhi galat cash bataya to mera bharosa khatam". Compute with exact decimals, never a float, and name the entries behind every total.
+- **Never run `npm audit fix --force`.** Versions are pinned; transitive advisories are accepted in writing with revisit dates.
+- **CI is the gate.** `.github/workflows/ci.yml` must stay green; `main` is protected and requires the `check` status. The tool-selection eval runs when `GROQ_API_KEY` is set and skips otherwise (debt D9: make it key-free).
