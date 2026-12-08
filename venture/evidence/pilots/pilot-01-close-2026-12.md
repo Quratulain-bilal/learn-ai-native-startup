@@ -31,16 +31,17 @@
 | Line | Amount (PKR) |
 | --- | --- |
 | Opening cash (1 Dec) | 50,000.00 |
-| + Sales | 250,000.00 |
+| + Cash sales | 180,000.00 |
 | − Expenses | 103,100.00 |
-| **Profit** (sales − expenses) | **146,900.00** |
-| **Cash now** (opening + profit) | **196,900.00** |
+| **Cash now** | **126,900.00** |
+| Sales on credit (to collect, 3 customers) | 70,000.00 |
+| **Profit** (250,000 sales − 103,100 expenses) | **146,900.00** |
 
-Checks: expenses total by exact addition (18,500 + 42,000 + 600 + 42,000 = 103,100). Profit is not cash until receivables are counted — if any sales are on credit, cash is lower. **Question: is all 250,000 sales received in cash, or some on credit?**
+Checks: expense total by exact addition (18,500 + 42,000 + 600 + 42,000 = 103,100). Cash is opening + cash sales − expenses (50,000 + 180,000 − 103,100 = 126,900). Profit counts all sales; cash does not count the 70,000 still owed.
 
 ## Summary for the owner (plain words)
 
-> December me bikri 2,50,000 aur kharche 1,03,100, to faida **1,46,900 rupay**. Shuru ka cash 50,000 tha, is liye cash ab **1,96,900** hona chahiye — agar saari bikri nagad aayi ho. Agar kuch udhaar par biki ho to cash kam hoga, bata dein.
+> December: bikri 2,50,000 (usme se 1,80,000 nagad, 70,000 udhaar), kharche 1,03,100. Faida **1,46,900 rupay**. Aap ke haath me cash ab **1,26,900** hona chahiye, aur 3 gaahakon se **70,000** lena baqi hai. Kisi ek gaahak se poocha ja sakta hai to batayein, main payer-wise hisaab bhi bana dunga.
 
 ## Sign-off
 
