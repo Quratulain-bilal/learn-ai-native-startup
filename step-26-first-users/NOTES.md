@@ -28,6 +28,7 @@
 - `npx vitest run test/dsor/import.test.ts` → **9/9 passed** (2026-12-08): valid file posts through the door; a malformed row (bad date, bad amount, bad currency, wrong header, empty file) is refused and **writes zero rows**; a repeated vendor+amount row is **returned for the owner's confirmation and nothing is written until they say yes**; a re-import with the same key reports `duplicate` and does not double the books; another tenant sees nothing.
 - Full suite and `tsc --noEmit` were green at step 25 tag (`step-25-done`); re-run before every deploy per `deploy.md`.
 - `npx tsc --noEmit` → clean (2026-12-08) with `src/dsor/import.ts` exported from `src/dsor/index.ts`.
+- Production tenant probe (2026-12-09, live URL, test bearers): owner `GET /api/v1/transactions` → 200 with own rows; stranger → 403; owner token aimed at another company → 403; no auth → 401. No company's data leaked.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
@@ -38,7 +39,7 @@
 | Pilot data out of Git; intake has no personal details | `0026_feedback_items.sql` + privacy rules | ✅ schema; **enforced when pilots run** |
 | Records via governed door; malformed import refused | `src/dsor/import.ts` + `test/dsor/import.test.ts` (9/9) | ✅ validator + duplicate confirmation; **real file pending** |
 | ≥3 iteration cycles | `iteration-log.md` (cycle 1 done, cycle 2 running) | 🟡 |
-| Two real companies, cross-tenant suite vs production | — | ⏳ after first two pilots |
+| Two real companies, cross-tenant suite vs production | production probe 2026-12-09: owner 200 (own rows), stranger 403, smuggled company 403, no auth 401 | 🟡 wall proven; full suite with two real companies pending |
 | NOTES + reflection | this file | ✅ |
 
 ## What I would do differently
