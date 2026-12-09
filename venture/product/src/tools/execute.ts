@@ -1,4 +1,4 @@
-﻿import type { DsorDoor } from "../dsor/door";
+import type { DsorDoor } from "../dsor/door";
 import { DsorRefusal, type TenantContext } from "../dsor/port";
 import type { EvidenceStore } from "../evidence";
 import { MemoryEvidenceStore } from "../evidence";
@@ -12,6 +12,8 @@ import {
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
 import { parseBooksQuestion, runAskBooks } from "./ask-books";
+import { fetchDashboardPayload } from "../dashboard/fetch.ts";
+import { SCREEN_PAYLOAD_BUDGET_BYTES } from "../screens/model";
 import {
   applyDecision,
   draftStoreKey,
@@ -269,6 +271,43 @@ async function runToolCall(
           summary: "No open question with that id.",
           error: `No open question '${a.questionId}' for ${a.period}. List open questions first, then answer only an id you were given.`,
           data: { questionId: a.questionId, recorded: false, period: a.period },
+          correlationId,
+        };
+      }
+      case "show_dashboard": {
+        const a = parsed.data as {
+          title: string;
+          answer: string;
+          parts: Array<{ part: string; query: string; period?: string }>;
+        };
+        const built = await fetchDashboardPayload(
+          (name, args) => executeTool(door, ctx, name, args, options),
+          a as never,
+          new Date().toISOString().slice(0, 10),
+        );
+        if (!built.ok) {
+          return {
+            ok: false,
+            summary: "The dashboard could not be built.",
+            error: built.error,
+            correlationId,
+          };
+        }
+        const bytes = new TextEncoder().encode(
+          JSON.stringify(built.payload),
+        ).length;
+        if (bytes > SCREEN_PAYLOAD_BUDGET_BYTES) {
+          return {
+            ok: false,
+            summary: "The dashboard is too large for a screen.",
+            error: `Payload ${bytes} bytes is over the ${SCREEN_PAYLOAD_BUDGET_BYTES} byte budget. Ask for fewer parts.`,
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: a.answer,
+          data: built.payload as unknown as Record<string, unknown>,
           correlationId,
         };
       }

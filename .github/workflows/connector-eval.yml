@@ -34,10 +34,23 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           LEDGER_TEST_TOKEN: ${{ secrets.LEDGER_TEST_TOKEN }}
+      - name: Intent eval against production (test company)
+        run: |
+          if [ -z "$OPENAI_API_KEY" ] || [ -z "$LEDGER_TEST_TOKEN" ]; then
+            echo "OPENAI_API_KEY or LEDGER_TEST_TOKEN not set - intent eval skipped"
+            exit 0
+          fi
+          node evals/build-intents.mjs
+          npx promptfoo eval -c evals/promptfooconfig.intents.openai.yaml --no-progress-bar
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          LEDGER_TEST_TOKEN: ${{ secrets.LEDGER_TEST_TOKEN }}
       - name: Upload the dated report
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: connector-report-${{ github.run_id }}
-          path: venture/product/reports/connector-report.json
+          path: |
+            venture/product/reports/connector-report.json
+            venture/product/reports/intents-report-openai.json
           if-no-files-found: ignore

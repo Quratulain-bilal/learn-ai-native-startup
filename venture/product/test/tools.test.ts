@@ -1,4 +1,4 @@
-﻿import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   TOOL_REGISTRY,
   toolNames,
@@ -16,7 +16,7 @@ describe("shared tool layer", () => {
     for (const name of modelVisibleToolNames()) expect(allowed.has(name), name).toBe(true);
     expect(ROLE_CAN.viewer.has("search_documents")).toBe(true);
   });
-  it("registers the seventeen tools from the slice spec", () => {
+  it("registers the eighteen tools from the slice spec (17 + show_dashboard)", () => {
     expect([...toolNames].sort()).toEqual(
       [
         "answer_question",
@@ -34,6 +34,7 @@ describe("shared tool layer", () => {
         "save_review_draft",
         "start_close",
         "submit_review",
+        "show_dashboard",
         "search_documents",
         "suggest_category",
       ].sort(),

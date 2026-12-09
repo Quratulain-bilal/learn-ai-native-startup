@@ -1,4 +1,8 @@
-﻿import { z } from "zod";
+import { z } from "zod";
+import {
+  showDashboardInput,
+  type DashboardPayload,
+} from "../dashboard/model.ts";
 
 /**
  * Shared tool layer: one definition, two callers (the worker and the MCP server).
@@ -507,6 +511,24 @@ export const submitReview: ToolDefinition<
 // Registry
 // ---------------------------------------------------------------------------
 
+export const showDashboard: ToolDefinition<
+  typeof showDashboardInput,
+  DashboardPayload
+> = {
+  name: "show_dashboard",
+  description:
+    "Show a dashboard for the signed-in company when the user wants to SEE something: compare periods or suppliers, watch a trend, get the close status, get a list to act on, or glance at one figure. Prefer it over a text-only tool whenever the request says show, see, compare, overview, status or dashboard. When the user wants a table, board, list, trend or a side-by-side view, use this tool - do not call the underlying data tools (ask_books, list_open_questions, list_exceptions, get_close_status) directly for those. Parts (choose 1-4): status_board (close status: open questions, exceptions); comparison (spend by category across two months, top suppliers, profit); trend (spend across months); action_list (open questions or exceptions, each row opens the review screen); figure (cash position or profit as one number). For each part choose one data query from the fixed list - the server fetches every value as the signed-in person, so never pass data, company IDs or filters. Always give a complete text answer in 'answer': apps without screens show only that.",
+  input: showDashboardInput,
+  outputSummary:
+    "The dashboard layout with the server-fetched data, and the complete text answer.",
+  role: "viewer",
+  readOnly: true,
+  destructive: false,
+  execute: async () => ({ title: "", asOf: "", answer: "", parts: [] }),
+};
+
+
+
 export const TOOL_REGISTRY = {
   list_transactions: listTransactions,
   suggest_category: suggestCategory,
@@ -525,6 +547,7 @@ export const TOOL_REGISTRY = {
   review_open_questions: reviewOpenQuestions,
   save_review_draft: saveReviewDraft,
   submit_review: submitReview,
+  show_dashboard: showDashboard,
 } as const;
 
 export type ToolName = keyof typeof TOOL_REGISTRY;
