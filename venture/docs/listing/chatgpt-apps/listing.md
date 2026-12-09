@@ -44,7 +44,7 @@ Rules read: 2026-12-09 (OpenAI: Apps SDK, submitting your app - developers.opena
 ## Blocking gaps before this submission
 
 1. ~~OAuth~~ - done (`src/oauth/`, tested); add the `extensions.com.openai.auth` block in the submission ZIP.
-2. ~~Privacy/terms/support URLs~~ - served by the worker: `https://ledger-desk-product.learn-mcp-step-01.workers.dev/privacy`, `/terms`, `/support` (drafts until a lawyer reviews them; the support email is a placeholder until launch).
+2. ~~Privacy/terms/support URLs~~ - served by the worker: `https://ledger-desk-product.learn-mcp-step-01.workers.dev/privacy`, `/terms`, `/support` (drafts until a lawyer reviews them; support email is umayaimanshah@gmail.com).
 3. Verified OpenAI org identity + the domain challenge token (`OPENAI_APPS_CHALLENGE`; documented in `.dev.vars.example`).
 4. Final privacy policy and terms (lawyer review).
 5. A website URL for the listing (not built yet).

@@ -66,7 +66,8 @@ export function supportHtml(): string {
   return page(
     "Support",
     `<h1>Support</h1>
-<p>Email the address on your subscription (placeholder until launch) or open a private issue on our GitHub repository.</p>
+<p>Email us at <a href="mailto:umayaimanshah@gmail.com">umayaimanshah@gmail.com</a> or open a private issue on our GitHub repository.</p>
+<p>We aim to answer within two business days.</p>
 <p>For security reports, please do not post publicly before we reply - see <a href="/privacy">Privacy</a>.</p>
 <p>Is the service up? <a href="https://quratulain-bilal.github.io/learn-ai-native-startup/">Status page</a></p>`,
   );

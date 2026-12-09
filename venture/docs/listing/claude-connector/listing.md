@@ -11,7 +11,7 @@ Ledger Desk keeps a small shop's books: it records expenses through a governed d
 
 **Category:** Accounting / Business
 **Connector URL:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp`
-**Support:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/support` (the email there is a placeholder until launch)
+**Support:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/support` (email: umayaimanshah@gmail.com)
 **Privacy:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/privacy` (served by the worker; text is a draft until a lawyer reviews it)
 **Terms:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/terms` (served by the worker; draft, lawyer review pending)
 
@@ -52,4 +52,4 @@ Ledger Desk keeps a small shop's books: it records expenses through a governed d
 - [x] Paid check on the server - step 36; the connector sends people to our plans page, never a checkout in chat.
 - [x] Privacy policy + terms at public URLs (`/privacy`, `/terms`) - text is a draft (lawyer review pending) - **marked: not final**.
 - [x] OAuth - authorization code + PKCE (S256), dynamic client registration and discovery metadata; 401 with resource metadata on unauthenticated calls (`src/oauth/`, tested).
-- [ ] Support address - the `/support` page exists; the email is a placeholder until launch.
+- [x] Support address - the `/support` page with a real email (umayaimanshah@gmail.com).
