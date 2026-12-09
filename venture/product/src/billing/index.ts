@@ -162,7 +162,7 @@ export interface MeterOutcome {
  */
 export async function meterAcceptedResult(
   billing: BillingPort,
-  row: UsageRow,
+  row: Pick<UsageRow, "companyId" | "outcome" | "jobId" | "kind" | "correlationId">,
 ): Promise<MeterOutcome> {
   if (row.outcome !== "accepted") return { charged: false, duplicate: false };
   if (!row.jobId && row.kind !== "close" && row.kind !== "review") {

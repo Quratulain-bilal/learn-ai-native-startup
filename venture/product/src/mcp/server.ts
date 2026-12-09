@@ -3,7 +3,9 @@ import { tracing } from "cloudflare:workers";
 import {
   checkPaid,
   MemoryPlanStore,
+  meterAcceptedResult,
   paidActionFor,
+  type BillingPort,
   type CompanyPlan,
   type PaidAction,
 } from "../billing/index.ts";
@@ -100,6 +102,8 @@ export interface CreateLedgerMcpServerOptions {
   execute?: ExecuteOptions;
   /** Plans page on our own site; defaults to DEFAULT_PLANS_URL. */
   plansUrl?: string;
+  /** Metering of accepted results (Stripe adapter in production). */
+  billing?: BillingPort;
 }
 
 /**
@@ -334,6 +338,22 @@ export function createLedgerMcpServer(
         { usage: defaultUsage, ...(execute ?? {}) },
       );
       if (result.ok) recordStartedWork(ctx.companyId, action);
+      // Meter an accepted result (step 36): the accountant approved the
+      // close, so this close is chargeable - once, by the result's key.
+      if (result.ok && name === "approve_close" && options.billing) {
+        const period = (args as { period?: string } | undefined)?.period ?? "";
+        try {
+          await meterAcceptedResult(options.billing, {
+            companyId: ctx.companyId,
+            outcome: "accepted",
+            jobId: `company:${ctx.companyId}:close:${period}`,
+            kind: "close",
+            correlationId: result.correlationId,
+          });
+        } catch {
+          // Metering must never break the tool; Stripe retries by the key.
+        }
+      }
       logCall(ctx, name, result.correlationId, result.ok);
       const mcp = toMcpResult(result);
       return {

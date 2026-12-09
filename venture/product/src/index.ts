@@ -25,6 +25,7 @@ import { env as cloudflareEnv } from "cloudflare:workers";
 import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor } from "./mcp/server";
 import { checkPaid, type PaidAction } from "./billing/index.ts";
 import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billing/routes.ts";
+import { StripeBillingPort } from "./billing/stripe.ts";
 import { ReviewDraftDO } from "./screens/review-draft-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
 import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
@@ -66,6 +67,8 @@ type Env = {
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PRICE_ID?: string;
+  /** The meter's event name (Stripe Billing meters). */
+  STRIPE_METER_EVENT?: string;
   /** Step 34 load test: set to "1" only on staging to seed the 100 load companies. */
   LOAD_SEED?: string;
 };
@@ -282,6 +285,15 @@ const mcpHandler = createMcpHandler(
       ctx,
       approvalSecret: "",
       plansUrl: runtimeEnv.PLANS_URL ?? DEFAULT_PLANS_URL,
+      ...(runtimeEnv.STRIPE_SECRET_KEY
+        ? {
+            billing: new StripeBillingPort({
+              secretKey: runtimeEnv.STRIPE_SECRET_KEY,
+              meterEventName:
+                runtimeEnv.STRIPE_METER_EVENT ?? "ledger_accepted_close",
+            }),
+          }
+        : {}),
       execute: {
         ...(drafts ? { drafts } : {}),
         // Step 23: sealed confirmations + task handle + company events.
