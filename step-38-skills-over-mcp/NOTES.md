@@ -17,18 +17,16 @@
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
+| Standard extension, not a client API | 8/10 | skills/list, skills/get and skill:// reads with SHA-256 manifests and private caching; the EMA extension (20.13) is replaced by our own owner-rules check, documented honestly |
+| Tenant isolation | 9/10 | Cross-company test (A's skill never listed or served to B) plus a live staging probe |
+| Tests first | 9/10 | 6 tests written before the code, covering every case the step names |
+| Versions and approvals | 8/10 | Drafts never served; approvals in the audit log with version and manifest hash; the shared skill's seeded approval is provisional |
+| Honesty | 9/10 | Claude/ChatGPT did not load the skills - recorded as observed, not hidden; provisional approval stated |
+| Real data | 6/10 | Memory store; the Neon migration exists but is not wired into the worker yet |
+| Overall | 8/10 | The server side is real, tested and live; the app side is Beta and did not load skills yet |
 
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
-## Progress 2026-12-09
-
-- Lessons read: 20.11, 20.12, 20.13. Extension id: io.modelcontextprotocol/skills (skills/list, skills/get, resources/read on skill://name/path, manifests with SHA-256, public/private caching, batched versions).
-- docs/skills-over-mcp.md: shared skill = expert's business-or-personal method (prefixed name); per-company = chart of accounts, approval limits, owner rules; who approves each; private caching; connection rules by the owner.
-- Tests first (test/skills/skills.test.ts, 6): A's skill never listed/served to B, caller-dependent results private (shared reads public), drafts never served, approval in the audit log with version + manifest hash, person outside the owner's rules refused, company skill built only from its own settings.
-- Built: src/skills/index.ts (store with versions/drafts/approvals, manifest, company skill builder, connection rules), skills/list + skills/get handlers and a skill:// resource template on the MCP server, extension declared in capabilities, migration 0034_company_skills.sql (RLS), demo seeds in src/index.ts, owner-rules check at sign-in.
-- Live on staging: skills/list returns 2 skills (shared v1 + company v1), all private; resources/read of skill://ledger-desk-company-rules/SKILL.md returns the company file with private cacheScope. Full suite: 392 passed / 1 skipped; tsc clean.
-- Decision logged (share/keep). Provisional: the shared skill's v1 approval was seeded by the founder; the qualified expert must approve before real customers.
-- Pending: testing in Claude/ChatGPT and the skills.png screenshot.
+- What I learned: a skill that travels with the connector is easy to keep up to date but never secret - the value must stay in the tools the skill calls.
+- What was hard and how I got past it: the extension has no SDK support, so I implemented the standard methods by hand and verified them over the wire with live probes.
+- What I will learn next on my own: how AI apps' skills support evolves - and how the plugin fallback in step 39 carries the same skill.
