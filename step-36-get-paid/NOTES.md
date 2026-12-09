@@ -24,3 +24,7 @@
 - 13 billing tests pass (+5 more with mcp), including: rejected never charged, repeated report once, unpaid reads-but-no-work, company separation, upheld dispute credit, webhook mapping.
 - Paperwork drafts: order-form.md, terms.md, renewal.md, payments-from-abroad.md (lawyer-review notes; registration country not settled).
 - Pending: Stripe test-mode keys from the founder to create the live test-mode objects and show the whole flow (sign up, pay, job, accept, meter, dispute, credit). Not tagged until then.
+- Stripe test mode live: product prod_VmKv76Awf2fUe0, price price_1UkmFmGA52sCgNh9Td5cnzXp (900 usd/month), meter mtr_test_... (event ledger_accepted_close), webhook endpoint we_1UkmGB... pointing at prod /webhooks/stripe. Secrets set via wrangler (never in Git).
+- Whole flow run (local wrangler dev, real Stripe-signed webhooks): cancel -> read still works -> write REFUSED with plans link -> payment webhook -> write allowed again. Live in test mode: checkout session URL created, one meter event accepted (billing.meter_event), one credit issued (balance transaction cbtxn_...).
+- Note: Stripe's meter endpoint is /v1/billing/meter_events (the SDK method handles it).
+- Pending: the founder completing the checkout URL with test card 4242 in the browser (the one human action), then tag.
