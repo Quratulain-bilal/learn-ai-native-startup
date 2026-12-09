@@ -1,5 +1,11 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { tracing } from "cloudflare:workers";
+import { MemoryAuditLog } from "../audit-log.ts";
+import {
+  ConnectionRulesStore,
+  MemorySkillStore,
+  SKILLS_EXTENSION_ID,
+} from "../skills/index.ts";
 import {
   checkPaid,
   MemoryPlanStore,
@@ -55,6 +61,17 @@ const defaultPlans = new MemoryPlanStore();
 /** Where a customer without a plan is sent - our own page, outside the chat. */
 export const DEFAULT_PLANS_URL =
   "https://ledger-desk-product.learn-mcp-step-01.workers.dev/plans";
+
+// ---------------------------------------------------------------------------
+// Skills over MCP (step 38): shared + per-company skills, served from here.
+// ---------------------------------------------------------------------------
+
+const skillsAudit = new MemoryAuditLog();
+/** Process-wide skill store; the Neon tables replace it later. */
+export const productSkills = new MemorySkillStore({ audit: skillsAudit });
+/** The owner's connection rules, enforced at sign-in. */
+export const productConnectionRules = new ConnectionRulesStore();
+export { skillsAudit };
 
 /**
  * Until the Stripe webhook manages plans, a company with no plan row gets the
@@ -261,6 +278,8 @@ export function createLedgerMcpServer(
           [EXTENSION_ID]: {
             mimeTypes: [RESOURCE_MIME_TYPE],
           },
+          // Skills over MCP (step 38): the standard extension, nothing custom.
+          [SKILLS_EXTENSION_ID]: {},
         },
       },
     },
@@ -498,6 +517,94 @@ export function createLedgerMcpServer(
         },
       ],
     }),
+  );
+
+  // Skills over MCP (step 38): the standard extension. Every list and read
+  // is resolved for the signed-in company and marked private for caching.
+  const skillEntry = z.object({
+    name: z.string(),
+    description: z.string(),
+    skillMd: z.string(),
+    manifest: z.array(
+      z.object({ path: z.string(), size: z.number(), sha256: z.string() }),
+    ),
+    version: z.number(),
+    kind: z.string(),
+    cacheScope: z.string(),
+  });
+  server.server.setRequestHandler(
+    "skills/list",
+    {
+      params: z.object({}),
+      result: z.object({
+        skills: z.array(skillEntry),
+        _meta: z.object({ cacheScope: z.string() }).optional(),
+      }),
+    },
+    async () => {
+      const entries = await productSkills.listFor(ctx.companyId);
+      return {
+        skills: entries.map((s) => ({
+          name: s.name,
+          description: s.description,
+          skillMd: `skill://${s.name}/SKILL.md`,
+          manifest: s.manifest,
+          version: s.version,
+          kind: s.kind,
+          cacheScope: s.cacheScope,
+        })),
+        _meta: { cacheScope: "private" },
+      };
+    },
+  );
+  server.server.setRequestHandler(
+    "skills/get",
+    {
+      params: z.object({ name: z.string() }),
+      result: z.object({ skill: skillEntry.nullable() }),
+    },
+    async ({ name }) => {
+      const entries = await productSkills.listFor(ctx.companyId);
+      const s = entries.find((e) => e.name === name);
+      return {
+        skill: s
+          ? {
+              name: s.name,
+              description: s.description,
+              skillMd: `skill://${s.name}/SKILL.md`,
+              manifest: s.manifest,
+              version: s.version,
+              kind: s.kind,
+              cacheScope: s.cacheScope,
+            }
+          : null,
+      };
+    },
+  );
+  server.registerResource(
+    "skill-files",
+    new ResourceTemplate("skill://{name}/{+path}", {
+      list: async () => ({ resources: [] }),
+    }),
+    {
+      title: "Skill files",
+      description: "Skill files for the signed-in company only.",
+      mimeType: "text/markdown",
+    },
+    async (uri) => {
+      const read = await productSkills.readFile(ctx.companyId, uri.href);
+      if (!read) return { contents: [] };
+      return {
+        contents: [
+          {
+            uri: uri.href,
+            mimeType: "text/markdown",
+            text: read.content,
+            _meta: { cacheScope: read.cacheScope },
+          },
+        ],
+      };
+    },
   );
 
   return server;

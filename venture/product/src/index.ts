@@ -22,7 +22,9 @@ import {
 } from "./channels/whatsapp";
 import { createMcpHandler } from "agents/mcp/server";
 import { env as cloudflareEnv } from "cloudflare:workers";
-import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor } from "./mcp/server";
+import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor, productConnectionRules, productSkills } from "./mcp/server";
+import { mayConnect } from "./skills/index.ts";
+import { SHARED_SKILL_MD, SHARED_SKILL_NAME } from "./skills/shared-method.ts";
 import { checkPaid, type PaidAction } from "./billing/index.ts";
 import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billing/routes.ts";
 import { StripeBillingPort } from "./billing/stripe.ts";
@@ -187,6 +189,29 @@ if (loadEnv.LOAD_SEED === "1") {
   }
 }
 
+// Step 38: skills over MCP. The expert's shared method is served to every
+// customer; the demo company gets its own skill from its settings. The
+// shared approval here is PROVISIONAL (the founder), the qualified expert's
+// approval must be recorded with approveShared before real customers.
+productSkills.putShared(SHARED_SKILL_NAME, "How Ledger Desk decides business or personal.", [
+  { path: "SKILL.md", content: SHARED_SKILL_MD },
+]);
+await productSkills.approveShared(
+  SHARED_SKILL_NAME,
+  1,
+  "founder-provisional-expert-approval",
+);
+productSkills.putCompanySkill({
+  companyId: "co-demo-shop",
+  chartOfAccounts: ["Cash", "Sales", "Supplies", "Utilities", "Rent", "Fuel - Van"],
+  approvalLimits: [
+    { currency: "PKR", amount: "10000" },
+    { currency: "USD", amount: "50" },
+  ],
+  ownerRules: ["Fuel is always the van, never personal."],
+});
+await productSkills.approveCompany("co-demo-shop", 1, "slice-owner");
+
 function parseCompanies(raw: string | undefined): Array<{ companyId: string }> {
   return (raw ?? "")
     .split(",")
@@ -274,8 +299,26 @@ const mcpHandler = createMcpHandler(
     const resolved = session
       ? await resolveTenant(session, membershipStore)
       : null;
+    // Step 38 (20.13): the company's owner decides who may connect. A person
+    // outside the connection rules is refused at sign-in, before any skill
+    // or tool runs.
+    if (
+      resolved &&
+      !mayConnect(resolved.companyId, resolved.role, productConnectionRules)
+    ) {
+      console.log(
+        JSON.stringify({
+          mcp_connection_refused: "owner_rules",
+          companyId: resolved.companyId,
+          role: resolved.role,
+        }),
+      );
+    }
+    const connected = resolved
+      ? mayConnect(resolved.companyId, resolved.role, productConnectionRules)
+      : true;
     // Unverified caller: empty identity fails the door's identity step.
-    const ctx = resolved
+    const ctx = resolved && connected
       ? { companyId: resolved.companyId, userId: resolved.userId, role: resolved.role }
       : { companyId: "", userId: "", role: "viewer" as const };
     // Draft DO when running in Workers; memory drafts in unit tests.
