@@ -60,3 +60,16 @@ describe("public API with company keys", () => {
     expect(res.status).toBe(401);
   });
 });
+
+describe("OpenAI apps directory verification (step 39)", () => {
+  it("serves the exact challenge token as plain text", async () => {
+    const withToken = { ...(env as object), OPENAI_APPS_CHALLENGE: "abc123" } as never;
+    const res = await worker.fetch(
+      new Request("https://product.test/.well-known/openai-apps-challenge"),
+      withToken,
+      ctx,
+    );
+    expect(await res.text()).toBe("abc123");
+    expect(res.headers.get("content-type")).toContain("text/plain");
+  });
+});

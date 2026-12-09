@@ -1,0 +1,38 @@
+# Step 39 notes
+
+**Done when:** `venture/plugin/` packages the shared skill, the commands (`/close-status`, `/open-questions`) and the connector with a version and CHANGELOG and no paid content (a test proves an unpaid company gets no paid work through any part of it), `venture/docs/distribution.md` separates the four deliverables, a dated listing package exists for the Claude connector directory and the ChatGPT apps directory, `customer-setup.md` is walked through, submissions (or the reason for skipping) are recorded here, and the work is committed and tagged `step-39-done`.
+
+## What I did
+
+- Lessons read: 16.5 (what a plugin bundles), 16.6 (shipping a version), 16.7 (one skill, three bundles); directory rules read 2026-12-09 from Anthropic's directory FAQ (moved to claude.com/docs/connectors) and OpenAI's plugin submission docs.
+- enture/plugin/ v0.1.0: plugin.json (Agent Plugins 1.0.0 manifest), mcp.json (the connector only, no secrets), CHANGELOG.md, the shared skill ledger-desk-business-or-personal, the commands /close-status and /open-questions, and SVG icons for the directory.
+- Paid path test (enture/product/test/plugin/plugin.test.ts, 5 tests): the manifest is well formed with a changelog entry; no secret in any file; the plugin carries no code and no paid content; an unpaid made-up company gets no paid work through any tool (a write and a close start both refused with the plans link) while reads still work; the same calls as a paid company work.
+- enture/docs/distribution.md: the four deliverables separated, each with its host's rules, what it does not include, and where we stand.
+- Listing packages: enture/docs/listing/claude-connector/ and enture/docs/listing/chatgpt-apps/ - listing text, screenshots to take, privacy statements from the step 32 documents, a made-up test account with reviewer steps, and a rules checklist with the date read and gaps marked.
+- enture/docs/customer-setup.md: install (plugin, app, or URL), sign-in, administrator approval, first work, updates - walked through with the made-up company, and where it broke.
+- Worker: the OpenAI domain-verification route /.well-known/openai-apps-challenge (env OPENAI_APPS_CHALLENGE), with a test.
+
+## Submissions
+
+**Not submitted yet.** Both directories need OAuth on the MCP server (OpenAI does not accept fixed bearer tokens publicly; a sign-in a directory reviewer can use is the same requirement at Anthropic), a verified developer identity, final privacy policy and terms (lawyer), and a listing video. Recorded as the blocking gaps in distribution.md; the step stays untagged until a submission happens or the founder decides to defer it.
+
+## What I would do differently
+
+- Build OAuth into the connector earlier (step 18/20 era), so this step ends with a submission instead of a blocked one.
+
+## Gilsdorf grades
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Plugin packaging | 9/10 | Standard manifest, version, changelog, commands, connector, no secrets (tested) |
+| Paid path | 9/10 | Unpaid refused with the plans link, reads open, paid works - all tested |
+| Listing packages | 8/10 | Both directories drafted with dated rules and gaps marked; screenshots and video pending |
+| Customer setup | 8/10 | Full walkthrough with a made-up company; three breaks recorded |
+| Real submissions | 2/10 | Blocked: OAuth, verified identity, lawyer-reviewed terms |
+| Overall | 7.5/10 | The packages are real and tested; the directory submissions wait on OAuth and founder actions |
+
+## Reflection
+
+- What I learned: a plugin is a free door to paid work - the paid check must stay on the server, and the plugin must carry no code that could do the work itself.
+- What was hard and how I got past it: the two directories' rules are long and move; I read them from their official pages, dated them, and marked every rule we do not meet instead of pretending.
+- What I will learn next on my own: OAuth for MCP (so the directories can accept us) and how each host's review process actually behaves.

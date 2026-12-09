@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "ledger-desk": {
+      "type": "http",
+      "url": "https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp"
+    }
+  }
+}

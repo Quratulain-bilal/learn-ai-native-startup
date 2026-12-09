@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ledger-desk",
+  "version": "0.1.0",
+  "description": "Ledger Desk's bookkeeping method and connector: categorise expenses the expert's way, ask the books, and review the month's close."
+}

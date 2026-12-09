@@ -64,6 +64,8 @@ type Env = {
   BETTER_AUTH_SECRET?: string;
   /** Step 24 SEC-01: set to "1" only in local/demo to accept unsigned Bearer sessions. */
   ALLOW_TEST_BEARER?: string;
+  /** OpenAI apps directory domain-verification token (step 39). */
+  OPENAI_APPS_CHALLENGE?: string;
   /** Plans page on our own site (step 36); never a checkout in chat. */
   PLANS_URL?: string;
   STRIPE_SECRET_KEY?: string;
@@ -382,6 +384,15 @@ function sessionFromRequest(request: Request, env: Partial<Env> | undefined): Se
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // OpenAI apps directory: the exact domain-verification token (step 39).
+    // Plain text, nothing else - the directory checks it byte for byte.
+    if (url.pathname === "/.well-known/openai-apps-challenge") {
+      return new Response(env.OPENAI_APPS_CHALLENGE ?? "", {
+        headers: { "content-type": "text/plain" },
+      });
+    }
+
 
     // --- Stateless MCP connector (step 21) ---
     if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
