@@ -13,7 +13,7 @@ Rules read: 2026-12-09 (OpenAI: Apps SDK, submitting your app - developers.opena
 | Reviewer test account (made-up company, no MFA/email codes) | `co-demo-shop` (made-up), same steps as the Claude package |
 | Five positive + three negative test cases | Drafted below |
 | Video walkthrough | Not recorded yet (the Defence video is separate) |
-| Listing metadata: displayName (≤30), shortDescription (≤30), longDescription (≤4000), developerName, category, website/support/privacy/terms URLs, up to 3 starter prompts | Drafted below; URLs are drafts |
+| Listing metadata: displayName (≤30), shortDescription (≤30), longDescription (≤4000), developerName, category, website/support/privacy/terms URLs, up to 3 starter prompts | Drafted below; privacy/terms/support URLs are now served by the worker (`/privacy`, `/terms`, `/support`) - website URL still needed |
 | Icons: square ≥48px `logo` + `composerIcon` | `assets/logo.svg` and `assets/icon.svg` (drafted - check the dashboard's size rules) |
 | Verified developer identity (individual or business) | The founder must complete this in the OpenAI org settings |
 
@@ -44,6 +44,8 @@ Rules read: 2026-12-09 (OpenAI: Apps SDK, submitting your app - developers.opena
 ## Blocking gaps before this submission
 
 1. ~~OAuth~~ - done (`src/oauth/`, tested); add the `extensions.com.openai.auth` block in the submission ZIP.
-2. Verified OpenAI org identity + the domain challenge token.
-3. Final privacy policy and terms (lawyer review).
-4. The video walkthrough.
+2. ~~Privacy/terms/support URLs~~ - served by the worker: `https://ledger-desk-product.learn-mcp-step-01.workers.dev/privacy`, `/terms`, `/support` (drafts until a lawyer reviews them; the support email is a placeholder until launch).
+3. Verified OpenAI org identity + the domain challenge token (`OPENAI_APPS_CHALLENGE`; documented in `.dev.vars.example`).
+4. Final privacy policy and terms (lawyer review).
+5. A website URL for the listing (not built yet).
+6. The video walkthrough.

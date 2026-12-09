@@ -1,7 +1,10 @@
 /**
  * OAuth 2.1 for the MCP connector (authorization code + PKCE, dynamic client
  * registration). Memory is the honest local stand-in for the token tables;
- * the MCP spec's discovery points customers at these endpoints.
+ * in production the same contract is served by OAuthStoreDO (a Durable
+ * Object), because a Worker's memory does not survive across isolates or
+ * deploys - a client registered in one request must be found in the next.
+ * The MCP spec's discovery points customers at these endpoints.
  *
  * Nothing here trusts the model: the person consents in the browser, the
  * token is bound to one company and user, and every call is still checked
@@ -37,6 +40,62 @@ export interface AccessGrant {
   refreshExpiresAt: number;
 }
 
+export interface RegisterClientInput {
+  clientName?: string;
+  redirectUris: string[];
+}
+
+export interface CreateCodeInput {
+  clientId: string;
+  redirectUri: string;
+  codeChallenge: string;
+  companyId: string;
+  userId: string;
+}
+
+export interface ExchangeCodeInput {
+  code: string;
+  clientId: string;
+  redirectUri: string;
+  codeVerifier: string;
+}
+
+export interface RefreshGrantInput {
+  refreshToken: string;
+  clientId: string;
+}
+
+export type ExchangeResult =
+  | { ok: true; grant: AccessGrant }
+  | { ok: false; error: string };
+
+/** Who a live access token is bound to (never taken from the request). */
+export interface TokenIdentity {
+  companyId: string;
+  userId: string;
+}
+
+/**
+ * The store the worker uses. Memory in tests, OAuthStoreDO in production;
+ * both implement this contract, so the routes never care which one runs.
+ */
+export interface OAuthStore {
+  registerClient(input: RegisterClientInput): Promise<OAuthClient>;
+  getClient(clientId: string): Promise<OAuthClient | undefined>;
+  createCode(input: CreateCodeInput): Promise<string>;
+  exchangeCode(input: ExchangeCodeInput): Promise<ExchangeResult>;
+  refreshGrant(input: RefreshGrantInput): Promise<ExchangeResult>;
+  validate(accessToken: string): Promise<TokenIdentity | null>;
+}
+
+/** Everything the store holds, so a Durable Object can save and restore it. */
+export interface OAuthSnapshot {
+  clients: [string, OAuthClient][];
+  codes: [string, AuthCode][];
+  access: [string, AccessGrant][];
+  refresh: [string, string][];
+}
+
 const ACCESS_TTL_MS = 60 * 60 * 1000;
 const REFRESH_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const CODE_TTL_MS = 10 * 60 * 1000;
@@ -69,16 +128,13 @@ export async function pkceMatches(
   return base64url(new Uint8Array(digest)) === challenge;
 }
 
-export class MemoryOAuthStore {
+export class MemoryOAuthStore implements OAuthStore {
   private readonly clients = new Map<string, OAuthClient>();
   private readonly codes = new Map<string, AuthCode>();
   private readonly access = new Map<string, AccessGrant>();
   private readonly refresh = new Map<string, string>(); // refresh token -> access token
 
-  registerClient(input: {
-    clientName?: string;
-    redirectUris: string[];
-  }): OAuthClient {
+  async registerClient(input: RegisterClientInput): Promise<OAuthClient> {
     const client: OAuthClient = {
       clientId: randomToken("ldc_"),
       ...(input.clientName ? { clientName: input.clientName } : {}),
@@ -89,17 +145,11 @@ export class MemoryOAuthStore {
     return client;
   }
 
-  getClient(clientId: string): OAuthClient | undefined {
+  async getClient(clientId: string): Promise<OAuthClient | undefined> {
     return this.clients.get(clientId);
   }
 
-  createCode(input: {
-    clientId: string;
-    redirectUri: string;
-    codeChallenge: string;
-    companyId: string;
-    userId: string;
-  }): string {
+  async createCode(input: CreateCodeInput): Promise<string> {
     const code = randomToken("ldcode_");
     this.codes.set(code, {
       code,
@@ -109,12 +159,7 @@ export class MemoryOAuthStore {
     return code;
   }
 
-  async exchangeCode(input: {
-    code: string;
-    clientId: string;
-    redirectUri: string;
-    codeVerifier: string;
-  }): Promise<{ ok: true; grant: AccessGrant } | { ok: false; error: string }> {
+  async exchangeCode(input: ExchangeCodeInput): Promise<ExchangeResult> {
     const stored = this.codes.get(input.code);
     if (!stored) return { ok: false, error: "invalid_grant: unknown or used code" };
     // Single use, whatever the outcome.
@@ -128,10 +173,7 @@ export class MemoryOAuthStore {
     return { ok: true, grant: this.issue(stored.clientId, stored.companyId, stored.userId) };
   }
 
-  refreshGrant(input: {
-    refreshToken: string;
-    clientId: string;
-  }): { ok: true; grant: AccessGrant } | { ok: false; error: string } {
+  async refreshGrant(input: RefreshGrantInput): Promise<ExchangeResult> {
     const accessToken = this.refresh.get(input.refreshToken);
     const old = accessToken ? this.access.get(accessToken) : undefined;
     if (!old || old.clientId !== input.clientId) {
@@ -162,10 +204,32 @@ export class MemoryOAuthStore {
   }
 
   /** The resource server's check: a live access token -> who it is. */
-  validate(accessToken: string): { companyId: string; userId: string } | null {
+  async validate(accessToken: string): Promise<TokenIdentity | null> {
     const grant = this.access.get(accessToken);
     if (!grant || grant.expiresAt < Date.now()) return null;
     return { companyId: grant.companyId, userId: grant.userId };
+  }
+
+  /** Everything held, for a Durable Object's storage. */
+  snapshot(): OAuthSnapshot {
+    return {
+      clients: [...this.clients],
+      codes: [...this.codes],
+      access: [...this.access],
+      refresh: [...this.refresh],
+    };
+  }
+
+  /** Restore a snapshot (a fresh object, not a merge). */
+  hydrate(snapshot: OAuthSnapshot): void {
+    this.clients.clear();
+    this.codes.clear();
+    this.access.clear();
+    this.refresh.clear();
+    for (const [k, v] of snapshot.clients) this.clients.set(k, v);
+    for (const [k, v] of snapshot.codes) this.codes.set(k, v);
+    for (const [k, v] of snapshot.access) this.access.set(k, v);
+    for (const [k, v] of snapshot.refresh) this.refresh.set(k, v);
   }
 }
 

@@ -73,3 +73,14 @@ describe("OpenAI apps directory verification (step 39)", () => {
     expect(res.headers.get("content-type")).toContain("text/plain");
   });
 });
+
+describe("public legal pages (step 39)", () => {
+  it("serves privacy, terms and support as HTML", async () => {
+    for (const path of ["/privacy", "/terms", "/support"]) {
+      const res = await call(path);
+      expect(res.status, path).toBe(200);
+      expect(res.headers.get("content-type")).toContain("text/html");
+      expect((await res.text()).length).toBeGreaterThan(200);
+    }
+  });
+});

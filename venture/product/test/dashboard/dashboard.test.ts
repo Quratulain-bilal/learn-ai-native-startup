@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createFakeDoor } from "../../src/dsor/index.ts";
 import { executeTool } from "../../src/tools/execute.ts";
 import { MemoryUsageStore } from "../../src/usage.ts";
+import { fromMicro } from "../../src/dashboard/fetch.ts";
 import { DASHBOARD_BUNDLE_HTML } from "../../src/screens/dashboard-bundle.ts";
 import { SCREEN_PAYLOAD_BUDGET_BYTES } from "../../src/screens/model.ts";
 
@@ -154,8 +155,33 @@ describe("show_dashboard - the rest of the contract", () => {
     for (const t of calls) expect(Object.keys(TOOL_REGISTRY)).toContain(t);
   });
 
-  it("the payload stays within the screen budget", async () => {
+  it("amounts for the model are readable: every micro total has its text", async () => {
     const { door, ctx } = shop();
+    const r = await executeTool(
+      door, ctx, "show_dashboard",
+      layout([{ part: "trend", query: "monthly_spend" }]),
+      { usage: new MemoryUsageStore() },
+    );
+    expect(r.ok).toBe(true);
+    const payload = r.data as {
+      parts: Array<{
+        data: {
+          points: Array<{ totals: Array<{ currency: string; amount: string; text: string }> }>;
+          amountUnit?: string;
+        };
+      }>;
+    };
+    const trend = payload.parts[0]?.data;
+    expect(trend?.amountUnit).toContain("millionths");
+    const totals = (trend?.points ?? []).flatMap((point) => point.totals);
+    expect(totals.length).toBeGreaterThan(0);
+    for (const total of totals) {
+      expect(total.text).toBe(`${total.currency} ${fromMicro(BigInt(total.amount))}`);
+      expect(total.text).not.toBe(total.amount);
+    }
+  });
+
+  it("the payload stays within the screen budget", async () => {    const { door, ctx } = shop();
     const r = await executeTool(
       door, ctx, "show_dashboard",
       layout([

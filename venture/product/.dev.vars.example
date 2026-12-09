@@ -11,3 +11,8 @@ XAI_API_KEY=
 
 # The Pi worker's model setting. The economy model from step 16:
 PI_MODEL_ID=openai/gpt-oss-20b
+
+# Step 39: the OpenAI domain-verification token from the OpenAI dashboard,
+# served at /.well-known/openai-apps-challenge. Set it with:
+#   npx wrangler secret put OPENAI_APPS_CHALLENGE --env staging|production
+OPENAI_APPS_CHALLENGE=

@@ -46,6 +46,13 @@ export function toMicro(decimal: string): bigint {
   return BigInt(whole) * 1_000_000n + BigInt((frac + "000000").slice(0, 6));
 }
 
+/** Micro units back to an exact decimal string ("4250.000000"). */
+export function fromMicro(micro: bigint): string {
+  const sign = micro < 0n ? "-" : "";
+  const abs = micro < 0n ? -micro : micro;
+  return `${sign}${abs / 1_000_000n}.${(abs % 1_000_000n).toString().padStart(6, "0")}`;
+}
+
 function monthsEndingAt(period: string): string[] {
   const [y = 2026, m = 1] = period.split("-").map(Number);
   const out: string[] = [];
@@ -128,7 +135,12 @@ async function dataForQuery(
           label,
           totals: [...per.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([currency, amount]) => ({ currency, amount: amount.toString() })),
+            .map(([currency, amount]) => ({
+              currency,
+              amount: amount.toString(),
+              // Readable copy: `amount` is in millionths for the screen.
+              text: `${currency} ${fromMicro(amount)}`,
+            })),
         }))
         .sort((a, b) => {
           const av = a.totals.reduce((s, t) => s + BigInt(t.amount), 0n);
@@ -169,7 +181,10 @@ async function dataForQuery(
     }
     case "monthly_spend": {
       const months = monthsEndingAt(p || new Date().toISOString().slice(0, 7));
-      const points: Array<{ month: string; totals: Array<{ currency: string; amount: string }> }> = [];
+      const points: Array<{
+        month: string;
+        totals: Array<{ currency: string; amount: string; text: string }>;
+      }> = [];
       for (const month of months) {
         const r = await call("list_transactions", { month });
         if (!r.ok) return { ok: false, error: String(r.error) };
@@ -182,10 +197,15 @@ async function dataForQuery(
           month,
           totals: [...sums.entries()]
             .sort(([a], [b]) => a.localeCompare(b))
-            .map(([currency, micro]) => ({ currency, amount: micro.toString() })),
+            .map(([currency, micro]) => ({
+              currency,
+              amount: micro.toString(),
+              // Readable copy: `amount` is in millionths for the screen.
+              text: `${currency} ${fromMicro(micro)}`,
+            })),
         });
       }
-      return { ok: true, data: { points } };
+      return { ok: true, data: { points, amountUnit: "millionths (1/1,000,000): read text, not amount" } };
     }
     default:
       return { ok: false, error: `Unknown query '${query}'.` };

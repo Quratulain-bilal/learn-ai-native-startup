@@ -5,7 +5,7 @@
  * browser; the token is bound to one company and user.
  */
 
-import type { MemoryOAuthStore } from "./index.ts";
+import type { OAuthStore } from "./index.ts";
 
 export interface OAuthEnv {
   OAUTH_DEMO?: string;
@@ -59,7 +59,7 @@ export function authorizationServerMetadata(request: Request): Response {
 /** Dynamic client registration (RFC 7591), the subset MCP clients need. */
 export async function handleRegister(
   request: Request,
-  store: MemoryOAuthStore,
+  store: OAuthStore,
 ): Promise<Response> {
   let body: { client_name?: unknown; redirect_uris?: unknown };
   try {
@@ -90,7 +90,7 @@ export async function handleRegister(
       return json({ error: "invalid_redirect_uri" }, 400);
     }
   }
-  const client = store.registerClient({
+  const client = await store.registerClient({
     ...(typeof body.client_name === "string" ? { clientName: body.client_name } : {}),
     redirectUris: uris,
   });
@@ -138,7 +138,14 @@ function parseAuthorize(
 }
 
 function hidden(sp: URLSearchParams): string {
-  return ["client_id", "redirect_uri", "code_challenge", "state"]
+  return [
+    "response_type",
+    "client_id",
+    "redirect_uri",
+    "code_challenge",
+    "code_challenge_method",
+    "state",
+  ]
     .map(
       (k) =>
         `<input type="hidden" name="${k}" value="${(sp.get(k) ?? "").replace(/"/g, "&quot;")}">`,
@@ -153,7 +160,7 @@ function hidden(sp: URLSearchParams): string {
  */
 export async function handleAuthorize(
   request: Request,
-  store: MemoryOAuthStore,
+  store: OAuthStore,
   env: OAuthEnv,
   verifyIdentity: (companyId: string, userId: string) => Promise<boolean>,
 ): Promise<Response> {
@@ -164,7 +171,7 @@ export async function handleAuthorize(
       : url.searchParams;
   const parsed = parseAuthorize(sp);
   if (!parsed.ok) return html(`<h1>Sign-in failed</h1><p>${parsed.error}</p>`, 400);
-  const client = store.getClient(parsed.p.clientId);
+  const client = await store.getClient(parsed.p.clientId);
   if (!client) return html("<h1>Unknown app</h1>", 400);
   // Never redirect to an unregistered address (open redirect).
   if (!client.redirectUris.includes(parsed.p.redirectUri)) {
@@ -203,7 +210,7 @@ export async function handleAuthorize(
   if (!(await verifyIdentity(parsed.p.companyId, parsed.p.userId))) {
     return html("<h1>That person is not a member of that company.</h1>", 403);
   }
-  const code = store.createCode({
+  const code = await store.createCode({
     clientId: parsed.p.clientId,
     redirectUri: parsed.p.redirectUri,
     codeChallenge: parsed.p.codeChallenge,
@@ -216,7 +223,7 @@ export async function handleAuthorize(
 
 export async function handleToken(
   request: Request,
-  store: MemoryOAuthStore,
+  store: OAuthStore,
 ): Promise<Response> {
   const body = new URLSearchParams(await request.text());
   const grantType = body.get("grant_type");
@@ -238,7 +245,7 @@ export async function handleToken(
     });
   }
   if (grantType === "refresh_token") {
-    const result = store.refreshGrant({
+    const result = await store.refreshGrant({
       refreshToken: body.get("refresh_token") ?? "",
       clientId: body.get("client_id") ?? "",
     });

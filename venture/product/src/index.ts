@@ -25,7 +25,9 @@ import { env as cloudflareEnv } from "cloudflare:workers";
 import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor, productConnectionRules, productSkills } from "./mcp/server";
 import { mayConnect } from "./skills/index.ts";
 import { SHARED_SKILL_MD, SHARED_SKILL_NAME } from "./skills/shared-method.ts";
-import { MemoryOAuthStore } from "./oauth/index.ts";
+import { MemoryOAuthStore, type OAuthStore } from "./oauth/index.ts";
+import { DurableOAuthStore, OAuthStoreDO } from "./oauth/store-do.ts";
+import { privacyHtml, supportHtml, termsHtml } from "./legal/pages.ts";
 import {
   authorizationServerMetadata,
   handleAuthorize,
@@ -46,6 +48,7 @@ export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
 export { MonthlyClose } from "./workflows/monthly-close";
 export { CaseFileDO } from "./case-file-do";
+export { OAuthStoreDO } from "./oauth/store-do";
 export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 
@@ -63,6 +66,8 @@ type Env = {
   CASE_FILE: DurableObjectNamespace;
   COORDINATOR: DurableObjectNamespace;
   REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>;
+  /** OAuth clients, codes and tokens (step 39): one Durable Object, all isolates. */
+  OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
   WEBHOOK_SECRET?: string;
   CLOSE_COMPANIES?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
@@ -124,8 +129,16 @@ function currentDrafts(): DraftStore | undefined {
 
 /** Process-scoped stores for the slice; Neon tables replace them after step 20. */
 const membershipStore = new MemoryMembershipStore();
-/** OAuth clients, codes and tokens for the connector (memory stand-in). */
-const oauthStore = new MemoryOAuthStore();
+/**
+ * OAuth clients, codes and tokens for the connector. In production OAuthStoreDO
+ * (durable, shared by every isolate); memory is the local stand-in in tests.
+ */
+const memoryOAuthStore = new MemoryOAuthStore();
+function oauthStoreFor(env: Partial<Env> | undefined): OAuthStore {
+  return env?.OAUTH_STORE
+    ? new DurableOAuthStore(env.OAUTH_STORE)
+    : memoryOAuthStore;
+}
 // Demo membership for the live connector (step 22 screenshots): the signed-in
 // slice owner of the made-up company. Neon replaces this after step 20.
 membershipStore.add("co-demo-shop", "slice-owner", "owner");
@@ -309,7 +322,7 @@ const mcpHandler = createMcpHandler(
   async (mcpCtx) => {
     const request = mcpCtx.requestInfo;
     const runtimeEnv = ((cloudflareEnv ?? {}) as Partial<Env>) ?? {};
-    const session = request ? sessionFromRequest(request, runtimeEnv) : null;
+    const session = request ? await sessionFromRequest(request, runtimeEnv) : null;
     const resolved = session
       ? await resolveTenant(session, membershipStore)
       : null;
@@ -370,12 +383,12 @@ const mcpHandler = createMcpHandler(
  * `ALLOW_TEST_BEARER=1` (step 24 SEC-01: unsigned base64 is fail-closed
  * by default; never from the body).
  */
-function sessionFromRequest(request: Request, env: Partial<Env> | undefined): Session | null {
+async function sessionFromRequest(request: Request, env: Partial<Env> | undefined): Promise<Session | null> {
   const auth = request.headers.get("authorization");
   if (auth?.startsWith("Bearer ")) {
     // An OAuth access token from our own authorization server (consented in
     // the browser, bound to one company and user).
-    const grant = oauthStore.validate(auth.slice("Bearer ".length));
+    const grant = await oauthStoreFor(env).validate(auth.slice("Bearer ".length));
     if (grant) {
       return { userId: grant.userId, activeCompanyId: grant.companyId };
     }
@@ -420,10 +433,10 @@ export default {
       return authorizationServerMetadata(request);
     }
     if (url.pathname === "/register" && request.method === "POST") {
-      return handleRegister(request, oauthStore);
+      return handleRegister(request, oauthStoreFor(env));
     }
     if (url.pathname === "/authorize") {
-      return handleAuthorize(request, oauthStore, env, async (companyId, userId) => {
+      return handleAuthorize(request, oauthStoreFor(env), env, async (companyId, userId) => {
         const resolved = await resolveTenant(
           { userId, activeCompanyId: companyId },
           membershipStore,
@@ -432,14 +445,14 @@ export default {
       });
     }
     if (url.pathname === "/token" && request.method === "POST") {
-      return handleToken(request, oauthStore);
+      return handleToken(request, oauthStoreFor(env));
     }
 
     // --- Stateless MCP connector (step 21) ---
     if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
       // No caller identity at all: say where to authenticate (MCP OAuth
       // discovery) instead of a bare refusal buried in a tool error.
-      if (!sessionFromRequest(request, env)) {
+      if (!(await sessionFromRequest(request, env))) {
         return new Response(JSON.stringify({ error: "unauthorized" }), {
           status: 401,
           headers: {
@@ -493,7 +506,7 @@ export default {
 
     // Number linking: issue / confirm one-time codes (signed-in session only).
     if (request.method === "POST" && url.pathname === "/api/v1/phone/link") {
-      const session = sessionFromRequest(request, env);
+      const session = await sessionFromRequest(request, env);
       if (!session?.userId || !session.activeCompanyId) {
         return json(401, { error: "Sign in with an active company first." });
       }
@@ -538,7 +551,7 @@ export default {
       const keyRecord = await keyFromRequest(request);
       const session = keyRecord
         ? { userId: keyRecord.createdBy, activeCompanyId: keyRecord.companyId }
-        : sessionFromRequest(request, env);
+        : await sessionFromRequest(request, env);
       let body: unknown = undefined;
       if (request.method !== "GET") {
         body = await request.json().catch(() => undefined);
@@ -642,6 +655,23 @@ export default {
       return json(result.status, result.json);
     }
 
+    // --- Public pages the directories require (step 39) ---
+    if (url.pathname === "/privacy" && request.method === "GET") {
+      return new Response(privacyHtml(), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (url.pathname === "/terms" && request.method === "GET") {
+      return new Response(termsHtml(), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (url.pathname === "/support" && request.method === "GET") {
+      return new Response(supportHtml(), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+
     // --- Billing (step 36): plans page, checkout, Stripe webhook ---
     // Payment happens on our own page, never inside a chat.
     if (url.pathname === "/plans" && request.method === "GET") {
@@ -650,7 +680,7 @@ export default {
       });
     }
     if (url.pathname === "/plans/checkout" && request.method === "POST") {
-      const billingSession = sessionFromRequest(request, env);
+      const billingSession = await sessionFromRequest(request, env);
       const billingCtx = billingSession
         ? await resolveTenant(billingSession, membershipStore)
         : null;

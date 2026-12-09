@@ -11,9 +11,9 @@ Ledger Desk keeps a small shop's books: it records expenses through a governed d
 
 **Category:** Accounting / Business
 **Connector URL:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp`
-**Support:** the address on the subscription (placeholder until launch)
-**Privacy:** `venture/docs/security/security-page.md` (draft)
-**Terms:** `venture/docs/terms.md` (draft, lawyer review pending)
+**Support:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/support` (the email there is a placeholder until launch)
+**Privacy:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/privacy` (served by the worker; text is a draft until a lawyer reviews it)
+**Terms:** `https://ledger-desk-product.learn-mcp-step-01.workers.dev/terms` (served by the worker; draft, lawyer review pending)
 
 ## Screenshots to take
 
@@ -50,6 +50,6 @@ Ledger Desk keeps a small shop's books: it records expenses through a governed d
 - [x] Untrusted record text never runs as code - React text rendering (tested).
 - [x] Tenant isolation - cross-tenant tests, step 30 and step 37.
 - [x] Paid check on the server - step 36; the connector sends people to our plans page, never a checkout in chat.
-- [x] Privacy policy + terms - drafts exist (lawyer review pending) - **marked: not final**.
+- [x] Privacy policy + terms at public URLs (`/privacy`, `/terms`) - text is a draft (lawyer review pending) - **marked: not final**.
 - [x] OAuth - authorization code + PKCE (S256), dynamic client registration and discovery metadata; 401 with resource metadata on unauthenticated calls (`src/oauth/`, tested).
-- [ ] Support address - placeholder until launch.
+- [ ] Support address - the `/support` page exists; the email is a placeholder until launch.

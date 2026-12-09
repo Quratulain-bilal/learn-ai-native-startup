@@ -34,6 +34,10 @@
       {
         "name": "REVIEW_DRAFT",
         "class_name": "ReviewDraftDO"
+      },
+      {
+        "name": "OAUTH_STORE",
+        "class_name": "OAuthStoreDO"
       }
     ]
   },
@@ -56,6 +60,10 @@
     {
       "tag": "v3",
       "new_sqlite_classes": ["ReviewDraftDO"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["OAuthStoreDO"]
     }
   ]
 }
