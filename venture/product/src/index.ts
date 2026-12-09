@@ -25,6 +25,14 @@ import { env as cloudflareEnv } from "cloudflare:workers";
 import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor, productConnectionRules, productSkills } from "./mcp/server";
 import { mayConnect } from "./skills/index.ts";
 import { SHARED_SKILL_MD, SHARED_SKILL_NAME } from "./skills/shared-method.ts";
+import { MemoryOAuthStore } from "./oauth/index.ts";
+import {
+  authorizationServerMetadata,
+  handleAuthorize,
+  handleRegister,
+  handleToken,
+  protectedResourceMetadata,
+} from "./oauth/routes.ts";
 import { checkPaid, type PaidAction } from "./billing/index.ts";
 import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billing/routes.ts";
 import { StripeBillingPort } from "./billing/stripe.ts";
@@ -64,6 +72,8 @@ type Env = {
   BETTER_AUTH_SECRET?: string;
   /** Step 24 SEC-01: set to "1" only in local/demo to accept unsigned Bearer sessions. */
   ALLOW_TEST_BEARER?: string;
+  /** Shows the demo sign-in fields on the OAuth consent page (staging only). */
+  OAUTH_DEMO?: string;
   /** OpenAI apps directory domain-verification token (step 39). */
   OPENAI_APPS_CHALLENGE?: string;
   /** Plans page on our own site (step 36); never a checkout in chat. */
@@ -114,6 +124,8 @@ function currentDrafts(): DraftStore | undefined {
 
 /** Process-scoped stores for the slice; Neon tables replace them after step 20. */
 const membershipStore = new MemoryMembershipStore();
+/** OAuth clients, codes and tokens for the connector (memory stand-in). */
+const oauthStore = new MemoryOAuthStore();
 // Demo membership for the live connector (step 22 screenshots): the signed-in
 // slice owner of the made-up company. Neon replaces this after step 20.
 membershipStore.add("co-demo-shop", "slice-owner", "owner");
@@ -361,6 +373,12 @@ const mcpHandler = createMcpHandler(
 function sessionFromRequest(request: Request, env: Partial<Env> | undefined): Session | null {
   const auth = request.headers.get("authorization");
   if (auth?.startsWith("Bearer ")) {
+    // An OAuth access token from our own authorization server (consented in
+    // the browser, bound to one company and user).
+    const grant = oauthStore.validate(auth.slice("Bearer ".length));
+    if (grant) {
+      return { userId: grant.userId, activeCompanyId: grant.companyId };
+    }
     // Fail closed: unsigned demo tokens only when the operator opts in.
     if (env?.ALLOW_TEST_BEARER !== "1") return null;
     try {
@@ -394,8 +412,42 @@ export default {
     }
 
 
+    // --- OAuth for the MCP connector (the directories' requirement) ---
+    if (url.pathname === "/.well-known/oauth-protected-resource") {
+      return protectedResourceMetadata(request);
+    }
+    if (url.pathname === "/.well-known/oauth-authorization-server") {
+      return authorizationServerMetadata(request);
+    }
+    if (url.pathname === "/register" && request.method === "POST") {
+      return handleRegister(request, oauthStore);
+    }
+    if (url.pathname === "/authorize") {
+      return handleAuthorize(request, oauthStore, env, async (companyId, userId) => {
+        const resolved = await resolveTenant(
+          { userId, activeCompanyId: companyId },
+          membershipStore,
+        );
+        return resolved !== null;
+      });
+    }
+    if (url.pathname === "/token" && request.method === "POST") {
+      return handleToken(request, oauthStore);
+    }
+
     // --- Stateless MCP connector (step 21) ---
     if (url.pathname === "/mcp" || url.pathname.startsWith("/mcp/")) {
+      // No caller identity at all: say where to authenticate (MCP OAuth
+      // discovery) instead of a bare refusal buried in a tool error.
+      if (!sessionFromRequest(request, env)) {
+        return new Response(JSON.stringify({ error: "unauthorized" }), {
+          status: 401,
+          headers: {
+            "content-type": "application/json",
+            "www-authenticate": `Bearer resource_metadata="${url.origin}/.well-known/oauth-protected-resource"`,
+          },
+        });
+      }
       return mcpHandler(request, env, ctx);
     }
 

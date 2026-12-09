@@ -8,7 +8,7 @@ Rules read: 2026-12-09 (OpenAI: Apps SDK, submitting your app - developers.opena
 | --- | --- |
 | A plugin ZIP (Agent Plugins manifest + `mcp.json`) with MCP server URL and auth settings | Our `venture/plugin/` is the base; the ChatGPT copy needs `extensions.com.openai` metadata (below) |
 | Public remote MCP over HTTPS | Yes: `https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp` |
-| Authentication `oauth` or `mixed` for a protected server (API keys and fixed bearer tokens are NOT supported) | **NOT MET**: we have a session cookie / test bearer, no OAuth. Blocking. |
+| Authentication `oauth` or `mixed` for a protected server (API keys and fixed bearer tokens are NOT supported) | MET: OAuth 2.1 authorization code + PKCE with DCR and discovery (`src/oauth/`); `mcp.json` auth block for OpenAI still to add at submission |
 | Domain verification: serve the exact challenge token at `https://<mcp-host>/.well-known/openai-apps-challenge` | Route added to the worker (`OPENAI_APPS_CHALLENGE` secret); the token is issued in the OpenAI dashboard |
 | Reviewer test account (made-up company, no MFA/email codes) | `co-demo-shop` (made-up), same steps as the Claude package |
 | Five positive + three negative test cases | Drafted below |
@@ -43,7 +43,7 @@ Rules read: 2026-12-09 (OpenAI: Apps SDK, submitting your app - developers.opena
 
 ## Blocking gaps before this submission
 
-1. **OAuth** on the MCP server (OpenAI supports no fixed bearer tokens publicly).
+1. ~~OAuth~~ - done (`src/oauth/`, tested); add the `extensions.com.openai.auth` block in the submission ZIP.
 2. Verified OpenAI org identity + the domain challenge token.
 3. Final privacy policy and terms (lawyer review).
 4. The video walkthrough.

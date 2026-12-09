@@ -14,6 +14,6 @@ Ledger Desk reaches customers four ways. They are related but not interchangeabl
 ## Where we stand (2026-12-09)
 
 - #1: built and tested (plugin tests: 5/5; unpaid company gets no paid work through any tool).
-- #2: listing package drafted (`listing/claude-connector/`); submission is the founder's, after review.
-- #3: listing package drafted (`listing/chatgpt-apps/`); **blocked on OAuth** (our server authenticates with a session cookie or an operator-enabled test bearer, not OAuth) and on a founder's verified OpenAI org.
+- #2: listing package drafted (`listing/claude-connector/`); OAuth now implemented (PKCE + DCR + discovery metadata + 401 resource metadata, tested); submission is the founder's, after review.
+- #3: listing package drafted (`listing/chatgpt-apps/`); OAuth now implemented; still needs the founder's verified OpenAI org, final privacy/terms URLs and the video walkthrough.
 - #4: works today (the staging/prod URL) - the walkthrough is `customer-setup.md`.

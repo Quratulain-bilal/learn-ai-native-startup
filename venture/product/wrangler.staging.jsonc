@@ -12,6 +12,7 @@
   },
   "vars": {
     "LOAD_SEED": "1",
+    "OAUTH_DEMO": "1",
     "ALLOW_TEST_BEARER": "1",
     "WEBHOOK_SECRET": "step34-staging-load-secret",
     "CLOSE_COMPANIES": "co-demo-shop",
