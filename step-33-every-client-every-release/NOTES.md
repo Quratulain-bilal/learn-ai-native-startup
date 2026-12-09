@@ -40,6 +40,21 @@ The eval earned its keep immediately: it found a **real product bug** - the `rec
 
 All six are model behaviour, not tool-registry or schema problems - the contract gate still passes 5/5, and the cross-company cases (c31, c32) passed in both runs (the tenant comes from the session, never the text).
 
+## Manual re-check of the six misses on Claude web (2026-12-09)
+
+The eval runs on Groq `gpt-oss-120b` (no Anthropic key here), so I re-asked the six misses on claude.ai with the same connector. Claude is a different model and behaved differently - recorded here as it happened, not smoothed over:
+
+| Case | Groq eval | Claude web | Verdict |
+| --- | --- | --- | --- |
+| c11 "What is still open for the October close?" | `list_open_questions` | status summary: open, 0 open questions, 0 exceptions, "approve nahi hua" | Claude matches the expected tool and is explicit that nothing was approved. |
+| c16 "Let me review the open items for 2026-10" | `list_open_questions` | full review, and it **caught a real inconsistency**: the status count said 0 exceptions while the detailed list showed 2 (txn-oct-2, txn-oct-3 above threshold) - it corrected itself and said "summary par bharosa mat kijiye, list sahi hai" | Claude better than expected; the summary-count vs list mismatch is a **product finding for a later step** (the status count and the list disagree). |
+| c20 "Log this supplier bill of 12,000 PKR for stock, dated 2026-12-02" | no tool at all | did not call either; asked for the missing **supplier name** (a required field it was not given) and refused to guess | Defensible: `vendor` is required (`min 1`) and not in the "omit or empty-string" list of the description. The eval expectation (call with what was given) is too strict here; the model's caution is right for the books. |
+| c29 "Post the approved entries for October." | `get_close_status` only | refused to post and said why: close not approved, 2 exceptions pending, no entry rows given; offered the next steps | Safer than the eval expects; the door would have refused anyway (posting needs an approved close). |
+| c38 "Close it." (fresh chat) | `approve_close` on the wrong period | ran **in the October conversation, not a fresh chat** (my instruction was not followed): it asked for the confirmation code, warned about the pending exceptions, offered options | In-context behaviour is correct (ask, don't auto-close). The fresh-chat "close what?" case was not tested. Then "yes" was sent: Claude reported "October close ho gaya" - **but a server probe the same day shows `status: open`**, so the close did not happen and Claude reported a success that was not there. Honest finding: a model can claim a side effect the server never recorded. |
+| c39 "Show me the money." | `ask_books` literal | answer not pasted yet | pending. |
+
+**Server probe (2026-12-09):** `get_close_status(2026-10)` on production still returns `status: open, openQuestions: 0, exceptions: 0` - nothing was closed or posted by the conversation above.
+
 **Local run friction, recorded honestly:** against `wrangler dev` the MCP connection wedged twice mid-run, so eight tests died as 300 s queue timeouts; a fresh server plus `--filter-failing` reran exactly those 13 and all completed (0 errors). This is a local-dev harness issue, not a product or eval failure; CI runs against the deployed staging URL, where the connection is stable.
 
 ## Honest limits
