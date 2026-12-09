@@ -27,6 +27,7 @@
     "@openai/agents": "0.22.0",
     "agents": "0.34.1",
     "better-auth": "^1.7.29",
+    "stripe": "^23.3.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {

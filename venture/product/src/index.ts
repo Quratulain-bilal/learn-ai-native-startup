@@ -1,4 +1,4 @@
-﻿import { handleWebhook, webhookEventStore } from "./webhook";
+import { handleWebhook, webhookEventStore } from "./webhook";
 import { runScheduledCloses, periodFor, isFirstWorkingDayOfMonth } from "./schedule";
 import { processInstanceId } from "./process-id";
 import { handleApi } from "./api/v1";
@@ -22,7 +22,9 @@ import {
 } from "./channels/whatsapp";
 import { createMcpHandler } from "agents/mcp/server";
 import { env as cloudflareEnv } from "cloudflare:workers";
-import { createLedgerMcpServer } from "./mcp/server";
+import { createLedgerMcpServer, DEFAULT_PLANS_URL, planFor } from "./mcp/server";
+import { checkPaid, type PaidAction } from "./billing/index.ts";
+import { handlePlansCheckout, handleStripeWebhook, plansPageHtml } from "./billing/routes.ts";
 import { ReviewDraftDO } from "./screens/review-draft-do";
 import type { DraftStore, ReviewDraft } from "./screens/draft";
 import { MemoryTaskStore, type TaskRecord, type TaskStore } from "./long-work/tasks";
@@ -59,6 +61,11 @@ type Env = {
   BETTER_AUTH_SECRET?: string;
   /** Step 24 SEC-01: set to "1" only in local/demo to accept unsigned Bearer sessions. */
   ALLOW_TEST_BEARER?: string;
+  /** Plans page on our own site (step 36); never a checkout in chat. */
+  PLANS_URL?: string;
+  STRIPE_SECRET_KEY?: string;
+  STRIPE_WEBHOOK_SECRET?: string;
+  STRIPE_PRICE_ID?: string;
   /** Step 34 load test: set to "1" only on staging to seed the 100 load companies. */
   LOAD_SEED?: string;
 };
@@ -274,6 +281,7 @@ const mcpHandler = createMcpHandler(
       door: sliceDoor.door,
       ctx,
       approvalSecret: "",
+      plansUrl: runtimeEnv.PLANS_URL ?? DEFAULT_PLANS_URL,
       execute: {
         ...(drafts ? { drafts } : {}),
         // Step 23: sealed confirmations + task handle + company events.
@@ -468,6 +476,30 @@ export default {
       if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
         return json(500, { error: "WEBHOOK_SECRET not configured" });
       }
+      // Paid check on the server (step 36): reads stay open, new work needs
+      // an active plan with room. Never a checkout here - only a link.
+      const apiSession = session;
+      if (apiSession) {
+        const apiCtx = keyRecord
+          ? { companyId: keyRecord.companyId }
+          : await resolveTenant(apiSession, membershipStore);
+        if (apiCtx) {
+          const action: PaidAction =
+            request.method === "GET"
+              ? "read"
+              : url.pathname.includes("/approvals")
+                ? "start_work"
+                : "write";
+          const check = checkPaid(
+            planFor(apiCtx.companyId),
+            action,
+            env.PLANS_URL ?? DEFAULT_PLANS_URL,
+          );
+          if (!check.allowed) {
+            return json(402, { error: check.reason, plansUrl: check.plansUrl });
+          }
+        }
+      }
       const result = await handleApi(
         {
           door: sliceDoor.door,
@@ -490,6 +522,25 @@ export default {
         },
       );
       return json(result.status, result.json);
+    }
+
+    // --- Billing (step 36): plans page, checkout, Stripe webhook ---
+    // Payment happens on our own page, never inside a chat.
+    if (url.pathname === "/plans" && request.method === "GET") {
+      return new Response(plansPageHtml(`${url.origin}/plans`), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (url.pathname === "/plans/checkout" && request.method === "POST") {
+      const billingSession = sessionFromRequest(request, env);
+      const billingCtx = billingSession
+        ? await resolveTenant(billingSession, membershipStore)
+        : null;
+      if (!billingCtx) return json(401, { error: "Sign in required." });
+      return handlePlansCheckout(billingCtx.companyId, url.origin, env);
+    }
+    if (url.pathname === "/webhooks/stripe" && request.method === "POST") {
+      return handleStripeWebhook(request, env);
     }
 
     if (request.method === "POST" && url.pathname === "/webhook/close") {
@@ -619,9 +670,23 @@ export default {
     if (!isFirstWorkingDayOfMonth(now)) return;
     const companies = parseCompanies(env.CLOSE_COMPANIES);
     if (companies.length === 0) return;
+    // Paid check before a process start (step 36): a company without an
+    // active plan is skipped, reads are unaffected.
+    const allowed = companies.filter((c) => {
+      const check = checkPaid(
+        planFor(c.companyId),
+        "start_work",
+        env.PLANS_URL ?? DEFAULT_PLANS_URL,
+      );
+      if (!check.allowed) {
+        console.log("monthly-close cron skipped (plan)", c.companyId);
+      }
+      return check.allowed;
+    });
+    if (allowed.length === 0) return;
     const result = await runScheduledCloses({
       now,
-      companies,
+      companies: allowed,
       workflows: env.MONTHLY_CLOSE,
     });
     // Console only: no customer data in logs beyond company ids from config.

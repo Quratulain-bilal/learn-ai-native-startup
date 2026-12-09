@@ -1,6 +1,13 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
 import { tracing } from "cloudflare:workers";
 import {
+  checkPaid,
+  MemoryPlanStore,
+  paidActionFor,
+  type CompanyPlan,
+  type PaidAction,
+} from "../billing/index.ts";
+import {
   EXTENSION_ID,
   RESOURCE_MIME_TYPE,
   registerAppResource,
@@ -34,6 +41,51 @@ import { REVIEW_BUNDLE_HTML } from "../screens/review-bundle";
 /** Process-wide usage store so MCP calls accumulate across requests. */
 const defaultUsage: UsageStore = new MemoryUsageStore();
 
+// ---------------------------------------------------------------------------
+// The paid check (step 36): plans live on the server; payment never in chat.
+// ---------------------------------------------------------------------------
+
+/** Process-wide plan store; the Stripe webhook and the Neon table replace it. */
+const defaultPlans = new MemoryPlanStore();
+
+/** Where a customer without a plan is sent - our own page, outside the chat. */
+export const DEFAULT_PLANS_URL =
+  "https://ledger-desk-product.learn-mcp-step-01.workers.dev/plans";
+
+/**
+ * Until the Stripe webhook manages plans, a company with no plan row gets the
+ * demo plan: active, with room. Tests (and the webhook later) set real rows.
+ */
+export function planFor(companyId: string): CompanyPlan {
+  const existing = defaultPlans.get(companyId);
+  if (existing) return existing;
+  const demo: CompanyPlan = {
+    companyId,
+    plan: "standard",
+    status: "active",
+    closesIncluded: 1000,
+    closesUsed: 0,
+    writesIncluded: 100000,
+    writesUsed: 0,
+    usersLimit: 100,
+  };
+  defaultPlans.put(demo);
+  return demo;
+}
+
+/** Test and webhook hook: set a company's plan. */
+export function setCompanyPlan(plan: CompanyPlan): void {
+  defaultPlans.put(plan);
+}
+
+/** Count one unit of started work on the plan (after the call succeeded). */
+function recordStartedWork(companyId: string, action: PaidAction): void {
+  const plan = planFor(companyId);
+  if (action === "start_work") plan.closesUsed += 1;
+  if (action === "write") plan.writesUsed += 1;
+  defaultPlans.put(plan);
+}
+
 export interface McpToolCallResult {
   isError?: boolean;
   content: Array<{ type: "text"; text: string }>;
@@ -46,6 +98,8 @@ export interface CreateLedgerMcpServerOptions {
   /** HMAC secret for signed approval links; never logged. */
   approvalSecret: string;
   execute?: ExecuteOptions;
+  /** Plans page on our own site; defaults to DEFAULT_PLANS_URL. */
+  plansUrl?: string;
 }
 
 /**
@@ -97,6 +151,22 @@ export async function callMcpTool(
     return {
       isError: true,
       content: [{ type: "text", text: `No tool named '${name}'.` }],
+    };
+  }
+  // Same paid check as the registered handler (server side, step 36).
+  const action = paidActionFor(name);
+  const check = checkPaid(planFor(ctx.companyId), action, DEFAULT_PLANS_URL);
+  if (!check.allowed) {
+    return {
+      isError: true,
+      content: [
+        { type: "text", text: `${check.reason} Pay here: ${check.plansUrl}` },
+      ],
+      structuredContent: {
+        ok: false,
+        error: check.reason,
+        plansUrl: check.plansUrl,
+      },
     };
   }
   // One OTel span per tool call (step 34): nests under the request's root
@@ -222,6 +292,40 @@ export function createLedgerMcpServer(
       },
     };
     const handler = async (args: unknown) => {
+      // Paid check on the server, before the tool runs (step 36). Reads stay
+      // open for everyone; new work needs an active plan with room.
+      const action = paidActionFor(name);
+      const plansUrl = options.plansUrl ?? DEFAULT_PLANS_URL;
+      const check = checkPaid(planFor(ctx.companyId), action, plansUrl);
+      if (!check.allowed) {
+        // URL-mode elicitation sends the person to our payment page,
+        // outside the chat - card details never pass through the AI.
+        // Hosts without elicitation still get the same link in the result.
+        try {
+          await server.server.elicitInput({
+            mode: "url",
+            message: check.reason,
+            url: check.plansUrl,
+            elicitationId: crypto.randomUUID(),
+          });
+        } catch {
+          // client does not support elicitation
+        }
+        return {
+          isError: true as const,
+          content: [
+            {
+              type: "text" as const,
+              text: `${check.reason} Pay here: ${check.plansUrl}`,
+            },
+          ],
+          structuredContent: {
+            ok: false,
+            error: check.reason,
+            plansUrl: check.plansUrl,
+          },
+        };
+      }
       const result = await executeTool(
         door,
         ctx,
@@ -229,6 +333,7 @@ export function createLedgerMcpServer(
         (args ?? {}) as Record<string, unknown>,
         { usage: defaultUsage, ...(execute ?? {}) },
       );
+      if (result.ok) recordStartedWork(ctx.companyId, action);
       logCall(ctx, name, result.correlationId, result.ok);
       const mcp = toMcpResult(result);
       return {
