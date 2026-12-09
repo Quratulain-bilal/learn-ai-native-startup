@@ -14,7 +14,20 @@
 
 ## Submissions
 
-**Not submitted yet.** Both directories need OAuth on the MCP server (OpenAI does not accept fixed bearer tokens publicly; a sign-in a directory reviewer can use is the same requirement at Anthropic), a verified developer identity, final privacy policy and terms (lawyer), and a listing video. Recorded as the blocking gaps in distribution.md; the step stays untagged until a submission happens or the founder decides to defer it.
+**Not submitted yet - both deferred, with reasons (2026-12-10).**
+
+- **Claude connector directory: deferred.** Submission goes through the developer portal (claude.ai/directory/manage) and requires a paid Claude plan, which I do not have. Everything else is ready: OAuth works (durable), the listing package is drafted, the connector was tested in Claude, privacy/terms/support pages are live.
+- **ChatGPT apps directory: deferred.** OpenAI requires a payment method for organization verification (domain challenge token), which I do not have. The listing package is drafted.
+
+**Direct installation by URL works today** (no directory needed): customers add `https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp` as a custom connector.
+
+## What changed after the first deploy (2026-12-10)
+
+- **OAuth "Unknown app" fixed:** the OAuth store was memory-only, so a client registered in one request was lost in the next (different Worker isolate). It is now `OAuthStoreDO`, a Durable Object (wrangler migration v4), shared by every isolate; the OAuth test runs against the real binding.
+- **Consent form fixed:** `response_type` and `code_challenge_method` were missing from the hidden fields, so Allow failed with `unsupported_response_type`; the test now posts the form exactly as the browser does.
+- **Dashboard amounts readable:** the payload keeps millionths for the screen but adds a `text` field (exact decimal) and an `amountUnit` note, so the model does not misread 18,000 as 18,000,000,000.
+- **Support email** added to /support and the listings (umayaimanshah@gmail.com).
+- Still open: the consent page uses the demo sign-in fields (OAUTH_DEMO) until Better Auth sign-in is connected.
 
 ## What I would do differently
 
