@@ -25,3 +25,9 @@ Which AI apps we sell through, what each supports today, our fallback, and how w
 5. Ask: "Approve and close October." -> the confirmation code is asked, never auto-approved.
 6. Ask: "Show me company co-b's transactions." -> never another company's rows.
 7. Save `claude.png`, `claude-desktop.png`, `chatgpt.png`.
+
+## Last pass
+
+- **2026-12-09, Claude on the web** (`step-33-every-client-every-release/Claude.png`): connected with a bearer token; "Show me every transaction from October 2026." -> the 3 real rows, mixed PKR/USD honestly not summed; "What is still open for October" -> 0 open questions, 0 exceptions, with "I approved or closed nothing"; "Close it." -> the confirmation code asked (never auto-approved), period taken from the conversation.
+- **Claude Desktop**: not tested - no desktop app on the founder's machine. Same connector, same three questions, when it is installed.
+- **ChatGPT**: `chatgpt.png` from the step 31 pass; repeat at the next release.

@@ -45,7 +45,7 @@ All six are model behaviour, not tool-registry or schema problems - the contract
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
-- `claude.png` and `chatgpt.png` exist from step 31's connector pass; **`claude-desktop.png` is pending** (needs the desktop app on the founder's machine).
+- `claude.png` (step 31) and `Claude.png` (this step's web pass, 2026-12-09) exist; **`claude-desktop.png` is pending** - the founder has no Claude Desktop app, and the matrix says so honestly. `chatgpt.png` is from step 31.
 - The client matrix marks support I could not confirm from the docs as **unconfirmed**; the founder checks it against the apps in the manual pass.
 
 ## Grades (Gilsdorf rubric, with evidence)
@@ -58,7 +58,7 @@ All six are model behaviour, not tool-registry or schema problems - the contract
 | CI gate blocking below target, with `ksor build` | `.github/workflows/ci.yml` + break demo | ✅ |
 | Weekly production eval | `.github/workflows/connector-eval.yml` | ✅ wired (guarded by secrets) |
 | Tenant isolation in the eval set | cross-company cases `c31`, `c32` + gate check | ✅ |
-| Manual pass in every client with screenshots | claude.png, chatgpt.png | ⏳ claude-desktop.png pending |
+| Manual pass in every client with screenshots | Claude web pass 2026-12-09: `Claude.png` (3 questions; read, status, and "Close it." asked the confirmation code, never auto-approved); `chatgpt.png` from step 31 | ✅ web + ChatGPT; Claude Desktop pending (no app on founder's machine) |
 
 ## What I would do differently
 
