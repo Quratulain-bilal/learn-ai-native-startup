@@ -6,6 +6,8 @@
 
 | App | Skills over MCP supported? | What it did |
 | --- | --- | --- |
+| Claude (web, connected connector) | No (2026-12-09) | Did not load the skills from the server; searched documents instead and honestly said the approval limits and chart of accounts were not found. The skills ARE served (`skills/list` returns 2, private) - the app just does not load them yet. Fallback: the skill can ship inside the plugin (step 39). |
+| ChatGPT (web) | Not observed (2026-12-09) | Answered from general knowledge about fuel expenses; no connector call in the answer, so the skill was not loaded either. |
 
 ## What I did
 
