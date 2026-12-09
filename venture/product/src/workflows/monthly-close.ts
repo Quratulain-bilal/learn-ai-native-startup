@@ -165,6 +165,21 @@ export class MonthlyClose extends WorkflowEntrypoint<
     const lookup = this.authorityLookup;
     const correlationId = newCorrelationId();
 
+    // Step 34: start/end log lines join this job to its usage rows and its
+    // trace by correlation ID. Job identifiers only — no record contents.
+    const logClose = (status: string) =>
+      console.log(
+        JSON.stringify({
+          workflow: "monthly_close",
+          companyId,
+          period,
+          correlationId,
+          jobId: matterId,
+          status,
+        }),
+      );
+    logClose("started");
+
     // One usage row for the job itself (step 25); best-effort, never fails the run.
     try {
       await recordUsage(workflowUsage, {
@@ -393,6 +408,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         await caseFile.updateStatus(matterId, "timed_out", scope);
         return { status: "timed_out" as const };
       });
+      logClose("timed_out");
       return {
         matterId,
         status: "timed_out" as const,
@@ -472,6 +488,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         await caseFile.updateStatus(matterId, "timed_out", scope);
         return { status: "timed_out" as const };
       });
+      logClose("timed_out");
       return {
         matterId,
         status: "timed_out" as const,
@@ -506,6 +523,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         await caseFile.updateStatus(matterId, "stopped", scope);
         return { status: "stopped" as const };
       });
+      logClose("stopped");
       return {
         matterId,
         status: "stopped" as const,
@@ -572,6 +590,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
       },
     );
 
+    logClose("closed");
     return finished;
   }
 }

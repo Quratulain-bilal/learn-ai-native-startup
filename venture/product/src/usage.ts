@@ -35,6 +35,8 @@ export interface UsageRow {
   reviewMinutes: number;
   outcome: UsageOutcome;
   at: string;
+  /** Wall time of the call in milliseconds (step 34 service levels). */
+  durationMs?: number;
 }
 
 export interface UsageStore {
@@ -81,6 +83,7 @@ export interface RecordUsageInput {
   costMicroUsd?: string;
   reviewMinutes?: number;
   outcome?: UsageOutcome;
+  durationMs?: number;
   now?: Date;
 }
 
@@ -102,6 +105,7 @@ export async function recordUsage(
     reviewMinutes: input.reviewMinutes ?? 0,
     outcome: input.outcome ?? "unknown",
     at: (input.now ?? new Date()).toISOString(),
+    ...(input.durationMs !== undefined ? { durationMs: input.durationMs } : {}),
   };
   await store.put(row);
   return row;

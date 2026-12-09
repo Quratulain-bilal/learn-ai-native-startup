@@ -1,4 +1,5 @@
 import { McpServer, ResourceTemplate } from "@modelcontextprotocol/server";
+import { tracing } from "cloudflare:workers";
 import {
   EXTENSION_ID,
   RESOURCE_MIME_TYPE,
@@ -55,13 +56,26 @@ export interface CreateLedgerMcpServerOptions {
 export const CLAUDE_APP_DOMAIN =
   "521a4c028602f727ef1ab6cd12f2424e.claudemcpcontent.com";
 
-function logCall(ctx: TenantContext, name: string, correlationId: string, ok: boolean): void {
-  // Company + tool + correlation only — no record contents.
+function logCall(
+  ctx: TenantContext,
+  name: string,
+  correlationId: string,
+  ok: boolean,
+): void {
+  // Company + tool + correlation + trace only — no record contents.
+  // traceId joins this line to the OTel trace in Workers Observability.
+  let traceId: string | undefined;
+  try {
+    traceId = tracing.getActiveSpan()?.spanContext()?.traceId;
+  } catch {
+    // tracing unavailable (older runtime): the correlation ID still joins.
+  }
   console.log(
     JSON.stringify({
       mcp_tool: name,
       companyId: ctx.companyId,
       correlationId,
+      ...(traceId && traceId !== "0".repeat(32) ? { traceId } : {}),
       ok,
     }),
   );
@@ -85,51 +99,69 @@ export async function callMcpTool(
       content: [{ type: "text", text: `No tool named '${name}'.` }],
     };
   }
-  const result = await executeTool(door, ctx, name as ToolName, args, {
-    usage: defaultUsage,
-    ...options,
+  // One OTel span per tool call (step 34): nests under the request's root
+  // span beside the platform's fetch/DO spans; attributes join it to the
+  // log line and the usage row. Identifiers only — never record contents.
+  return tracing.enterSpan("mcp.tool", async (span) => {
+    span.setAttribute("mcp.tool.name", name);
+    span.setAttribute("ledger.company_id", ctx.companyId);
+    const result = await executeTool(door, ctx, name as ToolName, args, {
+      usage: defaultUsage,
+      ...options,
+    });
+    span.setAttribute("ledger.correlation_id", result.correlationId);
+    span.setAttribute("mcp.tool.ok", result.ok);
+    try {
+      // Older runtimes (the test workerd) ship a span without setStatus.
+      span.setStatus({ code: result.ok ? "ok" : "error" });
+    } catch {
+      // attributes above still carry the outcome
+    }
+    logCall(ctx, name, result.correlationId, result.ok);
+    return toMcpResult(result);
   });
-  logCall(ctx, name, result.correlationId, result.ok);
-  return toMcpResult(result);
 }
 
 function toMcpResult(result: ToolResult): McpToolCallResult {
+  // Every response carries the same correlation ID the log line uses
+  // (logCall), so a client-visible ID and the worker's log join.
+  const trace = { correlationId: result.correlationId };
   if (!result.ok) {
     // Confirmation-needed (and similar) refusals still carry a structured
     // payload the model must see (confirmationCode, requestState, …).
     const structured =
       result.data && typeof result.data === "object"
-        ? (result.data as Record<string, unknown>)
-        : undefined;
-    const payload = structured ? JSON.stringify(structured) : "";
+        ? { ...(result.data as Record<string, unknown>), ...trace }
+        : trace;
+    const payload = JSON.stringify(structured);
     // Confirmation questions lead with the question; plain refusals lead
     // with the reason the model must act on (permission_denied, …).
-    const text = structured
+    const text = result.data
       ? result.summary || result.error || "Refused."
       : result.error || result.summary || "Refused.";
     const second =
-      structured && result.error && result.error !== text ? result.error : "";
+      result.data && result.error && result.error !== text ? result.error : "";
     return {
       isError: true,
       content: [
         { type: "text", text },
         ...(second ? [{ type: "text" as const, text: second }] : []),
-        ...(payload ? [{ type: "text" as const, text: payload }] : []),
+        { type: "text" as const, text: payload },
       ],
-      ...(structured ? { structuredContent: structured } : {}),
+      structuredContent: structured,
     };
   }
   const structured =
     result.data && typeof result.data === "object"
-      ? (result.data as Record<string, unknown>)
-      : undefined;
-  const payload = structured ? JSON.stringify(structured) : "";
+      ? { ...(result.data as Record<string, unknown>), ...trace }
+      : trace;
+  const payload = JSON.stringify(structured);
   return {
     content: [
       { type: "text", text: result.summary },
-      ...(payload ? [{ type: "text" as const, text: payload }] : []),
+      { type: "text" as const, text: payload },
     ],
-    ...(structured ? { structuredContent: structured } : {}),
+    structuredContent: structured,
   };
 }
 

@@ -59,6 +59,8 @@ type Env = {
   BETTER_AUTH_SECRET?: string;
   /** Step 24 SEC-01: set to "1" only in local/demo to accept unsigned Bearer sessions. */
   ALLOW_TEST_BEARER?: string;
+  /** Step 34 load test: set to "1" only on staging to seed the 100 load companies. */
+  LOAD_SEED?: string;
 };
 
 /**
@@ -139,6 +141,41 @@ sliceDoor.adapter.seedTransactions("co-demo-shop", [
     category: "supplies",
   },
 ]);
+
+// Step 34 load test (staging only, LOAD_SEED=1): ten times the pilot
+// segment's monthly volume as made-up companies - 100 shops x 100 entries =
+// 10,000 rows. Deterministic, so every isolate holds the same rows; synthetic
+// vendors only, never real people or customer data. Invisible without a
+// matching load-owner membership.
+const loadEnv = (cloudflareEnv ?? {}) as Partial<Env>;
+if (loadEnv.LOAD_SEED === "1") {
+  for (let i = 1; i <= 100; i++) {
+    const cid = `co-load-${String(i).padStart(3, "0")}`;
+    membershipStore.add(cid, `load-owner-${i}`, "owner");
+    // The door's own authority table (recheckAuthority) is separate from
+    // the outer membership store - both need the load company.
+    sliceDoor.adapter.addMember(cid, `load-owner-${i}`, "owner");
+    const rows: Array<{
+      id: string;
+      date: string;
+      vendor: string;
+      amount: string;
+      currency: "PKR" | "USD";
+      category: string;
+    }> = [];
+    for (let j = 1; j <= 100; j++) {
+      rows.push({
+        id: `load-${i}-${j}`,
+        date: `2026-11-${String(((j - 1) % 28) + 1).padStart(2, "0")}`,
+        vendor: `Load Vendor ${i}-${j}`,
+        amount: `${100 + ((i * j) % 900)}.00`,
+        currency: j % 10 === 0 ? "USD" : "PKR",
+        category: ["supplies", "utilities", "rent", "wages"][j % 4] ?? "supplies",
+      });
+    }
+    sliceDoor.adapter.seedTransactions(cid, rows);
+  }
+}
 
 function parseCompanies(raw: string | undefined): Array<{ companyId: string }> {
   return (raw ?? "")

@@ -57,3 +57,12 @@ platform, each with what it sees.
 Email the address on your subscription (placeholder until launch) or open a
 private security report on our GitHub repository. We aim to answer within two
 business days. Please do not post a vulnerability publicly before we reply.
+
+## Is it up?
+
+Our status page lives at
+https://quratulain-bilal.github.io/learn-ai-native-startup/ (source:
+`status/index.html` in the repository). It is hosted outside the Ledger Desk
+platform, so it keeps working when the platform does not. It lists what is
+affected and when (UTC) for anything a customer can notice, and never anyone's
+data.

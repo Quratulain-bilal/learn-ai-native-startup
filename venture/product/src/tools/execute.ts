@@ -96,6 +96,7 @@ export async function executeTool(
   options: ExecuteOptions = {},
 ): Promise<ToolResult> {
   const usage = options.usage ?? new MemoryUsageStore();
+  const startedAt = Date.now();
   let result: ToolResult;
   try {
     result = await runToolCall(door, ctx, name, args, options);
@@ -108,6 +109,7 @@ export async function executeTool(
         kind: "tool_call",
         name,
         outcome: "unknown",
+        durationMs: Date.now() - startedAt,
       });
     } catch {
       // best-effort
@@ -121,6 +123,7 @@ export async function executeTool(
       kind: "tool_call",
       name,
       outcome: result.ok ? "accepted" : "refused",
+      durationMs: Date.now() - startedAt,
     });
   } catch {
     // best-effort: usage must never break the tool path

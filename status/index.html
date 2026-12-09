@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ledger Desk status</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 3rem auto; padding: 0 1rem; }
+      h1 { font-size: 1.5rem; }
+      .state { font-weight: 700; padding: .5rem .75rem; border-radius: .5rem; display: inline-block; }
+      .ok { background: #d9f2e5; color: #0a5132; }
+      .warn { background: #fff0d1; color: #6b4600; }
+      .bad { background: #ffe0e0; color: #7a1010; }
+      table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+      td, th { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #8884; }
+      .muted { opacity: .7; font-size: .9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Ledger Desk status</h1>
+    <p>
+      Current: <span class="state ok" id="current">All systems operational</span>
+    </p>
+    <p class="muted">
+      Updated 2026-12-09 16:30 UTC. This page is hosted outside the Ledger Desk
+      platform, so it stays up when the platform does not.
+    </p>
+
+    <h2>Components</h2>
+    <table>
+      <thead><tr><th>Component</th><th>What it covers</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Connector</td><td>The MCP connector in Claude and ChatGPT (all tools)</td><td>Operational</td></tr>
+        <tr><td>Reads</td><td>Transactions, questions about the books, close status</td><td>Operational</td></tr>
+        <tr><td>Expenses</td><td>Recording what was paid</td><td>Operational</td></tr>
+        <tr><td>Monthly close</td><td>Close jobs and review links</td><td>Operational</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Incident history</h2>
+    <table>
+      <thead><tr><th>Date (UTC)</th><th>What happened</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>2026-12-09</td>
+          <td>Planned restore drill on a copy of the database. No customer impact.</td>
+          <td>n/a</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="muted">
+      Times are UTC. We post here for anything a customer can notice, and we
+      name only the affected area, never anyone's data. Service levels are in
+      the product docs (docs/service-levels.md).
+    </p>
+  </body>
+</html>
