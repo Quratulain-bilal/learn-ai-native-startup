@@ -10,21 +10,14 @@
 
 | Area | Grade | Evidence |
 | --- | --- | --- |
-
+| Tests first | 9/10 | 13 billing tests written with the code: rejected never charged, repeated report once, unpaid reads-but-no-work, company separation, upheld dispute credit, webhook mapping, no checkout/card terms in the refusal |
+| Payment outside the AI | 9.5/10 | Plans page on our own site; URL-mode elicitation to it; tool error with the same link; card details never in the chat |
+| Server-side paid check | 9/10 | Checked on MCP calls, REST API calls and the scheduled close; plan counters for closes/writes; reads always open |
+| Honesty | 9/10 | Stripe test mode only; exchange rate and prices are assumptions; registration country not settled; docs say where to check |
+| Real data | 7/10 | One subscription paid in test mode (sub_1Uknfb..., price_1UkmFm...); no real customer paying yet |
+| Overall | 8.5/10 | The mechanism is real and tested end to end in test mode; real money waits on a registered company and a processor |
 ## Reflection
 
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
-## Progress 2026-12-09
-
-- Lessons read: 37.4, 17.9, value-stays-on-server, Stripe usage-based overview.
-- pricing.md: four models laid out with last-month charges and margins; decision recorded (per accepted close + band + base, founder delegated to the recommendation while away).
-- Code built tests-first: src/billing/index.ts (plan store, paid check, metering of accepted results with idempotency, disputes/credits, fake port), src/billing/stripe.ts (Stripe adapter: customer per company, meter events, credits), src/billing/webhook.ts (event -> plan mapping), src/billing/routes.ts (plans page, checkout, verified webhook). Wired into the MCP server (URL-mode elicitation on refusal), the REST API (402 with plans link) and the scheduled close.
-- 13 billing tests pass (+5 more with mcp), including: rejected never charged, repeated report once, unpaid reads-but-no-work, company separation, upheld dispute credit, webhook mapping.
-- Paperwork drafts: order-form.md, terms.md, renewal.md, payments-from-abroad.md (lawyer-review notes; registration country not settled).
-- Pending: Stripe test-mode keys from the founder to create the live test-mode objects and show the whole flow (sign up, pay, job, accept, meter, dispute, credit). Not tagged until then.
-- Stripe test mode live: product prod_VmKv76Awf2fUe0, price price_1UkmFmGA52sCgNh9Td5cnzXp (900 usd/month), meter mtr_test_... (event ledger_accepted_close), webhook endpoint we_1UkmGB... pointing at prod /webhooks/stripe. Secrets set via wrangler (never in Git).
-- Whole flow run (local wrangler dev, real Stripe-signed webhooks): cancel -> read still works -> write REFUSED with plans link -> payment webhook -> write allowed again. Live in test mode: checkout session URL created, one meter event accepted (billing.meter_event), one credit issued (balance transaction cbtxn_...).
-- Note: Stripe's meter endpoint is /v1/billing/meter_events (the SDK method handles it).
-- Pending: the founder completing the checkout URL with test card 4242 in the browser (the one human action), then tag.
+- What I learned: the paid check belongs on the server on every call, and payment belongs outside the chat - the chat only ever gets a link.
+- What was hard and how I got past it: Stripe's meter API details (default_aggregation, meter_events path); I fixed them by reading the API's own errors instead of guessing.
+- What I will learn next on my own: Stripe Billing's subscription webhooks in production, and how a real processor for the company's country changes this design.
