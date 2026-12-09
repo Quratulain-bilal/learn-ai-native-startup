@@ -27,6 +27,7 @@ import { mayConnect } from "./skills/index.ts";
 import { SHARED_SKILL_MD, SHARED_SKILL_NAME } from "./skills/shared-method.ts";
 import { MemoryOAuthStore, type OAuthStore } from "./oauth/index.ts";
 import { DurableOAuthStore, OAuthStoreDO } from "./oauth/store-do.ts";
+import { OutreachClient, OutreachDO } from "./outreach/store-do.ts";
 import { privacyHtml, supportHtml, termsHtml } from "./legal/pages.ts";
 import {
   authorizationServerMetadata,
@@ -49,6 +50,7 @@ export { SdkWorker } from "./sdk-worker";
 export { MonthlyClose } from "./workflows/monthly-close";
 export { CaseFileDO } from "./case-file-do";
 export { OAuthStoreDO } from "./oauth/store-do";
+export { OutreachDO } from "./outreach/store-do";
 export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 
@@ -68,6 +70,8 @@ type Env = {
   REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>;
   /** OAuth clients, codes and tokens (step 39): one Durable Object, all isolates. */
   OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
+  /** Outreach tracker and batches (step 40): one Durable Object, all isolates. */
+  OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
   WEBHOOK_SECRET?: string;
   CLOSE_COMPANIES?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
@@ -603,6 +607,49 @@ export default {
         return revoked ? json(200, { ok: true, id }) : json(404, { error: "unknown key" });
       }
 
+      // --- Outreach (step 40): drafts from the ID-only tracker, the founder
+      // approves each batch, and the founder sends it. The worker never sends.
+      if (url.pathname.startsWith("/api/v1/outreach")) {
+        const ctx = session
+          ? keyRecord
+            ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
+            : await resolveTenant(session, membershipStore)
+          : null;
+        if (!ctx) return json(401, { error: "Sign in required." });
+        if (ctx.role !== "owner") return json(403, { error: "Only an owner may run outreach." });
+        if (!env.OUTREACH_STORE) return json(500, { error: "OUTREACH_STORE not configured." });
+        const outreach = new OutreachClient(env.OUTREACH_STORE);
+        const today = new Date().toISOString().slice(0, 10);
+        if (url.pathname === "/api/v1/outreach/tracker" && request.method === "POST") {
+          const csv = String((body as { csv?: string } | undefined)?.csv ?? "");
+          return json(200, await outreach.seedTracker(csv));
+        }
+        if (url.pathname === "/api/v1/outreach/draft" && request.method === "POST") {
+          const batch = await outreach.draft(today);
+          return json(200, batch ?? { none: "Nothing due, or a batch is still waiting for approval." });
+        }
+        if (url.pathname === "/api/v1/outreach/batch" && request.method === "GET") {
+          return json(200, (await outreach.latestBatch()) ?? { none: "No batch yet." });
+        }
+        if (url.pathname === "/api/v1/outreach/approve" && request.method === "POST") {
+          const batchId = String((body as { batchId?: string } | undefined)?.batchId ?? "");
+          const batch = await outreach.approve(batchId);
+          return batch ? json(200, batch) : json(404, { error: "No pending batch with that id." });
+        }
+        if (url.pathname === "/api/v1/outreach/sent" && request.method === "POST") {
+          const batchId = String((body as { batchId?: string } | undefined)?.batchId ?? "");
+          const batch = await outreach.markSent(batchId, today);
+          return batch ? json(200, batch) : json(404, { error: "No approved batch with that id." });
+        }
+        if (url.pathname === "/api/v1/outreach/replied" && request.method === "POST") {
+          const contactId = String((body as { contactId?: string } | undefined)?.contactId ?? "");
+          const ok = await outreach.markReplied(contactId);
+          return ok ? json(200, { replied: contactId }) : json(404, { error: "Unknown contact id." });
+        }
+        return json(404, { error: "Unknown outreach route." });
+      }
+
+
       // SEC-08: approval routes fail closed without a configured secret.
       if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
         return json(500, { error: "WEBHOOK_SECRET not configured" });
@@ -813,8 +860,23 @@ export default {
     return json(404, { error: "not found" });
   },
 
-  async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
+  async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
+    // Weekly outreach draft (step 40, Monday 08:00): drafts only, never sends;
+    // the founder approves the batch before anything goes out.
+    if (controller.cron === "0 8 * * 1") {
+      if (env.OUTREACH_STORE) {
+        const outreach = new OutreachClient(env.OUTREACH_STORE);
+        const batch = await outreach.draft(now.toISOString().slice(0, 10));
+        console.log(
+          "outreach cron",
+          batch
+            ? `batch ${batch.id}: ${batch.messages.length} drafts waiting for approval`
+            : "nothing due",
+        );
+      }
+      return;
+    }
     if (!isFirstWorkingDayOfMonth(now)) return;
     const companies = parseCompanies(env.CLOSE_COMPANIES);
     if (companies.length === 0) return;

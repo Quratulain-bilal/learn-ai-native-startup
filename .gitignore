@@ -12,3 +12,7 @@ venture/product/screens/dist/*
 .DS_Store
 _/
 codex/
+
+# Step 40 outreach: real names and numbers stay outside Git
+outreach-contacts.local.csv
+*.local.csv
