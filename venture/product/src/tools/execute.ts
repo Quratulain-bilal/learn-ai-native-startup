@@ -640,7 +640,7 @@ async function runToolCall(
           [
             {
               date: a.occurredOn,
-              account: a.category,
+              account: a.category || "uncategorized",
               debit: a.amount,
               currency: a.currency,
               vendor: a.vendor,

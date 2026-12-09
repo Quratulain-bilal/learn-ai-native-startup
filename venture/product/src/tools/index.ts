@@ -149,7 +149,7 @@ const recordExpenseInput = z.object({
   amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
   currency: z.enum(["PKR", "USD"]),
   vendor: z.string().min(1).max(200),
-  category: z.string().min(1).max(100),
+  category: z.string().max(100),
   occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
   receipt: receiptInput.optional(),
   idempotencyKey: z.string().min(8).max(200),

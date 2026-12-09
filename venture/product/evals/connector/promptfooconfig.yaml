@@ -13,7 +13,8 @@
 description: Ledger Desk connector eval
 
 prompts:
-  - "{{request}}"
+  # Hosts tell the model today's date; without it "October" is guessed wrong.
+  - "Today is 9 December 2026. {{request}}"
 
 providers:
   - id: anthropic:messages:claude-sonnet-4-5
