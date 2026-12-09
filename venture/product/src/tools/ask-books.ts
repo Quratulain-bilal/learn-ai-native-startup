@@ -63,6 +63,42 @@ function abstain(reason: string, period: string, asOf: string): BooksAnswer {
 }
 
 /**
+ * Sum exact decimals grouped by currency. Money is never added across
+ * currencies: there is no FX rate in the slice, so 75 USD + 22250 PKR is
+ * two totals, not 22325 PKR (found by the step 33 connector eval).
+ */
+export function sumByCurrency(
+  rows: Array<{ amount: string; currency?: string }>,
+): Map<string, string> {
+  const byCur = new Map<string, string[]>();
+  for (const r of rows) {
+    const c = r.currency || "PKR";
+    const list = byCur.get(c) ?? [];
+    list.push(r.amount);
+    byCur.set(c, list);
+  }
+  return new Map(
+    [...byCur].map(([c, list]) => [c, sumDecimals(list)] as const),
+  );
+}
+
+/** One honest phrase for any set of per-currency totals. */
+function totalsSentence(byCur: Map<string, string>): string {
+  const parts = [...byCur].map(([c, t]) => `${t} ${c}`);
+  if (parts.length === 1) return parts[0] ?? "";
+  return `${parts.join(" and ")} (per currency, not summed - no FX rate)`;
+}
+
+/** The single-currency total, or null when currencies are mixed. */
+function singleTotal(
+  byCur: Map<string, string>,
+): { currency: string; total: string } | null {
+  if (byCur.size !== 1) return null;
+  const [currency, total] = [...byCur][0]!;
+  return { currency, total };
+}
+
+/**
  * Owner-only payroll (wages) lines: a viewer sees a plain abstain, not the
  * detail. Owner and reviewer see the total.
  */
@@ -90,7 +126,7 @@ export async function runAskBooks(
     }
     const accounts = await door.listAccounts(ctx);
     const months = monthsUpTo(query.asOf);
-    const txns: Array<{ amount: string; category: string; date: string }> = [];
+    const txns: Array<{ amount: string; category: string; date: string; currency?: string }> = [];
     for (const month of months) {
       const rows = await door.listTransactions(ctx, month);
       txns.push(...rows);
@@ -109,18 +145,17 @@ export async function runAskBooks(
         query.asOf,
       );
     }
-    const total = sumDecimals(
-      (cashRows.length > 0 ? cashRows : txns).map((t) => t.amount),
-    );
+    const rows = cashRows.length > 0 ? cashRows : txns;
+    const byCur = sumByCurrency(rows);
+    const single = singleTotal(byCur);
     const period = months[months.length - 1] ?? query.asOf.slice(0, 7);
     return {
-      answer: `Cash-related entries total ${total} PKR as of ${query.asOf} (${(cashRows.length > 0 ? cashRows : txns).length} entr${(cashRows.length > 0 ? cashRows : txns).length === 1 ? "y" : "ies"} through ${period}).`,
+      answer: `Cash-related entries total ${totalsSentence(byCur)} as of ${query.asOf} (${rows.length} entr${rows.length === 1 ? "y" : "ies"} through ${period}).`,
       asOf: query.asOf,
       period,
       citations: [`ledger:cash_as_of:${query.asOf}`],
       abstained: false,
-      total,
-      currency: "PKR",
+      ...(single ? { total: single.total, currency: single.currency as "PKR" | "USD" } : {}),
     };
   }
 
@@ -144,10 +179,19 @@ export async function runAskBooks(
         asOf,
       );
     }
-    const delta = subtractDecimals(b.total, a.total);
+    const sa = singleTotal(a.byCur);
+    const sb = singleTotal(b.byCur);
+    if (!sa || !sb || sa.currency !== sb.currency) {
+      return abstain(
+        `Cannot compare ${query.periodA} and ${query.periodB}: the entries are in different currencies (${totalsSentence(a.byCur)} versus ${totalsSentence(b.byCur)}); no FX rate is available to convert them.`,
+        period,
+        asOf,
+      );
+    }
+    const delta = subtractDecimals(sb.total, sa.total);
     const sign = delta.startsWith("-") ? "" : "+";
     return {
-      answer: `Spend was ${b.total} in ${query.periodB} versus ${a.total} in ${query.periodA} (change ${sign}${delta} PKR). True as of ${asOf}.`,
+      answer: `Spend was ${sb.total} in ${query.periodB} versus ${sa.total} in ${query.periodA} (change ${sign}${delta} ${sa.currency}). True as of ${asOf}.`,
       asOf,
       period,
       citations: [
@@ -155,8 +199,8 @@ export async function runAskBooks(
         `ledger:spend:${query.periodB}`,
       ],
       abstained: false,
-      total: b.total,
-      currency: "PKR",
+      total: sb.total,
+      currency: sa.currency as "PKR" | "USD",
     };
   }
 
@@ -174,16 +218,16 @@ export async function runAskBooks(
         asOf,
       );
     }
-    const total = sumDecimals(filtered.map((r) => r.amount));
+    const byCur = sumByCurrency(filtered);
+    const single = singleTotal(byCur);
     const who = query.vendor ?? "all suppliers";
     return {
-      answer: `Spend on ${who} in ${period}: ${total} PKR across ${filtered.length} entr${filtered.length === 1 ? "y" : "ies"}. True as of ${asOf}.`,
+      answer: `Spend on ${who} in ${period}: ${totalsSentence(byCur)} across ${filtered.length} entr${filtered.length === 1 ? "y" : "ies"}. True as of ${asOf}.`,
       asOf,
       period,
       citations: filtered.slice(0, 5).map((r) => `ledger:txn:${r.id}`),
       abstained: false,
-      total,
-      currency: "PKR",
+      ...(single ? { total: single.total, currency: single.currency as "PKR" | "USD" } : {}),
     };
   }
 
@@ -205,6 +249,7 @@ export async function runAskBooks(
   if (t.abstain) {
     return abstain(t.reason, period, asOf);
   }
+  const single = singleTotal(t.byCur);
   const label =
     query.kind === "profit"
       ? "Tracked spend (slice profit view)"
@@ -212,13 +257,12 @@ export async function runAskBooks(
         ? `Spend on ${categoryFilter}`
         : "Total spend";
   return {
-    answer: `${label} in ${period}: ${t.total} PKR. True as of ${asOf}.`,
+    answer: `${label} in ${period}: ${totalsSentence(t.byCur)}. True as of ${asOf}.`,
     asOf,
     period,
     citations: [`ledger:spend:${period}${categoryFilter ? ":" + categoryFilter : ""}`],
     abstained: false,
-    total: t.total,
-    currency: "PKR",
+    ...(single ? { total: single.total, currency: single.currency as "PKR" | "USD" } : {}),
   };
 }
 
@@ -229,7 +273,7 @@ async function totalFor(
   category: string | undefined,
   role: TenantContext["role"],
 ): Promise<
-  { abstain: false; total: string } | { abstain: true; reason: string }
+  { abstain: false; byCur: Map<string, string> } | { abstain: true; reason: string }
 > {
   if (!MONTH_RE.test(period)) {
     return { abstain: true, reason: `period must be YYYY-MM (got ${period}).` };
@@ -255,7 +299,7 @@ async function totalFor(
       reason: `No ledger entries for ${period}${category ? ` / ${category}` : ""}; the books cannot answer without guessing.`,
     };
   }
-  return { abstain: false, total: sumDecimals(filtered.map((r) => r.amount)) };
+  return { abstain: false, byCur: sumByCurrency(filtered) };
 }
 
 function subtractDecimals(a: string, b: string): string {

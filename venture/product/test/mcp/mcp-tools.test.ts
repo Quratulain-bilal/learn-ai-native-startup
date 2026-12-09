@@ -312,6 +312,67 @@ describe("ask_books: typed queries computed in code", () => {
       expect(result.citations.length).toBeGreaterThan(0);
     }
   });
+
+  it("never sums across currencies: 75 USD is not added to PKR (step 33 eval finding)", async () => {
+    const { door, adapter } = doorAlpha();
+    adapter.seedTransactions(A.companyId, [
+      {
+        id: "oct-1",
+        date: "2026-10-05",
+        vendor: "Metro Flour Co",
+        amount: "4250.00",
+        currency: "PKR",
+        category: "supplies",
+      },
+      {
+        id: "oct-2",
+        date: "2026-10-12",
+        vendor: "City Electric",
+        amount: "18000.00",
+        currency: "PKR",
+        category: "utilities",
+      },
+      {
+        id: "oct-3",
+        date: "2026-10-20",
+        vendor: "Harbor Freight",
+        amount: "75.00",
+        currency: "USD",
+        category: "supplies",
+      },
+    ]);
+    const ctx = {
+      companyId: A.companyId,
+      userId: A.viewerId,
+      role: "viewer" as const,
+    };
+    const cash = await runAskBooks(door, ctx, {
+      kind: "cash_position",
+      asOf: "2026-10-31",
+    });
+    expect(cash.abstained).toBe(false);
+    expect(cash.answer).toContain("22250.00 PKR");
+    expect(cash.answer).toContain("75.00 USD");
+    expect(cash.answer).not.toContain("22325");
+    expect(cash.total).toBeUndefined();
+
+    const spend = await runAskBooks(door, ctx, {
+      kind: "spend_by_category",
+      period: "2026-10",
+    });
+    expect(spend.abstained).toBe(false);
+    expect(spend.answer).toContain("22250.00 PKR");
+    expect(spend.answer).toContain("75.00 USD");
+    expect(spend.answer).not.toContain("22325");
+
+    const cmp = await runAskBooks(door, ctx, {
+      kind: "compare_periods",
+      periodA: "2026-10",
+      periodB: "2026-11",
+    });
+    expect(cmp.abstained).toBe(true);
+    expect(cmp.answer).toMatch(/different currencies/);
+  });
 });
 
 describe("cross-tenant: company A cannot reach company B through MCP", () => {
