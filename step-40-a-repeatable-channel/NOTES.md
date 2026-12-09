@@ -6,14 +6,18 @@
 
 1. **Channel choice (drafted, awaiting my confirmation)** - `venture/docs/channel.md`: the six channels my buyers could be reached through, each with evidence from my own files (interviews, pilot log, unit economics), cost and speed. Recommended: **bookkeeper referral** - 5 of 8 interviews involve a paid bookkeeping intermediary, and the two bookkeepers manage 7 and 10-12 shops each.
 2. **Three experiment plans** - `venture/evidence/channel/experiment-01.md` to `-03.md`, each with hypothesis, measure, what would confirm or refute it and time, written before running.
+3. **Outreach on a schedule (built and deployed 2026-12-10)**:
+   - `venture/evidence/channel/outreach-tracker.csv` - IDs, segments and status only; the parser refuses fields that look like an email, phone or name, and a test proves it.
+   - `src/outreach/` - the book (due touches with a 7-day cadence and at most two follow-ups, one pending batch at a time capped at 10, approval as the send gate) and `OutreachDO` (durable across isolates; wrangler migration v5).
+   - The weekly Cron Trigger (`0 8 * * 1`) drafts a batch only; nothing is ever sent by the worker. The owner approves through `/api/v1/outreach/*` and sends from their private contacts file (gitignored `*.local.csv`).
+   - Tests: `test/outreach/outreach.test.ts` (10 tests) - cadence, cap, refusals, approval gate, restart.
 
 ## Still pending (real people and weeks, never invented)
 
-- The founder's confirmation of the channel.
-- The outreach schedule (Cron Trigger in the product or a scheduled task) with batch approval.
-- Running the three experiments (30 days, 3 weeks, 2 weeks).
+- Running the three experiments (30 days, 3 weeks, 2 weeks) and filling their numbers.
 - `funnel.md` with real numbers and CAC.
 - Grades and reflection - after the experiments.
+- Tag `step-40-done` - after the funnel.
 
 ## What I would do differently
 

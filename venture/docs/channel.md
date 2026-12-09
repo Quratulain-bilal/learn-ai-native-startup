@@ -1,6 +1,6 @@
 # Channel - step 40
 
-**Status: PROPOSED - the founder confirms the choice before experiments start.**
+**Status: CHOSEN by the founder (2026-12-10): bookkeeper referral.**
 
 ## The channel I recommend: bookkeeper referral
 
@@ -30,5 +30,5 @@ Bookkeepers may see Ledger Desk as a replacement and refuse to refer (INT-08: ow
 
 ## Decisions
 
-- [ ] Founder confirms the channel: bookkeeper referral
-- [ ] Channel experiments planned (experiment-01 to -03)
+- [x] Founder confirms the channel: bookkeeper referral (2026-12-10)
+- [x] Channel experiments planned (experiment-01 to -03)
