@@ -16,7 +16,7 @@ describe("shared tool layer", () => {
     for (const name of modelVisibleToolNames()) expect(allowed.has(name), name).toBe(true);
     expect(ROLE_CAN.viewer.has("search_documents")).toBe(true);
   });
-  it("registers the twenty-one tools from the slice spec (20 + show_dashboard)", () => {
+  it("registers the twenty-two tools from the slice spec (21 + show_dashboard + import_bank_statement)", () => {
     expect([...toolNames].sort()).toEqual(
       [
         "answer_question",
@@ -24,6 +24,7 @@ describe("shared tool layer", () => {
         "ask_books",
         "get_close_status",
         "get_job_status",
+        "import_bank_statement",
         "list_exceptions",
         "list_open_questions",
         "list_transactions",

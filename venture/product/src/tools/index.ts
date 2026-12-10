@@ -523,6 +523,47 @@ export const postEntries: ToolDefinition<
   execute: async () => ({ posted: false, period: "", entryCount: 0 }),
 };
 
+const importBankStatementInput = z.object({
+  period: z.string().regex(/^\d{4}-\d{2}$/, "period must be YYYY-MM"),
+  /** The statement file's text, capped before it is split or posted. */
+  csvText: z.string().min(1).max(512 * 1024),
+  /** Set true only after the owner has seen the duplicate list and said yes. */
+  confirmDuplicates: z.boolean().optional(),
+  idempotencyKey: z.string().min(8).max(200),
+});
+
+export type ImportBankStatementInput = z.infer<typeof importBankStatementInput>;
+
+export const importBankStatement: ToolDefinition<
+  typeof importBankStatementInput,
+  {
+    posted: boolean;
+    entryCount?: number;
+    intentId?: string;
+    needsConfirmation?: true;
+    duplicates?: Array<{
+      line: number;
+      vendor: string;
+      amount: string;
+      currency: string;
+      reason: "twice_in_file" | "already_recorded";
+      matchesLine?: number;
+    }>;
+    errors?: string[];
+  }
+> = {
+  name: "import_bank_statement",
+  description:
+    "Import a bank statement file for the signed-in company through the governed door. Accepts the bank's own CSV export (Date,Description,Debit,Credit,Balance with DD/MM/YYYY dates) or the shop's own format (date,vendor,amount,currency,account). Pass the file's text and the period it belongs to; the code parses and validates every row - exact decimal money, real dates - and a malformed file writes nothing and comes back with one reason per bad row. Likely duplicates are never decided alone: the first call returns them and asks; call again with confirmDuplicates: true only after the owner says yes. Requires an idempotency key so a retry never records twice. Destructive: changes the books.",
+  input: importBankStatementInput,
+  outputSummary:
+    "Whether it posted and how many entries, or the duplicate rows to ask the owner about, or the row errors.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ posted: false }),
+};
+
 // ---------------------------------------------------------------------------
 // Review screen (step 22): one model-visible tool returns the screen and a
 // complete text answer; the action tools are screen-only (hidden) and still
@@ -639,6 +680,7 @@ export const TOOL_REGISTRY = {
   get_job_status: getJobStatus,
   request_approval: requestApproval,
   post_entries: postEntries,
+  import_bank_statement: importBankStatement,
   review_open_questions: reviewOpenQuestions,
   save_review_draft: saveReviewDraft,
   submit_review: submitReview,

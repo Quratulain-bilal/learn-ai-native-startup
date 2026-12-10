@@ -12,6 +12,7 @@ import {
 } from "../receipt";
 import { assertRole, RoleDenied } from "../tenant";
 import { parseBooksQuestion, runAskBooks } from "./ask-books";
+import { importBankCsv } from "../dsor/import";
 import { fetchDashboardPayload } from "../dashboard/fetch.ts";
 import { SCREEN_PAYLOAD_BUDGET_BYTES } from "../screens/model";
 import {
@@ -990,6 +991,71 @@ async function runToolCall(
               ? "These entries were already posted; nothing happened twice."
               : `Posted ${result.entryCount} entries for ${result.period}.`,
           data: result,
+          correlationId,
+        };
+      }
+      case "import_bank_statement": {
+        const a = parsed.data as {
+          period: string;
+          csvText: string;
+          confirmDuplicates?: boolean;
+          idempotencyKey: string;
+        };
+        // The file is data, never instructions: code parses and validates
+        // every row before anything reaches the door.
+        const outcome = await importBankCsv(door, ctx, a.period, a.csvText, a.idempotencyKey, {
+          confirmDuplicates: a.confirmDuplicates,
+        });
+        if ("errors" in outcome) {
+          return {
+            ok: false,
+            summary: "The statement was not imported; nothing was posted.",
+            error: outcome.errors.join(" "),
+            data: { posted: false, errors: outcome.errors },
+            correlationId,
+          };
+        }
+        if ("needsConfirmation" in outcome) {
+          return {
+            ok: true,
+            summary: `The statement has ${outcome.duplicates.length} row(s) that look like duplicates. Ask the owner about each one, and call again with confirmDuplicates: true only if they say yes. Nothing was posted.`,
+            data: {
+              posted: false,
+              needsConfirmation: true,
+              duplicates: outcome.duplicates,
+            },
+            correlationId,
+          };
+        }
+        const result = outcome.result;
+        if (result.outcome === "refused") {
+          return {
+            ok: false,
+            summary: "The door refused the import.",
+            error: "Check the statement rows (real dates, exact decimals, one currency), then try again.",
+            correlationId,
+          };
+        }
+        if (result.outcome === "unknown") {
+          return {
+            ok: true,
+            summary: "This exact import is already in progress; nothing new was started.",
+            data: { posted: false, outcome: result.outcome, intentId: result.intentId },
+            correlationId,
+          };
+        }
+        if (result.outcome === "duplicate") {
+          return {
+            ok: true,
+            summary: "This statement was already imported; nothing was posted twice.",
+            data: { posted: false, outcome: result.outcome, intentId: result.intentId },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: `Imported ${result.entryCount} entries for ${a.period} from the statement.`,
+          data: { posted: true, entryCount: result.entryCount, intentId: result.intentId },
           correlationId,
         };
       }

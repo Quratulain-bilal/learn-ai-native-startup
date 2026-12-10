@@ -69,7 +69,7 @@ function key(companyId: string, userId: string): string {
  */
 export async function resolveTenant(
   session: Session,
-  memberships: MembershipStore,
+  memberships: MembershipStore
 ): Promise<{ companyId: string; userId: string; role: Role } | null> {
   if (!session.userId) return null;
   const companyId = session.activeCompanyId;
@@ -124,6 +124,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "attach_document",
     "request_approval",
     "post_entries",
+    "import_bank_statement",
     "answer_question",
     "approve_close",
     "approve",
@@ -151,6 +152,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "attach_document",
     "request_approval",
     "post_entries",
+    "import_bank_statement",
     "answer_question",
     "approve_close",
     "approve",
@@ -164,10 +166,7 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
 };
 
 export class RoleDenied extends Error {
-  constructor(
-    public readonly role: Role,
-    public readonly action: string,
-  ) {
+  constructor(public readonly role: Role, public readonly action: string) {
     super("permission_denied: role " + role + " cannot " + action);
     this.name = "RoleDenied";
   }
@@ -193,9 +192,8 @@ export function can(role: Role, action: string): boolean {
  */
 export function stripForeignCompany(
   candidate: { companyId: string },
-  resolved: { companyId: string },
+  resolved: { companyId: string }
 ): { companyId: string } | null {
   if (candidate.companyId !== resolved.companyId) return null;
   return { companyId: resolved.companyId };
 }
-
