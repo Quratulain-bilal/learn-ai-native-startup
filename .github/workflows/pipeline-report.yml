@@ -1,0 +1,28 @@
+name: Weekly pipeline report
+
+# The pipeline by segment and stage from the outreach tracker, and CAC by
+# channel against the step 40 baseline. Aggregate counts only - the script
+# never prints a prospect's details. Runs Mondays after the outreach cron.
+
+on:
+  schedule:
+    - cron: "30 8 * * 1" # Monday 08:30 UTC
+  workflow_dispatch:
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: venture/product
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pipeline report
+        run: node scripts/pipeline-report.mjs | tee pipeline-report.out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-report
+          path: venture/product/pipeline-report.out
