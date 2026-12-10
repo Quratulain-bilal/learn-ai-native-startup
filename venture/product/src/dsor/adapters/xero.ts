@@ -27,7 +27,7 @@ import type {
   TenantContext,
   Transaction,
 } from "../port";
-import { DsorRefusal } from "../port";
+import { DsorRefusal } from "../port.ts";
 
 // ---------------------------------------------------------------------------
 // The vendor client: HTTP-level, injectable (fetch in production, a fake in
@@ -387,7 +387,8 @@ export class XeroLedgerAdapter implements LedgerPort {
             Date: `${period}-01`,
             JournalLines: entries.map((e) => ({
               AccountCode: e.account,
-              Description: e.vendor ?? "",
+              // Xero requires a non-empty description on every line.
+              Description: e.vendor || e.account,
               // Xero: a debit is positive, a credit negative.
               LineAmount: Number(e.debit ?? `-${e.credit ?? "0"}`),
             })),
