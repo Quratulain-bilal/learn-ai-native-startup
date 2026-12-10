@@ -2,9 +2,14 @@
 
 **Done when:** `venture/docs/operations/` has my two-week audit sorted into automate/delegate/founder-only, the cadence, the minimum spec template and the bug-triage decision tree; the weekly metrics brief runs on a schedule without me, from tested code, showing no customer names; `launch-gate.md` answers all three parts of the Launch gate with linked evidence and a second AI reviewed it; Defence 6 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-41-done` and pushed.
 
-> **Partial (2026-12-10):** everything buildable is built; Defence 6 (the video) and the gate decision are pending, and two gate parts depend on step 27 and step 40, which are on HOLD.
-
 **Defence 6:** _record the up to 5 min Launch exit test (all three parts with evidence, the decision and the strongest argument against it, one thing I stopped doing myself) and paste the link here before tagging._
+
+## Status: everything buildable done - second AI review and Defence 6 pending (2026-12-10)
+
+- Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, adjust-don't-launch), the strongest case against Scale updated, and the decision ticked: **stay in Launch**.
+- The spec template has its first feature: `operations/specs/record-sale.md` (checklist item "one feature this week went through the template").
+- Second AI prompt ready: `second-ai-prompt.md` (paste below the line into ChatGPT/Codex, paste the review back).
+- Still before tagging: second AI review weighed + grades, Defence 6 link at the top, tag.
 
 ## What I did
 
@@ -13,18 +18,26 @@
 3. `operations/spec-template.md` - the minimum spec (problem, evidence, done-when, failure cases, tenant impact, cost impact, approval).
 4. `operations/bug-triage.md` - the decision tree; a cross-tenant leak is always P0.
 5. **The weekly brief** - `src/brief/` (pure builder + `BriefDO`), Cron Trigger `0 7 * * 1`, delivered by WhatsApp Cloud API when configured (else stored and read at `/api/v1/brief/latest`); 7 tests, no customer names, missing numbers named as missing.
-6. `launch-gate.md` - the three parts with evidence for and against, the strongest case against Scale, and my proposal (stay in Launch).
+6. `launch-gate.md` - the three parts with evidence for and against, the strongest case against Scale, and the decision: **stay in Launch** (confirmed after step 27's verdict agreed with the proposal).
+7. First feature through the spec template: `operations/specs/record-sale.md`, written the same week as the code (stated in the spec; next one is written before the code).
 
 ## Honest limits
 
 - The brief fills 1 of 5 numbers today: usage rows do not persist in the cron isolate until the Neon table is wired.
 - The audit is reconstructed; I will keep a real log for the next two weeks and correct it.
-- Defence 6 needs the video, so no tag today.
+- Defence 6 needs the video, and the second AI review needs a paste - so no tag until both are in.
+
+## Gilsdorf grades
+
+(pending the second AI review - graded with evidence after weighing it, as in step 27)
 
 ## What I would do differently
 
-(pending)
+- Write the spec before the code, not the same week: record_sale went through the template only after it existed, which proves the template but not the discipline.
+- Wire the usage table when the brief is built, not after: a schedule that cannot fill four of its five numbers is a demo, not a system that runs without me.
 
 ## Reflection
 
-(pending - after the defence)
+- **What I learned:** the Launch gate is only as honest as the evidence behind each part - once step 27's verdict landed, Part 1 had a real answer instead of a placeholder, and the decision wrote itself.
+- **What was hard:** ticking "stay in Launch" when the build felt finished - the gate is about numbers, not effort, and 0 payers is 0 payers.
+- **What I will learn next on my own:** how persisted usage rows should be modelled in Neon so the brief and the autonomy rate compute from real data instead of a stand-in.

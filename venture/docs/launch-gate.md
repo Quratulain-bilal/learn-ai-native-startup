@@ -12,8 +12,8 @@ Passes when one channel brings customers at a known CAC, and LTV and payback are
 
 **Against:**
 - No channel has brought a customer yet: the experiments have not run (step 40 on HOLD), so there is no measured CAC for the chosen channel.
-- Step 27 (the PMF verdict) is not done: retention, revenue and referral are not yet compared with the step 25 targets.
-- The pilot is n=1: one shop's signed close.
+- Step 27's verdict is in and it says do not launch: revenue 0 against the frozen bar of 3 paid closes, referral 0, activation 50% vs 60%, and both pilots declining PKR 15,000 (`venture/docs/pmf-verdict.md`).
+- The pilot is n=2 with one signed close.
 
 **Proposed: does not pass yet.**
 
@@ -51,12 +51,12 @@ Passes when the routine runs on schedule and by written rules, and I can name wh
 ## The strongest case that I am not ready for Scale
 
 - The one number the Launch stage exists to prove - that a channel brings customers repeatably at a known CAC - has zero measurements. Scaling now would spend money on growth before fit, the most expensive mistake the playbook names.
-- The PMF verdict (step 27) is empty: the pilot has one week of evidence, not three.
+- Step 27's verdict, written against frozen targets, is "adjust and run more cycles": 0 payers, 0 referrals, and both owners predicting a return to the register at month end. The evidence says fix and re-measure, not grow.
 - Usage persistence is still a stand-in: the brief, the cost per close and the autonomy rate cannot be computed from real rows in production.
 
 ## Decision (the founder writes this)
 
 - [ ] Go on to Scale
-- [ ] Stay in Launch and fix what is missing
+- [x] Stay in Launch and fix what is missing
 
-**My proposal: stay in Launch.** The next three things, in order: finish step 27's third week, run step 40's first experiment, wire persisted usage rows. Then defend the gate with the numbers.
+**Decision: stay in Launch** (confirmed 2026-12-10, after step 27's verdict landed - it agrees with the proposal: adjust, do not launch). The next three things, in order: run step 40's first experiment (bookkeeper referral) and fill the funnel, wire persisted usage rows so the brief and autonomy rate are computed, and recruit the 3-5 new shops plus the price test that `pmf-verdict.md` section 7 requires. Then defend the gate with the numbers.
