@@ -2,7 +2,7 @@
 
 **Status: APPROVED in writing by the client on 2026-12-10** - the owner checked every figure against their own register and wrote "Approved. You may use this report". The redacted approval is `venture/evidence/pilots/case-study-approval-2026-12-10.md`. Roles only, no names.
 
-**One line still needs one word:** the Mehran 42,000 appears twice - the owner's approval message left both options in brackets ("repeat purchase / entered by mistake"). The close file records their earlier answer as a real second purchase; the bracket is to be confirmed.
+**One line still needs one word:** the Mehran 42,000 appears twice - **the owner has now confirmed it was a repeat purchase** (not a mistake), matching the close file's earlier answer.
 
 ## The client
 

@@ -8,5 +8,5 @@ The owner's message, as forwarded by the founder (no names, no contact details -
 
 **Notes:**
 - The figures match our close file exactly (`pilot-01-close-2026-12.md`) - the owner checked them against their own register.
-- The Mehran line is a template with both options left in brackets; it is not an answer. The owner's earlier recorded answer in the close file was that it was a real second purchase. The bracket needs one word from the owner to be final.
+- The Mehran line in the approval was a template with both options in brackets. **The owner has since confirmed: it was a repeat purchase** (2026-12-10), matching their earlier recorded answer in the close file.
 - This approval covers the case study's figures and its use.
