@@ -38,7 +38,7 @@ Anything marked INFERRED is a draft the expert must check before a customer reli
 
 ## KSoR documents this skill encodes
 
-KSoR build \`sha256:c29bcf6a\` (venture/ksor/build.lock.json, 2026-12-03). A new build ID means this skill is stale until re-synced.
+KSoR build \`sha256:31847c36\` (venture/ksor/build.lock.json, 2026-12-10). A new build ID means this skill is stale until re-synced.
 
 - Rule 2: rules/personal-not-business-expense.md
 - Rule 4: rules/personal-not-business-expense.md, rules/owner-drawings-irregular.md

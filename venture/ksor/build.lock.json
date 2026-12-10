@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "build_id": "sha256:c29bcf6ad1d1f4cbb308998fe10e38c6976e5f46c0eeaa4fdcbf28bdfc1b1734",
+  "build_id": "sha256:31847c36a027da4ca946c41aa086478e54cb79bec09f215a27c8305c3d83f217",
   "ksor_version": "0.0.61",
   "okf": {
     "version": "0.2",
     "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
     "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
   },
-  "source_commit": null,
+  "source_commit": "c19027727306cb66fdb6a065b55b3f8dfad4a07a",
   "dirty": true,
-  "as_of": "2026-12-03T02:29:31.658Z",
+  "as_of": "2026-12-10T18:49:01.057Z",
   "drafts": "hidden",
   "instance_sha256": "051f0c47db2af930fa98c688ae447ba83d72d64229ef56fc069c119bb8465ab8",
   "policy_sha256": "6b4202fccede26482a89a30b3f8ce34192985e161c3f6f37bc59c3dc9641b643",
@@ -26,6 +26,15 @@
   },
   "documents": [
     {
+      "path": "rules/ask-never-decide-silently.md",
+      "sha256": "0d98682b4544bf154fe39b4e07c389c4382c6398d447310af051f3651fd5a017",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
       "path": "rules/bad-debt-six-months.md",
       "sha256": "3219cc0c027d9d48211657cf361ad144fcbf1dcea75ce38638a4d01ab32825bc",
       "status": "stable",
@@ -37,6 +46,42 @@
       ]
     },
     {
+      "path": "rules/bank-charges-are-expenses.md",
+      "sha256": "483e37328cf7396f3017747cd9dcf624eda03fa44e01ed9d38d2cc1479855019",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/bank-suspicious-lines-held.md",
+      "sha256": "63d8b3f4779679ff6ad0e372b380acdabc60404137b0914524163e5b4e1d3f48",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/bank-unknown-payer.md",
+      "sha256": "0b58f0e3f233ae561078e6b177e5ae249beabea01fb142a48f5b49399d3532fc",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/big-equipment-and-how-to-spread-it.md",
+      "sha256": "5dc6de75e88b56c796efcdaa6eedd2aa74fc2946283f868b20106251e83933ad",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
       "path": "rules/business-travel-expense.md",
       "sha256": "730bbd1f5ebe1b3d800d24ec937c50294ad7990e14da64a79aa81db720cadf24",
       "status": "stable",
@@ -46,6 +91,51 @@
       "admitted": [
         "public"
       ]
+    },
+    {
+      "path": "rules/cash-deposit-is-not-a-sale.md",
+      "sha256": "7eb3e8eb4000af23d731d1728176ff0429bc473bf5bfd9d8c2988885fd7edc9a",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/cheques-and-pending-payments.md",
+      "sha256": "ca729079a9a38d2d9cf78a9fa072dd3b2f66d0b75ececa966c0f05a295a5c6cb",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/close-checks.md",
+      "sha256": "e2ff46fca1f3eb8da060df4cc40635fb4050be8a44eefcab8d2ecdea33f9902d",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/corrections-after-close.md",
+      "sha256": "b232967fc732aad411b4385695c96f9f1ef3c8b38e9ef2509765d68ece78da9b",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/credit-notes-match-prior-invoice.md",
+      "sha256": "1c965e7bd24ff126df48a008b385673166baa42a62fb6667ef38cb2279d1a2db",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
     },
     {
       "path": "rules/credit-price-premium.md",
@@ -68,6 +158,24 @@
       "admitted": [
         "public"
       ]
+    },
+    {
+      "path": "rules/expenses-paid-by-owner-from-own-pocket.md",
+      "sha256": "e9f82e05c5fc97d2f43dc74384f184cab4ebe892a7afc9d06a9046e990cdefa3",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/expenses-paid-from-shop-cash-vs-owner.md",
+      "sha256": "c7ab227c801b2a47207981af9717baac0c8c105a00b064b31d111e87e2c6dc95",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
     },
     {
       "path": "rules/furniture-is-asset.md",
@@ -136,6 +244,15 @@
       ]
     },
     {
+      "path": "rules/one-expense-from-two-sources.md",
+      "sha256": "6889763bca0c44e5e2cb43acb40951aea1e84317e81180c32fa60aefc05dc9f5",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
       "path": "rules/owner-drawings-irregular.md",
       "sha256": "0a3876ca8a468ff6b6094b7a69c4ba98c75547cabe7b7456b649dc787a0824de",
       "status": "stable",
@@ -202,6 +319,24 @@
       ]
     },
     {
+      "path": "rules/sales-returns-and-discounts.md",
+      "sha256": "145250727c0311441ae74ca8c8c39924b3eb70367b9f9a7226439cd60795c5af",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
+      "path": "rules/small-expenses-without-receipts.md",
+      "sha256": "e4a73e710ebd66633b370e6028c71f9a2bfacedc3e74ce90074bbfbe3e3673cf",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
       "path": "rules/stock-count-twice-monthly.md",
       "sha256": "8b2533a84fce14ccbcbb3c47847d876e7e6faf83ab4fb30b5da2c626f6b1191f",
       "status": "stable",
@@ -224,6 +359,15 @@
       ]
     },
     {
+      "path": "rules/supplier-advances.md",
+      "sha256": "78ae780e9af95e412baaa6e46f7c5612b76708c7dc5240efcbb91975a90672b2",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
+    },
+    {
       "path": "rules/udhaar-is-receivable.md",
       "sha256": "6615de956c977e673cdda17af65adbbc6adbe0605e06d5326c625f3ed440a2bd",
       "status": "stable",
@@ -244,6 +388,15 @@
       "admitted": [
         "public"
       ]
+    },
+    {
+      "path": "rules/udhaar-repayments-returns-and-doubtful-balances.md",
+      "sha256": "05e8da32aa2579ee6aef657601a6452b003f8a835a6226624083ab31a2f961a2",
+      "status": "draft",
+      "audience": [
+        "public"
+      ],
+      "admitted": []
     }
   ],
   "companions": [],
@@ -255,7 +408,7 @@
     },
     {
       "path": "rules/index.md",
-      "sha256": "537f8b90d5197f0eeaddad945597eb68ba36899899e38a6d7c9f08ca3d0f67dc"
+      "sha256": "08e142beca6be0bd54b01756d98e72849457455ca3396bf189b38a3deae9bb8a"
     }
   ],
   "bundles": [
