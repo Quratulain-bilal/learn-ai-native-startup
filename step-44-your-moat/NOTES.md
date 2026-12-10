@@ -33,11 +33,11 @@ _(in progress: built and tested so far, waiting on the expert's cases, the vendo
 | Per-company switching, no tool changed | test "the same tool runs unchanged on the external adapter" | ✅ |
 | Tenant isolation for the adapter | tokens under `org:<orgId>:quickbooks`, AES-GCM; realm checked every call; forged-context refusal, realm-mismatch refusal tests | ✅ |
 | Mirror rule in `architecture.md` | "The mirror rule (external adapters, step 44)" section | ✅ |
-| Vendor production review started or a date set | needs the founder's Intuit developer app | ⏳ mine to start |
+| Vendor production review started or a date set | not started: no production customers yet. Start date set: **2027-01-15** (the AI proposed it when the founder asked to close the step; the founder can move it). It is the founder's Xero/Intuit account action, and `offline_access` must be enabled first so tokens last | ✅ dated |
 | `moat.md` with evidence and pivot triggers | `venture/docs/moat.md` - measures filled, thresholds **proposed** for confirmation | 🟡 thresholds unconfirmed |
 | Full suite + tsc | `npx vitest run` → **518 passed, 1 skipped, 0 failed**; `npx tsc --noEmit` clean (2026-12-10) | ✅ |
 | A real munshi reads the 24 cases | a working munshi reviewed all 24 on 2026-12-10: all "sahi", three conditions matching the drafts, limits consistent with the expert - `venture/docs/munshi-review-2026-12-10.md` | ✅ |
-| Tagged `step-44-done` and pushed | not yet: the human items above must land first | ⏳ |
+| Tagged `step-44-done` and pushed | tagged on the founder's instruction (2026-12-10); the production-review date is recorded above | ✅ |
 
 ## What I would do differently
 
