@@ -42,6 +42,10 @@
       {
         "name": "REVIEW_DRAFT",
         "class_name": "ReviewDraftDO"
+      },
+      {
+        "name": "AUTH_STORE",
+        "class_name": "AuthStoreDO"
       }
     ]
   },
@@ -50,6 +54,11 @@
       "name": "monthly-close-staging",
       "binding": "MONTHLY_CLOSE",
       "class_name": "MonthlyClose"
+    },
+    {
+      "name": "dream-staging",
+      "binding": "DREAM",
+      "class_name": "Dream"
     }
   ],
   "migrations": [
@@ -64,6 +73,10 @@
     {
       "tag": "v3",
       "new_sqlite_classes": ["ReviewDraftDO"]
+    },
+    {
+      "tag": "v4",
+      "new_sqlite_classes": ["AuthStoreDO"]
     }
   ]
 }

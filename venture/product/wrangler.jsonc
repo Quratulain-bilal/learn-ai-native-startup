@@ -11,7 +11,7 @@
     }
   },
   "triggers": {
-    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1"]
+    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1", "0 9 * * 1"]
   },
   "durable_objects": {
     "bindings": [
@@ -40,6 +40,10 @@
         "class_name": "OAuthStoreDO"
       },
       {
+        "name": "AUTH_STORE",
+        "class_name": "AuthStoreDO"
+      },
+      {
         "name": "OUTREACH_STORE",
         "class_name": "OutreachDO"
       },
@@ -54,6 +58,11 @@
       "name": "monthly-close",
       "binding": "MONTHLY_CLOSE",
       "class_name": "MonthlyClose"
+    },
+    {
+      "name": "dream",
+      "binding": "DREAM",
+      "class_name": "Dream"
     }
   ],
   "migrations": [
@@ -80,6 +89,10 @@
     {
       "tag": "v6",
       "new_sqlite_classes": ["BriefDO"]
+    },
+    {
+      "tag": "v7",
+      "new_sqlite_classes": ["AuthStoreDO"]
     }
   ]
 }

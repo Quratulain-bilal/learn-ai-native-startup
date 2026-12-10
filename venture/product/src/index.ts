@@ -31,6 +31,8 @@ import { OutreachClient, OutreachDO } from "./outreach/store-do.ts";
 import { BriefClient, BriefDO } from "./brief/store-do.ts";
 import { buildBrief, deliverWhatsApp, mondayOf } from "./brief/index.ts";
 import { privacyHtml, supportHtml, termsHtml } from "./legal/pages.ts";
+import { AuthStoreDO } from "./auth/store-do.ts";
+import { signInHtml } from "./sign-in/pages.ts";
 import {
   authorizationServerMetadata,
   handleAuthorize,
@@ -50,12 +52,14 @@ import type { WorkflowStarter } from "./start-once";
 export { PiWorker } from "./pi-worker";
 export { SdkWorker } from "./sdk-worker";
 export { MonthlyClose } from "./workflows/monthly-close";
+export { Dream } from "./workflows/dream";
 export { CaseFileDO } from "./case-file-do";
 export { OAuthStoreDO } from "./oauth/store-do";
 export { OutreachDO } from "./outreach/store-do";
 export { BriefDO } from "./brief/store-do";
 export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
+export { AuthStoreDO } from "./auth/store-do";
 
 type WorkflowBinding = {
   create: (options: { id: string; params?: unknown }) => Promise<{ id: string; status?: string }>;
@@ -68,11 +72,15 @@ type WorkflowBinding = {
 
 type Env = {
   MONTHLY_CLOSE: WorkflowBinding;
+  /** The dream (step 42): weekly per company, candidates only. */
+  DREAM?: WorkflowBinding;
   CASE_FILE: DurableObjectNamespace;
   COORDINATOR: DurableObjectNamespace;
   REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>;
   /** OAuth clients, codes and tokens (step 39): one Durable Object, all isolates. */
   OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
+  /** Sign-in accounts, sessions and memberships (steps 20/26): one Durable Object. */
+  AUTH_STORE?: DurableObjectNamespace<AuthStoreDO>;
   /** Outreach tracker and batches (step 40): one Durable Object, all isolates. */
   OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
   /** The weekly metrics brief (step 41): one Durable Object, all isolates. */
@@ -416,6 +424,30 @@ async function sessionFromRequest(request: Request, env: Partial<Env> | undefine
     }
     return null;
   }
+  // Web sign-in session: validated inside the auth Durable Object, which
+  // re-checks company membership in the same store (a removed member is
+  // refused here, before any route sees them).
+  const authStore = env?.AUTH_STORE;
+  if (authStore) {
+    try {
+      const resolved = await authStore
+        .get(authStore.idFromName("auth"))
+        .resolveSession(new URL(request.url).origin, request.headers.get("cookie") ?? "");
+      if (resolved) {
+        if (resolved.activeCompanyId && resolved.role) {
+          membershipStore.add(resolved.activeCompanyId, resolved.userId, resolved.role);
+        }
+        return {
+          userId: resolved.userId,
+          ...(resolved.activeCompanyId && resolved.role
+            ? { activeCompanyId: resolved.activeCompanyId }
+            : {}),
+        };
+      }
+    } catch {
+      // Fall through to the legacy cookie below.
+    }
+  }
   const cookie = request.headers.get("cookie") ?? "";
   const user = /(?:^|;\s*)lw_user=([^;]+)/.exec(cookie)?.[1];
   const org = /(?:^|;\s*)lw_org=([^;]+)/.exec(cookie)?.[1];
@@ -726,6 +758,22 @@ export default {
       return json(result.status, result.json);
     }
 
+    // --- Sign-in (the customer door's web session, steps 20/26) ---
+    if (url.pathname.startsWith("/api/auth/")) {
+      if (!env.AUTH_STORE || !env.BETTER_AUTH_SECRET) {
+        return json(503, { error: "sign-in is not configured on this deployment" });
+      }
+      return env.AUTH_STORE.get(env.AUTH_STORE.idFromName("auth")).fetch(request);
+    }
+    if (url.pathname === "/sign-in" && request.method === "GET") {
+      return new Response(signInHtml(), {
+        headers: { "content-type": "text/html; charset=utf-8" },
+      });
+    }
+    if (url.pathname === "/" && request.method === "GET") {
+      return Response.redirect(`${url.origin}/sign-in`, 302);
+    }
+
     // --- Public pages the directories require (step 39) ---
     if (url.pathname === "/privacy" && request.method === "GET") {
       return new Response(privacyHtml(), {
@@ -937,6 +985,33 @@ export default {
             : "nothing due",
         );
       }
+      return;
+    }
+    // Weekly dream (step 42, Monday 09:00): one Dream workflow per company
+    // from config. It proposes candidates and gates them; it never writes
+    // memory — the expert approves that, separately.
+    if (controller.cron === "0 9 * * 1") {
+      if (!env.DREAM) return;
+      const companies = parseCompanies(env.CLOSE_COMPANIES);
+      const day = now.toISOString().slice(0, 10).replace(/-/g, "");
+      let started = 0;
+      for (const c of companies) {
+        try {
+          await env.DREAM.create({
+            id: `dream_${c.companyId}_${day}`,
+            params: { companyId: c.companyId },
+          });
+          started += 1;
+        } catch (err) {
+          // Console only: company id from config, message has no record contents.
+          console.log(
+            "dream cron",
+            c.companyId,
+            err instanceof Error ? err.message : String(err),
+          );
+        }
+      }
+      console.log("dream cron", day, "started", started, "of", companies.length);
       return;
     }
     if (!isFirstWorkingDayOfMonth(now)) return;

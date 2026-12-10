@@ -18,6 +18,10 @@ import {
   recordUsage,
   type UsageStore,
 } from "../usage";
+import {
+  experienceStore,
+  recordFinishedAssignment,
+} from "../learning/experience";
 
 /**
  * Step 25: every close job writes usage rows with one correlation ID
@@ -576,6 +580,25 @@ export class MonthlyClose extends WorkflowEntrypoint<
             kind: "close",
             name: "monthly_close_complete",
             outcome: "accepted",
+          });
+        } catch {
+          // best-effort
+        }
+        // Step 42: a finished assignment writes one experience row — what
+        // came in, what the worker did, that a person accepted it, cost
+        // tie-in by correlation ID. Best-effort: experience must never
+        // break the close. (Memory stand-in until the Neon table lands.)
+        try {
+          await recordFinishedAssignment(experienceStore(), {
+            orgId: companyId,
+            assignmentId: matterId,
+            correlationId,
+            kind: "assignment-run",
+            input: "monthly close " + period,
+            output:
+              "closed: " + posted.posted + " posted, " + reconcile.exceptions + " exceptions",
+            personAction: { accepted: true, note: "accountant signed off" },
+            at,
           });
         } catch {
           // best-effort
