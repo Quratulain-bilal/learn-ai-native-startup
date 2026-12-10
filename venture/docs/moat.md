@@ -22,14 +22,14 @@
 
 Each trigger is a measure with a threshold - **my thresholds, set by me** - where it stands today, and what I do when it crosses. Staying the expert-in-the-middle is a valid end state; the pivot is optional.
 
-| Measure | Today | Threshold (mine to set) | On crossing |
+| Measure | Today | Threshold (set 2026-12-10) | On crossing |
 | --- | --- | --- | --- |
-| Share of revenue that depends on one incumbent (QuickBooks/Xero marketplace or a vendor's channel) | 0 of 2 pilots (no revenue yet) | **PROPOSED 50%** - confirm | Review the pivot: diversify or own the channel |
-| Direct-channel CAC against marketplace CAC | CAC $100 per pilot (founder walk-ins, assumed founder cost) | **PROPOSED: pivot when direct CAC <= marketplace CAC** - confirm | Move to direct |
-| Cost of each adapter (build + keep passing contract tests) | 1 adapter, fake-vendor tested; sandbox run pending | **PROPOSED: more than 40 hours per adapter, or a contract failure open over 2 weeks** - confirm | Reconsider which vendors to support |
-| Domain coverage (confirmed edge cases per workflow) | 24 cases, 0 expert-approved rules yet | **PROPOSED: 20 confirmed cases AND a majority fixed** - confirm | The moat is real enough to sell on |
-| Incumbent pressure (a vendor ships our close for free, or closes its marketplace to us) | none recorded | **PROPOSED: any such event** - confirm | Review within a month |
+| Share of revenue that depends on one incumbent (QuickBooks/Xero marketplace or a vendor's channel) | 0 of 2 pilots (no revenue yet) | **50%** | Review the pivot: diversify or own the channel |
+| Direct-channel CAC against marketplace CAC | CAC $100 per pilot (founder walk-ins, assumed founder cost) | **Pivot when direct CAC <= marketplace CAC** | Move to direct |
+| Cost of each adapter (build + keep passing contract tests) | 1 adapter, fake-vendor tested; sandbox run pending | **More than 40 hours per adapter, or a contract failure open over 2 weeks** | Reconsider which vendors to support |
+| Domain coverage (confirmed edge cases per workflow) | 24 cases (munshi-confirmed), 0 expert-approved rules yet | **20 confirmed cases AND a majority fixed** | The moat is real enough to sell on |
+| Incumbent pressure (a vendor ships our close for free, or closes its marketplace to us) | none recorded | **Any such event** | Review within a month |
 
-**Do I pivot at all?** **PROPOSED: not yet** - stay the expert-in-the-middle while there are two pilots and no revenue; revisit when a threshold crosses. The decision is mine to confirm and is not recorded as made until I confirm it.
+**Do I pivot at all? Not yet** - stay the expert-in-the-middle while there are two pilots and no revenue; revisit when a threshold crosses. (Set by the founder, 2026-12-10.)
 
-Honest note: the thresholds above are **proposed by the AI co-founder and not yet confirmed** - they are the founder's numbers to set, so nothing here is a decision until the founder confirms each one. The measures and where each stands are filled from the repo's records.
+Honest note: the thresholds were set by the founder on 2026-12-10 after the AI co-founder proposed them; the measures and where each stands are filled from the repo's records.
