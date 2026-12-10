@@ -736,6 +736,92 @@ async function runToolCall(
           correlationId,
         };
       }
+      case "record_sale": {
+        const a = parsed.data as {
+          occurredOn: string;
+          currency: Currency;
+          paid: "cash" | "credit";
+          customerId?: string;
+          items: Array<{ description: string; amount: string }>;
+          idempotencyKey: string;
+        };
+
+        // Exact total, whole paisa - never a float.
+        let paisa = 0n;
+        for (const item of a.items) {
+          const [whole = "0", frac = ""] = item.amount.split(".");
+          paisa += BigInt(whole) * 100n + BigInt((frac + "00").slice(0, 2));
+        }
+        if (paisa <= 0n) {
+          return {
+            ok: false,
+            summary: "The sale total must be greater than zero.",
+            error: "Give each item an exact amount above zero, then try again.",
+            correlationId,
+          };
+        }
+        if (a.paid === "credit" && !a.customerId) {
+          return {
+            ok: false,
+            summary: "A credit sale needs the customer's code.",
+            error:
+              "Give customerId (the owner's code for that customer) so the amount goes on the udhaar khata, or record it as cash.",
+            correlationId,
+          };
+        }
+        const total = `${paisa / 100n}.${(paisa % 100n).toString().padStart(2, "0")}`;
+        const month = a.occurredOn.slice(0, 7);
+        const debitAccount = a.paid === "credit" ? `receivable:${a.customerId}` : "cash";
+        const posted = await door.postEntries(
+          ctx,
+          month,
+          [
+            {
+              date: a.occurredOn,
+              account: debitAccount,
+              debit: total,
+              currency: a.currency,
+              vendor: "sales",
+            },
+            {
+              date: a.occurredOn,
+              account: "sales",
+              credit: total,
+              currency: a.currency,
+              vendor: a.items.map((i) => i.description).join(", ").slice(0, 200),
+            },
+          ],
+          a.idempotencyKey,
+        );
+        if (posted.outcome === "refused") {
+          return {
+            ok: false,
+            summary: "The sale was refused by the door.",
+            error: "Check the date and amounts (exact decimals in one currency), then try again.",
+            correlationId,
+          };
+        }
+        if (posted.outcome === "duplicate") {
+          return {
+            ok: true,
+            summary: "This sale was already recorded; nothing was posted twice.",
+            data: { outcome: posted.outcome, total, itemCount: a.items.length, paid: a.paid },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: `Recorded a ${a.paid} sale of ${total} ${a.currency} (${a.items.length} item${a.items.length === 1 ? "" : "s"})${a.paid === "credit" ? ` on udhaar for ${a.customerId}` : ""}.`,
+          data: {
+            outcome: posted.outcome,
+            total,
+            itemCount: a.items.length,
+            paid: a.paid,
+            intentId: posted.intentId,
+          },
+          correlationId,
+        };
+      }
       case "post_entries": {
         const a = parsed.data as {
           period: string;

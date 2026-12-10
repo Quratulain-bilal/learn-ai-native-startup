@@ -38,9 +38,13 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
   - **Revenue:** 0 payers. pilot-01 would not take PKR 15,000 now, "jab bikri aur udhaar sahi likhna shuru ho jaye tab sochunga". pilot-02 same: "jab sheet mein bikri aur udhaar ek saath sahi mil jayein".
   - **Activation:** pilot-01 signed a close (2026-12-09). pilot-02's close never happened in the system - the owner made it in the register alone and forgot one or two credit figures there. 1 of 2 activated (50%, n=2, target 60%).
   - **Still manual:** sales entry, udhaar repayments, receipt-less expenses, expense receipts (both owners).
+  - **pilot-02's full answers (week 3):** sheet used 6 times, always the same day credit was given; ~4 hours saved; will go back to the register and the cash book, with many nights of accounting at month end; the receipt photo did not work ("kharche ki parchi ki photo se kaam nahi bana, haath se likhna pada") so expenses are still written by hand; repayments to customers are still tracked by hand; would recommend it - "Udhaar ka hisaab saaf rehta hai, bas shuru mein thora samajhna padta hai"; would pay for "udhaar ka hisaab aur kitna bacha", not for the work he still does himself; last month's close happened in the register alone and one or two credit figures were forgotten there.
   - **Both asked:** where does our data live, and can another shop see it? (Answered in the privacy page and the onboarding guide; the answer should also be in the first-run text.)
-- **What I changed:** _(pending - the heard items are sales-entry clarity, per-customer udhaar repayments on the sheet, receipt-less expenses, multi-item sales)_
-- **What happened:** _(pending - measure after the change)_
+- **What I changed:** (2026-12-10)
+  - **`record_sale`** - the missing way to write sales: every item of one sale in one call (suit, chadar, parde as three items), cash or udhaar, the total computed exactly in code, an idempotency key so a retry never doubles it, and a credit sale posts to `receivable:<customer code>` so it lands on the udhaar khata. 6 tests (`test/sales/record-sale.test.ts`).
+  - **The udhaar sheet** (`udhaar-khata.md`): a per-customer summary at the top (diya / wapas aaya / baqi), a payment line per payment with the balance at that moment, a multi-item example, and the rule that an expense with no receipt is still written ("parchi nahi").
+  - **Not changed, and why:** udhaar repayments inside the product (a `record_udhaar_payment` tool) need a receivable read model built from posted entries; that is the next cycle's work, not this one's.
+- **What happened:** _(pending - the owners try the sale tool for a week; measure against `metrics.md`)_
 - **Contract of success impact:** _(pending)_  
 
 ---

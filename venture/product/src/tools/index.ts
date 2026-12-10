@@ -192,6 +192,48 @@ export const recordExpense: ToolDefinition<
 // Keep the inferred type exported for callers that annotate arguments.
 export type { RecordExpenseInput };
 
+const recordSaleInput = z.object({
+  occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
+  currency: z.enum(["PKR", "USD"]),
+  paid: z.enum(["cash", "credit"]),
+  /** Required for a credit sale: the owner's code for the customer. */
+  customerId: z.string().min(1).max(100).optional(),
+  items: z
+    .array(
+      z.object({
+        description: z.string().min(1).max(200),
+        amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
+      }),
+    )
+    .min(1)
+    .max(20),
+  idempotencyKey: z.string().min(8).max(200),
+});
+
+export type RecordSaleInput = z.infer<typeof recordSaleInput>;
+
+export const recordSale: ToolDefinition<
+  typeof recordSaleInput,
+  {
+    outcome: string;
+    total: string;
+    itemCount: number;
+    paid: "cash" | "credit";
+    intentId?: string;
+  }
+> = {
+  name: "record_sale",
+  description:
+    "Record one sale for the signed-in company through the governed door. Every item of one sale goes in ONE call: items[] with a description and an exact amount each (suit, chadar, parde are three items, not three calls). paid is cash or credit; a credit sale needs customerId (the owner's code) so the amount lands on the udhaar khata. Use immediately when the owner tells you what was sold - do not ask for a receipt (sales have none). Requires an idempotency key so a retry never records twice. The total is computed exactly in code. Destructive: changes the books.",
+  input: recordSaleInput,
+  outputSummary:
+    "The outcome, the exact total, how many items, and whether it was cash or credit.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ outcome: "refused", total: "0.00", itemCount: 0, paid: "cash" as const }),
+};
+
 // ---------------------------------------------------------------------------
 // Close tools (step 21): the slice a reviewer drives from the connector
 // ---------------------------------------------------------------------------
@@ -535,6 +577,7 @@ export const TOOL_REGISTRY = {
   search_documents: searchDocuments,
   ask_books: askBooks,
   record_expense: recordExpense,
+  record_sale: recordSale,
   get_close_status: getCloseStatus,
   list_open_questions: listOpenQuestions,
   answer_question: answerQuestion,
