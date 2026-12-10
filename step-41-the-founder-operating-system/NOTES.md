@@ -4,13 +4,13 @@
 
 **Defence 6:** _record the up to 5 min Launch exit test (all three parts with evidence, the decision and the strongest argument against it, one thing I stopped doing myself) and paste the link here before tagging._
 
-## Status: everything buildable done - second AI review and Defence 6 pending (2026-12-10)
+## Status: verdict + second AI review done - only Defence 6 pending (2026-12-10)
 
-- Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, adjust-don't-launch), the strongest case against Scale updated, and the decision ticked: **stay in Launch**.
+- Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, do-not-launch), the strongest case against Scale rewritten with demand evidence as the headline, and the decision ticked: **stay in Launch**.
 - Dates (corrected 2026-12-10): targets 14 Nov (before any user), pilot contracts 16 Nov - four weeks of use, verdict 10 Dec; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached.
+- Second AI reviewed the gate (6/7/5); the review is weighed and folded in (`second-ai-review.md`): assumptions relabelled, Parts 2 and 3 downgraded, case-against reordered, steelman added, exit criteria + re-gate date (2026-01-08) set before the data. Re-graded 8/8/8 after one round.
 - The spec template has its first feature: `operations/specs/record-sale.md` (checklist item "one feature this week went through the template").
-- Second AI prompt ready: `second-ai-prompt.md` (paste below the line into ChatGPT/Codex, paste the review back).
-- Still before tagging: second AI review weighed + grades, Defence 6 link at the top, tag.
+- Still before tagging: Defence 6 link at the top, tag.
 
 ## What I did
 
@@ -26,7 +26,7 @@
 
 - The brief fills 1 of 5 numbers today: usage rows do not persist in the cron isolate until the Neon table is wired.
 - The audit is reconstructed; I will keep a real log for the next two weeks and correct it.
-- Defence 6 needs the video, and the second AI review needs a paste - so no tag until both are in.
+- Defence 6 needs the video - no tag until the link is at the top.
 
 ## Gilsdorf grades (one round after weighing the second AI, with evidence)
 
