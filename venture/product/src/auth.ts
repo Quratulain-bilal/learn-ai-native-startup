@@ -60,8 +60,24 @@ export interface CreateAuthOptions {
   baseURL?: string;
 }
 
+/** The empty table set Better Auth needs (email+password + organization). */
+export function freshAuthDb() {
+  return {
+    user: [],
+    session: [],
+    account: [],
+    verification: [],
+    organization: [],
+    member: [],
+    invitation: [],
+  } as { [key: string]: unknown[] };
+}
+
 export function createAuth(options: CreateAuthOptions) {
-  const database = options.database ?? memoryAdapter({});
+  // The memory adapter stores what the caller's db object already holds, so
+  // the tables Better Auth needs (email+password and the organization
+  // plugin) start as empty arrays. Stand-in until they land in Neon.
+  const database = options.database ?? memoryAdapter(freshAuthDb());
 
   return betterAuth({
     secret: options.secret,
@@ -69,6 +85,16 @@ export function createAuth(options: CreateAuthOptions) {
     database,
     emailAndPassword: {
       enabled: true,
+    },
+    // The database adapter is the memory stand-in (until Better Auth tables
+    // land in Neon), so a signed cookie cache keeps a session alive across
+    // isolate recycles. Membership is still re-checked on every request by
+    // `activeRole`, so a removed member is refused at once regardless.
+    session: {
+      cookieCache: {
+        enabled: true,
+        maxAge: 7 * 24 * 60 * 60,
+      },
     },
     plugins: [
       organization({
@@ -105,6 +131,29 @@ export function sessionFromAuth(authSession: {
     userId: authSession.user.id,
     ...(companyId ? { activeCompanyId: companyId } : {}),
   };
+}
+
+/**
+ * Re-check, on every request, that the signed-in person is an active member
+ * of the company on their session, and return their role. Any error is a
+ * refusal: an unknown user, a pending invitation and a removed member all
+ * come back as null (step 24: fail closed).
+ */
+export async function activeRole(
+  auth: Auth,
+  headers: Headers,
+  organizationId: string,
+): Promise<Role | null> {
+  try {
+    const res = (await auth.api.getActiveMemberRole({
+      headers,
+      query: { organizationId },
+    })) as { role?: unknown };
+    const role = typeof res?.role === "string" ? orgRoleToRole(res.role) : null;
+    return role;
+  } catch {
+    return null;
+  }
 }
 
 /** One-time code request body for linking a phone number (WhatsApp). */

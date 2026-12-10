@@ -156,3 +156,80 @@ describe("importBankCsv through the door", () => {
     expect(totalPaisa).toBe(10_310_000n); // PKR 103,100.00
   });
 });
+
+/**
+ * Step 26's real-file check: a bank's own CSV export
+ * (Date,Description,Debit,Credit,Balance, DD/MM/YYYY) must come through
+ * the same door. Sample statement, December 2026.
+ */
+const bankExportCsv = [
+  "Date,Description,Debit,Credit,Balance",
+  "01/12/2026,Opening balance,,,100000.00",
+  "02/12/2026,Cash deposit,,60000.00,160000.00",
+  "03/12/2026,Dukaan kiraya,45000.00,,115000.00",
+  "05/12/2026,Transfer to Lahore Fabrics,55000.00,,60000.00",
+  "08/12/2026,Easypaisa transfer from customer,,35000.00,95000.00",
+  "10/12/2026,K-Electric bill,12000.00,,83000.00",
+  "15/12/2026,Staff salary,20000.00,,63000.00",
+  "18/12/2026,Cash deposit,,90000.00,153000.00",
+  "22/12/2026,Raast transfer from customer,,25000.00,178000.00",
+].join("\n");
+
+describe("a bank's own CSV export", () => {
+  it("parses: dates flip to YYYY-MM-DD and the balance-only row is not a transaction", () => {
+    const parsed = parseBankCsv(bankExportCsv);
+    expect(parsed.ok).toBe(true);
+    if (!parsed.ok) return;
+    expect(parsed.entries).toHaveLength(8);
+    expect(parsed.entries[0]).toMatchObject({
+      date: "2026-12-02",
+      vendor: "Cash deposit",
+      account: "bank",
+      debit: "60000.00",
+      currency: "PKR",
+    });
+    expect(parsed.entries[7]).toMatchObject({
+      date: "2026-12-22",
+      vendor: "Raast transfer from customer",
+      debit: "25000.00",
+    });
+    // The opening balance is a checkpoint, not a spend or receipt.
+    expect(parsed.entries.some((e) => e.vendor === "Opening balance")).toBe(false);
+  });
+
+  it("posts through the door and all eight rows are visible", async () => {
+    const { door } = createFakeDoor(owner);
+    const outcome = await importBankCsv(
+      door,
+      owner,
+      "2026-12",
+      bankExportCsv,
+      "import-bank-export-0001",
+    );
+    expect(outcome.posted).toBe(true);
+    const rows = await door.listTransactions(owner, "2026-12");
+    expect(rows).toHaveLength(8);
+  });
+
+  it("a row with both debit and credit is refused and writes nothing", async () => {
+    const { door } = createFakeDoor(owner);
+    const csv = [
+      "Date,Description,Debit,Credit,Balance",
+      "02/12/2026,Cash deposit,100.00,200.00,1000.00",
+    ].join("\n");
+    const outcome = await importBankCsv(door, owner, "2026-12", csv, "import-bank-bad-0001");
+    expect(outcome.posted).toBe(false);
+    if (outcome.posted || !("errors" in outcome)) return;
+    expect(outcome.errors[0]).toContain("both debit and credit");
+    expect(await door.listTransactions(owner, "2026-12")).toHaveLength(0);
+  });
+
+  it("an impossible date is refused", () => {
+    const parsed = parseBankCsv(
+      ["Date,Description,Debit,Credit,Balance", "31/02/2026,Rent,45000.00,,55000.00"].join("\n"),
+    );
+    expect(parsed.ok).toBe(false);
+    if (parsed.ok) return;
+    expect(parsed.errors[0]).toContain("not a real DD/MM/YYYY date");
+  });
+});

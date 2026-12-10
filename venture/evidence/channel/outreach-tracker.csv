@@ -1,6 +1,7 @@
 contact_id,segment,experiment,status,touches,last_touch
-BK-001,bookkeeper,experiment-01,new,0,
-BK-002,bookkeeper,experiment-01,new,0,
+BK-001,bookkeeper,experiment-01,yes-conditional,1,2026-12-10
+BK-002,bookkeeper,experiment-01,ask-again-by-2026-12-24,1,2026-12-10
+BK-001-DEAL-A,bookkeeper,experiment-02,accepted-soft-no-promise,1,2026-12-10
 BK-001-SHOP-A,shop-owner,experiment-02,new,0,
 BK-001-SHOP-B,shop-owner,experiment-02,new,0,
-MUNSHI-PILOT01,bookkeeper,experiment-03,new,0,
+MUNSHI-PILOT01,bookkeeper,experiment-03,gated-close-unsigned,0,

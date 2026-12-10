@@ -11,8 +11,11 @@ import type { DsorDoor } from "./door";
 import type { JournalEntry, PostResult, TenantContext } from "./port";
 
 export const IMPORT_HEADER = ["date", "vendor", "amount", "currency", "account"] as const;
+/** The header a bank's own CSV export gives us (pilot format, step 26). */
+const BANK_EXPORT_HEADER = ["date", "description", "debit", "credit", "balance"] as const;
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
+const BANK_DATE = /^(\d{2})\/(\d{2})\/(\d{4})$/;
 const DECIMAL = /^\d+(\.\d{1,2})?$/;
 const CURRENCIES = ["PKR", "USD"] as const;
 
@@ -50,27 +53,96 @@ const isRealDate = (value: string): boolean => {
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
 };
 
-export function parseBankCsv(csv: string): ImportParse {
+/** DD/MM/YYYY (the pilot bank's export) -> YYYY-MM-DD, or null if not a real day. */
+const toIsoDate = (value: string): string | null => {
+  const m = BANK_DATE.exec(value);
+  if (!m) return null;
+  const [, dd, mm, yyyy] = m;
+  const iso = `${yyyy}-${mm}-${dd}`;
+  return isRealDate(iso) ? iso : null;
+};
+
+/**
+ * A bank's own export: Date,Description,Debit,Credit,Balance. Rows with
+ * neither debit nor credit (an opening balance, a balance checkpoint) are
+ * not transactions and are skipped; a row with both is refused. The
+ * statement carries no currency, so `defaultCurrency` (PKR unless the
+ * caller says otherwise) applies to every row.
+ */
+function parseBankExportCsv(lines: string[], defaultCurrency: string): ImportParse {
+  const errors: string[] = [];
+  const entries: JournalEntry[] = [];
+
+  for (let i = 1; i < lines.length; i++) {
+    const rowNo = i + 1;
+    const cells = splitLine(lines[i]!);
+    if (cells.length !== BANK_EXPORT_HEADER.length) {
+      errors.push(`Row ${rowNo}: expected ${BANK_EXPORT_HEADER.length} columns, got ${cells.length}.`);
+      continue;
+    }
+    const [dateRaw, description, debit, credit] = cells as [string, string, string, string];
+    if (!debit && !credit) continue; // balance-only row, not a transaction
+
+    const date = toIsoDate(dateRaw);
+    if (!date) {
+      errors.push(`Row ${rowNo}: date '${dateRaw}' is not a real DD/MM/YYYY date.`);
+    }
+    if (!description) errors.push(`Row ${rowNo}: description is empty.`);
+    if (debit && credit) {
+      errors.push(`Row ${rowNo}: both debit and credit are filled; a row has one or the other.`);
+    }
+    const amount = debit || credit;
+    if (!DECIMAL.test(amount)) {
+      errors.push(`Row ${rowNo}: amount '${amount}' is not an exact decimal (e.g. 4250.00).`);
+    } else if (Number(amount) <= 0) {
+      errors.push(`Row ${rowNo}: amount must be greater than zero.`);
+    }
+    if (!CURRENCIES.includes(defaultCurrency as (typeof CURRENCIES)[number])) {
+      errors.push(`Row ${rowNo}: currency '${defaultCurrency}' must be one of ${CURRENCIES.join(", ")}.`);
+    }
+
+    entries.push({
+      date: date ?? dateRaw,
+      vendor: description,
+      account: "bank",
+      debit: amount,
+      currency: defaultCurrency as JournalEntry["currency"],
+    });
+  }
+
+  if (lines.length === 1) {
+    errors.push("The file has a header but no rows.");
+  }
+  return errors.length > 0 ? { ok: false, errors } : { ok: true, entries };
+}
+
+export function parseBankCsv(csv: string, defaultCurrency = "PKR"): ImportParse {
   const lines = csv
     .split(/\r?\n/)
     .map((l) => l.trim())
     .filter((l) => l.length > 0);
-  const errors: string[] = [];
 
   if (lines.length === 0) {
     return { ok: false, errors: ["The file is empty."] };
   }
 
   const header = splitLine(lines[0]!).map((h) => h.toLowerCase());
-  if (header.length !== IMPORT_HEADER.length || IMPORT_HEADER.some((h, i) => header[i] !== h)) {
+  const matches = (want: readonly string[]): boolean =>
+    header.length === want.length && want.every((h, i) => header[i] === h);
+
+  if (matches(BANK_EXPORT_HEADER)) {
+    return parseBankExportCsv(lines, defaultCurrency);
+  }
+  if (!matches(IMPORT_HEADER)) {
     return {
       ok: false,
       errors: [
-        `Header must be exactly: ${IMPORT_HEADER.join(",")}. Got: ${lines[0]}`,
+        `Header must be exactly: ${IMPORT_HEADER.join(",")} (or a bank export: ${BANK_EXPORT_HEADER.join(",")}). Got: ${lines[0]}`,
       ],
     };
   }
 
+  const errors: string[] = [];
   const entries: JournalEntry[] = [];
   for (let i = 1; i < lines.length; i++) {
     const rowNo = i + 1;
