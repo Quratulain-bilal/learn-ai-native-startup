@@ -28,9 +28,11 @@
 - The audit is reconstructed; I will keep a real log for the next two weeks and correct it.
 - Defence 6 needs the video, and the second AI review needs a paste - so no tag until both are in.
 
-## Gilsdorf grades
+## Gilsdorf grades (one round after weighing the second AI, with evidence)
 
-(pending the second AI review - graded with evidence after weighing it, as in step 27)
+- **Evidence vs claims: 8/10.** Every part now separates artefacts from assumptions (unit economics moved to "assumptions", Parts 2 and 3 downgraded to pending / does-not-pass with their gaps named, including that the load run used the fake adapter). Not 10: nothing independent has confirmed any artefact (self-attestation stated as a limit).
+- **Decision follows from evidence: 8/10.** Stay in Launch is forced by 0 of 2 payers; wording aligned to the verdict's "do not launch"; the alternatives (wrong ICP, wrong scope, nobody-pays) are weighed with loss interviews as the cheap test; all three next steps have exit criteria frozen before the data, a re-gate date (2026-01-08) and the kill/pivot condition carried over. Not 10: the pass-numbers for the re-gate are named here but must be formally frozen in the file before 8 January.
+- **Case against Scale: 8/10.** Headlined with the demand failure (0 of 2 paid, 0 of 3 closes, 1 signed close in four weeks), absences demoted, steelman for Scale added and answered. Not 10: the steelman is answered by argument, not by evidence - Part 2's three gaps are named but not yet closed.
 
 ## What I would do differently
 

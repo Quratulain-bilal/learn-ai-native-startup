@@ -2,20 +2,26 @@
 
 Read against `venture/docs/` and `venture/evidence/`. Each part has evidence for and against, and a proposed verdict. **The decision is the founder's** - written at the end.
 
+> Second AI review (2026-12-10, scores 6/7/5) weighed and folded in: unit economics relabelled as assumptions, Part 2 downgraded to pending, Part 3 downgraded, the case against Scale re-ordered with demand evidence as the headline, a steelman for Scale added, and exit criteria + a re-gate date added to the plan. Full review: `step-41-the-founder-operating-system/second-ai-review.md`.
+
 ## Part 1: Repeatable growth with known unit economics
 
 Passes when one channel brings customers at a known CAC, and LTV and payback are known and defensible.
 
-**For:**
-- `venture/docs/unit-economics.md`: CAC about $100 per pilot customer (walk-ins, founder time assumed at $10/hour), LTV $289-$578, payback 2.1 months - all resting on 2 pilots and stated assumptions.
-- `venture/docs/channel.md`: one channel chosen from evidence (bookkeeper referral), three experiments planned.
+**Assumptions (not evidence - the review's correction):**
+- `venture/docs/unit-economics.md`: CAC about $100 per pilot customer, LTV $289-$578, payback 2.1 months. These model the cost of acquiring **free pilots**, not paying customers; revenue is 0, so LTV and payback rest on a price nobody has paid.
+- `venture/docs/channel.md`: bookkeeper referral chosen from interview evidence - stated preference; referral has produced 0 actual customers.
+
+**For (real evidence):**
+- The frozen targets (`metrics.md`, 14 Nov, before any user) exist and were not moved - the discipline itself holds.
+- The "Against" column below is honest and complete.
 
 **Against:**
-- No channel has brought a customer yet: the experiments have not run (step 40 on HOLD), so there is no measured CAC for the chosen channel.
-- Step 27's verdict is in and it says do not launch: revenue 0 against the frozen bar of 3 paid closes, referral 0, activation 50% vs 60%, and both pilots declining PKR 15,000 (`venture/docs/pmf-verdict.md`).
-- The pilot is n=2 with one signed close.
+- No channel has brought a customer: the experiments have not run (step 40 on HOLD), so there is no measured CAC for the chosen channel.
+- Step 27's verdict says **do not launch**: revenue 0 against the frozen bar of 3 paid closes, referral 0, **0 of 2 pilots paid at PKR 15,000**, and **1 of 2 activated** (a 60% bar at n=2 can only be 0, 50 or 100 - reported as the count, not the percentage).
+- Two for two rejecting the price is a willingness-to-pay failure with no explanation yet: nobody has said why they declined or what they would pay.
 
-**Proposed: does not pass yet.**
+**Proposed: does not pass yet.** The single piece of evidence that would change this part: **a paid conversion at the price the LTV model assumes**, from any shop - ideally one not recruited personally. Cheaper substitute while that waits: structured loss interviews with both pilots on why they declined and what they would pay.
 
 ## Part 2: A product that holds production load
 
@@ -28,9 +34,12 @@ Passes when load, service levels, alerts, restores and a drill are all evidenced
 - The cross-tenant suite passes in every step since 30.
 
 **Against:**
-- Defence 5 is not recorded yet (the step 34 video), so the gate's own walkthrough is missing.
+- Defence 5 (the step 34 video) is not recorded, so by this gate's own requirement the part is **pending, not passing**.
+- **The load test ran on the in-memory fake adapter** (`load-report.md`, honest limits: Neon wiring exists as code but the entry worker used the fake) - it did not exercise the real persistence write path that will dominate production load. "Holds production load" is overstated until a run against Neon says otherwise.
+- The restore drill matched **row counts**, not checksums or application-level integrity, and no recovery time was measured.
+- The incident drill's 16 fixes are asserted as done; no second drill has proven them.
 
-**Proposed: evidence passes; the defence video is pending.**
+**Proposed: pending** (the strongest artefacts in the gate, with three named gaps: defence video, real-path load run, second incident drill).
 
 ## Part 3: Operations that run without the founder
 
@@ -42,21 +51,37 @@ Passes when the routine runs on schedule and by written rules, and I can name wh
 - Three founder-only items named: signing a close, approving a deploy or commit, prices/legal/real people.
 
 **Against:**
-- The brief can fill only one of its five numbers today (paying customers): usage rows do not persist in the cron isolate until the Neon table is wired, so four are honestly reported as missing.
-- `founder-audit.md` is reconstructed from the repo trail, not from a real two-week time log.
+- The brief fills only one of its five numbers today (usage rows do not persist in the cron isolate until the Neon table is wired), so four of five are honestly reported as missing - a tested schedule over missing data is a demo, not an operation.
+- `founder-audit.md` is reconstructed from the repo trail, not from a real two-week time log; it documents the founder's work, not the absence of it.
 - Production outreach needs sign-in (Better Auth) before it can run there.
+- The founder-only list is most of what matters; nothing independent has confirmed any of this (self-attestation: the founder and the AI wrote and graded it).
 
-**Proposed: partial - the rules and the schedule exist; the data feeds and one real week are missing.**
+**Proposed: does not pass yet** (the review's correction - "partial" was generous). The rules and the schedule exist; the data feeds, one real week and sign-in do not.
 
 ## The strongest case that I am not ready for Scale
 
-- The one number the Launch stage exists to prove - that a channel brings customers repeatably at a known CAC - has zero measurements. Scaling now would spend money on growth before fit, the most expensive mistake the playbook names.
-- Step 27's verdict, written against frozen targets, is "adjust and run more cycles": 0 payers, 0 referrals, and both owners predicting a return to the register at month end. The evidence says fix and re-measure, not grow.
-- Usage persistence is still a stand-in: the brief, the cost per close and the autonomy rate cannot be computed from real rows in production.
+Headlined as the review demanded - the demand evidence first:
+
+1. **Nobody has paid.** 0 of 2 pilots at PKR 15,000, 0 of 3 paid closes, 0 full-service, 0 referrals, 1 signed close in four weeks. Scaling spends money to acquire more of a thing nobody has bought - the most expensive mistake the playbook names.
+2. **The chosen channel has never produced a customer**, so there is no CAC to scale against - an absence of data, but the plan would be built on it anyway.
+3. **The load evidence does not cover the real write path** (fake adapter), and the operations part of the gate does not yet run without the founder on real data.
+
+## The strongest case FOR Scale (steelmanned, then answered)
+
+Part 2 is close to ready: load held at 10x, a real restore worked, the incident drill found and fixed 16 gaps, the cross-tenant suite has passed since step 30, and the status page is live. The product side of the company is ahead of the go-to-market side; waiting adds no product knowledge, only time. **Answered:** the gate exists to test growth, not engineering - and growth has 0 measurements. Waiting does not cost a product lead; launching without a CAC costs money and a re-set of the brand with the first shops. The engineering head start is real and is exactly what makes the next four weeks of channel work affordable.
 
 ## Decision (the founder writes this)
 
 - [ ] Go on to Scale
 - [x] Stay in Launch and fix what is missing
 
-**Decision: stay in Launch** (confirmed 2026-12-10, after step 27's verdict landed - it agrees with the proposal: adjust, do not launch). The next three things, in order: run step 40's first experiment (bookkeeper referral) and fill the funnel, wire persisted usage rows so the brief and autonomy rate are computed, and recruit the 3-5 new shops plus the price test that `pmf-verdict.md` section 7 requires. Then defend the gate with the numbers.
+**Decision: stay in Launch** - which is the PMF verdict's **do not launch** in gate form (the wording is aligned on purpose; "adjust" is the verdict's plan, "do not launch" is its verdict). The alternatives were weighed, not skipped: **wrong ICP** (possible - the price test and new shops test it), **wrong product scope** (possible - the udhaar-vs-close question is in the verdict's plan), **nobody pays for this** (live hypothesis - the loss interviews are the cheapest test). The price test assumes it is a pricing problem; the loss interviews exist so that assumption cannot hide.
+
+**The next three, each with its exit criterion set before the data arrives:**
+1. **Run step 40's first experiment** - exit when `funnel.md` has real stage numbers and a calculated CAC for the channel (or a written refutation of the hypothesis). Due by **2026-01-08**.
+2. **Wire persisted usage rows** - exit when the Monday brief fills 5 of 5 numbers from real rows. Due by **2026-01-08**.
+3. **Recruit 3-5 new shops and run the price test** - exit when at least one shop has paid anything without being asked twice, **or** both loss interviews are done and recorded with what each would pay. Due by **2026-01-08**.
+
+**Re-gate: 2026-01-08** (Day 30 from activation), with pass numbers frozen in this file **before** that date: the frozen `metrics.md` bar (≥3 paid closes, ≥1 full-service, ≥1 repeat, ≥1 qualified referral) plus Part 2's three named gaps closed. **Kill/pivot condition, unchanged from `pmf-verdict.md`:** 31 December with the books back in the register and still 0 payments -> return to the Idea stage; new shops declining the close but taking the udhaar-only offer -> pivot to the udhaar wedge.
+
+**Honest limit:** every line of evidence here was produced and graded by the founder and their AI teammate; nothing independent has confirmed it. The second AI review of this gate is that closest available check, and its review is filed with this step.
