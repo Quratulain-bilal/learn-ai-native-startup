@@ -4,11 +4,12 @@
 
 **Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) and paste the link here before tagging._
 
-## Status: verdict written (2026-12-10) - Defence 4 and second-AI review pending
+## Status: verdict written, second AI review weighed (2026-12-10) - Defence 4 pending
 
-- Cycle 1: complete. Cycle 2: heard/changed/happened all recorded (sheet used 5-6 times, 3-4 hours saved, register not dropped). Cycle 3: **heard done** (Sean Ellis n=2: one very, one somewhat; 0 payers; 1 of 2 activated; pilot-02's full week-3 answers in the log), **changed done** (`record_sale` + upgraded udhaar sheet, 6 tests green), **measured pending** - the owners try the sale tool for a week.
-- `pmf-verdict.md` has all seven sections with n=2 numbers against the frozen targets, false positives called out, the case against with my answer, the three diagnostic questions answered, and the decision: **adjust and run more cycles**, with what would reverse it.
-- Still before tagging: second AI review (step instruction 5), Defence 4 link at the top, Gilsdorf grades, "what I would do differently", reflection lines.
+- Cycles 1-3: heard/changed recorded for all three; cycle 3's measurement (owners try `record_sale` for a week) still pending. Dates corrected after review: three cycles ran 9-10 December, not three weeks.
+- `pmf-verdict.md` has all seven sections. Second AI graded it 6/5/5; full review in `second-ai-review.md`. I accepted its main points (Day-7 not evaluable yet, stronger case against, "unprompted" softened, reversal bar relabelled, calendar and register-share measure added, 3-5 new shops + price test) and rejected two (goalpost implication - targets 8 Dec precede first user 9 Dec; "no pre-set bar" for Sean Ellis is by design). Re-graded after one improvement round: numbers 8/10, case against 8/10, decision 8/10, with evidence in `second-ai-review.md`.
+- Decision: **adjust and run more cycles**, harder form (new shops, price test, 31 Dec month-end checkpoint). Frozen `metrics.md` targets unchanged.
+- Still before tagging: Defence 4 link at the top, "what I would do differently", reflection lines, tag.
 
 ## What I did
 
