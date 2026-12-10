@@ -234,6 +234,56 @@ export const recordSale: ToolDefinition<
   execute: async () => ({ outcome: "refused", total: "0.00", itemCount: 0, paid: "cash" as const }),
 };
 
+const recordUdhaarPaymentInput = z.object({
+  occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
+  currency: z.enum(["PKR", "USD"]),
+  /** The owner's code for the customer whose udhaar is being repaid. */
+  customerId: z.string().min(1).max(100),
+  amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
+  idempotencyKey: z.string().min(8).max(200),
+});
+
+export type RecordUdhaarPaymentInput = z.infer<typeof recordUdhaarPaymentInput>;
+
+export const recordUdhaarPayment: ToolDefinition<
+  typeof recordUdhaarPaymentInput,
+  { outcome: string; amount: string; customerId: string; intentId?: string }
+> = {
+  name: "record_udhaar_payment",
+  description:
+    "Record money a customer paid back on their udhaar (credit balance) through the governed door. Use the moment the owner says a customer paid: amount, customerId (the owner's code), date, key - call with what they gave, omit nothing they said. The payment lowers that customer's balance on the udhaar khata. Requires an idempotency key so a retry never records twice. Amount is an exact decimal string with its currency - never a float. Destructive: changes the books.",
+  input: recordUdhaarPaymentInput,
+  outputSummary: "The outcome, the exact amount, the customer code, and any intent id.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ outcome: "refused", amount: "0.00", customerId: "" }),
+};
+
+const recordOpeningCashInput = z.object({
+  occurredOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "occurredOn must be YYYY-MM-DD"),
+  currency: z.enum(["PKR", "USD"]),
+  amount: z.string().regex(/^\d+(\.\d{1,2})?$/, "amount must be an exact decimal string"),
+  idempotencyKey: z.string().min(8).max(200),
+});
+
+export type RecordOpeningCashInput = z.infer<typeof recordOpeningCashInput>;
+
+export const recordOpeningCash: ToolDefinition<
+  typeof recordOpeningCashInput,
+  { outcome: string; amount: string; intentId?: string }
+> = {
+  name: "record_opening_cash",
+  description:
+    "Record the opening cash a shop started a month with, through the governed door. Use when the owner says how much cash was in hand at the start of a period ('month ke shuru mein thaay mein X tha', 'opening cash'). Posts cash against opening-balance for that date. Requires an idempotency key so a retry never records twice. Amount is an exact decimal string with its currency - never a float. Destructive: changes the books.",
+  input: recordOpeningCashInput,
+  outputSummary: "The outcome, the exact amount, and any intent id.",
+  role: "reviewer",
+  readOnly: false,
+  destructive: true,
+  execute: async () => ({ outcome: "refused", amount: "0.00" }),
+};
+
 // ---------------------------------------------------------------------------
 // Close tools (step 21): the slice a reviewer drives from the connector
 // ---------------------------------------------------------------------------
@@ -578,6 +628,8 @@ export const TOOL_REGISTRY = {
   ask_books: askBooks,
   record_expense: recordExpense,
   record_sale: recordSale,
+  record_udhaar_payment: recordUdhaarPayment,
+  record_opening_cash: recordOpeningCash,
   get_close_status: getCloseStatus,
   list_open_questions: listOpenQuestions,
   answer_question: answerQuestion,

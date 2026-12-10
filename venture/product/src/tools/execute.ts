@@ -822,6 +822,138 @@ async function runToolCall(
           correlationId,
         };
       }
+      case "record_udhaar_payment": {
+        const a = parsed.data as {
+          occurredOn: string;
+          currency: Currency;
+          customerId: string;
+          amount: string;
+          idempotencyKey: string;
+        };
+        {
+          const [whole = "0", frac = ""] = a.amount.split(".");
+          if (BigInt(whole) * 100n + BigInt((frac + "00").slice(0, 2)) <= 0n) {
+            return {
+              ok: false,
+              summary: "The payment must be greater than zero.",
+              error: "Give the exact amount the customer paid back, above zero.",
+              correlationId,
+            };
+          }
+        }
+        const month = a.occurredOn.slice(0, 7);
+        const posted = await door.postEntries(
+          ctx,
+          month,
+          [
+            {
+              date: a.occurredOn,
+              account: "cash",
+              debit: a.amount,
+              currency: a.currency,
+              vendor: "udhaar-payment",
+            },
+            {
+              date: a.occurredOn,
+              account: `receivable:${a.customerId}`,
+              credit: a.amount,
+              currency: a.currency,
+              vendor: "udhaar-payment",
+            },
+          ],
+          a.idempotencyKey,
+        );
+        if (posted.outcome === "refused") {
+          return {
+            ok: false,
+            summary: "The udhaar payment was refused by the door.",
+            error: "Check the date and amount (exact decimal in one currency), then try again.",
+            correlationId,
+          };
+        }
+        if (posted.outcome === "duplicate") {
+          return {
+            ok: true,
+            summary: "This udhaar payment was already recorded; nothing was posted twice.",
+            data: { outcome: posted.outcome, amount: a.amount, customerId: a.customerId },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: `Recorded ${a.amount} ${a.currency} paid back by ${a.customerId}; their udhaar balance is lower by that amount.`,
+          data: {
+            outcome: posted.outcome,
+            amount: a.amount,
+            customerId: a.customerId,
+            intentId: posted.intentId,
+          },
+          correlationId,
+        };
+      }
+      case "record_opening_cash": {
+        const a = parsed.data as {
+          occurredOn: string;
+          currency: Currency;
+          amount: string;
+          idempotencyKey: string;
+        };
+        {
+          const [whole = "0", frac = ""] = a.amount.split(".");
+          if (BigInt(whole) * 100n + BigInt((frac + "00").slice(0, 2)) <= 0n) {
+            return {
+              ok: false,
+              summary: "The opening cash must be greater than zero.",
+              error: "Give the exact cash in hand at the start of the period, above zero.",
+              correlationId,
+            };
+          }
+        }
+        const month = a.occurredOn.slice(0, 7);
+        const posted = await door.postEntries(
+          ctx,
+          month,
+          [
+            {
+              date: a.occurredOn,
+              account: "cash",
+              debit: a.amount,
+              currency: a.currency,
+              vendor: "opening-cash",
+            },
+            {
+              date: a.occurredOn,
+              account: "opening-balance",
+              credit: a.amount,
+              currency: a.currency,
+              vendor: "opening-cash",
+            },
+          ],
+          a.idempotencyKey,
+        );
+        if (posted.outcome === "refused") {
+          return {
+            ok: false,
+            summary: "The opening cash was refused by the door.",
+            error: "Check the date and amount (exact decimal in one currency), then try again.",
+            correlationId,
+          };
+        }
+        if (posted.outcome === "duplicate") {
+          return {
+            ok: true,
+            summary: "This opening cash was already recorded; nothing was posted twice.",
+            data: { outcome: posted.outcome, amount: a.amount },
+            correlationId,
+          };
+        }
+        return {
+          ok: true,
+          summary: `Recorded opening cash of ${a.amount} ${a.currency} on ${a.occurredOn}.`,
+          data: { outcome: posted.outcome, amount: a.amount, intentId: posted.intentId },
+          correlationId,
+        };
+      }
       case "post_entries": {
         const a = parsed.data as {
           period: string;

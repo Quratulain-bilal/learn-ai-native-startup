@@ -113,6 +113,9 @@ export function paidActionFor(toolName: string): PaidAction {
     case "submit_review":
       return "start_work";
     case "record_expense":
+    case "record_sale":
+    case "record_udhaar_payment":
+    case "record_opening_cash":
     case "answer_question":
     case "post_entries":
     case "save_review_draft":

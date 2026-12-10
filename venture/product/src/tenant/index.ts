@@ -1,4 +1,4 @@
-import type { Role } from "../dsor/port";
+﻿import type { Role } from "../dsor/port";
 
 /**
  * Tenant module (step 20): the ONE place that works out who is calling and
@@ -119,6 +119,8 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "show_dashboard",
     "record_expense",
     "record_sale",
+    "record_udhaar_payment",
+    "record_opening_cash",
     "attach_document",
     "request_approval",
     "post_entries",
@@ -144,6 +146,8 @@ export const ROLE_CAN: Record<Role, ReadonlySet<string>> = {
     "show_dashboard",
     "record_expense",
     "record_sale",
+    "record_udhaar_payment",
+    "record_opening_cash",
     "attach_document",
     "request_approval",
     "post_entries",
