@@ -19,6 +19,22 @@
 | --- | --- | --- | --- | --- |
 | _(after the week)_ | | | | |
 
+## Misaal - the format only (EXAMPLE, not evidence)
+
+Ye rows kisi asli hafte ki nahi hain: sirf dikhati hain ke log kaisa bhara jata hai. Asli log asli records se aayega.
+
+| # | What stalled | Who needed a person | What went wrong | Cause | Fix |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A shop asked about a wrong cash figure | expert (owner escalation) | Took 2 days; the shop chased once | support-triage cannot call ask_books (its contract) | Route it straight to the owner, or widen the contract with a read-only aggregate tool |
+| 2 | A renewal reminder went out on the wrong date | nobody - the worker did it | The renewal date came from the bank memo, not the contract | two sources for one date | Agree one source for the renewal date |
+| 3 | A bank CSV in a new format was refused whole | the munshi | Not even the 20 good rows imported | the parser is all-or-nothing | Accept/reject per row, and ask about the bad ones |
+| 4 | Two shops' closes waited | expert | The approval link landed in spam | delivery channel | Send the approval link on WhatsApp too |
+| 5 | A shop said "my data is showing to someone else" | founder (emergency channel) | Answered in 3 hours; it was the shop's own old login | shop confusion, not a leak | Add one check to the support script |
+
+## Submission text (paste this, then replace it after the week)
+
+> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (cover by role agreed); the log will be written from the workers' records afterwards. It is not claimed as taken.
+
 ## The honest rule
 
 A week planned but never taken proves nothing. Until this file has the log filled from real records, the step's week-away item is **pending**, and the NOTES say so.
