@@ -4,19 +4,17 @@
 
 **Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) and paste the link here before tagging._
 
-## Status: BLOCKED on real pilot evidence (2026-12-10)
+## Status: PARTIAL - week-3 answers are in (2026-12-10)
 
-Step 27 needs at least three completed iteration cycles (heard -> changed -> measured). Today the iteration log has:
-
-- Cycle 1: complete (signed close, 2026-12-09)
-- Cycle 2: heard + changed done, **measured half pending** (owner uses the udhaar sheet for a week)
-- Cycle 3: not started
-
-No verdict can be written honestly until cycle 3 is complete. Inventing numbers would fail the gate. What is ready is the template (`venture/docs/pmf-verdict.md`) and the targets it compares against (`venture/docs/metrics.md`, frozen at step 25).
+- Cycle 1: complete. Cycle 2: heard/changed/happened all recorded (sheet used 5-6 times, 3-4 hours saved, register not dropped). Cycle 3: **heard done** (Sean Ellis n=2: one very, one somewhat; 0 payers; 1 of 2 activated), **changed/measured pending**.
+- `pmf-verdict.md` sections 1-4 are filled with n=2 numbers against the frozen targets, with the false positives called out; sections 5-7 wait for the changes.
+- No verdict and no decision yet: with n=2 and 0 payers an honest verdict cannot be "has fit". The likely decision is "adjust and run more cycles" - the founder writes it after the next measurement.
 
 ## What I did
 
-- Wrote `venture/docs/pmf-verdict.md` as a template: the seven sections, each marked pending, with the exact source of its numbers named.
+- Asked the week-3 questions (retention, Sean Ellis, referral, willingness to pay, what is still manual, open questions).
+- Recorded both owners' answers in `iteration-log.md` (cycles 2 and 3) and filled the verdict's sections 1-4.
+- Answered both owners' data question: the books live in Neon per company under row-level security, receipts under the company's own prefix, only roles the company gave can see them, and cross-tenant tests prove the separation (also on /privacy).
 
 ## Next (when week 3 arrives)
 

@@ -25,15 +25,22 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
   - Hard: **credit (udhaar)** had to be remembered separately - who owes how much.
   - Hard: expenses with **no receipt** (rickshaw, chai) were awkward to record.
 - **What I changed:** Built an exact udhaar khata (`src/receivables.ts`: per-customer balance, payments, overpayment shown not hidden, biggest debt first; 6/6 tests) and an owner sheet (`udhaar-khata.md`). December credit (70,000 across 3 customers) is recorded in the close with codes only.
-- **What happened:** _(pending - owner uses the sheet for a week; measure against `metrics.md`)_
-- **Contract of success impact:** _(pending)_
+- **What happened:** (reported by both owners, week 3 - n=2, their word, not measured) pilot-01 used the sheet 5 times, pilot-02 6 times, always on the day credit was given. Both saved 3-4 hours. Both still keep sales and udhaar in a register by hand as well. pilot-02: udhaar coming back per customer is not visible in the sheet; several cloth types in one sale is hard to write as one line.
+- **Contract of success impact:** time saved is real (3-4 hours), but the sheet did not replace the register: 0 of 2 shops dropped it.
 
 ## Cycle 3
 
-- **Week:** week-03+  
-- **What we heard:** _(pending)_  
-- **What I changed:** _(pending)_  
-- **What happened:** _(pending)_  
+- **Week:** week-03
+- **What we heard:** (pilot-01 and pilot-02, week 3)
+  - **Retention:** both still use it every week ("abhi bhi use kar raha hoon, har hafte").
+  - **Sean Ellis:** pilot-01 "bohat bura" (very disappointed), pilot-02 "thora bura" (somewhat disappointed) - n=2, too small for a rate.
+  - **Referral:** both say they would recommend it; neither names a new shop yet.
+  - **Revenue:** 0 payers. pilot-01 would not take PKR 15,000 now, "jab bikri aur udhaar sahi likhna shuru ho jaye tab sochunga". pilot-02 same: "jab sheet mein bikri aur udhaar ek saath sahi mil jayein".
+  - **Activation:** pilot-01 signed a close (2026-12-09). pilot-02's close never happened in the system - the owner made it in the register alone and forgot one or two credit figures there. 1 of 2 activated (50%, n=2, target 60%).
+  - **Still manual:** sales entry, udhaar repayments, receipt-less expenses, expense receipts (both owners).
+  - **Both asked:** where does our data live, and can another shop see it? (Answered in the privacy page and the onboarding guide; the answer should also be in the first-run text.)
+- **What I changed:** _(pending - the heard items are sales-entry clarity, per-customer udhaar repayments on the sheet, receipt-less expenses, multi-item sales)_
+- **What happened:** _(pending - measure after the change)_
 - **Contract of success impact:** _(pending)_  
 
 ---
