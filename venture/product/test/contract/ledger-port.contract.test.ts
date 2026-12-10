@@ -7,6 +7,11 @@ import {
   QuickBooksLedgerAdapter,
 } from "../../src/dsor/adapters/quickbooks";
 import { FakeQboVendor } from "../../src/dsor/adapters/quickbooks-fake";
+import {
+  EncryptedMemoryXeroTokenStore,
+  XeroLedgerAdapter,
+} from "../../src/dsor/adapters/xero";
+import { FakeXeroVendor } from "../../src/dsor/adapters/xero-fake";
 
 /**
  * Contract suite: every LedgerPort adapter must pass these tests.
@@ -84,6 +89,42 @@ const fixtures: AdapterFixture[] = [
           vendor: "Metro Flour",
           amount: "4250.00",
           account: "supplies",
+        });
+      };
+      return { port, door, seed };
+    },
+  },
+  {
+    // Step 44: the second external adapter, same suite. The fake vendor keeps
+    // CI fast; the real Xero demo company is checked by scripts/xero-smoke.mjs.
+    name: "xero (fake vendor)",
+    build: () => {
+      const vendor = new FakeXeroVendor();
+      const tokens = new EncryptedMemoryXeroTokenStore(new Uint8Array(32).fill(5));
+      const members = new Set<string>();
+      const tenants = new Map<string, string>();
+      const port = new XeroLedgerAdapter({
+        client: vendor,
+        tokens,
+        authority: { hasMember: (companyId, userId) => members.has(`${companyId}:${userId}`) },
+        tenants: { connectedTenant: (companyId) => tenants.get(companyId) ?? null },
+        sleep: async () => {},
+      });
+      const door = new Door({ port });
+      const seed = async (ctx: TenantContext) => {
+        members.add(`${ctx.companyId}:${ctx.userId}`);
+        const tenantId = `tenant-${ctx.companyId}`;
+        tenants.set(ctx.companyId, tenantId);
+        await tokens.put(ctx.companyId, {
+          accessToken: `access-${ctx.companyId}`,
+          tenantId,
+          expiresAt: "2099-01-01T00:00:00Z",
+        });
+        vendor.seedBankTransaction(tenantId, {
+          date: "2026-11-03",
+          contact: "Metro Flour",
+          total: "4250.00",
+          accountCode: "300",
         });
       };
       return { port, door, seed };
