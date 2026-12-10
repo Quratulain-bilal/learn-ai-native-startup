@@ -32,4 +32,6 @@ Fixed costs of $1,870/month is the load-bearing assumption: the founders' pay al
 - The fixed cost is mostly founders' pay, which is ours to set: an investor*'s* money would not add customers faster than our channel can (the pipeline has 2 replied, 2 pilot-agreed).
 - The first thing money would buy is not speed but survival of a negative month.
 
-**What would change it:** a signed multi-shop contract (an accounting firm, or a bookkeeper with 10+ shops) that the current capacity cannot serve, or a channel that clearly converts with more founder time, or the shops' renewals proving retention. **The decision is the founder's** - recorded here as a recommendation, not a decision, until the founder confirms it in the decision log.
+**What would change it:** a signed multi-shop contract (an accounting firm, or a bookkeeper with 10+ shops) that the current capacity cannot serve, or a channel that clearly converts with more founder time, or the shops' renewals proving retention.
+
+**Decision (founder, 2026-12-10): bootstrap.** The founder asked to proceed with the AI co-founder's recommendation; she can change it, and a change resets nothing because no outside money exists. Revisit at the first renewal.

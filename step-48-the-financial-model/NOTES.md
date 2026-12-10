@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | A tested twelve-month model with break-even and runway, every assumption labelled | `reports/financial-model.ts`, 7 tests, `Labelled` inputs | ✅ |
 | `fleet-and-price.md` with build or rent by the numbers | `venture/docs/finance/fleet-and-price.md` | ✅ |
-| `plan.md`: three scenarios, three routes with timing, the funding decision | `venture/docs/finance/plan.md` - the decision is a **recommendation** until the founder confirms it | 🟡 |
+| `plan.md`: three scenarios, three routes with timing, the funding decision | `venture/docs/finance/plan.md` - the founder chose **bootstrap** (2026-12-10, on the AI's recommendation; can change) | ✅ |
 | `reference-worker.md` with the limits stated | `venture/docs/finance/reference-worker.md` | ✅ |
 
 ## What I would do differently
