@@ -38,7 +38,7 @@ INFERRED (expert must confirm): nothing yet — all five rules above were writte
 
 ## KSoR documents this skill encodes
 
-KSoR build `sha256:31847c36` (`venture/ksor/build.lock.json`, 2026-12-10). When `ksor build` produces a new build ID, this skill is stale until it is re-read and re-synced.
+KSoR build `sha256:d67ee158` (`venture/ksor/build.lock.json`, 2026-12-10). When `ksor build` produces a new build ID, this skill is stale until it is re-read and re-synced.
 
 | Skill rule | KSoR document |
 | --- | --- |

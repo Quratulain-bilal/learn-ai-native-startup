@@ -5,13 +5,14 @@ description: The owner does not take a fixed salary; personal cash needs are met
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The owner does not pay themselves a fixed monthly salary. When personal cash is needed, they take it from accumulated profit or, if profit is insufficient, by selling stock. The amount and timing depend on the situation — there is no fixed schedule.

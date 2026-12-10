@@ -5,13 +5,14 @@ description: Payments arriving after any nominal deadline are not penalized; the
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 There is no strict payment deadline. If a customer or the shop itself pays or receives money after any nominal date (such as the 5th of the month), no penalty or issue arises. The shop buys new stock when it has enough cash, depending on market sales and trend — not on a fixed calendar.

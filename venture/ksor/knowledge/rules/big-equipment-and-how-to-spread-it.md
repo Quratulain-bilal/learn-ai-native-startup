@@ -2,10 +2,17 @@
 type: Document
 title: "Big Equipment: An Asset, and Ask How to Spread It"
 description: "A durable purchase above the owner's threshold is a capital asset whose spread the owner decides, and the close does not finish until they answer."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A durable purchase (AC, machine, furniture) above an amount threshold is recorded as a capital asset, never as this month's expense.

@@ -5,13 +5,14 @@ description: The shop reminds a credit customer to pay approximately one month a
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 When a customer buys on credit (udhaar), the shop sends a payment reminder approximately one month after the purchase date. This is a gentle nudge, not a formal demand.

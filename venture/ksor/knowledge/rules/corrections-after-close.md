@@ -2,10 +2,17 @@
 type: Document
 title: "Corrections After a Month Is Closed"
 description: "A closed month is never edited quietly: an old-dated entry becomes a separate correction, and touching the closed month needs the owner's written consent."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A closed month is never edited quietly. An old-dated entry is recorded as a separate correction in the open month, with the reason, after the owner is asked.

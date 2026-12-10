@@ -5,13 +5,14 @@ description: The owner's personal mobile and Wi-Fi bill (roughly 1,500 per month
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The owner's personal mobile and Wi-Fi bill (approximately 1,500 per month) is used by family members and is not a business expense. It is not deducted from revenue when calculating profit.

@@ -5,13 +5,14 @@ description: A one-time furniture purchase (roughly 700,000) is recorded as an a
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A one-time purchase of shop furniture (shelving, counters, display units — roughly 700,000 in the expert's case) is recorded as an asset, not as a business expense in the month of purchase. It does not reduce that month's profit.

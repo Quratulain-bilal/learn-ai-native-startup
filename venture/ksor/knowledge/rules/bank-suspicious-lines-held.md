@@ -2,10 +2,17 @@
 type: Document
 title: "Bank Lines That Look Repeated Are Held, Not Decided"
 description: "A bank line that appears twice or looks unusual is held for the owner's answer, stays on a held list, and never enters the books unasked."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 If a bank line appears twice (for example a refund) or looks unusual, hold it and ask the owner. Until the answer comes, that line does not enter the books.

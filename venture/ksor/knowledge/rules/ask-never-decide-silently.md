@@ -2,10 +2,17 @@
 type: Document
 title: "Ask, Never Decide Silently"
 description: "When two readings are possible the worker records both or holds the line, asks the owner one clear question, and never picks one silently."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 When two readings are possible - the same expense twice or two real purchases; a cash difference or a counting mistake; a deposit or a sale - the worker never picks one silently.

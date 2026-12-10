@@ -5,13 +5,14 @@ description: Udhaar (credit) customers pay a higher price than cash customers â€
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The shop charges credit customers more than cash customers. A piece sold for 3,000 cash is sold for 4,000 on credit. The extra 1,000 is a credit premium that compensates the shop for the risk and delay of collecting later.

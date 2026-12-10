@@ -2,10 +2,17 @@
 type: Document
 title: "Bank Charges and Taxes Are Their Own Expenses"
 description: "Bank-deducted charges and tax are recorded as their own expense exactly as the statement shows, never adjusted away as a wrong entry."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 Bank-deducted charges and tax are recorded as their own expense. They are never adjusted under the name of a "wrong entry" or a difference. Record exactly what the statement shows - never compute or assume a tax; what it means for tax is for the accountant.

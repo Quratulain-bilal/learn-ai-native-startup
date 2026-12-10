@@ -5,13 +5,14 @@ description: Fabric stock purchased for resale (roughly 700,000 at any time) is 
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 Stock (fabric and curtains held for resale) is inventory, not an immediate expense. The shop carries roughly 700,000 worth of stock at purchase value at any time. Stock becomes an expense only when it is sold — the cost of goods sold is deducted from revenue at the time of sale, not at the time of purchase.

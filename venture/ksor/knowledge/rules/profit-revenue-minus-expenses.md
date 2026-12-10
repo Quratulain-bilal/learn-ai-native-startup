@@ -5,13 +5,14 @@ description: Net profit is calculated by subtracting all business-related expens
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 Net profit is calculated as: total revenue for the month minus all business-related expenses (electricity, helper salary, business travel, and any other shop-related cost). Personal drawings (money taken for household use) are NOT deducted — they come out of profit after it is calculated.

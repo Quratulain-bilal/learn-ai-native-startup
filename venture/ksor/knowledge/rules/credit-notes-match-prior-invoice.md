@@ -2,10 +2,17 @@
 type: Document
 title: "A Credit Note Reverses the Invoice It Belongs To"
 description: "A credit note is matched to the invoice it reverses and says which month's figures changed, and is never booked as new income."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A credit note is matched to the invoice it reverses, and the worker says which month's figures changed as a result. It is never booked as new income of the current month.

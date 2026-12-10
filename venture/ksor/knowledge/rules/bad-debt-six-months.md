@@ -5,13 +5,14 @@ description: An outstanding credit balance uncollected for six months is treated
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 If a credit customer has not paid for six months despite reminders, the shop treats the outstanding amount as bad debt. It is written off as a loss and removed from the receivables ledger.

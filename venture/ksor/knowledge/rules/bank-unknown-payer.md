@@ -2,10 +2,17 @@
 type: Document
 title: "An Unclear Payer Stays Unknown"
 description: "A transfer whose sender cannot be identified is marked identity pending and the owner is asked, never assigned to a guessed customer."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 When the sender of a transfer cannot be identified, write "identity pending" (pehchan baaqi) and ask the owner. Never attach a customer's name by guessing. When the owner identifies it, the line is updated and the reason kept.

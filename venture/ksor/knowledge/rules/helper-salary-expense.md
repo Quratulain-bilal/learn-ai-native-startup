@@ -5,13 +5,14 @@ description: A paid helper's monthly salary (50,000 in the expert's case) is a b
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A helper or cousin who works in the shop and is paid a monthly salary (50,000 in the expert's case) is a business expense. The salary is deducted from revenue before net profit is calculated. Family members who work without pay are not an expense.

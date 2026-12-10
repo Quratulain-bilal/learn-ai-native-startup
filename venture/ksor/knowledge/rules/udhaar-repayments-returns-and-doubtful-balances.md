@@ -2,10 +2,17 @@
 type: Document
 title: "Udhaar: Part Payments, Returns and Doubtful Balances"
 description: "A part payment reduces the balance by what was paid, a return against udhaar reduces the receivable, and only the owner marks a balance doubtful."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 1. A part payment reduces the balance by what was paid; the rest stays owed.

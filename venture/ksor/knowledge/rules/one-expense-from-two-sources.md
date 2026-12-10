@@ -2,10 +2,17 @@
 type: Document
 title: "One Expense Arriving Twice (Receipt Photo and Register)"
 description: "Two entries are the same expense only when the receipt number or bank reference matches or the owner says so, and otherwise both are kept and the owner is asked."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 Two expenses count as one only when:

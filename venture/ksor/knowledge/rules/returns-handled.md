@@ -5,13 +5,14 @@ description: Product returns are processed as needed; there is no formal return 
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 Returns happen occasionally. There is no formal written return policy, but when a customer returns fabric, the shop accommodates it — adjusting the sale record and restocking the item.

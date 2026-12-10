@@ -2,10 +2,17 @@
 type: Document
 title: "Close Checks: Cash, Stock and Incomplete Data"
 description: "Cash and stock differences are shown and never adjusted without the owner's consent, and a close waits on data that is incomplete."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 1. A cash or stock difference is shown, both numbers, and the owner is asked for the reason. It is **never adjusted without the owner's consent**; with consent, the adjustment is recorded with who accepted it. A difference is never hidden inside cash - it gets its own line.

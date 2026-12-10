@@ -2,10 +2,17 @@
 type: Document
 title: "A Cash Deposit Into the Bank Is Not a Sale"
 description: "A bank deposit is one of three situations - shop cash moved, the owner's own money, or a customer's cash - and is never counted as a sale."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A deposit into the bank is not a sale. There are three separate situations, and the worker tells them apart or asks:

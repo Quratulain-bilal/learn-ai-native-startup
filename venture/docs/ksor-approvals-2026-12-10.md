@@ -4,6 +4,8 @@ The expert's own message, recorded as evidence. It is the expert's verdict per f
 
 **Update, second written round (2026-12-10):** after reading the revised versions and the two unseen files, the expert wrote manzoor for `small-expenses-without-receipts`, `big-equipment-and-how-to-spread-it`, `cash-deposit-is-not-a-sale` and `sales-returns-and-discounts`, and manzoor for the new `expenses-paid-by-owner-from-own-pocket`. No verdict was given yet for `ask-never-decide-silently`. Tally: **16 of 17 files approved in writing by the expert; 1 pending.**
 
+**Update, third written round (2026-12-10, the domain expert's WhatsApp message):** the expert approved **all 17 files** by name: "Maine in files par apni raay di hai:" followed by `manzoor` for each of the 17 (quoted in full in the decision log). Tally: **17 of 17 approved in writing.** The approval lines inside the KSoR documents are still to be written by a human - the AI never records an approval.
+
 ## The verdicts (as given)
 
 | File | Verdict | State |

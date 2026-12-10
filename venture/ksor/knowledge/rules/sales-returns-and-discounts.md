@@ -2,10 +2,17 @@
 type: Document
 title: "Sales Returns and Discounts Are Shown, Not Absorbed"
 description: "A return is its own line dated today, linked to the original sale, marked cash or udhaar, and a discount is its own line too."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A return against an old sale does **not** change the old sale. It is written as its own "return" line, dated today, linked to the original sale, and subtracted then - so a closed month is never touched.

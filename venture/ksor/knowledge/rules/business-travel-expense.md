@@ -5,13 +5,14 @@ description: Weekly supplier-visit travel (fuel, vehicle, load-carrying) is a bu
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The shopkeeper travels to suppliers about once a week to buy fabric. Travel cost depends on the vehicle and distance: approximately 2,000 per visit by bike, 10,000 by car, and up to 50,000 when a larger vehicle is needed for a heavy load or a far location. All of these are business expenses.

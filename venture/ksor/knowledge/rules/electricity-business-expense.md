@@ -5,13 +5,14 @@ description: The shop's electricity bill is recorded as a business expense.
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The electricity bill for the shop (approximately 10,000 to 12,000 per month) is a business expense. It is subtracted from revenue when calculating net profit.

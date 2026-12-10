@@ -5,13 +5,14 @@ description: The shop closes its month around the 28th but has no fixed cut-off 
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The shop calculates its monthly revenue around the 28th of each month, but there is no strict close date. Because the business is mostly cash-based with no employees, the owner can close the month whenever convenient — there is no payroll deadline or regulatory filing date forcing a specific day.

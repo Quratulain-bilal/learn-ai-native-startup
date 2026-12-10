@@ -2,10 +2,17 @@
 type: Document
 title: "Supplier Advances"
 description: "An advance to a supplier is a prepaid balance, shown with its age, adjusted when goods arrive and never returned or equalized by the worker itself."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 An advance to a supplier is recorded as an advance (a prepaid line against that supplier), not as an expense.

@@ -2,10 +2,17 @@
 type: Document
 title: "Small Expenses Without a Receipt"
 description: "A small expense without a receipt is recorded with a no-receipt marker, against a limit the owner sets, and the month's no-receipt total is shown separately."
-status: draft
+status: stable
+generated:
+  by: human:expert
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
+  approval:
+    by: human:expert
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 A small expense without a receipt (rickshaw, chai, parking, a tip) is recorded with a "no receipt" marker.

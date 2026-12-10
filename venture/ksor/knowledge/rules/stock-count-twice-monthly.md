@@ -5,13 +5,14 @@ description: Physical stock is counted twice each month — once in the middle a
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 The shop performs a physical stock count twice a month: once around the middle of the month and once at month end. This catches discrepancies early and keeps the inventory figure accurate for profit calculation.

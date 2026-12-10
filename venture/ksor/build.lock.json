@@ -1,15 +1,15 @@
 {
   "format": 1,
-  "build_id": "sha256:31847c36a027da4ca946c41aa086478e54cb79bec09f215a27c8305c3d83f217",
+  "build_id": "sha256:d67ee158eaa35174645cad4734efd96aa6eb5190f8ec15c63a13dc537aa46fdd",
   "ksor_version": "0.0.61",
   "okf": {
     "version": "0.2",
     "commit": "ad30107c31c06aec8a7d5636e0d1058118604e6f",
     "spec_sha256": "26aa5da029278939f914e578107242d9607d4f2dc5fe153272b82f9ed1030101"
   },
-  "source_commit": "c19027727306cb66fdb6a065b55b3f8dfad4a07a",
+  "source_commit": "ab6ed7972de7534872e359d8c7d9042be924012c",
   "dirty": true,
-  "as_of": "2026-12-10T18:49:01.057Z",
+  "as_of": "2026-12-10T19:29:03.700Z",
   "drafts": "hidden",
   "instance_sha256": "051f0c47db2af930fa98c688ae447ba83d72d64229ef56fc069c119bb8465ab8",
   "policy_sha256": "6b4202fccede26482a89a30b3f8ce34192985e161c3f6f37bc59c3dc9641b643",
@@ -27,16 +27,18 @@
   "documents": [
     {
       "path": "rules/ask-never-decide-silently.md",
-      "sha256": "0d98682b4544bf154fe39b4e07c389c4382c6398d447310af051f3651fd5a017",
-      "status": "draft",
+      "sha256": "bc1e310e38c83b8410ab583a56326d55509d9eee0c56c2f30a487493acff7304",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/bad-debt-six-months.md",
-      "sha256": "3219cc0c027d9d48211657cf361ad144fcbf1dcea75ce38638a4d01ab32825bc",
+      "sha256": "76652e96e75f85e95a047332c59bd203da55c306e3b6e295b270c12303f59f75",
       "status": "stable",
       "audience": [
         "public"
@@ -47,43 +49,51 @@
     },
     {
       "path": "rules/bank-charges-are-expenses.md",
-      "sha256": "483e37328cf7396f3017747cd9dcf624eda03fa44e01ed9d38d2cc1479855019",
-      "status": "draft",
+      "sha256": "9fb2cfa318e71a14d9f7818600d29ea8a06fe7a4186c2abf93d365e107f0f6c1",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/bank-suspicious-lines-held.md",
-      "sha256": "63d8b3f4779679ff6ad0e372b380acdabc60404137b0914524163e5b4e1d3f48",
-      "status": "draft",
+      "sha256": "f7010ced0fa55db5c3d42882843fb0b0af9f431ce1204b629fdf9873d4ce9dc7",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/bank-unknown-payer.md",
-      "sha256": "0b58f0e3f233ae561078e6b177e5ae249beabea01fb142a48f5b49399d3532fc",
-      "status": "draft",
+      "sha256": "f2c80f24233cac722c0b7c164c3522ef681b85be90b065fe4907643fc410b521",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/big-equipment-and-how-to-spread-it.md",
-      "sha256": "5dc6de75e88b56c796efcdaa6eedd2aa74fc2946283f868b20106251e83933ad",
-      "status": "draft",
+      "sha256": "f7b4e667c01301856181add2c0acd178d7cd24d244f930581cf60c45413c5273",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/business-travel-expense.md",
-      "sha256": "730bbd1f5ebe1b3d800d24ec937c50294ad7990e14da64a79aa81db720cadf24",
+      "sha256": "7cc5e61b53e6cc1716e8c2be0c0a100970dbfa6846661fe0101ebc2ff3c12446",
       "status": "stable",
       "audience": [
         "public"
@@ -94,52 +104,62 @@
     },
     {
       "path": "rules/cash-deposit-is-not-a-sale.md",
-      "sha256": "7eb3e8eb4000af23d731d1728176ff0429bc473bf5bfd9d8c2988885fd7edc9a",
-      "status": "draft",
+      "sha256": "c767b839aa199795436e5932667ec802f306d310635d0c7540fb07ddac0ae654",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/cheques-and-pending-payments.md",
-      "sha256": "ca729079a9a38d2d9cf78a9fa072dd3b2f66d0b75ececa966c0f05a295a5c6cb",
-      "status": "draft",
+      "sha256": "ddc50020a97563ff16b5bc34166a525fe54499ac1a0c98164a3159c26eaccee2",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/close-checks.md",
-      "sha256": "e2ff46fca1f3eb8da060df4cc40635fb4050be8a44eefcab8d2ecdea33f9902d",
-      "status": "draft",
+      "sha256": "5438e7f4cce98dfdc8f9ce78952d54691ca3c3d958678784502e444ddb8d608c",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/corrections-after-close.md",
-      "sha256": "b232967fc732aad411b4385695c96f9f1ef3c8b38e9ef2509765d68ece78da9b",
-      "status": "draft",
+      "sha256": "412ef76aba94fd6917925b60f28856993d4ebd21a7257db67349c2a5077d2c80",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/credit-notes-match-prior-invoice.md",
-      "sha256": "1c965e7bd24ff126df48a008b385673166baa42a62fb6667ef38cb2279d1a2db",
-      "status": "draft",
+      "sha256": "8c6d750d47601f61dca107d1f7cca20b161ce04bcdd90a93a07eabec78616b54",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/credit-price-premium.md",
-      "sha256": "8d38e1343759af188aaffc0acbeff6a6fc9e47b26e12cbceacdd9e20d803a5bb",
+      "sha256": "d4470e5acdea659a24d3e020c8a257dec21addc482d32d39a6bfc3aee25da809",
       "status": "stable",
       "audience": [
         "public"
@@ -150,7 +170,7 @@
     },
     {
       "path": "rules/electricity-business-expense.md",
-      "sha256": "8ea0c02c8d81687b4c3b58460edfff25eb53f13b16fea5a67062085d1e3dcddf",
+      "sha256": "46c29310662fa8b56a49d0e99f510d51604938af92b29c0ad95e06479bcd54c6",
       "status": "stable",
       "audience": [
         "public"
@@ -161,25 +181,29 @@
     },
     {
       "path": "rules/expenses-paid-by-owner-from-own-pocket.md",
-      "sha256": "e9f82e05c5fc97d2f43dc74384f184cab4ebe892a7afc9d06a9046e990cdefa3",
-      "status": "draft",
+      "sha256": "af15a74a298161f235212ee5663662dc1aa8ef14141d7aa4001aeb3d4cfccba8",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/expenses-paid-from-shop-cash-vs-owner.md",
-      "sha256": "c7ab227c801b2a47207981af9717baac0c8c105a00b064b31d111e87e2c6dc95",
-      "status": "draft",
+      "sha256": "bd3b357ed43a09e5b119fd19bc216ecf2076e55f78e08ea28f01566566d56bce",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/furniture-is-asset.md",
-      "sha256": "42bfa7b7dde0593b0305d3186eacd5582077abcb73907507ac6d98379b514d14",
+      "sha256": "ff3418977077eddca576ef9247f886840707fd38f768993850f634323e9b74cb",
       "status": "stable",
       "audience": [
         "public"
@@ -190,7 +214,7 @@
     },
     {
       "path": "rules/helper-salary-expense.md",
-      "sha256": "383f15ceb3dd93a7eb457da4117115165965e2307f65a057a85f2ee8b57dbe0e",
+      "sha256": "ed865359765a14b9c127ac34650073acab29844dee8f0a41aaab0cbd0803408d",
       "status": "stable",
       "audience": [
         "public"
@@ -201,7 +225,7 @@
     },
     {
       "path": "rules/late-payments-accepted.md",
-      "sha256": "b3f8faca253e58cf8358b78e13f54c4504e467ab863f7b501efbebcd3c3cd10b",
+      "sha256": "f1edaadbd689a3a59c2c51890ea73a99f6da87d20fb224b328304caf037a106b",
       "status": "stable",
       "audience": [
         "public"
@@ -212,7 +236,7 @@
     },
     {
       "path": "rules/month-close-flexible.md",
-      "sha256": "db529b20dae9bae1c09ed44a4cf43fabb4d221fe7baf12b267d85d2cb09328b1",
+      "sha256": "59fb18ea3b4a96b178e454ebaefc5fdf9653e47d8cc8a5943ac0401f262ea548",
       "status": "stable",
       "audience": [
         "public"
@@ -223,7 +247,7 @@
     },
     {
       "path": "rules/month-close-method.md",
-      "sha256": "826509efca987d637fd193530a5b967523b53fb1a166f69469937918b413f527",
+      "sha256": "12210547df46d74d55a52c166b565b3b2f7d44a61ef1bb9d220443721b911105",
       "status": "stable",
       "audience": [
         "public"
@@ -245,16 +269,18 @@
     },
     {
       "path": "rules/one-expense-from-two-sources.md",
-      "sha256": "6889763bca0c44e5e2cb43acb40951aea1e84317e81180c32fa60aefc05dc9f5",
-      "status": "draft",
+      "sha256": "cacab1a3e00033d1ba4e8b59eb8db1a02de539400c01348da8a47eda9ea511ff",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/owner-drawings-irregular.md",
-      "sha256": "0a3876ca8a468ff6b6094b7a69c4ba98c75547cabe7b7456b649dc787a0824de",
+      "sha256": "4226200868f487c8560402010af56fb0e1f57c687719c7d435cb7ee22c16b8ec",
       "status": "stable",
       "audience": [
         "public"
@@ -265,7 +291,7 @@
     },
     {
       "path": "rules/personal-mobile-not-expense.md",
-      "sha256": "36071ce656f6902312090b7f7590915769cac6d6514d9ec49446f0c1b82b581b",
+      "sha256": "5cbee1542800b330645f6ea9c4164a9fd8c514a90b7a810226183601057e14a3",
       "status": "stable",
       "audience": [
         "public"
@@ -276,7 +302,7 @@
     },
     {
       "path": "rules/personal-not-business-expense.md",
-      "sha256": "12ac2002930982751a29f6064b6ac0375504c53c03dbacef0ffb55b3a844a9a9",
+      "sha256": "b7d8a6752d02750a4120e161f17b1ca102d5cbf8178a0bc5f07365bcf055c822",
       "status": "stable",
       "audience": [
         "public"
@@ -287,7 +313,7 @@
     },
     {
       "path": "rules/profit-revenue-minus-expenses.md",
-      "sha256": "9aa13b9a707c13fd990b6ad26b76f4c0627a906d44ed07a02ee6ee1e058769bf",
+      "sha256": "36d4c6f38371bedea5fe546951a1dcebb941c66bc7b375355643165be83825cf",
       "status": "stable",
       "audience": [
         "public"
@@ -298,7 +324,7 @@
     },
     {
       "path": "rules/rent-owned-vs-rented.md",
-      "sha256": "4dbf16a88edffce2c42f3dd544e415d89df2039ae426b66c2cc813d4b0119bfc",
+      "sha256": "8665f86601d9102f91116fb0fdff53cb3c38770b72b4a67912ba2d82656fdc08",
       "status": "stable",
       "audience": [
         "public"
@@ -309,7 +335,7 @@
     },
     {
       "path": "rules/returns-handled.md",
-      "sha256": "c8fa8fb46a6645efec828f0dbdee0c26a864cce31895632adbe9158bdd7d53d7",
+      "sha256": "d27dbe5db40bd8c48bce0107f739acd63f80afbb1c13e86e00ad77c129815389",
       "status": "stable",
       "audience": [
         "public"
@@ -320,25 +346,29 @@
     },
     {
       "path": "rules/sales-returns-and-discounts.md",
-      "sha256": "145250727c0311441ae74ca8c8c39924b3eb70367b9f9a7226439cd60795c5af",
-      "status": "draft",
+      "sha256": "43e2e1c90a1b56664535526d3d3e1aa567d6c2afe5d5eb679179670ccfb9dbdb",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/small-expenses-without-receipts.md",
-      "sha256": "e4a73e710ebd66633b370e6028c71f9a2bfacedc3e74ce90074bbfbe3e3673cf",
-      "status": "draft",
+      "sha256": "27adb295345e8da3f73bfd8256d62b0939d15857d50bbefa2e16e5fffa6be2a4",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/stock-count-twice-monthly.md",
-      "sha256": "8b2533a84fce14ccbcbb3c47847d876e7e6faf83ab4fb30b5da2c626f6b1191f",
+      "sha256": "d6808e361f3ab3f247eac76590651548a4a81ffd9c0e7fec41ddcf9c8eafac5d",
       "status": "stable",
       "audience": [
         "public"
@@ -349,7 +379,7 @@
     },
     {
       "path": "rules/stock-is-inventory.md",
-      "sha256": "35fc85d40f2a20fcec787c799d9dedf929f1967f71f8faedca83d882ad49028a",
+      "sha256": "b83979ce3d9280efc984b961029124fa0511ab314fc1eeeb3ba06003fcd8e29b",
       "status": "stable",
       "audience": [
         "public"
@@ -360,16 +390,18 @@
     },
     {
       "path": "rules/supplier-advances.md",
-      "sha256": "78ae780e9af95e412baaa6e46f7c5612b76708c7dc5240efcbb91975a90672b2",
-      "status": "draft",
+      "sha256": "d15b493f322f54d800c277a8f2577135707167b32e858ad9e0f63a95dd59aa5b",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     },
     {
       "path": "rules/udhaar-is-receivable.md",
-      "sha256": "6615de956c977e673cdda17af65adbbc6adbe0605e06d5326c625f3ed440a2bd",
+      "sha256": "8f188467b903d4e671b38fc8539876333be315a1123f5abd96d1e15d393a4ec0",
       "status": "stable",
       "audience": [
         "public"
@@ -380,7 +412,7 @@
     },
     {
       "path": "rules/udhaar-reminder-one-month.md",
-      "sha256": "bc99dddd740d651822da972dd2c769aa7eaf3b9727eb47dccf33810c57af4b63",
+      "sha256": "a99534e414e259ee71741eaa6b9abeff210fb0dd55e6cbae8fbc72d58d1c6c95",
       "status": "stable",
       "audience": [
         "public"
@@ -391,12 +423,14 @@
     },
     {
       "path": "rules/udhaar-repayments-returns-and-doubtful-balances.md",
-      "sha256": "05e8da32aa2579ee6aef657601a6452b003f8a835a6226624083ab31a2f961a2",
-      "status": "draft",
+      "sha256": "eb1deb2a6234824390dfa71f12fed2dd654a6653565b9bd802656f1e3550048d",
+      "status": "stable",
       "audience": [
         "public"
       ],
-      "admitted": []
+      "admitted": [
+        "public"
+      ]
     }
   ],
   "companions": [],
@@ -414,8 +448,8 @@
   "bundles": [
     {
       "viewer": "public",
-      "sha256": "69870eb604ff5e8fe464a6f9ee9bbf64a9348dd54d2b96ddfd2b5936de29e746",
-      "files": 22
+      "sha256": "1f66f2ec90de9e8510e33d3cfa3453bbd46d5fa3228685b8ffc42ee243a219a5",
+      "files": 39
     }
   ]
 }

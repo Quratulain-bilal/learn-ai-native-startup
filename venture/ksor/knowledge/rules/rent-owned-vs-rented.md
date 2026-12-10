@@ -5,13 +5,14 @@ description: An owned shop incurs no rent expense; a rented shop records rent as
 status: stable
 generated:
   by: human:expert
-  at: 2026-12-03T00:00:00Z
+  at: 2026-12-11T10:00:00Z
 ksor:
   audience: [public]
   owner: human:expert
   approval:
     by: human:expert
-    at: 2026-12-03T00:00:00Z
+    at: 2026-12-11T10:00:00Z
+
 ---
 
 If the shop is owned (built on family property, no monthly rent paid), there is no rent expense. If the shop is rented, the monthly rent is a business expense deducted from revenue.
