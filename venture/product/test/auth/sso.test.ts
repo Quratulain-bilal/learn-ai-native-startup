@@ -61,12 +61,12 @@ async function setup() {
     const body = (await res.json()) as { id: string };
     return body.id;
   };
-  return { db, call, signUp, createOrg };
+  return { auth, db, call, signUp, createOrg };
 }
 
 describe("SSO per company", () => {
   it("links a provider to its company, and a non-member cannot link one to another company", async () => {
-    const { db, call, signUp, createOrg } = await setup();
+    const { auth, db, call, signUp, createOrg } = await setup();
     const owner = await signUp();
     const companyA = await createOrg(owner, "co-a");
     const companyB = await createOrg(owner, "co-b");
@@ -98,5 +98,17 @@ describe("SSO per company", () => {
     const refused = await register(companyB, "shop-b-okta");
     expect(refused.status).toBeGreaterThanOrEqual(400);
     expect((db.ssoProvider as Array<{ providerId: string }>).some((r) => r.providerId === "shop-b-okta")).toBe(false);
+
+    // A company's slug resolves only that company's provider: A starts a
+    // sign-in at A's IdP; B, with no provider, cannot.
+    const viaA = (await auth.api.signInSSO({
+      body: { organizationSlug: "co-a", callbackURL: "http://localhost:8787/" },
+    })) as { url?: string };
+    expect(viaA.url).toContain("idp.example.com/authorize");
+    await expect(
+      auth.api.signInSSO({
+        body: { organizationSlug: "co-b", callbackURL: "http://localhost:8787/" },
+      }),
+    ).rejects.toThrow();
   });
 });

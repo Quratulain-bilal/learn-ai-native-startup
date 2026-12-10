@@ -31,7 +31,7 @@ That is the honest state: the product's walls hold, and the paperwork (DPA, atte
 
 | Item | Evidence | Status |
 | --- | --- | --- |
-| SSO per company with tests | `src/auth.ts`, `test/auth/sso.test.ts` | ✅ (the full IdP round trip is not tested: it needs a mock identity provider) |
+| SSO per company with tests | `src/auth.ts`, `test/auth/sso.test.ts`: a provider is linked to its company, a non-member cannot register one for another company, and a company's slug resolves only its own provider | ✅ (the full IdP round trip is not tested: it needs a mock identity provider) |
 | A user from one company's IdP can only join that company | the non-member registration refusal test | ✅ |
 | Sandbox resets nightly, made-up data only, no path to real data | `sandbox.ts`, the `0 3 * * *` cron, 4 tests | ✅ |
 | Demo environment with a scripted walkthrough | `venture/docs/enterprise/demo.md` | ✅ |
