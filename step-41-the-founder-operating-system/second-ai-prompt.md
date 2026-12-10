@@ -11,7 +11,7 @@ Then answer: which single piece of missing evidence would most change this gate?
 
 ---
 
-Context: Ledger Desk — bookkeeping and monthly close for small shops (PKR). Two pilot shops, first user 9 December 2026, gate written 10 December 2026. The company builds with one founder and an AI teammate; the gate decides: go on to Scale, or stay in Launch.
+Context: Ledger Desk — bookkeeping and monthly close for small shops (PKR). Two pilot shops under contract since 16 November 2026 (four weeks of use), targets frozen 14 November 2026 before any user, activation (signed close) 9 December, gate written 10 December 2026. The company builds with one founder and an AI teammate; the gate decides: go on to Scale, or stay in Launch.
 
 Part 1 — Repeatable growth with known unit economics. PROPOSED: does not pass.
 For: unit-economics.md (CAC ~$100/pilot, LTV $289-578, payback 2.1 months — resting on 2 pilots and stated assumptions); channel.md picks bookkeeper referral from interview evidence with 3 experiment plans.

@@ -8,7 +8,7 @@
 
 - All seven sections written; second AI reviewed (6/5/5) and its review weighed; one improvement round re-graded 8/8/8 (`second-ai-review.md`).
 - Decision: **adjust and run more cycles**, harder form (new shops, price test, 31 Dec month-end checkpoint); frozen `metrics.md` targets unchanged.
-- Dates corrected: targets 8 Dec (before any user), first user 9 Dec, verdict 10 Dec; Day 7 = 16 Dec, Day 30 = 8 Jan, neither reached.
+- Dates corrected (founder flagged the dating mistake, 2026-12-10): targets 14 Nov (before any user), pilot contracts 16 Nov - the feedback is **four weeks** of use, verdict 10 Dec; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached.
 
 ## What I did
 
@@ -30,7 +30,7 @@
 
 ## Gilsdorf grades (one round, with evidence)
 
-- **Numbers vs pre-set targets: 8/10.** Targets dated 8 Dec with the first user 9 Dec (before-any-user holds), misses reported as misses, Day-7 and Day-30 marked not-reached with their dates, Sean Ellis as counts at n=2. Not 10: the autonomy rate still cannot be computed (usage rows do not persist), so section 4 stays "not computable".
+- **Numbers vs pre-set targets: 8/10.** Targets dated 14 Nov with the first pilot contract 16 Nov (before-any-user holds; both dates corrected 2026-12-10 after the founder flagged the original dating mistake), misses reported as misses, Day-7 and Day-30 marked not-reached with their dates, Sean Ellis as counts at n=2. Not 10: the autonomy rate still cannot be computed (usage rows do not persist), so section 4 stays "not computable".
 - **Case against weighed fairly: 8/10.** Strongest version now present - behaviour beats words, polite deferral, different-product/free-register, pilot bias - and the answer addresses each part instead of dodging. Not 10: none of the four has been tested yet; they are arguments, not measurements.
 - **Decision follows from evidence: 8/10.** "Not launch" forced by 0 revenue; frozen bar restated and the interim checkpoint explicitly labelled a re-plan; pivot and Idea reversals have a date (31 Dec) and a measure (register-share); n=2 widened with 3-5 new shops and a price test. Not 10: the plan depends on shops we have not recruited yet.
 

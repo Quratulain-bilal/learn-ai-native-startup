@@ -6,12 +6,12 @@
 
 Targets are frozen in `venture/docs/metrics.md` (step 25); they are not renegotiated here.
 
-**Dates (corrected after the second AI review):** targets written **8 December 2026**, before any user; first pilot user and pilot-01's signed close **9 December**; this verdict **10 December**. Three iteration cycles ran in the pilot's first two days (the iteration log's old "week" labels are corrected to dates). **Day 7 falls on 16 December and Day 30 on 8 January - neither has arrived.**
+**Dates (corrected 2026-12-10, after the founder flagged the dating mistake):** targets written **14 November 2026**, before any user; pilot contracts approved **16 November 2026** - the feedback in this verdict is **four weeks** of use by both shops; pilot-01's activation (signed close) **9 December**; this verdict **10 December**. Day 7 runs from the sign-off and falls on **16 December**; Day 30 on **8 January** - neither has arrived.
 
 | Measure | Target (metrics.md) | Result | Source |
 | --- | --- | --- | --- |
 | Activation (signed close within 14 days) | 60% | **1 of 2 = 50%** (n=2) | pilot-01 signed 2026-12-09; pilot-02's close never happened in the system (done by hand in the register) |
-| Day 7 retention | 50% | **not reached yet** (day 7 = 2026-12-16) | activation 2026-12-09; both owners say they still use it, but one day of use is not a retention rate |
+| Day 7 retention | 50% | **not reached yet** (day 7 = 2026-12-16) | activation 2026-12-09; both shops used the product through the four-week pilot and still use it (n=2), but the Day-7 window opens at the sign-off |
 | Day 30 retention | 40% | **not reached yet** | first activation 2026-12-09 |
 | Revenue - paid closes | >= 3 | **0** | no invoice paid |
 | Revenue - full-service | >= 1 | **0** | both declined PKR 15,000 for now |
@@ -20,7 +20,7 @@ Targets are frozen in `venture/docs/metrics.md` (step 25); they are not renegoti
 
 **False positives, called out as metrics.md lists them:**
 - Praise without payment: both owners say the product is useful and would refer it, and both decline to pay until sales and udhaar are right. Compliments are not PMF.
-- Retention: day 7 has not arrived; the owners' "still using" is one day of behaviour at n=2, not a rate. Reported as counts only.
+- Retention: day 7 has not arrived (the window opens 16 Dec at the sign-off); four weeks of continued use by both shops is real behaviour at n=2, but it is not the Day-7 cohort metric. Reported as counts only.
 - Time saved (3-4 hours) is the owner's word, not a measured number.
 - Stated behaviour beats stated intent in the other direction too: both say they will go back to the register at month end - a predicted churn event, not a compliment.
 

@@ -13,7 +13,7 @@ Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grad
 ## Claude's weighing (2026-12-10)
 
 **Accepted and folded into `pmf-verdict.md`:**
-- Timeline corrected: "three weeks" removed; dates now stated (targets 8 Dec, first user 9 Dec, verdict 10 Dec); iteration log "week" labels corrected to dates.
+- Timeline corrected: the founder later flagged that the repo dates were the mistake - the pilot ran **four weeks** (contracts 2026-11-16), the feedback is four weeks of use, and the targets are re-dated 2026-11-14 (before any user). The review's instinct that "three weeks" vs the dates did not add up was right; the fix was to the dates, not to the claim.
 - Day-7 changed from "100% pass" to "not reached yet" (day 7 = 16 Dec); owners' continued use reported as counts only.
 - Case against strengthened with all four parts (behaviour vs words, polite deferral, different product / free register competitor, pilot bias).
 - "Unprompted" softened: the price condition came in reply to the price question, given independently by both.
@@ -22,7 +22,7 @@ Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grad
 - Same-n=2 problem addressed: the adjust plan now adds 3-5 new shops and a lower/udhaar-only price test; the positioning question (close vs udhaar ledger) is opened in the diagnosis instead of assumed closed.
 
 **Rejected or noted:**
-- The implied goalpost problem: targets (8 Dec) precede the first user (9 Dec) - "before any user" holds. The real error was the "three weeks" label, now fixed.
+- The implied goalpost problem: targets (2026-11-14) precede the first pilot contract (2026-11-16) - "before any user" holds on the corrected dates; the original 8-December date was the dating mistake the founder then flagged.
 - "Sean Ellis and autonomy have no pre-set bar": not a flaw of the verdict - step 27 requires both and metrics.md deliberately sets no bar for them; noted in section 2 as reported-without-a-bar.
 
 **Net:** the decision stays **adjust and run more cycles**, but in the review's harder form. Instruction 4's grades after folding: numbers **8/10** (timeline and Day-7 now honest), case against **8/10** (strongest version present, answer addresses each part), decision **8/10** (frozen bar protected, calendar and measure added, n=2 widened). One improvement round; the founder's decision itself unchanged.

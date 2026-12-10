@@ -6,7 +6,7 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 1
 
-- **When:** cycle 1 — 2026-12-09 (contract approved)
+- **When:** cycle 1 — week 1, contract approved 2026-11-16
 - **What we heard:** (pilot-01, general-store owner, walked through a 4-row December summary)
   - Expense-only is not enough: an owner cannot tell profit from spend alone; sales (bikri) must be recorded too.
   - Daily questions like "how much to Mehran" and "cash left" are the most valuable thing, but a single wrong answer ends trust.
@@ -18,7 +18,7 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 2
 
-- **When:** cycle 2 — 2026-12-10
+- **When:** cycle 2 — week 2 (from 2026-11-23); owners' usage reported 2026-12-10
 - **What we heard:** (pilot-01, week 2)
   - Easy: asking "how much to Mehran" gives a straight answer - no need to flip the register.
   - Hard: the way to enter **sales** was not clear.
@@ -30,8 +30,8 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 ## Cycle 3
 
-- **When:** cycle 3 — 2026-12-10
-- **What we heard:** (pilot-01 and pilot-02, 2026-12-10)
+- **When:** cycle 3 — weeks 3-4, answers collected 2026-12-10
+- **What we heard:** (pilot-01 and pilot-02, end of week 4, 2026-12-10)
   - **Retention:** both still use it every week ("abhi bhi use kar raha hoon, har hafte").
   - **Sean Ellis:** pilot-01 "bohat bura" (very disappointed), pilot-02 "thora bura" (somewhat disappointed) - n=2, too small for a rate.
   - **Referral:** both say they would recommend it; neither names a new shop yet.

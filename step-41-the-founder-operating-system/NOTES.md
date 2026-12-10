@@ -7,6 +7,7 @@
 ## Status: everything buildable done - second AI review and Defence 6 pending (2026-12-10)
 
 - Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, adjust-don't-launch), the strongest case against Scale updated, and the decision ticked: **stay in Launch**.
+- Dates (corrected 2026-12-10): targets 14 Nov (before any user), pilot contracts 16 Nov - four weeks of use, verdict 10 Dec; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached.
 - The spec template has its first feature: `operations/specs/record-sale.md` (checklist item "one feature this week went through the template").
 - Second AI prompt ready: `second-ai-prompt.md` (paste below the line into ChatGPT/Codex, paste the review back).
 - Still before tagging: second AI review weighed + grades, Defence 6 link at the top, tag.
