@@ -10,7 +10,19 @@ import type { WorkerDefinition, WorkerRegistry } from "./workers";
 export interface WorkerWithContract {
   definition: WorkerDefinition;
   contract: RoleContract;
+  /** Runs as our own company's tenant (step 45), not a customer's. */
+  internal?: boolean;
 }
+
+/**
+ * Our own company, as a tenant on our own platform (step 45). Its workers
+ * get the same contracts and walls as a customer's, and their tenant context
+ * is this company - never a customer's.
+ */
+export const INTERNAL_TENANT = {
+  companyId: "ledgerdesk-internal",
+  name: "Ledger Desk (our own company)",
+} as const;
 
 export const WORKER_DEFINITIONS: WorkerWithContract[] = [
   {
@@ -62,6 +74,38 @@ export const WORKER_DEFINITIONS: WorkerWithContract[] = [
       tools: ["ask_books", "list_transactions", "get_close_status"],
       processes: [],
       dataClasses: ["customer-financial", "personal"],
+    },
+  },
+  {
+    // Step 45: our own operation 1 (docs/internal-workers.md).
+    internal: true,
+    definition: {
+      id: "support-triage",
+      instructions:
+        "Read an incoming support question and answer it from the product documentation, or route it to the right person with the question attached. Never touch a shop's money.",
+      tools: ["search_documents"],
+    },
+    contract: {
+      workerId: "support-triage",
+      tools: ["search_documents"],
+      processes: [],
+      dataClasses: ["public"],
+    },
+  },
+  {
+    // Step 45: our own operation 2 (docs/internal-workers.md).
+    internal: true,
+    definition: {
+      id: "renewal-tracking",
+      instructions:
+        "List who renews next month, send the reminder, review the contract of success against the metrics, and escalate anything that changed.",
+      tools: ["get_close_status", "show_dashboard", "request_approval"],
+    },
+    contract: {
+      workerId: "renewal-tracking",
+      tools: ["get_close_status", "show_dashboard", "request_approval"],
+      processes: [],
+      dataClasses: ["customer-financial"],
     },
   },
 ];
