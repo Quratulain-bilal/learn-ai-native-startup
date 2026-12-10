@@ -94,6 +94,25 @@ describe("drafting on a cadence", () => {
     expect(text).not.toContain("@");
     expect(text).not.toMatch(/\d{7,}/);
   });
+
+  it("drafts a message for each segment, in that segment's words (step 47)", () => {
+    const book = new OutreachBook();
+    book.seed([
+      contact({ contactId: "SO-001", segment: "shop-owner" }),
+      contact({ contactId: "BK-001", segment: "bookkeeper" }),
+      contact({ contactId: "AF-001", segment: "accounting-firm" }),
+    ]);
+    const batch = book.draft("2026-12-10");
+    const textFor = (id: string) => batch?.messages.find((m) => m.contactId === id)?.text ?? "";
+    expect(textFor("SO-001")).toMatch(/dukaan/);
+    expect(textFor("BK-001")).toMatch(/reviewer seat/);
+    expect(textFor("AF-001")).toMatch(/SSO/);
+    // Each message still carries no contact details.
+    for (const m of batch?.messages ?? []) {
+      expect(m.text).not.toContain("@");
+      expect(m.text).not.toMatch(/\d{7,}/);
+    }
+  });
 });
 
 describe("approval is the send gate", () => {

@@ -118,8 +118,33 @@ const GENERIC = {
   followUp: "Reminder: pichhla message - Ledger Desk ka demo offer abhi khula hai. Interest na ho to bata dein.",
 };
 
-function templateFor(experiment: string, touch: number): string {
-  const t = TEMPLATES[experiment];
+/**
+ * Step 47: a message per segment. The segment wins over the experiment when
+ * both are known; the experiment template is the fallback.
+ */
+const SEGMENT_TEMPLATES: Record<string, { first: string; followUp: string }> = {
+  "shop-owner": {
+    first:
+      "Assalam o alaikum! Ledger Desk: aap ki dukaan ka mahina hum close karke dete hain - nafa, naqd aur udhaar exact numbers mein, aur close aap ka accountant sign karta hai. Ek dukaan ka close free karke dikhayein?",
+    followUp:
+      "Reminder: dukaan ke close ka free offer abhi khula hai - ek mahina, koi commitment nahi. Interest na ho to bata dein.",
+  },
+  bookkeeper: {
+    first:
+      "Assalam o alaikum! Ledger Desk se ek offer bookkeepers ke liye: aap ke clients ke close hum par chhor dein, final review aapke paas rahe. Aapke liye free reviewer seat. Ek demo kar lein?",
+    followUp:
+      "Dobara likh rahi hoon: free reviewer seat + close ka kaam hum par - offer abhi khula hai. Jawab dein to call set kar lein.",
+  },
+  "accounting-firm": {
+    first:
+      "Assalam o alaikum! Ledger Desk: chhoti dukanon ka close aur review, ek firm ke liye - SSO, har client ka alag tenant, aur Xero jaisi system se connection. 20 minute ki ek demo?",
+    followUp:
+      "Reminder: firm ke liye Ledger Desk demo ka offer abhi khula hai - SSO, client isolation, sandbox. Interest na ho to bata dein.",
+  },
+};
+
+function templateFor(segment: string, experiment: string, touch: number): string {
+  const t = SEGMENT_TEMPLATES[segment] ?? TEMPLATES[experiment];
   if (touch === 1) return t?.first ?? GENERIC.first;
   return t?.followUp ?? GENERIC.followUp;
 }
@@ -188,7 +213,7 @@ export class OutreachBook {
         segment: c.segment,
         experiment: c.experiment,
         touch,
-        text: templateFor(c.experiment, touch),
+        text: templateFor(c.segment, c.experiment, touch),
       });
     }
     if (messages.length === 0) return null;

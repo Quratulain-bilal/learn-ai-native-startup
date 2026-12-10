@@ -9,6 +9,7 @@
 3. **Brand voice** - `venture/docs/gtm/brand-voice.md` (8 rules, right/wrong examples) and the skill `venture/skills/brand-voice/SKILL.md` so Claude and a new person follow it.
 4. **The sales playbook** - `venture/docs/gtm/sales-playbook.md`: six stages from first contact to a signed order form, each with exit criteria, materials and the objections we actually hear with our answers (from the pilots and step 40).
 5. **The pipeline report on a schedule** - `venture/product/scripts/pipeline-report.mjs` reads the outreach tracker and prints the pipeline by segment and stage plus CAC by channel against step 40; `.github/workflows/pipeline-report.yml` runs it every Monday 08:30 UTC and uploads the output. The run of 2026-12-10: bookkeeper 2 replied + 2 pilot-agreed, shop-owner 2 first-contact; walk-in CAC $100 per pilot (assumed rate), bookkeeper CAC **pending** (no revenue, not guessed). Written up in `venture/docs/gtm/pipeline-report.md`.
+6. **Outbound per segment** - the outreach book now drafts in each segment's words (shop-owner, bookkeeper, accounting firm) from the tracker's segment column, still drafts-only: the founder approves every batch before anything is sent. Test added to `test/outreach/outreach.test.ts`.
 
 ## Grades (Gilsdorf rubric, with evidence)
 
@@ -17,7 +18,7 @@
 | Segments, messages, brand voice skill, sales playbook | `venture/docs/gtm/` + `venture/skills/brand-voice/` | ✅ |
 | The pipeline report runs on schedule | `pipeline-report.mjs` + the Monday workflow; this week's output written up | ✅ |
 | CAC by channel against step 40 | walk-in baseline $100 (assumed rate); bookkeeper pending until revenue | 🟡 pending is stated, not guessed |
-| Outbound extended to each segment | the tracker carries segments and the cron drafts; per-segment drafting in code is not built | 🟡 |
+| Outbound extended to each segment | segment-specific drafting in `src/outreach/index.ts`, tested in `test/outreach/outreach.test.ts` | ✅ |
 | Every message to a real person approved by me | the outreach cron drafts only and never sends (by design) | ✅ |
 | No prospect or customer details in Git | the tracker uses contact codes only; the docs quote anonymized lines | ✅ |
 
