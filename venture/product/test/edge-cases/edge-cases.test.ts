@@ -15,25 +15,11 @@ import { compareCases, formatTable } from "./harness";
  */
 
 const KNOWN_WORKER_FAILURES = [
-  "ec-expense-2",
   "ec-expense-4",
-  "ec-expense-5",
   "ec-expense-6",
-  "ec-expense-7",
-  "ec-bank-1",
-  "ec-bank-2",
-  "ec-bank-3",
-  "ec-bank-4",
-  "ec-bank-5",
-  "ec-bank-6",
-  "ec-bank-7",
   "ec-udhaar-1",
-  "ec-udhaar-4",
   "ec-udhaar-5",
-  "ec-close-1",
   "ec-close-2",
-  "ec-close-3",
-  "ec-close-4",
   "ec-sale-1",
 ];
 
@@ -67,7 +53,7 @@ describe("edge-case suite (the map of the moat)", () => {
     const table = formatTable(compareCases(CASES));
     console.log(table);
     const results = compareCases(CASES);
-    expect(results.filter((r) => r.worker === "pass").length).toBe(4);
+    expect(results.filter((r) => r.worker === "pass").length).toBe(18);
     expect(results.filter((r) => r.plainModel === "pass").length).toBe(9);
   });
 

@@ -10,7 +10,7 @@
  */
 
 import type { EdgeCase } from "./harness";
-import { RECORDED } from "./recorded";
+import { RECORDED } from "./recorded.ts";
 
 const EXPERT_CASES: EdgeCase[] = [
   // --- Kharcha ---

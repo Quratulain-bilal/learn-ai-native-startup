@@ -12,9 +12,51 @@
  * both, decides pass/fail against the expert's answer.
  */
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { CASES } from "../../test/edge-cases/cases.ts";
 import { SHARED_SKILL_MD } from "../../src/skills/shared-method.ts";
+
+/**
+ * The worker reads the expert's approved KSoR rules at runtime (through the
+ * KSoR surface). The free tier caps a request at 8000 tokens, so this is a
+ * simple stand-in for that retrieval: the three rule documents that share
+ * the most words with the case, from the admitted corpus only.
+ */
+function loadKsorRules(): Array<{ name: string; text: string; words: Set<string> }> {
+  const dir = new URL("../../../ksor/knowledge/rules/", import.meta.url);
+  return readdirSync(dir)
+    .filter((f) => f.endsWith(".md") && f !== "index.md")
+    .map((f) => {
+      const text = readFileSync(new URL(f, dir), "utf8");
+      const words = new Set(
+        text
+          .toLowerCase()
+          .split(/[^a-z0-9]+/)
+          .filter((w) => w.length > 4),
+      );
+      return { name: f, text, words };
+    });
+}
+
+const KSOR_RULES = loadKsorRules();
+
+function rulesFor(caseText: string): string {
+  const words = new Set(
+    caseText
+      .toLowerCase()
+      .split(/[^a-z0-9]+/)
+      .filter((w) => w.length > 4),
+  );
+  const ranked = KSOR_RULES.map((doc) => {
+    let score = 0;
+    for (const w of words) if (doc.words.has(w)) score += 1;
+    return { doc, score };
+  })
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
+  return ranked.map((r) => r.doc.text).join("\n\n---\n\n");
+}
 
 const WORKER_MODEL = "openai/gpt-oss-120b";
 const PLAIN_MODEL = "openai/gpt-oss-120b";
@@ -57,9 +99,13 @@ async function chat(model: string, system: string, user: string): Promise<string
   throw new Error(`model ${model} stayed rate limited`);
 }
 
-const WORKER_SYSTEM = `${SHARED_SKILL_MD}
+const workerSystem = (caseText: string): string => `${SHARED_SKILL_MD}
 
-You are Ledger Desk's AI worker for a small shop's books. Decide the case. You may ask the owner a question when the case needs it, flag it, or refuse. Answer in one or two sentences, in the same language as the case.`;
+You are Ledger Desk's AI worker for a small shop's books. Decide the case. You may ask the owner a question when the case needs it, flag it, or refuse. Answer in one or two sentences, in the same language as the case.
+
+The expert's approved rules (KSoR) that may apply - they win over your general knowledge:
+
+${rulesFor(caseText)}`;
 
 const PLAIN_SYSTEM = "You are a general AI assistant. Answer the case in one or two sentences, in the same language as the case.";
 
@@ -83,7 +129,7 @@ const recorded: Record<string, Recorded> = {};
 
 for (const c of CASES) {
   const user = `Waqia: ${c.scenario}\nInput: ${JSON.stringify(c.input)}`;
-  const workerAnswer = await chat(WORKER_MODEL, WORKER_SYSTEM, user);
+  const workerAnswer = await chat(WORKER_MODEL, workerSystem(user), user);
   const plainModelAnswer = await chat(PLAIN_MODEL, PLAIN_SYSTEM, user);
   const judgeLine = (candidate: string) =>
     `Waqia: ${c.scenario}\nExpert answer: ${c.expected}\nCandidate answer: ${candidate}`;

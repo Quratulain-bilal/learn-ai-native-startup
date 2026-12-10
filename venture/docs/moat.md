@@ -4,7 +4,7 @@
 
 **Evidence for "yes":**
 
-1. **The expert's judgment on hard cases** - the edge-case suite (`venture/product/test/edge-cases/`): 24 confirmed cases from the expert, each a situation generic software gets wrong, recorded and replayed in CI. The honest score today: the worker passes 4 of 24, the plain model 9 of 24 (and 2 vs 5 on a second run - noisy). The cases are the map; the fixes are the work. A copycat copies features, not the answers.
+1. **The expert's judgment on hard cases** - the edge-case suite (`venture/product/test/edge-cases/`): 24 confirmed cases from the expert, each a situation generic software gets wrong, recorded and replayed in CI. One run with the admitted KSoR rules retrieved into the worker's context: the worker passes 18 of 24, the plain model 9 of 24 (without the KSoR the worker passed 4 - one run each, noisy). The cases are the map; the six remaining failures are the work. A copycat copies features, not the answers.
 2. **The corrections** - every reviewer correction, with its reason, feeds the learning records (step 44 signal wiring, `submit_review`). A rival starts with zero corrections from these shops; our learning loop has them, and `learning-report.md` says honestly how few there are so far.
 3. **The work customers built on us** - the close as the deliverable, the udhaar khata, the WhatsApp habit, the accountant's signing flow that starts from our event: `integration-audit.md` maps it. Leaving means redoing the month by hand.
 4. **The governed door into their own system** - the QuickBooks Online adapter (contract-tested, per-company tokens, declared gaps) lets a customer keep their books where they are. Starting is easy; leaving means losing our audit trail beside their books.
