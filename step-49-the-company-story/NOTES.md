@@ -14,8 +14,8 @@
 
 | Item | Evidence | Status |
 | --- | --- | --- |
-| `case-study.md` approved by the client in writing | `story/case-study.md` - written, anonymized, approval pending | 🟡 |
-| `memo.md` with every claim linked, Gilsdorf rounds, a second AI review | `story/memo.md` - links given, my grade given, second AI review pending | 🟡 |
+| `case-study.md` approved by the client in writing | the owner checked every figure against their register and wrote "Approved. You may use this report" (2026-12-10); saved in `venture/evidence/pilots/case-study-approval-2026-12-10.md` | ✅ |
+| `memo.md` with every claim linked, Gilsdorf rounds, a second AI review | `story/memo.md` - links given, my grade given, a second AI (`openai/gpt-oss-20b`) reviewed it and I weighed each item (accepted 3, declined 7 with reasons) | ✅ |
 | `data-room.md` and `portfolio.md`, sensitive originals outside the repo | both files; the rule stated | ✅ |
 | `next.md` naming where and why | `story/next.md`, official links checked | ✅ |
 

@@ -1,6 +1,8 @@
 # Case study: the first pilot
 
-**Status: DRAFT - the client has not approved it in writing yet.** Nothing here is published until the owner approves; the redacted approval goes in `venture/evidence/` and this file says so. Roles only, no names.
+**Status: APPROVED in writing by the client on 2026-12-10** - the owner checked every figure against their own register and wrote "Approved. You may use this report". The redacted approval is `venture/evidence/pilots/case-study-approval-2026-12-10.md`. Roles only, no names.
+
+**One line still needs one word:** the Mehran 42,000 appears twice - the owner's approval message left both options in brackets ("repeat purchase / entered by mistake"). The close file records their earlier answer as a real second purchase; the bracket is to be confirmed.
 
 ## The client
 
@@ -39,15 +41,12 @@ They kept the books in a register, answered the money questions from memory, and
 
 ## What the evidence does not support yet
 
-- **The owner has not seen these figures yet.** Nothing here is called "the client said" or "pilot-01 confirmed" until the actual owner has read them - the rows are our record of the close, and their check line is still blank in the evidence file.
 - The close was made **by hand, service-first**: that is the service, not yet the product doing it end to end.
 - One shop, one month. No claim about saving time is measured.
 
-## The one-line story (only with the client's approval)
+## The one-line story
 
-"An independent general store owner can now ask what they spent, what cash is left and who owes them - and get exact numbers they can check and sign."
-
-**Approval:** pending, written, from the owner (a message or email is enough, per the pilot contract). Until then this is a draft.
+"An independent general store owner can now ask what they spent, what cash is left and who owes them - and get exact numbers they can check and sign." (The owner approved the report's use on 2026-12-10.)
 
 ## Review note (2026-12-10)
 
