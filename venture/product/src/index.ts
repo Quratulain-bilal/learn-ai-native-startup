@@ -28,6 +28,8 @@ import { SHARED_SKILL_MD, SHARED_SKILL_NAME } from "./skills/shared-method.ts";
 import { MemoryOAuthStore, type OAuthStore } from "./oauth/index.ts";
 import { DurableOAuthStore, OAuthStoreDO } from "./oauth/store-do.ts";
 import { OutreachClient, OutreachDO } from "./outreach/store-do.ts";
+import { BriefClient, BriefDO } from "./brief/store-do.ts";
+import { buildBrief, deliverWhatsApp, mondayOf } from "./brief/index.ts";
 import { privacyHtml, supportHtml, termsHtml } from "./legal/pages.ts";
 import {
   authorizationServerMetadata,
@@ -51,6 +53,7 @@ export { MonthlyClose } from "./workflows/monthly-close";
 export { CaseFileDO } from "./case-file-do";
 export { OAuthStoreDO } from "./oauth/store-do";
 export { OutreachDO } from "./outreach/store-do";
+export { BriefDO } from "./brief/store-do";
 export { CoordinatorDO } from "./coordinator-do";
 export { ReviewDraftDO } from "./screens/review-draft-do";
 
@@ -72,6 +75,13 @@ type Env = {
   OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
   /** Outreach tracker and batches (step 40): one Durable Object, all isolates. */
   OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
+  /** The weekly metrics brief (step 41): one Durable Object, all isolates. */
+  BRIEF_STORE?: DurableObjectNamespace<BriefDO>;
+  /** WhatsApp Cloud API for delivering the brief (step 41); all optional. */
+  WHATSAPP_ACCESS_TOKEN?: string;
+  WHATSAPP_PHONE_ID?: string;
+  WHATSAPP_API_VERSION?: string;
+  FOUNDER_WHATSAPP?: string;
   WEBHOOK_SECRET?: string;
   CLOSE_COMPANIES?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
@@ -649,6 +659,20 @@ export default {
         return json(404, { error: "Unknown outreach route." });
       }
 
+      // --- The weekly brief (step 41): the last one the cron built. ---
+      if (url.pathname === "/api/v1/brief/latest" && request.method === "GET") {
+        const ctx = session
+          ? keyRecord
+            ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
+            : await resolveTenant(session, membershipStore)
+          : null;
+        if (!ctx) return json(401, { error: "Sign in required." });
+        if (ctx.role !== "owner") return json(403, { error: "Only an owner may read the brief." });
+        if (!env.BRIEF_STORE) return json(500, { error: "BRIEF_STORE not configured." });
+        const brief = await new BriefClient(env.BRIEF_STORE).latest();
+        return json(200, brief ?? { none: "No brief yet." });
+      }
+
 
       // SEC-08: approval routes fail closed without a configured secret.
       if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
@@ -862,6 +886,44 @@ export default {
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
+    // Weekly metrics brief (step 41, Monday 07:00): built, stored and delivered
+    // without me. Missing numbers are named as missing, never guessed.
+    if (controller.cron === "0 7 * * 1") {
+      if (env.BRIEF_STORE) {
+        const briefs = new BriefClient(env.BRIEF_STORE);
+        const previous = await briefs.latest();
+        const companies = parseCompanies(env.CLOSE_COMPANIES);
+        const paying = companies.filter((c) => {
+          const plan = planFor(c.companyId);
+          return plan.plan !== "none" && plan.status === "active";
+        }).length;
+        const brief = buildBrief(
+          {
+            week: mondayOf(now),
+            shopsClosedOnTime: null,
+            openExceptions: null,
+            costPerCloseUsd: null,
+            newCustomersFromChannel: null,
+            payingCustomers: paying,
+          },
+          previous?.numbers ?? null,
+          {
+            "shops closed on time": "usage rows do not persist in the cron isolate yet (memory stand-in until the Neon table is wired)",
+            "open exceptions": "same - no persisted close rows in the cron isolate",
+            "cost per close (USD)": "the contribution report is a local script, not a worker route",
+            "new customers from the channel": "the outreach store counts batches, not won customers yet",
+          },
+        );
+        await briefs.record(brief);
+        const delivered = await deliverWhatsApp(env, brief.text);
+        console.log(
+          "weekly brief",
+          brief.week,
+          delivered ? "delivered" : "stored (delivery not configured)",
+        );
+      }
+      return;
+    }
     // Weekly outreach draft (step 40, Monday 08:00): drafts only, never sends;
     // the founder approves the batch before anything goes out.
     if (controller.cron === "0 8 * * 1") {

@@ -16,3 +16,10 @@ PI_MODEL_ID=openai/gpt-oss-20b
 # served at /.well-known/openai-apps-challenge. Set it with:
 #   npx wrangler secret put OPENAI_APPS_CHALLENGE --env staging|production
 OPENAI_APPS_CHALLENGE=
+
+# Step 41: delivering the weekly brief by WhatsApp Cloud API (all optional -
+# without them the brief is stored and read at /api/v1/brief/latest).
+WHATSAPP_ACCESS_TOKEN=
+WHATSAPP_PHONE_ID=
+WHATSAPP_API_VERSION=
+FOUNDER_WHATSAPP=

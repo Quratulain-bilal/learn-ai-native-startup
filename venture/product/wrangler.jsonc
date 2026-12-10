@@ -11,7 +11,7 @@
     }
   },
   "triggers": {
-    "crons": ["0 6 1 * *", "0 8 * * 1"]
+    "crons": ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1"]
   },
   "durable_objects": {
     "bindings": [
@@ -42,6 +42,10 @@
       {
         "name": "OUTREACH_STORE",
         "class_name": "OutreachDO"
+      },
+      {
+        "name": "BRIEF_STORE",
+        "class_name": "BriefDO"
       }
     ]
   },
@@ -72,6 +76,10 @@
     {
       "tag": "v5",
       "new_sqlite_classes": ["OutreachDO"]
+    },
+    {
+      "tag": "v6",
+      "new_sqlite_classes": ["BriefDO"]
     }
   ]
 }

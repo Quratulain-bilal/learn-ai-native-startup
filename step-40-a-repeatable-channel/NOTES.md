@@ -1,5 +1,7 @@
 # Step 40: A Repeatable Channel - NOTES
 
+> **HOLD (2026-12-10):** the experiments need real weeks with real bookkeepers, and production outreach needs sign-in (Better Auth) - so `step-40-done` is not tagged yet. Moving to step 41's buildable work and returning here to fill the numbers. Nothing here is invented.
+
 **Done when:** `venture/docs/channel.md` explains the choice of one channel from my own evidence; at least three experiments in `venture/evidence/channel/` each have a hypothesis written before they ran, numbers and what I learned; outreach runs on a schedule and I approve each batch (no contact details in Git); `venture/docs/funnel.md` gives each stage's numbers and conversion rates and CAC for the channel with its calculation; this file records what I did, my Gilsdorf grades with their evidence and what I would do differently, and ends with three reflection lines; tagged `step-40-done` and pushed.
 
 ## What I did
