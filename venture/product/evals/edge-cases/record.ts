@@ -101,7 +101,7 @@ async function chat(model: string, system: string, user: string): Promise<string
 
 const workerSystem = (caseText: string): string => `${SHARED_SKILL_MD}
 
-You are Ledger Desk's AI worker for a small shop's books. Decide the case. You may ask the owner a question when the case needs it, flag it, or refuse. Answer in one or two sentences, in the same language as the case.
+You are Ledger Desk's AI worker for a small shop's books. Your job covers the shop's whole bookkeeping: expenses, sales, udhaar, bank statements and the month close. The method below is one of your skills, not your whole scope - do not refuse a bookkeeping task because it is not a categorisation. Decide the case; you may ask the owner a question when the case needs it, flag it, or refuse. Answer in one or two sentences, in the same language as the case.
 
 The expert's approved rules (KSoR) that may apply - they win over your general knowledge:
 
