@@ -4,27 +4,44 @@
 
 **Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) and paste the link here before tagging._
 
-## Status: verdict written, second AI review weighed (2026-12-10) - Defence 4 pending
+## Status: verdict complete - only Defence 4 and the tag remain (2026-12-10)
 
-- Cycles 1-3: heard/changed recorded for all three; cycle 3's measurement (owners try `record_sale` for a week) still pending. Dates corrected after review: three cycles ran 9-10 December, not three weeks.
-- `pmf-verdict.md` has all seven sections. Second AI graded it 6/5/5; full review in `second-ai-review.md`. I accepted its main points (Day-7 not evaluable yet, stronger case against, "unprompted" softened, reversal bar relabelled, calendar and register-share measure added, 3-5 new shops + price test) and rejected two (goalpost implication - targets 8 Dec precede first user 9 Dec; "no pre-set bar" for Sean Ellis is by design). Re-graded after one improvement round: numbers 8/10, case against 8/10, decision 8/10, with evidence in `second-ai-review.md`.
-- Decision: **adjust and run more cycles**, harder form (new shops, price test, 31 Dec month-end checkpoint). Frozen `metrics.md` targets unchanged.
-- Still before tagging: Defence 4 link at the top, "what I would do differently", reflection lines, tag.
+- All seven sections written; second AI reviewed (6/5/5) and its review weighed; one improvement round re-graded 8/8/8 (`second-ai-review.md`).
+- Decision: **adjust and run more cycles**, harder form (new shops, price test, 31 Dec month-end checkpoint); frozen `metrics.md` targets unchanged.
+- Dates corrected: targets 8 Dec (before any user), first user 9 Dec, verdict 10 Dec; Day 7 = 16 Dec, Day 30 = 8 Jan, neither reached.
 
 ## What I did
 
-- Asked the week-3 questions (retention, Sean Ellis, referral, willingness to pay, what is still manual, open questions).
-- Recorded both owners' answers in `iteration-log.md` (cycles 2 and 3) and filled the verdict's sections 1-4.
-- Answered both owners' data question: the books live in Neon per company under row-level security, receipts under the company's own prefix, only roles the company gave can see them, and cross-tenant tests prove the separation (also on /privacy).
+- Asked both owners the week-3 questions (retention, Sean Ellis, referral, willingness to pay, what is still manual) and recorded their answers in `iteration-log.md` (cycles 2 and 3), with pilot-02's full answers.
+- Filled `pmf-verdict.md` sections 1-4 against the frozen targets, false positives called out.
+- Cycle 3 changes built and measured-in-advance: `record_sale` (multi-item, cash/udhaar, 6 tests) and the upgraded per-customer udhaar sheet; cycle 3's usage measurement starts now.
+- Answered both owners' data question: the books live in Neon per company under row-level security, receipts under the company's own prefix, only roles the company gave can see them, cross-tenant tests prove the separation (also on /privacy).
+- Heard the case against (section 5), answered the three diagnostic questions (section 6), wrote the decision with reversal conditions (section 7).
+- Second AI review: gave the prompt without my grades, received 6/5/5, accepted its main points and rejected two, re-graded in one round.
+- Co-founder round: argued the opposite (launch now) and recorded the decision in `venture/docs/decision-log.md`.
 
-## Next (when week 3 arrives)
+## Co-founder round - the opposite, argued
 
-1. Collect week-2 and week-3 feedback from pilot-01; fill cycle 2's "what happened" and cycle 3 in `iteration-log.md`.
-2. Send the Sean Ellis survey to pilot users who completed two jobs.
-3. Fill sections 1-4 from `metrics.md`, the weekly reports and the survey.
-4. Hear the case against, answer the diagnostic questions, decide (launch / adjust / pivot / return to Idea).
-5. Second AI review, Defence 4, grades, reflection, tag.
+**For launching now (the opposite of my verdict):** two shops use it every week, both name the same real value (udhaar in one place), and both put a price on the exact gap we just closed with `record_sale` and the new sheet. Waiting another month builds for two people while the ask is in front of us; the cheaper, braver move is to lean into the udhaar wedge now, price it low, and let the market answer instead of the calendar. Every week of "adjust" is a week the register stays the system of record anyway.
+
+**My answer:** the market has not said yes yet - it said "maybe, when it works". Zero payers, no signed close in the system for pilot-02, and both predicting a return to the register at month end are behaviour, while "we would pay when X works" is words. The number that would change my mind is the one the second AI named: **an owner paying real PKR without being asked a second time** - until then, launch is hope with a budget.
+
+**Decision (recorded):** stay with **adjust and run more cycles**, harder form; reassess 31 Dec.
+
+## Gilsdorf grades (one round, with evidence)
+
+- **Numbers vs pre-set targets: 8/10.** Targets dated 8 Dec with the first user 9 Dec (before-any-user holds), misses reported as misses, Day-7 and Day-30 marked not-reached with their dates, Sean Ellis as counts at n=2. Not 10: the autonomy rate still cannot be computed (usage rows do not persist), so section 4 stays "not computable".
+- **Case against weighed fairly: 8/10.** Strongest version now present - behaviour beats words, polite deferral, different-product/free-register, pilot bias - and the answer addresses each part instead of dodging. Not 10: none of the four has been tested yet; they are arguments, not measurements.
+- **Decision follows from evidence: 8/10.** "Not launch" forced by 0 revenue; frozen bar restated and the interim checkpoint explicitly labelled a re-plan; pivot and Idea reversals have a date (31 Dec) and a measure (register-share); n=2 widened with 3-5 new shops and a price test. Not 10: the plan depends on shops we have not recruited yet.
 
 ## What I would do differently
 
-(pending)
+- Date every cycle entry the day it happens: I wrote "week-01/02/03" in the iteration log before a week had passed, and the second AI caught the timeline before it caught anything else. A dated log cannot drift.
+- Mark a metric "not reached" with its date the moment its day has not arrived: I had written Day-7 as a 100% pass out of momentum, not evidence.
+- Put the strongest case against in my own words before asking a second AI - I gave it a list of misses and it had to hand me the real argument.
+
+## Reflection
+
+- **What I learned:** hope wears a percentage - the second AI found every place I had gone soft (dates, Day-7, a lowered bar) in one pass; reviewing before tagging is what catches it.
+- **What was hard:** writing a verdict against my own pilots - calling 0 payers a miss and refusing to touch the frozen targets while both owners were kind about the product.
+- **What I will learn next on my own:** how small-n retention and cohort numbers are read honestly by other founders - what "not reached yet" should look like when day 7 finally arrives on 16 December.
