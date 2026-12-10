@@ -26,7 +26,7 @@ Does the company keep working without its founder? **The design does; the eviden
 | Item | Evidence | Status |
 | --- | --- | --- |
 | `scale-gate.md`, three parts, evidence for and against, decision | `venture/docs/scale-gate.md` | ✅ (2 of 3 parts honestly not passed) |
-| Second AI review of the gate and trail | not run yet | ⏳ |
+| Second AI review of the gate and trail | a different model (`openai/gpt-oss-20b`) reviewed both; 1 item accepted, 7 declined with reasons (recorded in `scale-gate.md`) | ✅ |
 | `evidence-trail.md` from step 9 to now | `venture/docs/evidence-trail.md` | ✅ |
 | `three-questions.md` | `venture/docs/three-questions.md` | ✅ |
 | `universal-ai-application.md` against the five tests, naming what is not passed | `venture/docs/universal-ai-application.md` | ✅ |
