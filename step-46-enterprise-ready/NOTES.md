@@ -4,7 +4,7 @@
 
 ## What I did so far
 
-1. **Single sign-on per company** - `@better-auth/sso` installed (with `--legacy-peer-deps`: an unrelated esbuild peer conflict from the agents/pi-durable stack blocked a plain install) and added to `createAuth` (`src/auth.ts`); `ssoProvider` added to the memory test tables. Test `test/auth/sso.test.ts` over HTTP: an owner registers an OIDC provider for their company and the plugin's own row is linked to that organization; the same person, removed from a second company, cannot register a provider for it, and no row is created.
+1. **Single sign-on per company** - `@better-auth/sso` installed (with `--legacy-peer-deps`: an unrelated esbuild peer conflict from the agents/pi-durable stack blocked a plain install) and added to `createAuth` (`src/auth.ts`); `ssoProvider` added to the memory test tables. Tests: `test/auth/sso.test.ts` over HTTP (a provider is linked to its company; a non-member cannot register one for another company; a company's slug resolves only its own provider) and `test/auth/sso-roundtrip.test.ts`: **the full OIDC round trip with a mock IdP** - a real RS256-signed id_token from a generated key, the JWKS and token endpoints stubbed, the sign-in started and the callback called over HTTP as a browser does - and the IdP user joins company A and only company A.
 2. **The sandbox tenant** - `src/platform/sandbox.ts`: one sandbox per prospect session (`sandbox-<session>`), its own in-memory adapter with made-up December rows, a port that refuses any context but the sandbox's own company, and `resetAll()` on a new nightly cron (`0 3 * * *`, both wrangler configs, branch in `scheduled()`). Tests `test/platform/sandbox.test.ts`: made-up data only, a real company's context refused, two sandboxes never share data, the nightly reset starts the next visit clean.
 3. **The demo** - `venture/docs/enterprise/demo.md`: the scripted 10-minute walkthrough that sells while I am busy (it shows the worker asking instead of guessing, exact cited money answers, and no need for a customer's real data).
 4. **The gap analysis** - `venture/docs/enterprise/gap-analysis.md`: three target accounts by segment and size only (an accounting firm of 30-60 clients, a multi-shop retailer, a larger fabric wholesale house), each with what procurement, security and legal will ask, what we have and where it lives, the gaps and a plan in order of what blocks a sale first. The summary: the two real blockers are the per-client sub-tenant model and a third-party security attestation.
@@ -31,8 +31,8 @@ That is the honest state: the product's walls hold, and the paperwork (DPA, atte
 
 | Item | Evidence | Status |
 | --- | --- | --- |
-| SSO per company with tests | `src/auth.ts`, `test/auth/sso.test.ts`: a provider is linked to its company, a non-member cannot register one for another company, and a company's slug resolves only its own provider | ✅ (the full IdP round trip is not tested: it needs a mock identity provider) |
-| A user from one company's IdP can only join that company | the non-member registration refusal test | ✅ |
+| SSO per company with tests | `src/auth.ts`; `test/auth/sso.test.ts` (provider linked to its company, non-member refused, slug resolves only its provider) and `test/auth/sso-roundtrip.test.ts` (full OIDC round trip with a mock IdP) | ✅ |
+| A user from one company's IdP can only join that company | the round-trip test: one membership, in company A | ✅ |
 | Sandbox resets nightly, made-up data only, no path to real data | `sandbox.ts`, the `0 3 * * *` cron, 4 tests | ✅ |
 | Demo environment with a scripted walkthrough | `venture/docs/enterprise/demo.md` | ✅ |
 | `gap-analysis.md` for three target accounts | `venture/docs/enterprise/gap-analysis.md` | ✅ |
@@ -42,7 +42,7 @@ That is the honest state: the product's walls hold, and the paperwork (DPA, atte
 
 ## What I would do differently
 
-- Test the SSO sign-in round trip with a mock OIDC provider from the start, not only the registration wall: the wall is the property that matters, but the round trip is what a customer does.
+- Test the SSO sign-in round trip with a mock IdP from the start, not only the registration wall: the wall is the property that matters, but the round trip is what a customer does - it was added later, when asked, and it is the test that really proves the claim.
 
 ## Reflection
 
