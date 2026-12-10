@@ -27,6 +27,7 @@ import { TOOL_REGISTRY, toolNames, modelVisibleToolNames } from "../../src/tools
 import { FakeLedgerAdapter } from "../../src/dsor/adapters/fake";
 import { DsorDoor } from "../../src/dsor/door";
 import type { TenantContext } from "../../src/dsor/port";
+import { experienceStore } from "../../src/learning/experience";
 
 const baseItems: ReviewItem[] = [
   {
@@ -407,5 +408,65 @@ describe("tool flow: draft then submit (reviewer)", () => {
     );
     expect(result.ok).toBe(false);
     expect(`${result.error ?? ""}`).toMatch(/correctedValue|correction/i);
+  });
+
+  it("a correction needs its reason, and the reason lands in the experience records", async () => {
+    const { door, port } = makeDoor();
+    const ctx = memberCtx(port, "user-reviewer", "reviewer");
+    const drafts = new MemoryDraftStore();
+
+    const noReason = await executeTool(
+      door,
+      ctx,
+      "save_review_draft",
+      { period: "2026-09", itemId: "sig-1", decision: "correct", correctedValue: "Utilities" },
+      { drafts },
+    );
+    expect(noReason.ok).toBe(false);
+    expect(`${noReason.error ?? ""}`).toMatch(/reason/i);
+
+    const saved = await executeTool(
+      door,
+      ctx,
+      "save_review_draft",
+      {
+        period: "2026-09",
+        itemId: "sig-1",
+        decision: "correct",
+        correctedValue: "Utilities",
+        reason: "the bill is electricity, not supplies",
+      },
+      { drafts },
+    );
+    expect(saved.ok).toBe(true);
+
+    const submitted = await executeTool(
+      door,
+      ctx,
+      "submit_review",
+      { period: "2026-09", idempotencyKey: "submit-sig-1" },
+      { drafts },
+    );
+    expect(submitted.ok).toBe(true);
+
+    const rows = await experienceStore().list("co-demo-shop");
+    const row = rows.find((r) => r.assignmentId === "review:2026-09:sig-1");
+    expect(row?.personAction).toEqual({
+      accepted: false,
+      note: "the bill is electricity, not supplies",
+    });
+
+    // A retry with the same key records nothing twice.
+    await executeTool(
+      door,
+      ctx,
+      "submit_review",
+      { period: "2026-09", idempotencyKey: "submit-sig-1" },
+      { drafts },
+    );
+    const again = (await experienceStore().list("co-demo-shop")).filter(
+      (r) => r.assignmentId === "review:2026-09:sig-1",
+    );
+    expect(again).toHaveLength(1);
   });
 });

@@ -22,6 +22,12 @@ import {
   experienceStore,
   recordFinishedAssignment,
 } from "../learning/experience";
+import {
+  emitMonthReady,
+  MemoryDeliveryStore,
+  MemorySubscriberStore,
+  type Transport,
+} from "../platform/month-ready";
 
 /**
  * Step 25: every close job writes usage rows with one correlation ID
@@ -32,6 +38,26 @@ const workflowUsage: UsageStore = new MemoryUsageStore();
 /** Exposed for tests and the weekly report. */
 export function workflowUsageStore(): UsageStore {
   return workflowUsage;
+}
+
+/**
+ * Step 44: the month-ready webhook's stores (module-level memory stand-ins
+ * until Neon + RLS, like the others) and the real transport.
+ */
+const monthReadySubscribers = new MemorySubscriberStore();
+const monthReadyDeliveries = new MemoryDeliveryStore();
+const monthReadyTransport: Transport = {
+  async send(url, body, headers) {
+    const res = await fetch(url, { method: "POST", body, headers });
+    return { status: res.status };
+  },
+};
+
+export function monthReadyStores(): {
+  subscribers: MemorySubscriberStore;
+  deliveries: MemoryDeliveryStore;
+} {
+  return { subscribers: monthReadySubscribers, deliveries: monthReadyDeliveries };
 }
 
 export type MonthlyCloseParams = {
@@ -600,6 +626,21 @@ export class MonthlyClose extends WorkflowEntrypoint<
             personAction: { accepted: true, note: "accountant signed off" },
             at,
           });
+        } catch {
+          // best-effort
+        }
+        // Step 44: the month-ready webhook, on the public API. Signed, once
+        // per delivery, retried; only this company's subscribers. Best-effort:
+        // a webhook must never break the close.
+        try {
+          await emitMonthReady(
+            {
+              subscribers: monthReadySubscribers,
+              deliveries: monthReadyDeliveries,
+              transport: monthReadyTransport,
+            },
+            { companyId, period, matterId: open.matterId, at },
+          );
         } catch {
           // best-effort
         }

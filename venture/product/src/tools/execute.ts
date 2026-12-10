@@ -43,6 +43,7 @@ import {
   type TaskStore,
 } from "../long-work/tasks";
 import { publicEventView, type EventLog } from "../long-work/events";
+import { experienceStore, recordFinishedAssignment } from "../learning/experience";
 import type { WorkflowStarter } from "../start-once";
 import {
   MemoryUsageStore,
@@ -1150,12 +1151,21 @@ async function runToolCall(
           itemId: string;
           decision: "accept" | "correct";
           correctedValue?: string;
+          reason?: string;
         };
         if (a.decision === "correct" && !a.correctedValue) {
           return {
             ok: false,
             summary: "A correction needs a value.",
             error: "decision 'correct' requires correctedValue.",
+            correlationId,
+          };
+        }
+        if (a.decision === "correct" && !a.reason) {
+          return {
+            ok: false,
+            summary: "A correction needs a reason.",
+            error: "decision 'correct' requires reason: why the worker was wrong.",
             correlationId,
           };
         }
@@ -1171,6 +1181,7 @@ async function runToolCall(
             ...(a.correctedValue !== undefined
               ? { correctedValue: a.correctedValue }
               : {}),
+            ...(a.reason !== undefined ? { reason: a.reason } : {}),
           },
           now,
         );
@@ -1217,6 +1228,32 @@ async function runToolCall(
           submittedKey: a.idempotencyKey,
           submittedAt: now,
         });
+        // Step 44: every accept and every correction (with its reason) is a
+        // signal in the experience records step 42's learning reads.
+        // Best-effort: a signal must never break the review.
+        for (const d of decisions) {
+          try {
+            await recordFinishedAssignment(experienceStore(), {
+              orgId: ctx.companyId,
+              assignmentId: `review:${a.period}:${d.itemId}`,
+              correlationId,
+              kind: "assignment-run",
+              input: `reviewer decision on ${d.itemId} in ${a.period}`,
+              output:
+                d.status === "accepted"
+                  ? "accepted as suggested"
+                  : `corrected to ${d.correctedValue ?? ""}`,
+              personAction:
+                d.status === "accepted"
+                  ? { accepted: true }
+                  : { accepted: false, note: d.reason ?? "no reason given" },
+              caseId: `review:${a.period}`,
+              at: now,
+            });
+          } catch {
+            // best-effort
+          }
+        }
         return {
           ok: true,
           summary: `Review submitted for ${a.period}: ${accepted} accepted, ${corrected} corrected.`,

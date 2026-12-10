@@ -36,4 +36,16 @@ INFERRED (expert must confirm): nothing yet — all five rules above were writte
 | 4 Drawings not expenses | Double-entry bookkeeping; expert's method |
 | 5 Flag, do not guess | Expert's method; academy evidence rule |
 
+## KSoR documents this skill encodes
+
+KSoR build `sha256:c29bcf6a` (`venture/ksor/build.lock.json`, 2026-12-03). When `ksor build` produces a new build ID, this skill is stale until it is re-read and re-synced.
+
+| Skill rule | KSoR document |
+| --- | --- |
+| 1 Purpose, not the vendor | none yet - the expert's method, not in KSoR |
+| 2 Household is personal by default | `rules/personal-not-business-expense.md` |
+| 3 Mixed use needs a split | none yet - the split method is not in KSoR |
+| 4 Drawings are not expenses | `rules/personal-not-business-expense.md`, `rules/owner-drawings-irregular.md` |
+| 5 When unsure, flag | none - the evidence rule, not KSoR |
+
 **Approval:** every rule and example above must be read and approved by the expert before use on real books. Mark approval in venture/docs/decision-log.md.

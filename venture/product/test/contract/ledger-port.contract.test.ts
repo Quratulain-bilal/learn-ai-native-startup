@@ -2,6 +2,11 @@ import { describe, expect, it } from "vitest";
 import type { LedgerPort, TenantContext } from "../../src/dsor/port";
 import { DsorDoor as Door } from "../../src/dsor/door";
 import { FakeLedgerAdapter } from "../../src/dsor/adapters/fake";
+import {
+  EncryptedMemoryTokenStore,
+  QuickBooksLedgerAdapter,
+} from "../../src/dsor/adapters/quickbooks";
+import { FakeQboVendor } from "../../src/dsor/adapters/quickbooks-fake";
 
 /**
  * Contract suite: every LedgerPort adapter must pass these tests.
@@ -46,6 +51,44 @@ const fixtures: AdapterFixture[] = [
     },
   },
   // native-neon joins this list when NEON_DATABASE_URL is available in CI.
+  {
+    // Step 44: the external adapter passes the same contract tests as the
+    // others. Here it talks to the fake vendor; the same suite runs against
+    // the QuickBooks sandbox in a nightly/manual job (docs/architecture.md).
+    name: "quickbooks-online (fake vendor)",
+    build: () => {
+      const vendor = new FakeQboVendor();
+      const tokens = new EncryptedMemoryTokenStore(new Uint8Array(32).fill(7));
+      const members = new Set<string>();
+      const realms = new Map<string, string>();
+      const port = new QuickBooksLedgerAdapter({
+        client: vendor,
+        tokens,
+        authority: { hasMember: (companyId, userId) => members.has(`${companyId}:${userId}`) },
+        realms: { connectedRealm: (companyId) => realms.get(companyId) ?? null },
+        sleep: async () => {},
+      });
+      const door = new Door({ port });
+      const seed = async (ctx: TenantContext) => {
+        members.add(`${ctx.companyId}:${ctx.userId}`);
+        const realm = `realm-${ctx.companyId}`;
+        realms.set(ctx.companyId, realm);
+        await tokens.put(ctx.companyId, {
+          accessToken: `access-${ctx.companyId}`,
+          refreshToken: `refresh-${ctx.companyId}`,
+          realmId: realm,
+          expiresAt: "2099-01-01T00:00:00Z",
+        });
+        vendor.seedEntry(realm, {
+          date: "2026-11-03",
+          vendor: "Metro Flour",
+          amount: "4250.00",
+          account: "supplies",
+        });
+      };
+      return { port, door, seed };
+    },
+  },
 ];
 
 describe.each(fixtures)("contract: $name adapter", ({ build }) => {

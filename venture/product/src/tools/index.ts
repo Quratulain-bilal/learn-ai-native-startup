@@ -612,6 +612,7 @@ export const saveReviewDraft: ToolDefinition<
     itemId: z.string().min(1).max(200),
     decision: z.enum(["accept", "correct"]),
     correctedValue: z.string().min(1).max(500).optional(),
+    reason: z.string().min(1).max(500).optional(),
   }),
   outputSummary: "The saved decision and draft timestamp.",
   role: "viewer",

@@ -70,6 +70,15 @@ The product is a **Universal AI Application**: one shared core the founder owns 
 
 Above the line: the host AI apps own the chat, the model and the conversation UI. Below the line everything is ours: both faces, the core, trust, data. A customer record never lives only inside a chat; a rule never lives only in one face; memory never decides.
 
+## The mirror rule (external adapters, step 44)
+
+When a customer's books live in their own system (QuickBooks Online first, reached through the DSoR adapter), **the vendor's records are the truth**:
+
+- **Read live, write once.** Every write is preceded by a fresh read of the vendor's state, because the accountant may change records there directly. A timeout is `OUTCOME_UNKNOWN`: never retried blindly, reconciled by looking the entry up by its idempotency key, and settled by a person when the lookup cannot.
+- **Kept in Neon (the mirror):** only what the product needs to work and to prove itself - our audit log of every action (decisions, intents, outcomes), the embeddings step 31's search by meaning uses (each with its source ID and a last-synced time), and the golden-set fixtures used by evals and tests. It is never the truth for the books.
+- **Refresh:** from the vendor's change notifications (webhooks or a change feed) plus a nightly check that lists anything new, changed or deleted.
+- **Stale, never guessed:** an entry older than the mirror's limit is marked stale and is not used to answer - the product reads it live from the vendor instead, or says it cannot.
+
 ## Flags (things this architecture must not become)
 
 - A rule written in only one face — rejected: one tool layer, both faces call it.
