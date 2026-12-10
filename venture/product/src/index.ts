@@ -1,5 +1,6 @@
 import { handleWebhook, webhookEventStore } from "./webhook";
 import { runScheduledCloses, periodFor, isFirstWorkingDayOfMonth } from "./schedule";
+import { sandboxFarm } from "./platform/sandbox";
 import { processInstanceId } from "./process-id";
 import { handleApi } from "./api/v1";
 import {
@@ -1012,6 +1013,12 @@ export default {
         }
       }
       console.log("dream cron", day, "started", started, "of", companies.length);
+      return;
+    }
+    if (controller.cron === "0 3 * * *") {
+      // Nightly sandbox reset (step 46): tomorrow's prospect starts clean.
+      const cleared = sandboxFarm().resetAll();
+      console.log("sandbox cron", "reset", cleared);
       return;
     }
     if (!isFirstWorkingDayOfMonth(now)) return;

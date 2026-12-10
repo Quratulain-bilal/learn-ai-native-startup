@@ -2,6 +2,7 @@ import { betterAuth } from "better-auth";
 import { memoryAdapter } from "@better-auth/memory-adapter";
 import { organization } from "better-auth/plugins";
 import { createAccessControl } from "better-auth/plugins/access";
+import { sso } from "@better-auth/sso";
 import { z } from "zod";
 import type { Role } from "./dsor/port";
 
@@ -70,6 +71,7 @@ export function freshAuthDb() {
     organization: [],
     member: [],
     invitation: [],
+    ssoProvider: [],
   } as { [key: string]: unknown[] };
 }
 
@@ -106,6 +108,10 @@ export function createAuth(options: CreateAuthOptions) {
         invitationExpiresIn: 72 * 60 * 60,
         cancelPendingInvitationsOnMemberAdd: true,
       }),
+      // Step 46: single sign-on per company (OIDC and SAML). A provider is
+      // linked to one organization (its company) and can admit users only
+      // there - the tenant wall is tested in test/auth/sso.test.ts.
+      sso(),
     ],
   });
 }

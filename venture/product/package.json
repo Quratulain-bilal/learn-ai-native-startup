@@ -18,6 +18,7 @@
     "report:weekly": "node --experimental-strip-types scripts/weekly-report.mjs"
   },
   "dependencies": {
+    "@better-auth/sso": "^1.7.30",
     "@earendil-works/chord": "1.6.1",
     "@earendil-works/pi-ai": "1.6.1",
     "@earendil-works/pi-durable": "1.6.1",
