@@ -4,11 +4,11 @@
 
 **Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) and paste the link here before tagging._
 
-## Status: PARTIAL - week-3 answers are in (2026-12-10)
+## Status: verdict written (2026-12-10) - Defence 4 and second-AI review pending
 
-- Cycle 1: complete. Cycle 2: heard/changed/happened all recorded (sheet used 5-6 times, 3-4 hours saved, register not dropped). Cycle 3: **heard done** (Sean Ellis n=2: one very, one somewhat; 0 payers; 1 of 2 activated), **changed/measured pending**.
-- `pmf-verdict.md` sections 1-4 are filled with n=2 numbers against the frozen targets, with the false positives called out; sections 5-7 wait for the changes.
-- No verdict and no decision yet: with n=2 and 0 payers an honest verdict cannot be "has fit". The likely decision is "adjust and run more cycles" - the founder writes it after the next measurement.
+- Cycle 1: complete. Cycle 2: heard/changed/happened all recorded (sheet used 5-6 times, 3-4 hours saved, register not dropped). Cycle 3: **heard done** (Sean Ellis n=2: one very, one somewhat; 0 payers; 1 of 2 activated; pilot-02's full week-3 answers in the log), **changed done** (`record_sale` + upgraded udhaar sheet, 6 tests green), **measured pending** - the owners try the sale tool for a week.
+- `pmf-verdict.md` has all seven sections with n=2 numbers against the frozen targets, false positives called out, the case against with my answer, the three diagnostic questions answered, and the decision: **adjust and run more cycles**, with what would reverse it.
+- Still before tagging: second AI review (step instruction 5), Defence 4 link at the top, Gilsdorf grades, "what I would do differently", reflection lines.
 
 ## What I did
 
