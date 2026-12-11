@@ -33,3 +33,9 @@ Evidence: miss documented in interview-debrief/TESTS.md with before/after descri
 ## What I would do differently
 
 - Test the thin-notes input in the first draft of the description, not after — fragmentary notes are the common case in field interviews.
+
+## Reflection
+
+- **What I learned:** a skill is a small, reusable instruction file (SKILL.md) - writing the description well decides whether it ever fires.
+- **What was hard, and how I got past it:** thin, fragmentary notes are the normal input from field interviews, so I tested that case early instead of assuming clean notes.
+- **What I will learn next on my own:** the cloud - deploying a worker, keeping secrets out of Git, and proving row-level security.

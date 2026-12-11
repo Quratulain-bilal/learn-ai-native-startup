@@ -36,3 +36,9 @@ Evidence for final grades:
 ## Starting point after this step
 
 Continue Step 1 end-of-step check, then Step 2: How AI Workers Work.
+
+## Reflection
+
+- **What I learned:** a founder's workspace is git-backed from day one - every session starts from files (CLAUDE.md, the decision log), not from memory of a chat.
+- **What was hard, and how I got past it:** setting up the structure before building anything felt slow, but it paid for itself later when every step had a place to record its decisions.
+- **What I will learn next on my own:** how AI workers actually work - what a worker is, what a workflow is, and what a tool call costs.

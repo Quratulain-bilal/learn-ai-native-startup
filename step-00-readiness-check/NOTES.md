@@ -25,3 +25,9 @@ I am not testing out of the toolkit. I did not do the seven tests. I want to go 
 ## Starting point
 
 Starting at Step 1: Your Founder Workspace. From there I will do the Founder's Toolkit (steps 1 to 6), then move into the Idea stage at step 7.
+
+## Reflection
+
+- **What I learned:** the readiness check is a map, not a grade - the seven toolkit tests show exactly where I start and what I must learn first.
+- **What was hard, and how I got past it:** judging my own readiness honestly. I answered each test with what I could actually do, not what I hoped, and wrote the gaps down.
+- **What I will learn next on my own:** the Founder's Toolkit, starting with my workspace - how a fork, a venture folder and a decision log fit together.

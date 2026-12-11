@@ -72,3 +72,9 @@ Still open: none for this step. Not verified independently by a second AI (step 
 - Check `rolbypassrls` for the connecting role **before** writing the RLS tests — the owner-role bypass cost a debugging round; FORCE only forces the owner, it does not stop a BYPASSRLS role.
 - Use `DurableObjectNamespace` (the real type name) from the first draft instead of inventing `DurableNamespace` and only discovering it at `tsc`.
 - Delete local `wrangler dev` logs as soon as the run ends so they never look like commit candidates.
+
+## Reflection
+
+- **What I learned:** deploying is a habit, and the tenant wall is only real when a non-owner role is proven to see less - FORCE row-level security does not stop a BYPASSRLS role.
+- **What was hard, and how I got past it:** the owner role saw every row even with RLS forced; I checked `rolbypassrls` for the connecting role and switched the app and tests to `ledger_worker`, which turned 3 failing wall tests into 3 passing ones.
+- **What I will learn next on my own:** measuring an AI worker - evals, cost and latencies from recorded answers, with no key in any test.

@@ -15,3 +15,9 @@
 - Runbook drafted (docs/runbook.md): 5 most likely incidents (connector down, close stuck with coordinator stop switch, one tool refusing, bad deploy rollback, suspected cross-tenant leak).
 - Incident drill done (docs/incident-drill.md): a friend of the founder followed only the runbook through an injected 09:12 connector-down scenario; found 16 gaps (deploy timing vs rollback, no cross-links #1/#2b/#3, undefined probe token and correlation ID source, no escalation/access, no rollback success criteria or risks, staging-first vs rollback exception, status page process, customer reply + case ID, 'books unchanged' verification, wedged DO follow-up, 200-with-error-body, alert handling, closing steps). All 16 addressed in runbook.md (Access and escalation preamble, decision guide, probe definition, #1/#4 rewrites, 2b, alert handling, closing checklist); decision logged.
 - Status page live: https://quratulain-bilal.github.io/learn-ai-native-startup/ (GitHub Pages via `.github/workflows/status-page.yml`, source status/index.html; linked from venture/docs/security/security-page.md). Defence 5 recorded and linked at the top (2026-12-11).
+
+## Reflection
+
+- **What I learned:** production readiness is not more code - it is drills and written runbooks: a restore that really restored, an incident someone else followed from paper alone.
+- **What was hard, and how I got past it:** the incident drill found 16 gaps in my own runbook - missing access owner, undefined probe token, no rollback success criteria. I fixed all 16 and logged each decision instead of defending the first draft.
+- **What I will learn next on my own:** my numbers - unit economics, CAC and the pricing that decides whether this business can stand.
