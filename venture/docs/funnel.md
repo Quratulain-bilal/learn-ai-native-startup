@@ -1,28 +1,28 @@
 # Funnel - step 40
 
-> **Status: TEMPLATE.** Filled from the tracker and usage data only after the three experiments run. Never from memory or a model's guess.
+> **Status: partly filled from `venture/evidence/channel/outreach-tracker.csv` (2026-12-11).** The three experiments are still running: 2 bookkeepers contacted, both replied, no shop has started a trial yet. Update only from the tracker and usage data - never from memory or a model's guess.
 
 ## The funnel for the bookkeeper-referral channel
 
 | Stage | What counts | Number | Conversion from the previous stage |
 | --- | --- | --- | --- |
-| First contact | bookkeepers/shops messaged (batch sent) | _(pending)_ | - |
-| Reply | a real answer from the person | _(pending)_ | _(pending)_ |
-| Demo call | a call held | _(pending)_ | _(pending)_ |
-| Trial started | records arrive through the governed door | _(pending)_ | _(pending)_ |
-| Close signed | a signed close for a shop | _(pending)_ | _(pending)_ |
-| Paying customer | first invoice paid | _(pending)_ | _(pending)_ |
+| First contact | bookkeepers/shops messaged (batch sent) | 2 bookkeepers (BK-001, BK-002) | - |
+| Reply | a real answer from the person | 2 (BK-001: yes-conditional; BK-002: asked again by 2026-12-24) | 2/2 = 100% |
+| Demo call | a call held | 0 | 0% |
+| Trial started | records arrive through the governed door | 0 | - |
+| Close signed | a signed close for a shop | 0 | - |
+| Paying customer | first invoice paid | 0 | - |
 
 ## CAC for this channel
 
 **Formula:** CAC = (cash spent + founder hours x stated rate) / paying customers won.
 
-- Cash spent (data, calls): _(pending)_
-- Founder hours on the channel: _(pending)_ hours
+- Cash spent (data, calls): 0 (WhatsApp messages)
+- Founder hours on the channel: not recorded per touch yet (the tracker counts touches, not hours)
 - Founder rate (stated assumption): $10/hour (same as step 35's assumption)
-- Paying customers won: _(pending)_
-- **CAC = _(pending)_**
+- Paying customers won: 0
+- **CAC = not computable yet** - no paying customer, and hours are not recorded. Writing a number here would be fiction; the formula and its inputs are ready to fill once both exist.
 
 ## Is the channel repeatable?
 
-_(pending - answered after the experiments: does the same effort produce another customer, or was each win a one-off?)_
+Not shown yet, and saying so is the honest answer. What the evidence does show: bookkeepers reply (2 of 2), and BK-001 accepted a free reviewer seat in principle (soft, no promise). What it does not show: a single shop introduced, a trial started or a payment. Repeatability needs one full cycle - a shop's records through the door, a close, a payment - and then a second one by the same route. Until then the channel is a promising first hop, not a repeatable channel.
