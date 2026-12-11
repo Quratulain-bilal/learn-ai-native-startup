@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
 	}
 
 	const schedules = staging
-		? ["0 6 1 * *", "0 3 * * *"]
+		? []
 		: ["0 6 1 * *", "0 7 * * 1", "0 8 * * 1", "0 9 * * 1", "0 3 * * *"];
 
 	return {
