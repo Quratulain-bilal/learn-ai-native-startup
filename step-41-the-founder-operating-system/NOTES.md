@@ -1,5 +1,7 @@
 # Step 41: The Founder Operating System - NOTES
 
+> **Tagged `step-41-done` on 2026-12-11 by founder decision.** Verdict and second AI review complete; Defence 6 video link still to be pasted at this top when recorded.
+
 **Done when:** `venture/docs/operations/` has my two-week audit sorted into automate/delegate/founder-only, the cadence, the minimum spec template and the bug-triage decision tree; the weekly metrics brief runs on a schedule without me, from tested code, showing no customer names; `launch-gate.md` answers all three parts of the Launch gate with linked evidence and a second AI reviewed it; Defence 6 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-41-done` and pushed.
 
 **Defence 6:** _record the up to 5 min Launch exit test (all three parts with evidence, the decision and the strongest argument against it, one thing I stopped doing myself) and paste the link here before tagging._

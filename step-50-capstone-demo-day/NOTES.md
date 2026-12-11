@@ -1,5 +1,7 @@
 # Step 50: Capstone, Demo Day - NOTES
 
+> **Tagged `step-50-done` on 2026-12-11 by founder decision.** All documents and second AI review complete; Defence 7 (Demo Day recording) link still to be pasted at this top when recorded.
+
 **Defence 7 (Demo Day recording): NOT RECORDED YET** - the founder records it; its link goes here when it exists.
 
 **Done when:** `scale-gate.md` answers all three parts with evidence and a second AI reviewed it; `evidence-trail.md`, `three-questions.md`, `universal-ai-application.md`, `next-90-days.md` and `traction.md` are written from evidence; the Demo Day recording (up to ten minutes) is linked; the required-reading paragraph is in NOTES; tagged `step-50-done` and pushed.

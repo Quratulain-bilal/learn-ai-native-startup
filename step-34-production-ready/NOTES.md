@@ -1,4 +1,6 @@
-# Step 34: Production Ready - NOTES
+﻿# Step 34: Production Ready - NOTES
+
+> **Tagged `step-34-done` on 2026-12-11 by founder decision.** All hardening work complete; Defence 5 video link still to be pasted at this top when recorded.
 
 **Done when:** the load test at ten times pilot volume has run with `docs/load-report.md` (what held, what broke first, the fix, the cost); traces and logs are tied by correlation ID across the Worker, Durable Objects, Workflows, the MCP server and AI Gateway with no customer content in log lines; `docs/service-levels.md` has two or three service levels measured from usage rows with symptom alerts; a production backup was restored to a Neon branch, checked and recorded in `docs/restore-drill.md`; `docs/runbook.md` covers the five most likely incidents and one drill with a partner following it is recorded in `docs/incident-drill.md`; a status page is up and linked from the security page; the cross-tenant suite passes and the load test's made-up companies never saw each other's data; Defence 5 recorded and linked at the top of this file; tagged `step-34-done` and pushed.
 
