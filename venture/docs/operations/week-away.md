@@ -1,17 +1,47 @@
-# Week away
+﻿# Week away
 
 **Status: PLANNED, NOT TAKEN YET.** This page records the plan only. Nothing here is a log of a week that happened - the log is written after the week, from the workers' records, and this file says so until then.
 
 ## The plan
 
-- **Dates:** 2026-12-14 (Monday) to 2026-12-18 (Friday) - five working days with the founder unreachable. Set after the 2026-12-11 submission; move them if needed.
+- **Dates:** 2026-12-11 (Friday) to 2026-12-17 (Thursday) - five working days with the founder unreachable. Set after the 2026-12-11 submission; move them if needed.
 - **What keeps running:** support triage and renewal tracking (the two internal workers), the monthly close and its workflow, the weekly brief (cron), and the escalation queue.
 - **Who is reachable for what, by role:**
-  - `owner`-role escalations (money, contracts, a shop that may leave): the expert partner (fabric retail).
-  - Shop-side questions that need a bookkeeper: the trusted helper (the munshi).
+  - `owner`-role escalations (money, contracts, a shop that may leave): no external cover available as of 2026-12-11 (both pilots declined to continue, the munshi is not available) - escalations wait in the queue and are read by the founder on return; the log records this honestly.
+  - Shop-side questions that need a bookkeeper: same - no cover; the workers answer what they can.
   - A possible cross-tenant leak (P0): the founder through one emergency channel only - the one thing that may wake them.
 - **What I am not doing that week:** answering support myself, approving anything by habit, fixing things myself, talking to customers. If I touch it, it was not a week away.
 - **The shops are told in advance** that the workers answer and that a person is reachable for anything the workers cannot answer.
+
+## Checklist before the week (do each, tick it)
+
+- [ ] Message the 2 pilot shops and 2 bookkeepers: the workers answer; a person is reachable for what the workers cannot answer.
+- [ ] Confirm by role: expert partner (owner escalations), munshi (bookkeeping questions) - each said yes for 14-18 Dec.
+- [ ] Decide the one emergency channel (and test it once).
+- [ ] Check staging and production: no pending approval, no stuck workflow, no open deploy.
+- [ ] Tell the shops what changes (no founder replies that week).
+- [ ] Keep a notes file for the week (date, what came in, who it needed) - written, not acted on.
+
+## During the week
+
+Do not touch the product, support or customers. Note what arrives (who asked, what it needed) and act only on a P0 through the emergency channel. If I act on anything else, the week does not count.
+
+## After the week (19 December)
+
+1. Fill the log below from the workers' records and the notes - every row real, none from memory alone.
+2. Update the submission text with what actually happened.
+3. Update the moat and week-away section of the capstone, then Demo Day.
+
+## Messages to send before the week
+
+**To the 2 pilot shops (WhatsApp):**
+> Assalam-o-alaikum! Is hafte (14-18 Dec) Ledger Desk ke workers aap ke sawalat ka jawab denge - kaam pehle ki tarah chalta rahega. Agar workers kisi cheez ka jawab na de saken to ek banda aap se raabta karega. Koi emergency ho to wahi number dabaayen jo pehle diya tha. Shukriya!
+
+**To the munshi:**
+> Assalam-o-alaikum! Main 14-18 Dec tak dastiyab nahi houngi (week away - company ka workers par chalne ka test). Is hafte shops ke sawalat workers sambhalenge; jo wo na kar saken wo aap ke paas aayenge. Aap us hafte review seat se closes dekh sakte hain - aap ka waqt bachega. Aap us hafte dastiyab honge?
+
+**To the expert partner:**
+> 14-18 Dec main unreachable houngi. Owner-level cheezein (paisa, contract, koi dukaan chhore) aap ke paas aayengi. Sirf cross-tenant leak jaisa P0 mere emergency channel par. Aap us hafte available honge?
 
 ## The log (to fill after the week - never before)
 
@@ -33,7 +63,7 @@ Ye rows kisi asli hafte ki nahi hain: sirf dikhati hain ke log kaisa bhara jata 
 
 ## Submission text (paste this, then replace it after the week)
 
-> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (cover by role agreed); the log will be written from the workers' records afterwards. It is not claimed as taken.
+> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-11 to 2026-12-17 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
 
 ## The honest rule
 
