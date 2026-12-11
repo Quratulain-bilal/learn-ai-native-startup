@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Step 36: the Stripe adapter (test mode while building).
  *
  * The paid check and metering live in ./index.ts; this file only talks to
- * Stripe. Keys come from Wrangler secrets / .dev.vars - never from code.
+ * Stripe. Keys come from Cloudflare secrets / .dev.vars - never from code.
  *
  * Usage reported is one event per accepted result, with the result's own
  * idempotency key as the Stripe identifier, so a retry charges once.

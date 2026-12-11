@@ -1,11 +1,11 @@
-import { describe, expect, it } from "vitest";
+﻿import { describe, expect, it } from "vitest";
 import { env as bindings } from "cloudflare:test";
 import worker from "../../src/index";
 
 /**
  * Step 39/36 follow-up: OAuth 2.1 for the MCP connector (PKCE + DCR), so the
  * directories can accept the server. Full flow over HTTP, as a client would.
- * Runs against the real OAUTH_STORE Durable Object binding (wrangler.jsonc),
+ * Runs against the real OAUTH_STORE Durable Object binding (vitest test config),
  * so a client registered in one request is found by the next - the bug a
  * memory store had in production.
  */

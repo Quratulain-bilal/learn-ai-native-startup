@@ -1,5 +1,5 @@
 # Local connector eval: the same 42 requests, Groq as the model, against
-# `wrangler dev` on http://127.0.0.1:8787 (no Claude API key needed).
+# `cf dev` on http://127.0.0.1:8787 (no Claude API key needed).
 #
 #   node evals/connector/build-tests.mjs
 #   npx promptfoo eval -c evals/connector/promptfooconfig.local.yaml --no-progress-bar
