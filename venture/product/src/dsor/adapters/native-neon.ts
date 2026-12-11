@@ -1,4 +1,4 @@
-import type {
+﻿import type {
   Account,
   AttachResult,
   CloseResult,
@@ -153,7 +153,7 @@ export class NeonLedgerAdapter implements LedgerPort {
 
   async attachDocument(ctx: TenantContext, doc: DocumentInput): Promise<AttachResult> {
     const prior = await this.query<{ document_id: string }>(
-      `SELECT document_id FROM documents
+      `SELECT document_id FROM dsor_documents
        WHERE company_id = $1 AND content_hash = $2`,
       [ctx.companyId, doc.contentHash],
     );
@@ -161,7 +161,7 @@ export class NeonLedgerAdapter implements LedgerPort {
       return { documentId: prior[0]?.document_id ?? "", duplicate: true };
     }
     const rows = await this.query<{ document_id: string }>(
-      `INSERT INTO documents (company_id, expense_id, content_hash, content_type, bytes)
+      `INSERT INTO dsor_documents (company_id, expense_id, content_hash, content_type, bytes)
        VALUES ($1, $2, $3, $4, $5)
        RETURNING document_id`,
       [ctx.companyId, doc.expenseId, doc.contentHash, doc.contentType, doc.bytes],
