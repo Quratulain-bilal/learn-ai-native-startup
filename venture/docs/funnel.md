@@ -1,4 +1,4 @@
-# Funnel - step 40
+﻿# Funnel - step 40
 
 > **Status: partly filled from `venture/evidence/channel/outreach-tracker.csv` (2026-12-11).** The three experiments are still running: 2 bookkeepers contacted, both replied, no shop has started a trial yet. Update only from the tracker and usage data - never from memory or a model's guess.
 
@@ -8,7 +8,7 @@
 | --- | --- | --- | --- |
 | First contact | bookkeepers/shops messaged (batch sent) | 2 bookkeepers (BK-001, BK-002) | - |
 | Reply | a real answer from the person | 2 (BK-001: yes-conditional; BK-002: asked again by 2026-12-24) | 2/2 = 100% |
-| Demo call | a call held | 0 | 0% |
+| Demo call | a call held | 1 (the munshi, 2026-12-11) | - (he agreed to the call separately) |
 | Trial started | records arrive through the governed door | 0 | - |
 | Close signed | a signed close for a shop | 0 | - |
 | Paying customer | first invoice paid | 0 | - |

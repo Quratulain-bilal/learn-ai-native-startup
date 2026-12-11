@@ -18,7 +18,18 @@
   - **Conditions he set himself:** a new shop only with the owner's written permission, and only after seeing the first shop's close.
   - **Demo:** yes to 15 minutes. He wants to see first what he would review and where the signed close under his name goes - and he wants realistic messy data (a doubled expense, incomplete udhaar, a cash difference), not clean data: "saaf suthra data dikhane se mujhe kuch pata nahi chalega".
   - **His priorities:** the system never decides an ambiguous thing - ask the owner one small question; sales and udhaar in one place so "how much cash is left" is right; month-end never silently hidden, corrections written separately; a list of every doubtful entry BEFORE the signed close in his name; each shop's data fully separate.
-  - **Against the confirming number:** permission and a demo yes are here; the intro and the held demo call still need the owner's permission and the call itself (deadline 2 weeks). Counted honestly, not as done.
+  - **The demo call (2026-12-11) - what the munshi saw and asked, in his own points:**
+  - **Review screen:** "Mujhe yeh pasand aaya ke mere samne wahi lines hain jin par main sign karunga." But he asked: after signing, if the owner says "a figure was wrong", what happens? Where is the correction written when the month is closed, and does that new line come under his name too? "Jab tak yeh saaf na ho, main sign nahi karunga - mere naam se jo jata hai woh meri zimmedari hai."
+  - **Doubt list (most important to him):** how many entries are on it? "Agar 3-4 hain to main sab parh lunga. Agar 40 hain to main parhna chhor dunga aur seedha sign kar dunga, aur phir list ka koi faida nahi." A capped, prioritised list is what makes it usable.
+  - **The doubled expense:** the question was right; he wants the date and the receipt number in the question, and to see WHO answered and WHEN.
+  - **The partial udhaar:** asking is right; he needs to see 5,000 paid show 7,000 remaining of 12,000, tied to the earlier udhaar.
+  - **The cash difference (1,500):** correct now, but a condition: the difference must not just be shown - the owner must answer in writing WHY before the close. Otherwise he signs and the gap rolls on.
+  - **Cash left:** likes sales and udhaar in one place; wants pending cheques as a separate line.
+  - **Two shops:** in one minute he only saw that one shop's figure did not appear in the other - not proof for him. He would test it himself by entering the same supplier name in both shops.
+  - **His first look with one shop:** the messiest previous month, to see how many questions the system asks.
+  - **Paper copy:** a signed close under his name without a document is not acceptable - after signing he wants a copy with the date, the figures and his signature.
+  - **Product asks this gives (backlog, not changed now):** correction trail after a signed close (who, when, under whose name); a capped doubt list; date and receipt in duplicate questions; who/when on owner answers; remaining-udhaar view; written owner reason before an end-of-close difference; pending cheque line; a signed-close PDF copy.
+- **Against the confirming number:** permission and a demo yes are here; the intro and the held demo call still need the owner's permission and the call itself (deadline 2 weeks). Counted honestly, not as done.
   - **Product asks this gives (for the backlog, not changed now):** the doubt list before a signed close, a messy-data demo set, visible corrections, per-shop separation shown in the demo.
 
 **Approval rule:** every message is approved by the founder before it is sent; contact details stay outside Git. **Asking for the munshi's number directly is not allowed in this experiment - permission first, always.**
