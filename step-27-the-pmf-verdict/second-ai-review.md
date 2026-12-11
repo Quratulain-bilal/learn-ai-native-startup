@@ -1,4 +1,4 @@
-# Second AI review — step 27 (received 2026-12-10)
+﻿# Second AI review — step 27 (received 2026-12-10)
 
 Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grades. Graded three areas out of 10 and answered three questions. Full text below; Claude's weighing follows.
 
@@ -13,7 +13,7 @@ Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grad
 ## Claude's weighing (2026-12-10)
 
 **Accepted and folded into `pmf-verdict.md`:**
-- Timeline corrected: the founder later flagged that the repo dates were the mistake - the pilot ran **four weeks** (contracts 2026-11-16), the feedback is four weeks of use, and the targets are re-dated 2026-11-14 (before any user). The review's instinct that "three weeks" vs the dates did not add up was right; the fix was to the dates, not to the claim.
+- Timeline corrected again (2026-12-11): the earlier fix was wrong - it changed the dates instead of the claim. The real dates: targets 8 Dec (metrics.md commit), contracts 9 Dec, first conversation 8 Dec, verdict 10 Dec, about two days of use. The "four weeks" claim is withdrawn.
 - Day-7 changed from "100% pass" to "not reached yet" (day 7 = 16 Dec); owners' continued use reported as counts only.
 - Case against strengthened with all four parts (behaviour vs words, polite deferral, different product / free register competitor, pilot bias).
 - "Unprompted" softened: the price condition came in reply to the price question, given independently by both.

@@ -12,6 +12,9 @@ XAI_API_KEY=
 # The Pi worker's model setting. The economy model from step 16:
 PI_MODEL_ID=openai/gpt-oss-20b
 
+# Better Auth signs sessions with this. The sign-in tests need it set:
+BETTER_AUTH_SECRET=
+
 # Step 39: the OpenAI domain-verification token from the OpenAI dashboard,
 # served at /.well-known/openai-apps-challenge. Set it with:
 #   cf workers secrets update OPENAI_APPS_CHALLENGE              (production)

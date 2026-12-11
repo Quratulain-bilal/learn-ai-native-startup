@@ -1,4 +1,4 @@
-# Defence 6 - Step 41 Founder Operating System (Launch exit test) - video cards
+﻿# Defence 6 - Step 41 Founder Operating System (Launch exit test) - video cards
 
 Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek card record karein, phir agla. Max 5 minute.
 
@@ -16,7 +16,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** File kholen: `venture\docs\launch-gate.md` - Part 1 (For/Against/Proposed)
 
-**VOICE:** "Part 1: repeatable growth with known unit economics. For: the targets were frozen on 14 November before any user and were never moved. Against: no channel has brought a customer yet - step 40's experiments are still running - revenue is zero against a frozen bar of three paid closes, and both pilot owners declined PKR 15,000. So this part does not pass yet. The one piece of evidence that would change it: a paid conversion at the price my model assumes - ideally from a shop I did not recruit personally."
+**VOICE:** "Part 1: repeatable growth with known unit economics. For: the targets were frozen on 8 December before any user and were never moved. Against: no channel has brought a customer yet - step 40's experiments are still running - revenue is zero against a frozen bar of three paid closes, and both pilot owners declined PKR 15,000. So this part does not pass yet. The one piece of evidence that would change it: a paid conversion at the price my model assumes - ideally from a shop I did not recruit personally."
 
 ---
 

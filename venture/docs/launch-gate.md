@@ -1,4 +1,4 @@
-# The Launch gate - step 41
+﻿# The Launch gate - step 41
 
 Read against `venture/docs/` and `venture/evidence/`. Each part has evidence for and against, and a proposed verdict. **The decision is the founder's** - written at the end.
 
@@ -13,7 +13,7 @@ Passes when one channel brings customers at a known CAC, and LTV and payback are
 - `venture/docs/channel.md`: bookkeeper referral chosen from interview evidence - stated preference; referral has produced 0 actual customers.
 
 **For (real evidence):**
-- The frozen targets (`metrics.md`, 14 Nov, before any user) exist and were not moved - the discipline itself holds.
+- The frozen targets (`metrics.md`, 8 Dec, before any user) exist and were not moved - the discipline itself holds.
 - The "Against" column below is honest and complete.
 
 **Against:**
@@ -62,7 +62,7 @@ Passes when the routine runs on schedule and by written rules, and I can name wh
 
 Headlined as the review demanded - the demand evidence first:
 
-1. **Nobody has paid.** 0 of 2 pilots at PKR 15,000, 0 of 3 paid closes, 0 full-service, 0 referrals, 1 signed close in four weeks. Scaling spends money to acquire more of a thing nobody has bought - the most expensive mistake the playbook names.
+1. **Nobody has paid.** 0 of 2 pilots at PKR 15,000, 0 of 3 paid closes, 0 full-service, 0 referrals, 1 signed close in two days. Scaling spends money to acquire more of a thing nobody has bought - the most expensive mistake the playbook names.
 2. **The chosen channel has never produced a customer**, so there is no CAC to scale against - an absence of data, but the plan would be built on it anyway.
 3. **The load evidence does not cover the real write path** (fake adapter), and the operations part of the gate does not yet run without the founder on real data.
 

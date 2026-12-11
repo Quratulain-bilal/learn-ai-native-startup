@@ -1,17 +1,26 @@
 # PMF verdict - step 27
 
-> **Status: sections 1-7 written, second AI review weighed (2026-12-10), n=2.** Every number comes from a named file or the pilot notes; none is guessed. The second AI graded the verdict 6/5/5 (see `step-27-the-pmf-verdict/second-ai-review.md`); its accepted points are folded in below - timeline and Day-7 corrected, the case against strengthened, the reversal conditions relabelled and given a calendar and a measure.
+> **Status: an interim verdict after two days of use - too early to judge PMF (n=2).** Every number comes from a named file or the pilot notes; none is guessed. The second AI graded the verdict (see `step-27-the-pmf-verdict/second-ai-review.md`).
+
+## 0. The honest timeline
+
+- Targets frozen in `metrics.md`: **8 December 2026** (its commit date).
+- First pilot conversation: **8 December**. Pilot contracts agreed: **9 December**.
+- pilot-01's first close signed: **9 December**.
+- This verdict: **10 December** - after about **two days of use**, not weeks. The earlier version said "four weeks"; that was wrong and is corrected here.
+
+Two days cannot show retention or a rate. This verdict therefore reports counts, judges the direction against the frozen targets, and its decision is to run more cycles with real measures. Day 7 runs from the sign-off (16 December) and Day 30 from it (8 January); neither has arrived.
 
 ## 1. The numbers against the targets
 
 Targets are frozen in `venture/docs/metrics.md` (step 25); they are not renegotiated here.
 
-**Dates (corrected 2026-12-10, after the founder flagged the dating mistake):** targets written **14 November 2026**, before any user; pilot contracts approved **16 November 2026** - the feedback in this verdict is **four weeks** of use by both shops; pilot-01's activation (signed close) **9 December**; this verdict **10 December**. Day 7 runs from the sign-off and falls on **16 December**; Day 30 on **8 January** - neither has arrived.
+**Dates:** targets written **8 December 2026**, before any paying user; pilot contracts agreed **9 December 2026**; this verdict **10 December** - about two days of use.
 
 | Measure | Target (metrics.md) | Result | Source |
 | --- | --- | --- | --- |
 | Activation (signed close within 14 days) | 60% | **1 of 2 = 50%** (n=2) | pilot-01 signed 2026-12-09; pilot-02's close never happened in the system (done by hand in the register) |
-| Day 7 retention | 50% | **not reached yet** (day 7 = 2026-12-16) | activation 2026-12-09; both shops used the product through the four-week pilot and still use it (n=2), but the Day-7 window opens at the sign-off |
+| Day 7 retention | 50% | **not reached yet** (day 7 = 2026-12-16) | activation 2026-12-09; both shops still use it after two days (n=2), but the Day-7 window opens at the sign-off |
 | Day 30 retention | 40% | **not reached yet** | first activation 2026-12-09 |
 | Revenue - paid closes | >= 3 | **0** | no invoice paid |
 | Revenue - full-service | >= 1 | **0** | both declined PKR 15,000 for now |
@@ -20,7 +29,7 @@ Targets are frozen in `venture/docs/metrics.md` (step 25); they are not renegoti
 
 **False positives, called out as metrics.md lists them:**
 - Praise without payment: both owners say the product is useful and would refer it, and both decline to pay until sales and udhaar are right. Compliments are not PMF.
-- Retention: day 7 has not arrived (the window opens 16 Dec at the sign-off); four weeks of continued use by both shops is real behaviour at n=2, but it is not the Day-7 cohort metric. Reported as counts only.
+- Retention: day 7 has not arrived (the window opens 16 Dec at the sign-off); two days of continued use by both shops is real behaviour at n=2, but it is not the Day-7 cohort metric. Reported as counts only.
 - Time saved (3-4 hours) is the owner's word, not a measured number.
 - Stated behaviour beats stated intent in the other direction too: both say they will go back to the register at month end - a predicted churn event, not a compliment.
 

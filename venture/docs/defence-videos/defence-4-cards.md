@@ -1,4 +1,4 @@
-# Defence 4 - Step 27 PMF Verdict - video cards
+﻿# Defence 4 - Step 27 PMF Verdict - video cards
 
 Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek card record karein, phir agla.
 
@@ -16,7 +16,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** File kholen: `venture\docs\pmf-verdict.md`, section 1 ka table (Measure / Target / Result / Source)
 
-**VOICE:** "First, the numbers against the targets. The targets were frozen in metrics.md on 14 November, before any user - they are not renegotiated here. Activation: 50 percent against a target of 60 - one of two shops signed a close. Revenue: zero against three paid closes, one full-service conversion and one repeat close - both owners declined PKR 15,000 for now. Referral: zero against one. And Day 7 and Day 30 retention have not even arrived yet - the Day-7 window opens on 16 December - so I do not count them. I report n=2 as counts, never as a percentage."
+**VOICE:** "First, the numbers against the targets. The targets were frozen in metrics.md on 8 December, before any user - they are not renegotiated here. Activation: 50 percent against a target of 60 - one of two shops signed a close. Revenue: zero against three paid closes, one full-service conversion and one repeat close - both owners declined PKR 15,000 for now. Referral: zero against one. And Day 7 and Day 30 retention have not even arrived yet - the Day-7 window opens on 16 December - so I do not count them. I report n=2 as counts, never as a percentage."
 
 ---
 

@@ -1,6 +1,6 @@
 # Metrics — Ledger Desk
 
-**Written:** 14 November 2026 — **before any user** (date corrected 2026-12-10: the original "8 December" was a dating mistake; the first pilot contract was approved 16 November 2026). This date is part of the evidence: targets below were set before the first pilot, so step 27's verdict cannot move the bar.
+**Written:** 8 December 2026 (its first commit date) — **before the first signed pilot close** (2026-12-09). Corrected again 2026-12-11: an earlier "correction" to 14 November 2026 was itself wrong - it could not be true, because this fork began on 30 November, and the pilot contracts were agreed on 9 December. The targets below were set before any paying user, so step 27's verdict cannot move the bar; the honest dates are these.
 
 **Evidence base at writing:** `idea-gate.md` (all four gates partial; Assumption 2 disconfirmed — the alternative is a paid munshi), `first-price.md` (PKR 5,000 per close; PKR 15,000 a month full service), 8 interviews, 5 prototype sessions. No payer yet.
 
