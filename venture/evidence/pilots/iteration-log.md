@@ -1,4 +1,4 @@
-# Iteration log — pilots
+﻿# Iteration log — pilots
 
 At least three cycles before step 27. Each cycle: **what we heard → what I changed → what happened**. Founder writes the weekly synthesis first; Claude checks second. No personal details; company by opaque ID only.
 
@@ -19,7 +19,7 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 ## Cycle 2
 
 - **When:** cycle 2 - usage reported by both owners 2026-12-10 (two days after the first conversation)
-- **What we heard:** (pilot-01, week 2)
+- **What we heard:** (pilot-01, two days in)
   - Easy: asking "how much to Mehran" gives a straight answer - no need to flip the register.
   - Hard: the way to enter **sales** was not clear.
   - Hard: **credit (udhaar)** had to be remembered separately - who owes how much.
@@ -32,7 +32,7 @@ At least three cycles before step 27. Each cycle: **what we heard → what I cha
 
 - **When:** cycle 3 - answers collected 2026-12-10 (the same two-day window; not weeks)
 - **What we heard:** (pilot-01 and pilot-02, 2026-12-10)
-  - **Retention:** both still use it every week ("abhi bhi use kar raha hoon, har hafte").
+  - **Retention:** both still use it ("abhi bhi use kar raha hoon, har hafte").
   - **Sean Ellis:** pilot-01 "bohat bura" (very disappointed), pilot-02 "thora bura" (somewhat disappointed) - n=2, too small for a rate.
   - **Referral:** both say they would recommend it; neither names a new shop yet.
   - **Revenue:** 0 payers. pilot-01 would not take PKR 15,000 now, "jab bikri aur udhaar sahi likhna shuru ho jaye tab sochunga". pilot-02 same: "jab sheet mein bikri aur udhaar ek saath sahi mil jayein".

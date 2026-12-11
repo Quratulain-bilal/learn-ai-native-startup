@@ -1,6 +1,8 @@
-# PMF verdict - step 27
+﻿# PMF verdict - step 27
 
 > **Status: an interim verdict after two days of use - too early to judge PMF (n=2).** Every number comes from a named file or the pilot notes; none is guessed. The second AI graded the verdict (see `step-27-the-pmf-verdict/second-ai-review.md`).
+
+> **Update 2026-12-11:** both pilot shops declined to continue for another round (they had used the product through 10 December). This is a churn signal, not a contradiction of the retention counts above.
 
 ## 0. The honest timeline
 
@@ -65,7 +67,7 @@ The case is fair on every number, and two of its four parts are exactly what cyc
 
 ## 6. The diagnosis, if the numbers miss
 
-Numbers that missed (against frozen targets): **activation 50% < 60%**, **revenue 0 < 3/1/1**, **referral 0 < 1**. Day 7 held but at n=2; Day 30 not reached.
+Numbers that missed (against frozen targets): **activation 50% < 60%**, **revenue 0 < 3/1/1**, **referral 0 < 1**. Day 7 not reached yet (its window opens 16 Dec); Day 30 not reached.
 
 1. **Is one segment responding differently?** No evidence of a split, and n=2 cannot show one. The general store (pilot-01) and the cloth shop with 8-10 udhaar customers (pilot-02) behaved the same: weekly use, register kept, price declined with the same condition. If anything, the cloth shop's heavier udhaar load makes it the more promising segment - but that is a hypothesis for cycle 4, not a finding.
 2. **Positioning or product?** Product, with one positioning question left open. Both owners understood the offer, used it and named what they would pay for; nobody was confused about what it does. What blocked them is what the product still cannot do: write a multi-item sale, show udhaar coming back per customer, accept a receipt photo, and carry the close instead of the register. Open: the value pilot-02 would pay for is udhaar and "kitna bacha", while we sell a monthly close - so cycle 4 tests whether the wedge is the close or the udhaar ledger (new shops plus a lower/udhaar-only price option) rather than assuming it.
@@ -87,4 +89,4 @@ Numbers that missed (against frozen targets): **activation 50% < 60%**, **revenu
 - *To pivot:* new shops decline the close but take the udhaar-only offer - evidence the market wants the udhaar tracker, not the monthly close. That is the dated pivot trigger, so "not pivot" today is a testable claim, not a circle.
 - *To return to the Idea stage:* **31 December** (first real month-end) passes with the books living in the register again - register-share still majority-manual - **and** still 0 payments; or either pilot drops the product.
 
-**Calendar:** register-share and payment check at **month-end 2026-12-31** (the behaviour both owners predicted); Day 30 on **2026-01-08**; verdict revised after either.
+**Calendar:** register-share and payment check at **month-end 2026-12-31** (the behaviour both owners predicted); Day 30 on **2027-01-08**; verdict revised after either.

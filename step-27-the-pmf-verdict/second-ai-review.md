@@ -22,7 +22,7 @@ Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grad
 - Same-n=2 problem addressed: the adjust plan now adds 3-5 new shops and a lower/udhaar-only price test; the positioning question (close vs udhaar ledger) is opened in the diagnosis instead of assumed closed.
 
 **Rejected or noted:**
-- The implied goalpost problem: targets (2026-11-14) precede the first pilot contract (2026-11-16) - "before any user" holds on the corrected dates; the original 8-December date was the dating mistake the founder then flagged.
+- The implied goalpost problem: targets (2026-12-08) precede the first pilot contract (2026-12-09) - "before any user" holds on the corrected dates; the original 8-December date was the dating mistake the founder then flagged.
 - "Sean Ellis and autonomy have no pre-set bar": not a flaw of the verdict - step 27 requires both and metrics.md deliberately sets no bar for them; noted in section 2 as reported-without-a-bar.
 
 **Net:** the decision stays **adjust and run more cycles**, but in the review's harder form. Instruction 4's grades after folding: numbers **8/10** (timeline and Day-7 now honest), case against **8/10** (strongest version present, answer addresses each part), decision **8/10** (frozen bar protected, calendar and measure added, n=2 widened). One improvement round; the founder's decision itself unchanged.

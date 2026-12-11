@@ -4,10 +4,10 @@
 
 ## The plan
 
-- **Dates:** 2026-12-11 (Friday) to 2026-12-17 (Thursday) - five working days with the founder unreachable. Set after the 2026-12-11 submission; move them if needed.
+- **Dates:** 2026-12-14 (Monday) to 2026-12-18 (Friday) - five working days with the founder unreachable. Set after the 2026-12-11 submission; move them if needed.
 - **What keeps running:** support triage and renewal tracking (the two internal workers), the monthly close and its workflow, the weekly brief (cron), and the escalation queue.
 - **Who is reachable for what, by role:**
-  - `owner`-role escalations (money, contracts, a shop that may leave): no external cover available as of 2026-12-11 (both pilots declined to continue, the munshi is not available) - escalations wait in the queue and are read by the founder on return; the log records this honestly.
+  - `owner`-role escalations (money, contracts, a shop that may leave): no external cover available as of 2026-12-11 (both pilots declined to CONTINUE for another round on 2026-12-11 - they had used it through 10 Dec, as the PMF verdict records; the munshi is not available) - escalations wait in the queue and are read by the founder on return; the log records this honestly.
   - Shop-side questions that need a bookkeeper: same - no cover; the workers answer what they can.
   - A possible cross-tenant leak (P0): the founder through one emergency channel only - the one thing that may wake them.
 - **What I am not doing that week:** answering support myself, approving anything by habit, fixing things myself, talking to customers. If I touch it, it was not a week away.
@@ -16,7 +16,7 @@
 ## Checklist before the week (do each, tick it)
 
 - [ ] Message the 2 pilot shops and 2 bookkeepers: the workers answer; a person is reachable for what the workers cannot answer.
-- [ ] Confirm by role: expert partner (owner escalations), munshi (bookkeeping questions) - each said yes for 14-18 Dec.
+- [ ] Confirm by role: expert partner (owner escalations), munshi (bookkeeping questions) - neither has said yes, so the plan assumes no external cover (escalations queue).
 - [ ] Decide the one emergency channel (and test it once).
 - [ ] Check staging and production: no pending approval, no stuck workflow, no open deploy.
 - [ ] Tell the shops what changes (no founder replies that week).
@@ -63,7 +63,7 @@ Ye rows kisi asli hafte ki nahi hain: sirf dikhati hain ke log kaisa bhara jata 
 
 ## Submission text (paste this, then replace it after the week)
 
-> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-11 to 2026-12-17 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
+> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
 
 ## The honest rule
 

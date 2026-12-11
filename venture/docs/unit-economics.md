@@ -1,6 +1,6 @@
-# Unit economics — step 35
+﻿# Unit economics — step 35
 
-**Honesty first:** Ledger Desk has one pilot shop and one bookkeeper prospect, and production usage rows do not persist yet (the usage store is the in-memory stand-in until the Neon `usage_rows` table is wired). The statement below therefore runs on the demo month of made-up rows produced by `reports/contribution.ts` (`node --experimental-strip-types reports/contribution.ts`). **Every number rests on very few customers and on assumed prices, not measured bills** - the bills section at the end says exactly which parts are still unverified.
+**Honesty first:** Ledger Desk has two pilot shops and one bookkeeper prospect, and production usage rows do not persist yet (the usage store is the in-memory stand-in until the Neon `usage_rows` table is wired). The statement below therefore runs on the demo month of made-up rows produced by `reports/contribution.ts` (`node --experimental-strip-types reports/contribution.ts`). **Every number rests on very few customers and on assumed prices, not measured bills** - the bills section at the end says exactly which parts are still unverified.
 
 ## The statement (Contribution I and II, per customer and per worker)
 
