@@ -58,6 +58,9 @@ const approvalActionInput = z.object({
 
 export interface HandleApiOptions {
   door: DsorDoor;
+  /** The door for the resolved company, when it differs per company
+   * (step 34: a load company runs on Neon, everything else on `door`). */
+  doorFor?: (ctx: TenantContext) => DsorDoor;
   approvalSecret: string;
   /** Resolves the tenant from the session only (never from the body). */
   resolve: (session: Session) => Promise<TenantContext | null>;
@@ -76,6 +79,7 @@ export async function handleApi(
   if (!ctx) {
     return forbidden("No active company for this session.");
   }
+  const door = opts.doorFor ? opts.doorFor(ctx) : opts.door;
 
   const path = req.path.replace(/\/+$/, "") || "/";
 
@@ -90,7 +94,7 @@ export async function handleApi(
     if (!month || !/^\d{4}-\d{2}$/.test(month)) {
       return badRequest("month query parameter must be YYYY-MM");
     }
-    const result = await executeTool(opts.door, ctx, "list_transactions", {
+    const result = await executeTool(door, ctx, "list_transactions", {
       month,
     });
     if (!result.ok) {
@@ -113,7 +117,7 @@ export async function handleApi(
     if (!parsed.success) {
       return badRequest(parsed.error.issues[0]?.message ?? "invalid body");
     }
-    const result = await executeTool(opts.door, ctx, "record_expense", {
+    const result = await executeTool(door, ctx, "record_expense", {
       ...parsed.data,
     });
     if (!result.ok) {

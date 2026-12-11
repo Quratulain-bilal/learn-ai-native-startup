@@ -11,11 +11,16 @@ import {
 import { FixedWindowLimiter } from "./platform/rate-limit";
 import { createFakeDoor } from "./dsor";
 import { defaultControls } from "./ksor/controls";
+import { neonHttpQuery } from "./neon/http-sql";
+import { seedLoadCompanies, isLoadCompany } from "./neon/load-seed";
+import { createDoorPicker } from "./neon/door-picker";
 import {
   MemoryMembershipStore,
   resolveTenant,
+  type MembershipStore,
   type Session,
 } from "./tenant";
+import { NeonMembershipStore } from "./tenant/neon";
 import {
   handleWhatsAppMessage,
   PhoneLinkStore,
@@ -113,6 +118,8 @@ type Env = {
   STRIPE_METER_EVENT?: string;
   /** Step 34 load test: set to "1" only on staging to seed the 100 load companies. */
   LOAD_SEED?: string;
+  /** Neon connection string (a Worker secret): the DSoR door's real SqlQuery. */
+  NEON_DATABASE_URL?: string;
 };
 
 /**
@@ -206,38 +213,85 @@ sliceDoor.adapter.seedTransactions("co-demo-shop", [
 
 // Step 34 load test (staging only, LOAD_SEED=1): ten times the pilot
 // segment's monthly volume as made-up companies - 100 shops x 100 entries =
-// 10,000 rows. Deterministic, so every isolate holds the same rows; synthetic
-// vendors only, never real people or customer data. Invisible without a
-// matching load-owner membership.
+// 10,000 rows plus each shop's owner membership, written to Neon rather than
+// per-isolate memory, so the run measures the database as well as the
+// platform. Deterministic and idempotent; synthetic vendors only, never real
+// people or customer data. Invisible without a matching load-owner
+// membership.
 const loadEnv = (cloudflareEnv ?? {}) as Partial<Env>;
-if (loadEnv.LOAD_SEED === "1") {
-  for (let i = 1; i <= 100; i++) {
-    const cid = `co-load-${String(i).padStart(3, "0")}`;
-    membershipStore.add(cid, `load-owner-${i}`, "owner");
-    // The door's own authority table (recheckAuthority) is separate from
-    // the outer membership store - both need the load company.
-    sliceDoor.adapter.addMember(cid, `load-owner-${i}`, "owner");
-    const rows: Array<{
-      id: string;
-      date: string;
-      vendor: string;
-      amount: string;
-      currency: "PKR" | "USD";
-      category: string;
-    }> = [];
-    for (let j = 1; j <= 100; j++) {
-      rows.push({
-        id: `load-${i}-${j}`,
-        date: `2026-11-${String(((j - 1) % 28) + 1).padStart(2, "0")}`,
-        vendor: `Load Vendor ${i}-${j}`,
-        amount: `${100 + ((i * j) % 900)}.00`,
-        currency: j % 10 === 0 ? "USD" : "PKR",
-        category: ["supplies", "utilities", "rent", "wages"][j % 4] ?? "supplies",
-      });
-    }
-    sliceDoor.adapter.seedTransactions(cid, rows);
+const loadSeeded = loadEnv.LOAD_SEED === "1";
+/** The real query, present only when the secret is configured (staging). */
+const neonQuery =
+  loadSeeded && loadEnv.NEON_DATABASE_URL
+    ? neonHttpQuery(loadEnv.NEON_DATABASE_URL)
+    : undefined;
+
+if (loadSeeded && !neonQuery) {
+  console.log(
+    JSON.stringify({
+      load_seed: "skipped",
+      reason: "NEON_DATABASE_URL is not configured on this worker",
+    }),
+  );
+}
+if (neonQuery) {
+  try {
+    const seeded = await seedLoadCompanies(neonQuery);
+    console.log(
+      JSON.stringify({
+        load_seed: seeded.wrote ? "written" : "already present",
+        companies: seeded.companies,
+        rows: seeded.rows,
+      }),
+    );
+  } catch (err) {
+    // Never the connection string: the verify phase reports a missing seed.
+    console.log(
+      JSON.stringify({
+        load_seed: "failed",
+        reason: String(err instanceof Error ? err.message : err).replace(
+          /\b[a-z]+:\/\/\S+/gi,
+          "[url]",
+        ),
+      }),
+    );
   }
 }
+
+/**
+ * The door for one company, chosen by its settings (step 34): a load
+ * company runs on the Neon adapter over the real query, every other company
+ * keeps the fake door the live product has always used. The command
+ * pipeline runs inside whichever door serves the company, so identity,
+ * tenant, authority, permission and the KSoR controls are the same either
+ * way.
+ */
+const doorFor = createDoorPicker({
+  fallback: sliceDoor.door,
+  query: neonQuery,
+  neonForLoadCompanies: loadSeeded,
+  controls: defaultControls(() => false),
+});
+
+/**
+ * Membership for every resolve (step 34): the live product keeps the
+ * in-memory store it has always used, and a load company's row is read from
+ * Neon - the same table the door re-checks, so the two can never disagree.
+ */
+const loadMemberships = neonQuery ? new NeonMembershipStore(neonQuery) : null;
+const memberships: MembershipStore = {
+  async get(companyId: string, userId: string) {
+    if (loadMemberships && isLoadCompany(companyId)) {
+      return loadMemberships.get(companyId, userId);
+    }
+    return membershipStore.get(companyId, userId);
+  },
+  async listForUser(userId: string) {
+    const own = await membershipStore.listForUser(userId);
+    if (!loadMemberships) return own;
+    return [...own, ...(await loadMemberships.listForUser(userId))];
+  },
+};
 
 // Step 38: skills over MCP. The expert's shared method is served to every
 // customer; the demo company gets its own skill from its settings. The
@@ -347,7 +401,7 @@ const mcpHandler = createMcpHandler(
     const runtimeEnv = ((cloudflareEnv ?? {}) as Partial<Env>) ?? {};
     const session = request ? await sessionFromRequest(request, runtimeEnv) : null;
     const resolved = session
-      ? await resolveTenant(session, membershipStore)
+      ? await resolveTenant(session, memberships)
       : null;
     // Step 38 (20.13): the company's owner decides who may connect. A person
     // outside the connection rules is refused at sign-in, before any skill
@@ -374,7 +428,7 @@ const mcpHandler = createMcpHandler(
     // Draft DO when running in Workers; memory drafts in unit tests.
     const drafts = ctx.companyId && ctx.userId ? currentDrafts() : undefined;
     return createLedgerMcpServer({
-      door: sliceDoor.door,
+      door: doorFor(ctx.companyId),
       ctx,
       approvalSecret: "",
       plansUrl: runtimeEnv.PLANS_URL ?? DEFAULT_PLANS_URL,
@@ -486,7 +540,7 @@ export default {
       return handleAuthorize(request, oauthStoreFor(env), env, async (companyId, userId) => {
         const resolved = await resolveTenant(
           { userId, activeCompanyId: companyId },
-          membershipStore,
+          memberships,
         );
         return resolved !== null;
       });
@@ -571,7 +625,7 @@ export default {
         return json(200, { linked: true, companyId: link.companyId });
       }
       // Only owner/reviewer may link a number for their company.
-      const membership = await membershipStore.get(
+      const membership = await memberships.get(
         session.activeCompanyId,
         session.userId,
       );
@@ -628,7 +682,7 @@ export default {
         const ctx = session
           ? keyRecord
             ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
-            : await resolveTenant(session, membershipStore)
+            : await resolveTenant(session, memberships)
           : null;
         if (!ctx) return json(401, { error: "Sign in required." });
         if (ctx.role !== "owner") return json(403, { error: "Only an owner may manage API keys." });
@@ -656,7 +710,7 @@ export default {
         const ctx = session
           ? keyRecord
             ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
-            : await resolveTenant(session, membershipStore)
+            : await resolveTenant(session, memberships)
           : null;
         if (!ctx) return json(401, { error: "Sign in required." });
         if (ctx.role !== "owner") return json(403, { error: "Only an owner may run outreach." });
@@ -697,7 +751,7 @@ export default {
         const ctx = session
           ? keyRecord
             ? { companyId: keyRecord.companyId, userId: session.userId, role: keyRecord.role }
-            : await resolveTenant(session, membershipStore)
+            : await resolveTenant(session, memberships)
           : null;
         if (!ctx) return json(401, { error: "Sign in required." });
         if (ctx.role !== "owner") return json(403, { error: "Only an owner may read the brief." });
@@ -717,7 +771,7 @@ export default {
       if (apiSession) {
         const apiCtx = keyRecord
           ? { companyId: keyRecord.companyId }
-          : await resolveTenant(apiSession, membershipStore);
+          : await resolveTenant(apiSession, memberships);
         if (apiCtx) {
           const action: PaidAction =
             request.method === "GET"
@@ -738,6 +792,9 @@ export default {
       const result = await handleApi(
         {
           door: sliceDoor.door,
+          // The company is only known once the session resolves, so the API
+          // picks the same door the MCP face would for that company (step 34).
+          doorFor: (c) => doorFor(c.companyId),
           approvalSecret: env.WEBHOOK_SECRET ?? "",
           resolve: (s) =>
             keyRecord
@@ -746,7 +803,7 @@ export default {
                   userId: s.userId,
                   role: keyRecord.role,
                 })
-              : resolveTenant(s, membershipStore),
+              : resolveTenant(s, memberships),
         },
         {
           method: request.method,
@@ -802,7 +859,7 @@ export default {
     if (url.pathname === "/plans/checkout" && request.method === "POST") {
       const billingSession = await sessionFromRequest(request, env);
       const billingCtx = billingSession
-        ? await resolveTenant(billingSession, membershipStore)
+        ? await resolveTenant(billingSession, memberships)
         : null;
       if (!billingCtx) return json(401, { error: "Sign in required." });
       return handlePlansCheckout(billingCtx.companyId, url.origin, env);
