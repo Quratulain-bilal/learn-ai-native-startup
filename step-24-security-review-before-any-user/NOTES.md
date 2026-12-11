@@ -1,10 +1,10 @@
 ﻿# Step 24: Security Review Before Any User â€” NOTES
 
-> **Tagged `step-24-done` on 2026-12-11 by founder decision.** All work complete; Defence 3 video link still to be pasted at this top when recorded (script ready).
+> **Defence 3 recording:** https://drive.google.com/file/d/1TMKMWLPdgbJ0k0cJ9XI1_dkBwsJEsicj/view?usp=sharing (recorded 2026-12-11; tagged `step-24-done` by founder decision)
 
 **Done when:** `venture/docs/security-review.md` has a threat model covering every door (including the messaging channel: forged webhook, number takeover, malicious receipt, approval by chat), findings in all five areas (sign-in/sessions, data exposure, input validation/injection, secrets, dependencies) each fixed with a test or accepted in writing with a reason and a date, a Promptfoo red-team run against the worker and connector with failures recorded and a passing rerun, `privacy-notice.md` and `pilot-terms.md` with the lawyer note, `npm audit` with no unaccepted high/critical, cross-tenant tests still passing, Defence 3 linked at the top, a second AI reviewed the code without Claude's grades, grades with evidence, reflection; tagged `step-24-done` and pushed.
 
-**Defence 3:** _record the â‰¤5 min walkthrough (product works; one job through the code; one isolation/approval decision; one fix + its test) and paste the link here before tagging._
+**Defence 3:** _record the â‰¤5 min walkthrough (product works; one job through the code; one isolation/approval decision; one fix + its test) link recorded at the top (2026-12-11). _
 
 ## What I did
 
@@ -42,7 +42,7 @@
 - **Live Promptfoo red-team:** Run 1 `eval-7WE` failed on bad assertions (not product bugs); Run 2 `eval-3vF` **12/12 passed** â€” report in `evals/redteam/REPORT.md`.
 - **External security professional** has not reviewed yet â€” required in security-review Â§4 before paid pilot.
 - **Better Auth** is not the session source on the Worker yet; pilot demo bearer is gated by `ALLOW_TEST_BEARER`. **After deploy, set `ALLOW_TEST_BEARER=1` as a Wrangler secret** or the Claude connector API key will stop working (fail-closed by design).
-- **Defence 3** video link still required at the top before tag.
+- **Defence 3** recorded and linked at the top (2026-12-11).
 
 ## Second AI review
 

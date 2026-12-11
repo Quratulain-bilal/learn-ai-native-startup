@@ -1,8 +1,8 @@
-# Step 50: Capstone, Demo Day - NOTES
+﻿# Step 50: Capstone, Demo Day - NOTES
 
-> **Tagged `step-50-done` on 2026-12-11 by founder decision.** All documents and second AI review complete; Defence 7 (Demo Day recording) link still to be pasted at this top when recorded.
+> **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; tagged `step-50-done` by founder decision)
 
-**Defence 7 (Demo Day recording): NOT RECORDED YET** - the founder records it; its link goes here when it exists.
+**Defence 7 (Demo Day recording):** linked above (2026-12-11).
 
 **Done when:** `scale-gate.md` answers all three parts with evidence and a second AI reviewed it; `evidence-trail.md`, `three-questions.md`, `universal-ai-application.md`, `next-90-days.md` and `traction.md` are written from evidence; the Demo Day recording (up to ten minutes) is linked; the required-reading paragraph is in NOTES; tagged `step-50-done` and pushed.
 
@@ -34,8 +34,8 @@ Does the company keep working without its founder? **The design does; the eviden
 | `universal-ai-application.md` against the five tests, naming what is not passed | `venture/docs/universal-ai-application.md` | ✅ |
 | `next-90-days.md` | `venture/docs/next-90-days.md` | ✅ |
 | `traction.md`, honest | `venture/docs/traction.md` | ✅ |
-| Demo Day recording (Defence 7) linked | not recorded | ⏳ |
-| Tagged `step-50-done` | waits on the recording | ⏳ |
+| Demo Day recording (Defence 7) linked | linked at the top (Drive, 2026-12-11) | [x] |
+| Tagged `step-50-done` | tagged 2026-12-11 by founder decision | [x] |
 
 ## What I would do differently
 

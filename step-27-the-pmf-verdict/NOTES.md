@@ -1,12 +1,12 @@
-# Step 27: The PMF Verdict - NOTES
+﻿# Step 27: The PMF Verdict - NOTES
 
-> **Tagged `step-27-done` on 2026-12-11 by founder decision.** Verdict and second AI review complete; Defence 4 video link still to be pasted at this top when recorded.
+> **Defence 4 recording:** https://drive.google.com/file/d/1KvwJbIYc0u7bqyCYAvenByXsbzb2tt51/view?usp=sharing (recorded 2026-12-11; tagged `step-27-done` by founder decision)
 
 **Done when:** `venture/docs/pmf-verdict.md` has all seven sections - each number against its step 25 target, the Sean Ellis result with its sample size, the effort test, the verified autonomy rate against the baseline, the strongest case against with my answer, the three diagnostic questions if numbers missed, and the decision with what would reverse it; a second AI reviewed it; Defence 4 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-27-done` and pushed.
 
-**Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) and paste the link here before tagging._
+**Defence 4:** _record the up to 5 min walkthrough (the numbers against the targets, the decision, the strongest argument against it, one thing changed because of it) link recorded at the top (2026-12-11). _
 
-## Status: verdict complete - only Defence 4 and the tag remain (2026-12-10)
+## Status: complete - Defence 4 recorded and linked at the top, tagged (2026-12-11)
 
 - All seven sections written; second AI reviewed (6/5/5) and its review weighed; one improvement round re-graded 8/8/8 (`second-ai-review.md`).
 - Decision: **adjust and run more cycles**, harder form (new shops, price test, 31 Dec month-end checkpoint); frozen `metrics.md` targets unchanged.

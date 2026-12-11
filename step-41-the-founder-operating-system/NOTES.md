@@ -1,12 +1,12 @@
-# Step 41: The Founder Operating System - NOTES
+﻿# Step 41: The Founder Operating System - NOTES
 
-> **Tagged `step-41-done` on 2026-12-11 by founder decision.** Verdict and second AI review complete; Defence 6 video link still to be pasted at this top when recorded.
+> **Defence 6 recording:** https://drive.google.com/file/d/10_dUIs7lB7baJEs0OdPAODPUGHMEhb8c/view?usp=sharing (recorded 2026-12-11; tagged `step-41-done` by founder decision)
 
 **Done when:** `venture/docs/operations/` has my two-week audit sorted into automate/delegate/founder-only, the cadence, the minimum spec template and the bug-triage decision tree; the weekly metrics brief runs on a schedule without me, from tested code, showing no customer names; `launch-gate.md` answers all three parts of the Launch gate with linked evidence and a second AI reviewed it; Defence 6 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-41-done` and pushed.
 
-**Defence 6:** _record the up to 5 min Launch exit test (all three parts with evidence, the decision and the strongest argument against it, one thing I stopped doing myself) and paste the link here before tagging._
+**Defence 6:** _record the up to 5 min Launch exit test (all three parts with evidence, the decision and the strongest argument against it, one thing I stopped doing myself) link recorded at the top (2026-12-11). _
 
-## Status: verdict + second AI review done - only Defence 6 pending (2026-12-10)
+## Status: complete - Defence 6 recorded and linked at the top, tagged (2026-12-11)
 
 - Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, do-not-launch), the strongest case against Scale rewritten with demand evidence as the headline, and the decision ticked: **stay in Launch**.
 - Dates (corrected 2026-12-10): targets 14 Nov (before any user), pilot contracts 16 Nov - four weeks of use, verdict 10 Dec; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached.
@@ -28,7 +28,7 @@
 
 - The brief fills 1 of 5 numbers today: usage rows do not persist in the cron isolate until the Neon table is wired.
 - The audit is reconstructed; I will keep a real log for the next two weeks and correct it.
-- Defence 6 needs the video - no tag until the link is at the top.
+- Defence 6 recorded and linked at the top (2026-12-11).
 
 ## Gilsdorf grades (one round after weighing the second AI, with evidence)
 
