@@ -1,7 +1,7 @@
 # Deploy checklist — Ledger Desk
 
 **When:** before every production or staging deploy (step 26, book 33.7).
-**Rule:** staging first, then production. Ask before each deploy. Secrets are set with `wrangler secret put` — never committed.
+**Rule:** staging first, then production. Ask before each deploy. Secrets are set with `cf workers secrets update` — never committed. The project deploys with the Cloudflare CLI (`cf`), configured in `cloudflare.config.ts`; `wrangler.jsonc` remains only as the Vitest/Miniflare test config.
 
 ## Names
 
@@ -25,11 +25,11 @@
 
 ```text
 # In venture/product — I run these with your permission
-npx wrangler deploy --name ledger-desk-staging
-npx wrangler secret put NEON_DATABASE_URL      # dev-branch connection string
-npx wrangler secret put GROQ_API_KEY
-npx wrangler secret put WEBHOOK_SECRET
-npx wrangler secret put ALLOW_TEST_BEARER      # only if still needed for tests
+cf deploy --mode staging
+cf workers secrets update NEON_DATABASE_URL      # dev-branch connection string
+cf workers secrets update GROQ_API_KEY
+cf workers secrets update WEBHOOK_SECRET
+cf workers secrets update ALLOW_TEST_BEARER      # only if still needed for tests
 ```
 
 - [ ] Staging URL responds (`/health` or `/mcp` initialize)
@@ -38,12 +38,12 @@ npx wrangler secret put ALLOW_TEST_BEARER      # only if still needed for tests
 ## 2. Production (production Neon branch)
 
 ```text
-npx wrangler deploy --name ledger-desk-prod
-npx wrangler secret put NEON_DATABASE_URL      # production-branch connection string
-npx wrangler secret put GROQ_API_KEY
-npx wrangler secret put WEBHOOK_SECRET
-npx wrangler secret put CLOSE_COMPANIES
-npx wrangler secret put CLOSE_BUDGET_MICRO_USD
+cf deploy
+cf workers secrets update NEON_DATABASE_URL      # production-branch connection string
+cf workers secrets update GROQ_API_KEY
+cf workers secrets update WEBHOOK_SECRET
+cf workers secrets update CLOSE_COMPANIES
+cf workers secrets update CLOSE_BUDGET_MICRO_USD
 ```
 
 - [ ] Migrations run on the `production` branch (psql or Neon console), in order:

@@ -49,8 +49,8 @@ One month of books kept and closed for one small shop: transactions in, categori
 ```text
 npm run typecheck        # TypeScript strict, no emit
 npm test                 # Vitest in the Workers runtime
-npx wrangler dev         # local Worker with Durable Objects
-npx wrangler deploy      # deploy — only after I approve
+npx cf dev               # local Worker with Durable Objects
+npx cf deploy            # deploy — only after I approve (staging: cf deploy --mode staging)
 npx promptfoo eval -c evals/promptfooconfig.yaml
 ```
 

@@ -1,4 +1,4 @@
-# Incident drill — step 34
+﻿# Incident drill — step 34
 
 **What:** one incident drill with a partner following **only** the runbook (`runbook.md`), no hints from the author.
 **When:** 2026-12-09.
@@ -14,7 +14,7 @@
 3. **"Known token" is undefined.** Which token, for which company, and does `get_close_status` need arguments?
 4. **Where does the correlation ID come from?** The ground rule says every investigation starts from one, but a customer message has none, and in an "all tools fail" there is no single ID.
 5. **No escalation path.** When to wake someone, who, and how long on-call tries alone.
-6. **Access is not described.** `wrangler login`, dashboard access, status page access: who has them, from where.
+6. **Access is not described.** `cf auth login`, dashboard access, status page access: who has them, from where.
 7. **No rollback success criteria.** How long to monitor, which alert must clear, how many probes must pass.
 8. **No rollback risks.** Durable Object schema/migrations, secrets/bindings compatibility with the old version; which deployment ID to pick when there are several.
 9. **Staging-first rule vs emergency rollback.** The ground rule says fix on staging first, but rollback happens on prod directly. The exception is not explicit.

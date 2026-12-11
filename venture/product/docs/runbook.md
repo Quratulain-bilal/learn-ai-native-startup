@@ -1,15 +1,15 @@
-# Runbook — the five most likely incidents
+﻿# Runbook — the five most likely incidents
 
 For each incident: **how to find it → how to stop it → how to fix it → how to tell customers.** Written for whoever is on call at 2 a.m.; follow it literally, in order. Customer communication never contains customer data beyond the customer's own company and an opaque case ID.
 
 **Ground rules**
 - One correlation ID or trace ID follows every job. Start every investigation with it (see `docs/service-levels.md`).
-- Never trust memory: check the Worker version first (`npx wrangler deployments list`), then the logs, then the data.
+- Never trust memory: check the Worker version first (`cf workers deployments list`), then the logs, then the data.
 - Prod and staging are two Workers: `ledger-desk-product` and `ledger-desk-staging`. Fix on staging first; the one exception is the emergency rollback in #4, which goes straight to prod.
 - If customer data might be exposed, stop at incident #5's steps before anything else.
 
 **Access (who has what; all logins from the founder's machine or the browser console)**
-- `wrangler login` and Cloudflare dashboard: the founder (account owner). No other person has prod access yet; add one before launch.
+- `cf auth login` and Cloudflare dashboard: the founder (account owner). No other person has prod access yet; add one before launch.
 - Neon console and the Neon API key: the founder. The key lives outside the repo and is revoked after use.
 - Status page: `status/index.html` on GitHub Pages, edited by whoever is on call through a pull request to the fork.
 - Ops probe token: a test bearer token for a made-up ops company, kept in the team password manager (never in the repo, chat or a ticket).
@@ -39,7 +39,7 @@ For each incident: **how to find it → how to stop it → how to fix it → how
 **How to find it**
 - Symptoms: every chat says the connector failed; the read-error alert fires (`"Customers can't see their books"`).
 - Confirm: run the probe (see Probe above). 5xx or timeout → platform problem; a single tool refusing while the probe passes → go to #3.
-- Logs: dashboard → Workers & Pages → `ledger-desk-product` → Observability. Recent deploy? `npx wrangler deployments list` and compare with when the errors started.
+- Logs: dashboard → Workers & Pages → `ledger-desk-product` → Observability. Recent deploy? `cf workers deployments list` and compare with when the errors started.
 
 **How to stop it**
 - Errors started **within 60 minutes** of a deploy → roll back now (see #4) before investigating further.
@@ -48,8 +48,8 @@ For each incident: **how to find it → how to stop it → how to fix it → how
 
 **How to fix it**
 - Check Cloudflare status (cloudflarestatus.com) for a platform incident → if platform, wait and monitor.
-- If our code: reproduce on staging (`wrangler tail ledger-desk-staging` while calling one tool), fix, test (`npx tsc --noEmit; npx vitest run`), deploy staging, verify, deploy prod.
-- Durable Object errors on one object only → the object may be wedged; `wrangler tail` shows which class. After identifying it: dashboard → Durable Objects → the instance → restart/delete the instance (or wait for eviction), then re-run the probe. A redeploy is not the fix for a single wedged object.
+- If our code: reproduce on staging (`cf observability tail --worker ledger-desk-staging` while calling one tool), fix, test (`npx tsc --noEmit; npx vitest run`), deploy staging, verify, deploy prod.
+- Durable Object errors on one object only → the object may be wedged; `cf observability tail` shows which class. After identifying it: dashboard → Durable Objects → the instance → restart/delete the instance (or wait for eviction), then re-run the probe. A redeploy is not the fix for a single wedged object.
 
 **How to tell customers**
 - Individual reply to the reporting customer (same 15-minute cadence as the status page): "We are on it. Nothing you recorded is lost or duplicated. Next update in 15 minutes." Only once verified (see below) may you add "your books are unchanged".
@@ -106,7 +106,7 @@ For each incident: **how to find it → how to stop it → how to fix it → how
 
 **How to fix it**
 - Compare with staging: same refusal there? Then it is code/config → fix + test + deploy (staging → prod).
-- Only in prod → runtime configuration difference (secrets, bindings). Check `npx wrangler secret list` and the deploy output bindings; never print secret values.
+- Only in prod → runtime configuration difference (secrets, bindings). Check `cf workers secrets list` and the deploy output bindings; never print secret values.
 
 **How to tell customers**
 - "Recording expenses is temporarily unavailable; nothing you recorded was lost or duplicated; use the review screen meanwhile." Status page if it lasts more than an hour.
@@ -114,20 +114,20 @@ For each incident: **how to find it → how to stop it → how to fix it → how
 ## 4. A bad deploy (rollback)
 
 **How to find it**
-- Errors or latency spike right after `wrangler deploy`; the version in `wrangler deployments list` matches the deploy time.
+- Errors or latency spike right after `cf deploy`; the version in `cf workers deployments list` matches the deploy time.
 
 **How to stop it**
 - Roll back to the previous version:
 
   ```text
-  npx wrangler rollback
+  roll back in the Cloudflare dashboard (Workers - deployments - previous version)
   ```
 
-  (or `npx wrangler deployments list` → pick the deployment **immediately before** the bad one → `npx wrangler rollback <deployment-id>`). Do it on the affected worker only (`ledger-desk-product` by default; add `-c wrangler.staging.jsonc` for staging).
+  (or `cf workers deployments list` → pick the deployment **immediately before** the bad one → `roll back in the Cloudflare dashboard (Workers - deployments - previous version) <deployment-id>`). Do it on the affected worker only (`ledger-desk-product` by default; add `--mode staging` for staging).
 - This is the **one action that skips staging** (the ground rule's exception): a rollback is the fastest way back to a version that was already verified. It is not a "blind redeploy" - it restores a known version, which is why #1's "do not redeploy blindly" does not forbid it.
 - **Rollback risks, check before rolling back:**
-  - Durable Object migrations are forward-only. If the bad deploy included a new migration (a new class or tag in `wrangler.jsonc`), old code may not understand objects already migrated → rollback can be unsafe; prefer a forward hotfix.
-  - If the bad deploy added or renamed secrets/bindings, the old version may expect the old set → check `npx wrangler secret list` and the deploy output.
+  - Durable Object migrations are forward-only. If the bad deploy included a new migration (a new class in `cloudflare.config.ts`), old code may not understand objects already migrated → rollback can be unsafe; prefer a forward hotfix.
+  - If the bad deploy added or renamed secrets/bindings, the old version may expect the old set → check `cf workers secrets list` and the deploy output.
   - When several deployments are recent, pick by timestamp and version ID, never by memory.
 
 **How to fix it and know the rollback worked**

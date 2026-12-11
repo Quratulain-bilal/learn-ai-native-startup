@@ -7,12 +7,13 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
+    "dev": "cf dev",
+    "deploy": "cf deploy",
+    "deploy:staging": "cf deploy --mode staging",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "cf-typegen": "wrangler types",
+    "cf-typegen": "cf workers types",
     "eval": "promptfoo eval -c evals/promptfooconfig.yaml",
     "build:screens": "node scripts/build-screens.mjs",
     "report:weekly": "node --experimental-strip-types scripts/weekly-report.mjs"
@@ -38,6 +39,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitest/runner": "4.1.12",
     "@vitest/snapshot": "4.1.12",
+    "cf": "^1.1.0",
     "esbuild": "^0.28.1",
     "promptfoo": "^0.127.0",
     "react": "^19.3.1",

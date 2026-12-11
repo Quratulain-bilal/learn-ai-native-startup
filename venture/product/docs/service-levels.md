@@ -23,7 +23,7 @@ Each is measured from **usage rows** (`src/usage.ts`: one row per call with `kin
 **Known gaps, stated plainly:**
 - Usage rows reset with the isolate (memory stand-in) — daily SLI computation becomes real when the Neon usage table lands.
 - Runtime model calls (the chat/answer paths in the workers) currently go **direct to Groq**, not through AI Gateway; their HTTP calls are still captured as automatic `fetch` spans in the trace, so the trace is complete, but gateway-side logs are not yet part of the picture. Routing runtime calls through AI Gateway (the stack's design) is a follow-up.
-- Traces have 7-day retention and, from 1 December 2026, count toward Cloudflare Observability ingestion pricing. Sampling is at the default 100% — right for this volume; lower `head_sampling_rate` in `wrangler.jsonc` if traffic grows.
+- Traces have 7-day retention and, from 1 December 2026, count toward Cloudflare Observability ingestion pricing. Sampling is at the default 100% — right for this volume; lower `head_sampling_rate` in `cloudflare.config.ts` if traffic grows.
 
 ## Alerts — symptoms only
 
@@ -47,7 +47,7 @@ Real capture, staging, 2026-12-09 16:05:03 (a `list_transactions` read for made-
 structuredContent.correlationId = corr-1796814303924-1
 ```
 
-**Step 2 — the worker's log line** (`wrangler tail ledger-desk-staging`, one JSON line, identifiers only):
+**Step 2 — the worker's log line** (`cf observability tail --worker ledger-desk-staging`, one JSON line, identifiers only):
 
 ```text
 {"mcp_tool":"list_transactions","companyId":"co-load-007","correlationId":"corr-1796814303924-1","traceId":"05f42766a0e883355e7c64f0bd35ac9d","ok":true}
@@ -55,7 +55,7 @@ structuredContent.correlationId = corr-1796814303924-1
 
 Same `correlationId` joins client and log. The `traceId` in the same line joins the log to the **OpenTelemetry trace**.
 
-**Step 3 — the trace.** Workers tracing is enabled on both workers (`observability.traces.enabled` in `wrangler.jsonc` / `wrangler.staging.jsonc`). Open Cloudflare dashboard → Workers & Pages → `ledger-desk-staging` → **Observability → Traces**, filter by trace ID `05f42766a0e883355e7c64f0bd35ac9d`. The waterfall shows, as OTel-standard spans:
+**Step 3 — the trace.** Workers tracing is enabled on both workers (`observability.traces.enabled` in `cloudflare.config.ts`). Open Cloudflare dashboard → Workers & Pages → `ledger-desk-staging` → **Observability → Traces**, filter by trace ID `05f42766a0e883355e7c64f0bd35ac9d`. The waterfall shows, as OTel-standard spans:
 
 - the root span for `POST /mcp` (handler, automatic),
 - our custom span **`mcp.tool`** with attributes `mcp.tool.name`, `ledger.company_id`, `ledger.correlation_id`, `mcp.tool.ok` (added in `src/mcp/server.ts`),
@@ -75,6 +75,6 @@ That is the whole trick: **one correlation ID in the response, one in the log, o
 | Per-tool span + log line with `traceId` | `src/mcp/server.ts` (`callMcpTool`, `logCall`) |
 | `durationMs` on usage rows | `src/tools/execute.ts`, `src/usage.ts` |
 | Close job start/end log lines | `src/workflows/monthly-close.ts` |
-| Traces enabled | `wrangler.jsonc`, `wrangler.staging.jsonc` (`observability.traces.enabled`) |
+| Traces enabled | `cloudflare.config.ts` (`observability.traces.enabled`, both modes) |
 | Weekly aggregation | `buildWeeklyReport` in `src/usage.ts`, `scripts/weekly-report.mjs` |
 | Load run numbers this was validated against | `docs/load-report.md`, `test/load/results.json` |

@@ -1,7 +1,7 @@
 # Intent eval (step 37): does the model pick the right approved parts?
 # The same eval set style as step 33's connector eval.
 #
-# Run (local, Groq, against `wrangler dev` on http://127.0.0.1:8787):
+# Run (local, Groq, against `cf dev` on http://127.0.0.1:8787):
 #   node evals/build-intents.mjs
 #   npx promptfoo eval -c evals/promptfooconfig.intents.yaml --no-progress-bar
 #
