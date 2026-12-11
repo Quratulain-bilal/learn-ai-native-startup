@@ -29,7 +29,7 @@
   - **His first look with one shop:** the messiest previous month, to see how many questions the system asks.
   - **Paper copy:** a signed close under his name without a document is not acceptable - after signing he wants a copy with the date, the figures and his signature.
   - **Product asks this gives (backlog, not changed now):** correction trail after a signed close (who, when, under whose name); a capped doubt list; date and receipt in duplicate questions; who/when on owner answers; remaining-udhaar view; written owner reason before an end-of-close difference; pending cheque line; a signed-close PDF copy.
-- **Against the confirming number:** permission and a demo yes are here; the intro and the held demo call still need the owner's permission and the call itself (deadline 2 weeks). Counted honestly, not as done.
+- **Against the confirming number:** permission from the owner was given and the demo call was held on 2026-12-11 - the confirming number is met (permission + demo call within 2 weeks). The long half stays open: whether the munshi brings shop records through the door, measured by 2027-01-09.
   - **Product asks this gives (for the backlog, not changed now):** the doubt list before a signed close, a messy-data demo set, visible corrections, per-shop separation shown in the demo.
 
 **Approval rule:** every message is approved by the founder before it is sent; contact details stay outside Git. **Asking for the munshi's number directly is not allowed in this experiment - permission first, always.**
