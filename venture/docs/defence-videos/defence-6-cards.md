@@ -40,7 +40,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** `launch-gate.md` end - "The decision is the founder's" wala paragraph
 
-**VOICE:** "My decision: stay in Launch. Do not launch. It is forced by the evidence: zero of two pilots paid, zero of three target closes, one signed close in four weeks. The verdict from Step 27 said the same thing. I re-gate on 8 January, and I set the pass numbers and the kill condition before the data arrives, not after."
+**VOICE:** "My decision: stay in Launch. Do not launch. It is forced by the evidence: zero of two pilots paid, zero of three target closes, one signed close in two days. The verdict from Step 27 said the same thing. I re-gate on 8 January, and I set the pass numbers and the kill condition before the data arrives, not after."
 
 ---
 

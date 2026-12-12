@@ -3,7 +3,7 @@
 **Status: PLAN ONLY - hypothesis and measure written before it runs. Revised 2026-12-10 after the founder's critique (fear of replacement; gated on a system-signed close).**
 
 - **Channel:** bookkeeper referral (the first hop of it: shop owner to their own munshi).
-- **Precondition, checked before anything is sent:** pilot-01's close is **signed in the system** - not hand-made in the register. As of 2026-12-10 the close has not been tested end to end in the product, so this experiment does not start yet. If the close is still done outside the product, wait; do not run the ask on a close the system never saw.
+- **Precondition, checked before anything is sent:** pilot-01's close is **signed in the system** - not hand-made in the register. As of 2026-12-10 the close has not been tested end to end in the product. **Honest note (2026-12-11): the demo with the munshi ran anyway, after the owner's permission, on the product's demo company - the precondition was not met. The one truthful description everywhere: pilot-01's close was hand-made by the founder and signed by the owner; it is not a system-signed close.**
 - **Hypothesis:** Pilot-01's owner gives permission for one warm introduction to their munshi, and that munshi agrees to one demo call.
 - **What I will do:** After the system-signed close, ask the owner **permission first, never for the number**:
   > "Aap ke munshi ko is se madad milegi - kya main unse baat kar sakti hoon?"

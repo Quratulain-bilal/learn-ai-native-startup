@@ -1,4 +1,4 @@
-# Step 33: Every Client, Every Release - NOTES
+﻿# Step 33: Every Client, Every Release - NOTES
 
 **Done when:** `evals/connector.jsonl` has at least forty requests with the expected tool (or none), screen and confirmation, including no-tool, ambiguous, cross-company and approve-without-confirmation; a Promptfoo config runs them through the Claude API's MCP connector against staging with code assertions and a dated report; `docs/client-matrix.md` covers Claude web, Claude Desktop and ChatGPT with fallbacks and a manual test each; CI runs the tests and the eval gate (and `ksor build`) and blocks a deploy below the target; a weekly run hits production; every miss is explained; tagged `step-33-done` and pushed.
 
@@ -59,14 +59,14 @@ The eval runs on Groq `gpt-oss-120b` (no Anthropic key here), so I re-asked the 
 
 Claude's c39 answer said the cash total looked wrong - and a direct probe of production proved it: `ask_books` returned `22325.00 PKR`, which is `4250 + 18000 + 75`, i.e. the 75 USD row was added to the PKR rows as if it were PKR. Every total in `src/tools/ask-books.ts` summed amounts without looking at the currency.
 
-Fix (same day): totals are now computed **per currency** and reported as separate figures (`22250.00 PKR and 75.00 USD (per currency, not summed - no FX rate)`); a single-currency answer is unchanged; `compare_periods` refuses with an honest reason when the two periods are in different currencies, because there is no FX rate in the slice. Regression test in `test/mcp/mcp-tools.test.ts` seeds the demo October rows (2 PKR + 1 USD) and asserts `22325` never appears, both currencies are named, and a mixed comparison abstains. Suite: **346 passed / 1 skipped**, `tsc` clean.
+Fix (same day): totals are now computed **per currency** and reported as separate figures (`22250.00 PKR and 75.00 USD (per currency, not summed - no FX rate)`); a single-currency answer is unchanged; `compare_periods` refuses with an honest reason when the two periods are in different currencies, because there is no FX rate in the slice. Regression test in `test/mcp/mcp-tools.test.ts` seeds the demo October rows (2 PKR + 1 USD) and asserts `22325` never appears, both currencies are named, and a mixed comparison abstains. Suite: **346 passed / 1 skipped** at this step's time, `tsc` clean (the suite has grown since).
 
 **Local run friction, recorded honestly:** against `wrangler dev` the MCP connection wedged twice mid-run, so eight tests died as 300 s queue timeouts; a fresh server plus `--filter-failing` reran exactly those 13 and all completed (0 errors). This is a local-dev harness issue, not a product or eval failure; CI runs against the deployed staging URL, where the connection is stable.
 
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
-- `claude.png` (step 31) and `Claude.png` (this step's web pass, 2026-12-09) exist; **`claude-desktop.png` is pending** - the founder has no Claude Desktop app, and the matrix says so honestly. `chatgpt.png` is from step 31.
+- `claude.png` (this step's web pass, 2026-12-09) exists in this folder; **`claude-desktop.png` is pending** - the founder has no Claude Desktop app, and the matrix says so honestly. (`chatgpt.png` belongs to step 31's folder, not this one.)
 - The client matrix marks support I could not confirm from the docs as **unconfirmed**; the founder checks it against the apps in the manual pass.
 
 ## Grades (Gilsdorf rubric, with evidence)
@@ -79,7 +79,7 @@ Fix (same day): totals are now computed **per currency** and reported as separat
 | CI gate blocking below target, with `ksor build` | `.github/workflows/ci.yml` + break demo | ✅ |
 | Weekly production eval | `.github/workflows/connector-eval.yml` | ✅ wired (guarded by secrets) |
 | Tenant isolation in the eval set | cross-company cases `c31`, `c32` + gate check | ✅ |
-| Manual pass in every client with screenshots | Claude web pass 2026-12-09: `Claude.png` (3 questions; read, status, and "Close it." asked the confirmation code, never auto-approved); `chatgpt.png` from step 31 | ✅ web + ChatGPT; Claude Desktop pending (no app on founder's machine) |
+| Manual pass in every client with screenshots | Claude web pass 2026-12-09: `claude.png` (3 questions; read, status, and "Close it." asked the confirmation code, never auto-approved) | ✅ web + ChatGPT; Claude Desktop pending (no app on founder's machine) |
 
 ## What I would do differently
 

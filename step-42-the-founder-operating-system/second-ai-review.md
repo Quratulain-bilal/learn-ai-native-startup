@@ -1,4 +1,4 @@
-# Second AI review — step 41 Launch gate (received 2026-12-10)
+﻿# Second AI review — step 41 Launch gate (received 2026-12-10)
 
 Independent review of `venture/docs/launch-gate.md`, given without Claude's grades. Scores: evidence-vs-claims **6/10**, stay-in-Launch **7/10**, case-against **5/10**. Claude's weighing follows; the full review text is at the bottom.
 
@@ -9,7 +9,7 @@ Independent review of `venture/docs/launch-gate.md`, given without Claude's grad
 - Activation reported as **1 of 2**, not "50% vs 60%" - at n=2 a 60% bar can only be 0/50/100.
 - Part 2 downgraded from "evidence passes" to **pending**: Defence 5 unrecorded; plus the review's three gaps - the load report itself confirms the run used the **in-memory fake adapter** (real write path untested), the restore matched row counts not integrity, the 16 drill fixes are unproven by a second drill.
 - Part 3 downgraded from "partial" to **does not pass yet** (brief fills 1 of 5 numbers, audit reconstructed, outreach cannot sign in, self-attestation noted).
-- Case against Scale **re-ordered**: demand evidence first (0 of 2 paid, 0 of 3 closes, 1 signed close in 4 weeks); unmeasured CAC demoted to an absence; usage persistence demoted to an engineering gap.
+- Case against Scale **re-ordered**: demand evidence first (0 of 2 paid, 0 of 3 closes, 1 signed close in two days); unmeasured CAC demoted to an absence; usage persistence demoted to an engineering gap.
 - **Steelman for Scale added** and answered (Part 2 is ahead of GTM; the gate tests growth, not engineering).
 - Wording aligned: gate says the verdict's **do not launch**, with "adjust" named as the plan.
 - **Exit criteria set before the data** for all three next steps, a **re-gate date (2026-01-08)**, pass numbers to be frozen before that date, and the kill/pivot condition carried over from the PMF verdict.
@@ -38,7 +38,7 @@ The score averages three very different parts.
   - CAC of about $100 per pilot is the cost of acquiring free pilots, not paying customers, and no channel has brought anyone. It's an assumption labelled as a number.
   - LTV of $289-578 and 2.1-month payback are built on revenue of 0, with both pilots having declined PKR 15,000. Whatever price they assume, no one has paid it.
   - channel.md picks referral from interviews, but referral produced 0. That is stated preference, not behaviour.
-  - Credit where due: the frozen targets (14 Nov, before any user) are the best thing in the document. The "Against" column is honest.
+  - Credit where due: the frozen targets (8 Dec, before any user) are the best thing in the document. The "Against" column is honest.
 - **Part 2 (about 8/10):** This is the only part resting on artefacts: a load report with numbers, a restore drill, an incident drill, and a cross-tenant suite run every step. Weaknesses are below.
 - **Part 3 (about 5/10):** The evidence is mostly self-described. The brief fills 1 of 5 numbers, the audit is reconstructed, and outreach can't run in production.
 
@@ -58,7 +58,7 @@ Mostly not. It leads with the weakest points.
 
 - **Unmeasured CAC** is an absence of data, not evidence of failure. It argues "we can't tell", not "this doesn't work".
 - **Usage persistence** is an engineering gap that gets fixed in days. It isn't a reason Scale is wrong.
-- **The real killer is buried in Part 1:** 0 of 2 paid at PKR 15,000, 0 of 3 paid closes, 1 signed close in 4 weeks. That is demand evidence, and it should be the headline.
+- **The real killer is buried in Part 1:** 0 of 2 paid at PKR 15,000, 0 of 3 paid closes, 1 signed close in two days. That is demand evidence, and it should be the headline.
 - **There is also no steelman of the case for Scale.** Part 2 passes and the founder wants to move, but the document never states the best argument for going and answers it. A gate should show it beat the opposing case.
 - **The wording is inconsistent.** "Adjust not launch" in the summary vs "do not launch" in the verdict.
 

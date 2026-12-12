@@ -2,7 +2,7 @@
 
 > **Status: an interim verdict after two days of use - too early to judge PMF (n=2).** Every number comes from a named file or the pilot notes; none is guessed. The second AI graded the verdict (see `step-27-the-pmf-verdict/second-ai-review.md`).
 
-> **Update 2026-12-11:** both pilot shops declined to continue for another round (they had used the product through 10 December). This is a churn signal, not a contradiction of the retention counts above.
+> **Update 2026-12-11:** both pilot shops declined to continue for another round. They used the product through 10 December and ended before the Day-7 (16 Dec) and Day-30 (8 Jan) windows opened - so no retention metric can be read from them. This is a churn signal, not a contradiction of the counts above.
 
 ## 0. The honest timeline
 

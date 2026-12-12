@@ -63,7 +63,7 @@ Ye rows kisi asli hafte ki nahi hain: sirf dikhati hain ke log kaisa bhara jata 
 
 ## Submission text (paste this, then replace it after the week)
 
-> Step 45: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
+> Step 46: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
 
 ## The honest rule
 

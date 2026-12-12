@@ -9,7 +9,7 @@
 ## Status: complete - Defence 6 recorded and linked at the top, tagged (2026-12-11)
 
 - Step 27's verdict landed, so the two gate parts that waited on it are now answered with real evidence: Part 1 cites the verdict (0 payers, do-not-launch), the strongest case against Scale rewritten with demand evidence as the headline, and the decision ticked: **stay in Launch**.
-- Dates (corrected 2026-12-10): targets 14 Nov (before any user), pilot contracts 16 Nov - four weeks of use, verdict 10 Dec; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached.
+- Dates (corrected 2026-12-11; an earlier dating was withdrawn as wrong): targets 8 Dec (metrics.md commit), pilot contracts 9 Dec, verdict 10 Dec - about two days of use; Day 7 = 16 Dec (from the 9 Dec sign-off), Day 30 = 8 Jan, neither reached, and the pilots declined to continue on 11 Dec before those windows opened.
 - Second AI reviewed the gate (6/7/5); the review is weighed and folded in (`second-ai-review.md`): assumptions relabelled, Parts 2 and 3 downgraded, case-against reordered, steelman added, exit criteria + re-gate date (2026-01-08) set before the data. Re-graded 8/8/8 after one round.
 - The spec template has its first feature: `operations/specs/record-sale.md` (checklist item "one feature this week went through the template").
 - Still before tagging: Defence 6 link at the top, tag.
@@ -34,7 +34,7 @@
 
 - **Evidence vs claims: 8/10.** Every part now separates artefacts from assumptions (unit economics moved to "assumptions", Parts 2 and 3 downgraded to pending / does-not-pass with their gaps named, including that the load run used the fake adapter). Not 10: nothing independent has confirmed any artefact (self-attestation stated as a limit).
 - **Decision follows from evidence: 8/10.** Stay in Launch is forced by 0 of 2 payers; wording aligned to the verdict's "do not launch"; the alternatives (wrong ICP, wrong scope, nobody-pays) are weighed with loss interviews as the cheap test; all three next steps have exit criteria frozen before the data, a re-gate date (2026-01-08) and the kill/pivot condition carried over. Not 10: the pass-numbers for the re-gate are named here but must be formally frozen in the file before 8 January.
-- **Case against Scale: 8/10.** Headlined with the demand failure (0 of 2 paid, 0 of 3 closes, 1 signed close in four weeks), absences demoted, steelman for Scale added and answered. Not 10: the steelman is answered by argument, not by evidence - Part 2's three gaps are named but not yet closed.
+- **Case against Scale: 8/10.** Headlined with the demand failure (0 of 2 paid, 0 of 3 closes, 1 signed close in two days), absences demoted, steelman for Scale added and answered. Not 10: the steelman is answered by argument, not by evidence - Part 2's three gaps are named but not yet closed.
 
 ## What I would do differently
 

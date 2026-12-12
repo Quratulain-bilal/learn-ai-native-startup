@@ -1,4 +1,4 @@
-# Defence 7 - Step 50 Capstone, Demo Day - video cards (up to 10 minutes)
+﻿# Defence 7 - Step 50 Capstone, Demo Day - video cards (up to 10 minutes)
 
 Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek card record karein, phir agla. **Talk, don't read** - cards dekh kar natural bolen. Link Drive par "anyone with the link" kholne layak ho.
 
@@ -40,7 +40,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** File kholen: `venture\docs\traction.md` ki table, phir `venture\docs\pricing.md` ka price
 
-**VOICE:** "The numbers, as they are - not as I wish. Price: PKR 15,000 per shop per month. Contribution: about 48 dollars per shop per month on demo-row arithmetic - labelled as a model, not a bill. Paying customers: zero. Signed pilots: two, four weeks of weekly use each, one close signed in the system, the case study approved by the owner in writing. And the verified autonomy rate is not measurable yet - because no real assignment has gone through the learning loop - so I report it as not measurable, not as a number I like."
+**VOICE:** "The numbers, as they are - not as I wish. Price: PKR 15,000 per shop per month. Contribution: about 48 dollars per shop per month on demo-row arithmetic - labelled as a model, not a bill. Paying customers: zero. Signed pilots: two, about two days of use each, one close hand-made by me and signed by the owner (not yet a system-signed close), the case study approved by the owner in writing. And the verified autonomy rate is not measurable yet - because no real assignment has gone through the learning loop - so I report it as not measurable, not as a number I like."
 
 ---
 
