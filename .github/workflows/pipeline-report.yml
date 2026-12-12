@@ -1,7 +1,7 @@
 name: Weekly pipeline report
 
 # The pipeline by segment and stage from the outreach tracker, and CAC by
-# channel against the step 40 baseline. Aggregate counts only - the script
+# channel against the step 41 baseline. Aggregate counts only - the script
 # never prints a prospect's details. Runs Mondays after the outreach cron.
 
 on:
