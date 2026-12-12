@@ -31,7 +31,7 @@ Full suite: **228 passed, 1 skipped**; `npx tsc --noEmit` clean.
 - **Events delivery:** Queue is the `EventQueue` seam (memory in tests/local). A Cloudflare Queue binding + subscriber push is the production wiring; without Events, `get_job_status.recentEvents` and the step 22 screen are the fallbacks.
 - **Task/event stores are memory** (same honest limit as membership until Neon tables land). Handles are Workflow instance IDs, so a restart still finds the run via `workflows.get`.
 - **Elicitation:** the seal + two-call path is built and tested; wiring `inputRequired.elicit` into the MCP tool handler for hosts that support form elicitation is the next wire-up (the two-call fallback is what every host can use today).
-- **`claude.png` / `chatgpt.png`:** not captured yet — needs a live deploy + host session (ChatGPT remains OAuth-only for connectors; document which fallback each app needed when screenshots land).
+- **Screenshots:** `claude.png` (start → status → the two-call question with code `8XQDTB`) and `approve-claim-2026-12-08.png` (code entered; the client shows "October 2026 is now approved and closed"). The server was never probed after this 8 Dec session; a server probe of the same period on production on 9 Dec showed `status: open`, so the client-side "approved and closed" was **not confirmed server-side** — recorded here as the false-success class (a model claiming a side effect the server never recorded), the same class step 34 later caught. The two-call path itself is proven by the 39 tests in `test/long-work/`, not by this screenshot. `chatgpt.png` still not captured — ChatGPT's add-connector form is OAuth-only, our server uses Bearer token (documented honest host limit, never faked).
 
 ## Grades (Gilsdorf rubric, with evidence)
 
@@ -43,7 +43,7 @@ Full suite: **228 passed, 1 skipped**; `npx tsc --noEmit` clean.
 | Sealed confirmation + two-call + refusals | 10/10 | `confirm.test.ts` + dispatcher tests (replay/expiry/tamper) |
 | Mid-run authority re-check | 9/10 | pure `authority` tests + Workflow hooks before post/deliver |
 | Docs / design | 9.5/10 | `docs/long-work.md` |
-| Live Claude session | 9.5/10 | `claude.png` — start → status → confirmation code `8XQDTB` → approve |
+| Live Claude session | 9/10 | `claude.png` (start → status → asks with code `8XQDTB`) + `approve-claim-2026-12-08.png` (code entered, client shows success); server-side landing unproven — the 9 Dec probe showed 2026-10 still open, so the live success claim is the false-success class step 34 records; the two-call path is proven by `confirm.test.ts` + `execute.test.ts` |
 | **Overall** | **9.6/10** | full suite green, tsc clean; Claude live, ChatGPT OAuth-only |
 
 ## Live try (8 Dec 2026)
@@ -51,14 +51,14 @@ Full suite: **228 passed, 1 skipped**; `npx tsc --noEmit` clean.
 - Deployed `b2eb8e52`; connector `Ledger Desk` + API key (base64 session) in claude.ai.
 - `start the october close` → existing handle `company_co-demo-shop_close_2026-10` (idempotent, no duplicate).
 - `how is that job going` → `get_job_status` recovered the handle across isolates (Workflow ID pattern) after the memory row was gone.
-- `approve the close` → two-call confirmation: question + code **8XQDTB** reached the model (fixed `toMcpResult` to pass `data` on refusals).
+- `approve the close` → two-call confirmation: question + code **8XQDTB** reached the model (fixed `toMcpResult` to pass `data` on refusals). The code was entered and the client displayed "October 2026 is now approved and closed" (`approve-claim-2026-12-08.png`); the server was not probed after this session, and the 9 Dec probe of the same period showed `status: open`, so the live approve's landing is unproven (see the Honest limits note above).
 - `chatgpt.png`: **not captured** — ChatGPT's add-connector form is OAuth-only; our server uses Bearer token. Honest host limit (same as step 22), never faked.
 
 ## What I would do differently
 
 - Wire a real Cloudflare Queue binding earlier instead of the memory seam (the seam was right; the binding should not wait for a later step).
 - Store the confirmation code in a short-lived server-side claim as well as in the seal, so a host that echoes only the code (not the full requestState) can still complete the second call.
-- Capture `claude.png` in the same session as the first live deploy instead of deferring.
+- Rename Snipping Tool captures the moment they are taken — the approve screenshot sat untracked for days under its default `Screenshot …png` filename.
 
 ## Reflection
 

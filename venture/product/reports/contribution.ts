@@ -18,9 +18,11 @@
  * this report adds exactly what the rows can express and says so.
  *
  * Run: node --experimental-strip-types reports/contribution.ts [rows.json]
- * With no file it prints a clearly labelled demo month: production usage rows
- * do not persist yet (the usage store is the in-memory stand-in until the
- * Neon table lands), so there is no real month to read.
+ * With no file it prints a clearly labelled demo month: there is no real
+ * month to read - no paid close has run through the product, and production
+ * usage rows still do not persist (the table is wired on the worker with
+ * NEON_DATABASE_URL since 2026-12-12; production keeps the memory stand-in
+ * until the cutover).
  */
 
 import type { UsageRow } from "../src/usage.ts";
@@ -342,7 +344,7 @@ async function main(): Promise<void> {
   } else {
     rows = await demoMonthRows();
     console.log(
-      "DEMO MONTH (made-up rows): production usage rows do not persist yet - pass a real rows file to measure a real month.\n",
+      "DEMO MONTH (made-up rows): no real month exists yet - no paid close has run through the persisted path. Pass a real rows file (from a worker with NEON_DATABASE_URL) to measure a real month.\n",
     );
   }
 

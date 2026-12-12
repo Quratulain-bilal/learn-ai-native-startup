@@ -1,6 +1,6 @@
 # Client matrix and cross-client test plan
 
-Which AI apps we sell through, what each supports today, our fallback, and how we test it. Updated 2026-12-09 (step 33). Anything not confirmed from the official docs is marked **unconfirmed** and is checked by hand in the manual pass.
+Which AI apps we sell through, what each supports today, our fallback, and how we test it. Updated 2026-12-12 (step 34). Anything not confirmed from the official docs is marked **unconfirmed** and is checked by hand in the manual pass.
 
 | Client | Screens (MCP Apps) | Tasks (long work) | Events | Elicitation | Skills over MCP | Our fallback where missing | Manual test |
 | --- | --- | --- | --- | --- | --- | --- | --- |
