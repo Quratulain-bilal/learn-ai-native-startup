@@ -1,10 +1,10 @@
-# The Scale gate (step 50)
+# The Scale gate (step 51)
 
 Three parts, each with evidence for and against, and my decision. The rule: honest passes a gate; a claim without evidence fails it.
 
 ## Part 1: the company runs without the founder in the loop
 
-**For:** two internal workers (support triage, renewal tracking) with role contracts and escalation, tested (`step-45 NOTES`); the weekly brief, outreach drafts and dream run on crons; the bottleneck map ranked what still waits for me.
+**For:** two internal workers (support triage, renewal tracking) with role contracts and escalation, tested (`step-46 NOTES`); the weekly brief, outreach drafts and dream run on crons; the bottleneck map ranked what still waits for me.
 **Against:** **the week away has not been taken** - it is planned for 2026-12-14 to 18 (`operations/week-away.md`). Without it there is no evidence that the company runs without me, only a design.
 **Decision: NOT PASSED YET.** It passes when the week away is logged and the stalls are fixed.
 
