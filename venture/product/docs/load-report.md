@@ -1,4 +1,4 @@
-# Load report — step 34
+# Load report — step 35
 
 **Run:** 2026-12-11, 23:12:00–23:14:00 UTC (120 seconds wall)
 **Target:** staging worker `ledger-desk-staging` (`https://ledger-desk-staging.cloud-afternoon.workers.dev`), version `247428fc-c247-4ceb-886b-fc31389cb517`

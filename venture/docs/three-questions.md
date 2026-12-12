@@ -1,4 +1,4 @@
-# Three questions (step 50)
+# Three questions (step 51)
 
 The academy's three questions, answered for Ledger Desk, each with linked evidence. This opens the Demo Day.
 
@@ -18,6 +18,6 @@ Evidence: `venture/docs/architecture.md`, `venture/ksor/build.lock.json`, `src/s
 
 ## 3. How does a new AI-native startup enter a market dominated by incumbents? The Piggyback Protocol Pivot.
 
-Our entry: **piggyback on the people shops already trust** (bookkeepers and munshis) and on the systems they already use (Xero), standardize behind one contract (the DSoR port), and pivot to independence on evidence - or stay the expert-in-the-middle, which is a valid end state. The route was recorded in step 7 (`vertical-decision.md`: native first, because buyers run bank statements and cash, not QuickBooks), the channel chosen in step 40 (`channel.md`: bookkeeper referral), and the pivot triggers set in step 44 (`moat.md`, `decision-log.md`): a 50% one-incumbent revenue share, direct CAC at or below marketplace CAC, adapter cost, domain coverage, incumbent pressure. Decision today: **do not pivot yet**.
+Our entry: **piggyback on the people shops already trust** (bookkeepers and munshis) and on the systems they already use (Xero), standardize behind one contract (the DSoR port), and pivot to independence on evidence - or stay the expert-in-the-middle, which is a valid end state. The route was recorded in step 7 (`vertical-decision.md`: native first, because buyers run bank statements and cash, not QuickBooks), the channel chosen in step 41 (`channel.md`: bookkeeper referral), and the pivot triggers set in step 45 (`moat.md`, `decision-log.md`): a 50% one-incumbent revenue share, direct CAC at or below marketplace CAC, adapter cost, domain coverage, incumbent pressure. Decision today: **do not pivot yet**.
 
 Evidence: `venture/docs/piggyback-protocol-pivot.md`, `channel.md`, `moat.md`.

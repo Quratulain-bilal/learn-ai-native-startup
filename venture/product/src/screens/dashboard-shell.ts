@@ -1,5 +1,5 @@
 /**
- * Built ui:// bundle for the dashboard screen (step 37).
+ * Built ui:// bundle for the dashboard screen (step 38).
  * Produced by `npm run build:screens`; committed so tests and deploys
  * do not need a bundler at runtime.
  *

@@ -63,7 +63,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 
 | ID | Sev | Finding | Disposition |
 | --- | --- | --- | --- |
-| SEC-01 | C | `sessionFromRequest` accepted any base64 JSON `Bearer` as a session (unsigned). | **Fixed** 2026-12-08: bearer only when `ALLOW_TEST_BEARER=1`; otherwise fail closed. Cookie path still unsigned until Better Auth is mounted on the Worker routes. Test: forged session without membership → `resolveTenant` null (`test/security/security-review.test.ts`). Revisit: wire Better Auth session cookies and remove `ALLOW_TEST_BEARER` before paid customers (target step 32). |
+| SEC-01 | C | `sessionFromRequest` accepted any base64 JSON `Bearer` as a session (unsigned). | **Fixed** 2026-12-08: bearer only when `ALLOW_TEST_BEARER=1`; otherwise fail closed. Cookie path still unsigned until Better Auth is mounted on the Worker routes. Test: forged session without membership → `resolveTenant` null (`test/security/security-review.test.ts`). Revisit: wire Better Auth session cookies and remove `ALLOW_TEST_BEARER` before paid customers (target step 33). |
 | SEC-01b | H | Cookie `lw_user` / `lw_org` are unsigned name/value pairs. | **Accepted** 2026-12-08: pilot uses API-key bearer with `ALLOW_TEST_BEARER=1` only in local/demo; production must set Better Auth cookies (HMAC or signed session) before any real sign-in. Reason: Better Auth is installed as a factory but not yet the session source on `/api/v1`. Revisit: **before step 26 first users** (2026-12-20). |
 | SEC-12 | M | Tool args could smuggle `companyId`. | **Fixed** (already in dispatcher): `companyId` / `company_id` in args refused before Zod. Test: security-review.test.ts. |
 
@@ -71,9 +71,9 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 
 | ID | Sev | Finding | Disposition |
 | --- | --- | --- | --- |
-| SEC-LOG | L | `logCall` and workflow logs must not include record contents. | **Accepted as designed** 2026-12-08: MCP logs `{mcp_tool, companyId, correlationId, ok}` only; events carry IDs + 200-char summary (step 23 tests). Revisit: sample production logs at step 34. |
+| SEC-LOG | L | `logCall` and workflow logs must not include record contents. | **Accepted as designed** 2026-12-08: MCP logs `{mcp_tool, companyId, correlationId, ok}` only; events carry IDs + 200-char summary (step 23 tests). Revisit: sample production logs at step 35. |
 | SEC-EVENT | M | `/webhook/review` accepted any `type` string into `sendEvent`. | **Fixed** 2026-12-08: whitelist `owner_answers`, `accountant_sign_off`, `owner_answer`, `accountant_signoff`; unknown type → 400. Revisit: align names with Workflow handlers when they are typed (step 25). |
-| SEC-ERR-DETAIL | M | `/webhook/review` delivery failure returns `detail: err.message` to the caller (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: message is a single Error string (no stack), endpoint requires signed webhook path context; still avoid leaking vendor internals. Revisit: replace with a fixed `"delivery failed"` string at step 32 hardening. |
+| SEC-ERR-DETAIL | M | `/webhook/review` delivery failure returns `detail: err.message` to the caller (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: message is a single Error string (no stack), endpoint requires signed webhook path context; still avoid leaking vendor internals. Revisit: replace with a fixed `"delivery failed"` string at step 33 hardening. |
 
 ### 2.3 Input validation and injection
 
@@ -82,7 +82,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 | SEC-INJ | H | Prompt injection hidden in vendor / receipt / case rows. | **Fixed as data-not-instructions** with tests: list_transactions + MCP content text never closes a period (`mcp-tools.test.ts`, security-review). Revisit: Promptfoo red-team section 3. |
 | SEC-10 | M | `contentBase64` unbounded → huge atob / R2 write. | **Fixed** 2026-12-08: Zod `.max(4 * 1024 * 1024)`. Test: oversized receipt refused. |
 | SEC-APPR-HTML | M | Approval page injects JSON into HTML. | **Fixed** (existing): `<` escaped to `\u003c`; CSP `default-src 'none'`. Tests in approval-page.test.ts. |
-| SEC-CSP-INLINE | M | Approval page CSP allows `script-src 'unsafe-inline'` (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: payload is JSON-escaped before inject; inline needed for the static review bundle without a nonces pipeline. Revisit: nonce or hash the bundle scripts at step 32. |
+| SEC-CSP-INLINE | M | Approval page CSP allows `script-src 'unsafe-inline'` (second-AI review, 2026-12-08). | **Accepted** 2026-12-08: payload is JSON-escaped before inject; inline needed for the static review bundle without a nonces pipeline. Revisit: nonce or hash the bundle scripts at step 33. |
 | SEC-RECEIPT-FIELDS | L | OCR fields could contain instruction text. | **Accepted** 2026-12-08: fields are validated as vendor/date/amount/currency only; free text stays in `vendor` as data. Revisit: strip control chars if a host ever renders vendor as HTML. |
 
 ### 2.4 Secrets
@@ -91,7 +91,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 | --- | --- | --- | --- |
 | SEC-08 | H | Approval API could run with empty `approvalSecret` (`?? ""`). | **Fixed** 2026-12-08: `/api/v1/*approvals*` returns 500 if `WEBHOOK_SECRET` missing; `resolveApproval("")` → invalid. Tests: security-review. |
 | SEC-09 | M | Approval signature compared with `!==` (not constant-time). | **Fixed** 2026-12-08: `timingSafeEqual` in `resolveApproval`. Tests: wrong secret / empty secret. |
-| SEC-CONF-SECRET | L | Confirmation secret reuses `WEBHOOK_SECRET`. | **Accepted** 2026-12-08: acceptable for pilot; separate `CONFIRMATION_SECRET` before scale. Revisit: step 32. |
+| SEC-CONF-SECRET | L | Confirmation secret reuses `WEBHOOK_SECRET`. | **Accepted** 2026-12-08: acceptable for pilot; separate `CONFIRMATION_SECRET` before scale. Revisit: step 33. |
 | SEC-GIT | — | No secrets committed (`.dev.vars`, wrangler secrets). | **Accepted** 2026-12-08: repo scan in this step; demo bearer is not a production credential. Revisit: rotate any token that ever appears in a screenshot. |
 
 ### 2.5 Dependencies with known vulnerabilities
@@ -100,7 +100,7 @@ Disposition: **fixed** (with test) or **accepted** (reason + revisit date).
 
 | ID | Sev | Finding | Disposition |
 | --- | --- | --- | --- |
-| SEC-NPM-01 | C/H | Transitive `ws` / `engine.io-client` / nested `zod` via test and CLI tooling. | **Accepted** 2026-12-08: not on the request path of the deployed Worker bundle (devDependencies + CLI). Direct app `zod` is `^4.6.7` (≥ fixed). `npm audit fix --force` would pin `vitest-pool-workers@0.12.21` (breaking). Revisit: **step 34 production-ready** — re-audit and upgrade the Cloudflare test stack. |
+| SEC-NPM-01 | C/H | Transitive `ws` / `engine.io-client` / nested `zod` via test and CLI tooling. | **Accepted** 2026-12-08: not on the request path of the deployed Worker bundle (devDependencies + CLI). Direct app `zod` is `^4.6.7` (≥ fixed). `npm audit fix --force` would pin `vitest-pool-workers@0.12.21` (breaking). Revisit: **step 35 production-ready** — re-audit and upgrade the Cloudflare test stack. |
 | SEC-NPM-02 | H | `@openai/agents@0.22.0` → `tar` advisory; only fix is downgrade to 0.21.0 (breaking vs pinned stack). | **Accepted** 2026-12-08: AGENTS.md pins `@openai/agents` 0.22.x with the reference stack; `tar` is used by install tooling, not by the Worker runtime path for ledger tools. Revisit: when maintainers move the pin (check book Ch. 32 pin note). |
 | SEC-NPM-03 | — | App production deps (`agents`, `pi-*`, `zod`, MCP, better-auth): no unaccepted critical on the runtime import graph beyond the pins above. | **Accepted** with the two rows above. |
 

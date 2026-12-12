@@ -10,12 +10,12 @@ import type { WorkerDefinition, WorkerRegistry } from "./workers";
 export interface WorkerWithContract {
   definition: WorkerDefinition;
   contract: RoleContract;
-  /** Runs as our own company's tenant (step 45), not a customer's. */
+  /** Runs as our own company's tenant (step 46), not a customer's. */
   internal?: boolean;
 }
 
 /**
- * Our own company, as a tenant on our own platform (step 45). Its workers
+ * Our own company, as a tenant on our own platform (step 46). Its workers
  * get the same contracts and walls as a customer's, and their tenant context
  * is this company - never a customer's.
  */
@@ -77,7 +77,7 @@ export const WORKER_DEFINITIONS: WorkerWithContract[] = [
     },
   },
   {
-    // Step 45: our own operation 1 (docs/internal-workers.md).
+    // Step 46: our own operation 1 (docs/internal-workers.md).
     internal: true,
     definition: {
       id: "support-triage",
@@ -93,7 +93,7 @@ export const WORKER_DEFINITIONS: WorkerWithContract[] = [
     },
   },
   {
-    // Step 45: our own operation 2 (docs/internal-workers.md).
+    // Step 46: our own operation 2 (docs/internal-workers.md).
     internal: true,
     definition: {
       id: "renewal-tracking",

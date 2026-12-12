@@ -1,4 +1,4 @@
-# Pipeline report (step 47, weekly)
+# Pipeline report (step 48, weekly)
 
 **Runs on schedule:** `.github/workflows/pipeline-report.yml`, every Monday 08:30 UTC (and on demand), from `scripts/pipeline-report.mjs` - it reads the outreach tracker and prints aggregate counts only. No prospect details.
 
@@ -14,12 +14,12 @@ Pipeline by segment and stage:
 - The bookkeeper sector has 4 contacts: 2 replied, 2 pilot-agreed (one Deal A accepted in principle - a free reviewer seat and close work, no shop-count promise; one asked again by 2026-12-24).
 - Two shop-owner contacts are new (from the bookkeeper's referrals).
 
-CAC by channel, against step 40:
+CAC by channel, against step 41:
 
 | Channel | CAC | How it is known |
 | --- | --- | --- |
-| Walk-in bazaar (step 40 baseline) | **$100 per pilot customer** | ASSUMED founder rate $10/hour; 20 hours; 2 pilots |
-| Bookkeeper referral (step 40's chosen channel) | **pending** | Cash and founder hours for this channel are not tracked yet - not guessed |
+| Walk-in bazaar (step 41 baseline) | **$100 per pilot customer** | ASSUMED founder rate $10/hour; 20 hours; 2 pilots |
+| Bookkeeper referral (step 41's chosen channel) | **pending** | Cash and founder hours for this channel are not tracked yet - not guessed |
 
 ## What the report does not say
 

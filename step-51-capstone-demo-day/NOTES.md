@@ -1,4 +1,4 @@
-﻿# Step 50: Capstone, Demo Day - NOTES
+﻿# Step 51: Capstone, Demo Day - NOTES
 
 > **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; tagged `step-50-done` by founder decision)
 
@@ -21,7 +21,7 @@ Does the company keep working without its founder? **The design does; the eviden
 
 ## Required reading (*Sell the work, not the software*)
 
-**What we sell:** the month's close for a shop - the work, done and signed by a qualified person - not software. **To whom:** independent retailers first (curtain and fabric shops), through the bookkeepers and munshis they already trust. **At what price per result:** PKR 15,000 per shop per month, or per accepted close (PKR 5,000) with a small base - the founder's pricing decision (step 36). **How it changed since step 7:** in step 7 we sold the finished close per shop per month, done mostly by hand ("closed by a person"); now the same work is a product (the worker, the connector, the governed door, the expert's rules) with the same promise - the sign-off stays a person's - and the channel is the bookkeeper referral, not walk-ins. The word "AI" was dropped from the pitch in step 10 and never came back.
+**What we sell:** the month's close for a shop - the work, done and signed by a qualified person - not software. **To whom:** independent retailers first (curtain and fabric shops), through the bookkeepers and munshis they already trust. **At what price per result:** PKR 15,000 per shop per month, or per accepted close (PKR 5,000) with a small base - the founder's pricing decision (step 37). **How it changed since step 7:** in step 7 we sold the finished close per shop per month, done mostly by hand ("closed by a person"); now the same work is a product (the worker, the connector, the governed door, the expert's rules) with the same promise - the sign-off stays a person's - and the channel is the bookkeeper referral, not walk-ins. The word "AI" was dropped from the pitch in step 10 and never came back.
 
 ## Grades (Gilsdorf rubric, with evidence)
 

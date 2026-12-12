@@ -1,4 +1,4 @@
-# Channel - step 40
+# Channel - step 41
 
 **Status: CHOSEN by the founder (2026-12-10): bookkeeper referral.**
 
@@ -12,9 +12,9 @@ Bookkeepers and munshis already serve many small shops each, and shop owners kee
 | --- | --- | --- | --- |
 | **Bookkeeper referral** (recommended) | INT-07 (independent bookkeeper, 7 shops), INT-08 (experienced, 10-12 shops), INT-06 (owner pays a munshi PKR 15,000/month), INT-01/02/05 (owners pay munshi/accountant PKR 5,000-8,000) - 5 of 8 interviews involve a paid bookkeeping intermediary (`discovery-tracker.csv`) | Founder hours for demos + a referral arrangement (price TBD in experiment 02) | Medium: 2-4 weeks per bookkeeper, then several shops at once |
 | Walk-in bazaar outreach | 8 walk-ins (2026-12-04) produced 2 pilot contracts - CAC about $100 per pilot customer (`unit-economics.md`, founder time assumed at $10/hour) | 2.5 hours per visit including travel | Fast, but it does not scale past the founder's feet |
-| Directory listing (Claude / ChatGPT) | Listing packages built and tested (step 39), but both submissions are deferred - no paid plan / billing. Zero customers from this channel so far | Already spent (step 39) | Unknown - nothing measured yet |
+| Directory listing (Claude / ChatGPT) | Listing packages built and tested (step 40), but both submissions are deferred - no paid plan / billing. Zero customers from this channel so far | Already spent (step 40) | Unknown - nothing measured yet |
 | Retailers' association / community | None of the 8 interviews mentioned one; no evidence in my files | Low cash, medium time | Unknown |
-| Incumbent marketplace (QuickBooks/Xero app store) | Not possible yet: the external adapter is step 44's work | Months | Slow |
+| Incumbent marketplace (QuickBooks/Xero app store) | Not possible yet: the external adapter is step 45's work | Months | Slow |
 | Content / SEO | No evidence in my files | Slow compounding | Months |
 
 ## Why this one (and not the others)

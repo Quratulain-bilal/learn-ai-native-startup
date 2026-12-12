@@ -4,7 +4,7 @@ import type { Membership, MembershipStore, Role } from "./index";
 const ROLES: ReadonlySet<string> = new Set(["viewer", "reviewer", "owner"]);
 
 /**
- * Membership in Neon (step 34): the load companies' rows live in the same
+ * Membership in Neon (step 35): the load companies' rows live in the same
  * `memberships` table the door re-checks, so the tenant module and the door
  * read one store instead of two. A role outside the contract fails closed -
  * never treated as an owner.

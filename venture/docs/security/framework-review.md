@@ -2,7 +2,7 @@
 
 **This is preparation, not a certification and not a legal opinion.** A qualified
 auditor or lawyer reviews anything a customer relies on before we claim compliance.
-Last reviewed: 2026-12-09 (step 32).
+Last reviewed: 2026-12-09 (step 33).
 
 ## Which framework, and why
 

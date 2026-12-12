@@ -1,5 +1,5 @@
 /**
- * Outreach for the chosen channel (step 40): drafts each batch from a tracker
+ * Outreach for the chosen channel (step 41): drafts each batch from a tracker
  * that holds IDs only, on a schedule, and waits for the founder's approval
  * before anything is sent. Contact details (names, numbers) never enter the
  * repo or the worker - the founder fills them in from a private file when
@@ -119,7 +119,7 @@ const GENERIC = {
 };
 
 /**
- * Step 47: a message per segment. The segment wins over the experiment when
+ * Step 48: a message per segment. The segment wins over the experiment when
  * both are known; the experiment template is the fallback.
  */
 const SEGMENT_TEMPLATES: Record<string, { first: string; followUp: string }> = {

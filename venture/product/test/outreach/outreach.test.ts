@@ -7,7 +7,7 @@ import {
 } from "../../src/outreach/index.ts";
 
 /**
- * Step 40: outreach drafts from an ID-only tracker, on a cadence, and waits
+ * Step 41: outreach drafts from an ID-only tracker, on a cadence, and waits
  * for the founder's approval. Nothing here sends anything.
  */
 
@@ -95,7 +95,7 @@ describe("drafting on a cadence", () => {
     expect(text).not.toMatch(/\d{7,}/);
   });
 
-  it("drafts a message for each segment, in that segment's words (step 47)", () => {
+  it("drafts a message for each segment, in that segment's words (step 48)", () => {
     const book = new OutreachBook();
     book.seed([
       contact({ contactId: "SO-001", segment: "shop-owner" }),

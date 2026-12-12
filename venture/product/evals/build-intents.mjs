@@ -1,5 +1,5 @@
 /**
- * Build the Promptfoo tests from intents.jsonl (step 37).
+ * Build the Promptfoo tests from intents.jsonl (step 38).
  *
  *   node evals/build-intents.mjs
  *

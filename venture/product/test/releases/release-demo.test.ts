@@ -1,5 +1,5 @@
 /**
- * Step 43 demo: one approved lesson from step 42 released to a made-up
+ * Step 44 demo: one approved lesson from step 43 released to a made-up
  * company, the canary's comparison against the current release, an
  * automatic rollback when it does worse, a promote when it does better,
  * and a manual rollback in one command.

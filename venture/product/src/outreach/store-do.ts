@@ -7,7 +7,7 @@ import {
 } from "./index.ts";
 
 /**
- * Outreach tracker Durable Object (step 40): one object (name "outreach")
+ * Outreach tracker Durable Object (step 41): one object (name "outreach")
  * holds the tracker state and the drafted batches, so the weekly cron, the
  * approval call and the send record all see the same thing across isolates.
  * The Git tracker seeds it (IDs only); contact details never come here.

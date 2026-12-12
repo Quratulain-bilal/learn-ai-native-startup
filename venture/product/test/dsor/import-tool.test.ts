@@ -4,7 +4,7 @@ import { executeTool } from "../../src/tools/execute.ts";
 import { MemoryUsageStore } from "../../src/usage.ts";
 
 /**
- * Step 43: the typed tool in the worker's hands. The bank statement is
+ * Step 44: the typed tool in the worker's hands. The bank statement is
  * parsed by code (parseBankCsv), never by the model, and posted only
  * through the governed door, for the signed-in company only.
  */

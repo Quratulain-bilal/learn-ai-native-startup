@@ -108,7 +108,7 @@ export function createAuth(options: CreateAuthOptions) {
         invitationExpiresIn: 72 * 60 * 60,
         cancelPendingInvitationsOnMemberAdd: true,
       }),
-      // Step 46: single sign-on per company (OIDC and SAML). A provider is
+      // Step 47: single sign-on per company (OIDC and SAML). A provider is
       // linked to one organization (its company) and can admit users only
       // there - the tenant wall is tested in test/auth/sso.test.ts.
       sso(),

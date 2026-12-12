@@ -72,4 +72,4 @@ cf workers secrets update CLOSE_BUDGET_MICRO_USD
 
 ## Before each release
 
-Check whether the change affects the security page, the subprocessor list or the questionnaire (enture/docs/security/), and update them if it does (step 32).
+Check whether the change affects the security page, the subprocessor list or the questionnaire (venture/docs/security/), and update them if it does (step 33).

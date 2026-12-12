@@ -1,4 +1,4 @@
-# The next ninety days (step 50)
+# The next ninety days (step 51)
 
 From the Scale gate (`scale-gate.md`), the moat and the financial plan. Three things matter most; each has a way to know it worked. Expanding before these is not on the list.
 

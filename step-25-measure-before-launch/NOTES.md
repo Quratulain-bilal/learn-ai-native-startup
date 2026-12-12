@@ -49,7 +49,7 @@
 ## What I would do differently
 
 - Wire Neon earlier: memory stores are fine for the step, but the RLS policy is only proven when `listForCompany` runs against real Postgres as `ledger_worker` (same lesson as step 5). Next time I would run the migration on the `dev` branch in this step, not leave it as SQL only.
-- Capture model tokens/cost at the call site: `executeTool` records the row but not `tokensIn`/`tokensOut`/`model` yet — those fields exist in the schema and will be filled when the harness reports usage (step 35 needs them).
+- Capture model tokens/cost at the call site: `executeTool` records the row but not `tokensIn`/`tokensOut`/`model` yet — those fields exist in the schema and will be filled when the harness reports usage (step 36 needs them).
 - Parallel vitest + miniflare is flaky on this machine; running `test/usage.test.ts` alone first, then the full suite, is the reliable order.
 
 ## Reflection

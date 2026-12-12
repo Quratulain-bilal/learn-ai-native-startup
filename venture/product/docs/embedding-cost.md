@@ -17,7 +17,7 @@ The exact rate changes, so check the pricing page before quoting a customer.
 A small shop with an expense policy and a folder of accountant rulings: tens of
 thousands of tokens, embedded once - well inside the daily free allowance. A
 large customer with hundreds of documents pays for the excess at the published
-rate; the exact figure goes into the step 35 numbers (`venture/docs/metrics.md`)
+rate; the exact figure goes into the step 36 numbers (`venture/docs/metrics.md`)
 using the real rate at that time, not a remembered number.
 
 ## Keeping it low

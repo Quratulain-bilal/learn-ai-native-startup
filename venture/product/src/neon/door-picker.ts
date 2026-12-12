@@ -3,7 +3,7 @@ import type { DsorDoor } from "../dsor/door";
 import { isLoadCompany } from "./load-seed";
 
 /**
- * Which door serves which company (step 34), decided by the company's
+ * Which door serves which company (step 35), decided by the company's
  * settings - never by the model, a tool argument or a document. A load
  * company gets the Neon adapter over the real `SqlQuery`; every other
  * company keeps the fake door the live product has always used, so nothing

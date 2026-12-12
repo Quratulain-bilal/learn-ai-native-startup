@@ -1,5 +1,5 @@
 /**
- * Step 36: billing - the paid check and metering of accepted results
+ * Step 37: billing - the paid check and metering of accepted results
  * (book 37.4 and 17.9). The check runs on the server for every call; the
  * payment itself always happens outside the AI, on the plans page.
  *

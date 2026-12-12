@@ -1,6 +1,6 @@
 # Typed tool spec: bank statement parser
 
-**Status:** built, tested, no model call; registered as the worker tool `import_bank_statement` (reviewer/owner roles, governed door, duplicate rows asked about). **Date:** 2026-12-10. **Requested by:** the founder, after the experience records (step 42) showed the same activity repeated: making sense of the bank's own CSV export.
+**Status:** built, tested, no model call; registered as the worker tool `import_bank_statement` (reviewer/owner roles, governed door, duplicate rows asked about). **Date:** 2026-12-10. **Requested by:** the founder, after the experience records (step 43) showed the same activity repeated: making sense of the bank's own CSV export.
 
 ## The repeated activity
 

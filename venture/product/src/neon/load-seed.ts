@@ -1,7 +1,7 @@
 import type { SqlQuery } from "../dsor/adapters/native-neon";
 
 /**
- * Step 34's load seed: the 100 made-up shops and their 100 November rows,
+ * Step 35's load seed: the 100 made-up shops and their 100 November rows,
  * written to Neon instead of per-isolate memory, so the run measures the
  * database as well as the platform.
  *

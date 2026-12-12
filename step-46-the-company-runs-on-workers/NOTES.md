@@ -1,4 +1,4 @@
-# Step 45: The Company Runs on Workers - NOTES
+# Step 46: The Company Runs on Workers - NOTES
 
 **Done when:** `bottleneck-map.md` lists everything that still runs through me and what a week's absence would stall; at least two of my own operations run as AI Workers on my platform (internal tenant) with role contracts and escalation paths that reach a named role within a stated time, tested from recorded answers; a real week away (five working days, me unreachable) is logged in `week-away.md` with what stalled and the fixes; my internal workers run as my own company's tenant and cannot read customers' data beyond their contract, with a test; tagged `step-45-done` and pushed.
 

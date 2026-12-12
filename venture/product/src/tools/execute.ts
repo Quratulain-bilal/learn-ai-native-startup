@@ -1228,8 +1228,8 @@ async function runToolCall(
           submittedKey: a.idempotencyKey,
           submittedAt: now,
         });
-        // Step 44: every accept and every correction (with its reason) is a
-        // signal in the experience records step 42's learning reads.
+        // Step 45: every accept and every correction (with its reason) is a
+        // signal in the experience records step 43's learning reads.
         // Best-effort: a signal must never break the review.
         for (const d of decisions) {
           try {

@@ -1,4 +1,4 @@
-# Step 38 notes
+# Step 39 notes
 
 **Done when:** a shared skill and per-company skills are served over MCP with the standard extension (tenant-checked, privately cached), versions are drafts until approved (expert for shared, owner for per-company) with approvals in the audit log, each company's owner decides who may connect (enforced at sign-in, tested), company A's skill is never listed or served to company B (tested), the apps tested are recorded with `skills.png`, and the work is committed and tagged `step-38-done`.
 
@@ -6,7 +6,7 @@
 
 | App | Skills over MCP supported? | What it did |
 | --- | --- | --- |
-| Claude (web, connected connector) | No (2026-12-09) | Did not load the skills from the server; searched documents instead and honestly said the approval limits and chart of accounts were not found. The skills ARE served (`skills/list` returns 2, private) - the app just does not load them yet. Fallback: the skill can ship inside the plugin (step 39). |
+| Claude (web, connected connector) | No (2026-12-09) | Did not load the skills from the server; searched documents instead and honestly said the approval limits and chart of accounts were not found. The skills ARE served (`skills/list` returns 2, private) - the app just does not load them yet. Fallback: the skill can ship inside the plugin (step 40). |
 | ChatGPT (web) | Not observed (2026-12-09) | Answered from general knowledge about fuel expenses; no connector call in the answer, so the skill was not loaded either. |
 
 ## What I did
@@ -29,4 +29,4 @@
 
 - What I learned: a skill that travels with the connector is easy to keep up to date but never secret - the value must stay in the tools the skill calls.
 - What was hard and how I got past it: the extension has no SDK support, so I implemented the standard methods by hand and verified them over the wire with live probes.
-- What I will learn next on my own: how AI apps' skills support evolves - and how the plugin fallback in step 39 carries the same skill.
+- What I will learn next on my own: how AI apps' skills support evolves - and how the plugin fallback in step 40 carries the same skill.

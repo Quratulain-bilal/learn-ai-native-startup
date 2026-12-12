@@ -23,7 +23,7 @@ Rule: pay the riskiest first; a check that blocks keeps new debt out.
 | Item | Reason to keep | Revisit |
 | --- | --- | --- |
 | D5 transitive advisories | no direct vulnerable dependency; force-fix would break pins | 2026-12-31 |
-| D6 SEC-ERR-DETAIL, SEC-CSP-INLINE | not a known exploit; fix with step 32 | step 32 |
+| D6 SEC-ERR-DETAIL, SEC-CSP-INLINE | not a known exploit; fix with step 33 | step 33 |
 | D7 runtime pin | newest supported date; maintenance only | when toolchain updates |
 | D8 sales/inflow side | product scope, decide with pilot | after pilot |
 

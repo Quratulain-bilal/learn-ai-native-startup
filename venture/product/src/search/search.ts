@@ -1,5 +1,5 @@
 /**
- * `search_documents` (step 31): search by meaning and by words, cite the
+ * `search_documents` (step 32): search by meaning and by words, cite the
  * document and line, or abstain.
  *
  * When the expert's approved rule and the customer's own policy both answer

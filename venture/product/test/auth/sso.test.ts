@@ -3,7 +3,7 @@ import { memoryAdapter } from "@better-auth/memory-adapter";
 import { createAuth, freshAuthDb } from "../../src/auth";
 
 /**
- * Step 46: single sign-on per company. A provider is linked to one
+ * Step 47: single sign-on per company. A provider is linked to one
  * organization, and a person who is not a member of a company cannot link
  * an identity provider to it. Over HTTP, the way a browser runs it.
  */

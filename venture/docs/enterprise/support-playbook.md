@@ -1,4 +1,4 @@
-# Support playbook (step 46)
+# Support playbook (step 47)
 
 Severity levels come from `venture/docs/operations/bug-triage.md` - this playbook adds channels, hours, response times and escalation.
 

@@ -9,7 +9,7 @@ import {
 import type { UsageRow } from "../../src/usage";
 
 /**
- * Step 41: the weekly brief - the numbers, the one that moved most, the ones
+ * Step 42: the weekly brief - the numbers, the one that moved most, the ones
  * over a threshold, and no customer names. Missing numbers are named, never
  * guessed.
  */

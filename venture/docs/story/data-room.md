@@ -1,4 +1,4 @@
-# Data room (step 49)
+# Data room (step 50)
 
 The documents an investor or an enterprise buyer asks for, where each lives, and who may see it. **Sensitive originals stay outside this public repo** (signed contracts with names, bank statements, personal details) - they are listed here and handed over privately, never committed.
 

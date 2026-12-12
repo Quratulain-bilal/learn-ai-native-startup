@@ -1,4 +1,4 @@
-# Messages (step 47)
+# Messages (step 48)
 
 For each segment: the buyer, the user, the partner and the investor. The problem is quoted from anonymized interviews (`venture/docs/decision-log.md`, pilot-01, 2026-12-08 - no names). Every claim is either proved (with where) or flagged.
 
@@ -40,9 +40,9 @@ For each segment: the buyer, the user, the partner and the investor. The problem
 
 ## Segment 3: accounting firms (prepared only)
 
-- Buyer: "one login for your staff (SSO), one tenant per client, your own books system connected (Xero), and a sandbox to try it" - each backed by step 46's evidence; flagged: no firm has signed, the DPA and attestation are gaps (`enterprise/gap-analysis.md`).
+- Buyer: "one login for your staff (SSO), one tenant per client, your own books system connected (Xero), and a sandbox to try it" - each backed by step 47's evidence; flagged: no firm has signed, the DPA and attestation are gaps (`enterprise/gap-analysis.md`).
 
 ## What is flagged, not claimed
 
-- Revenue numbers, CAC reduction and time saved are **not** claimed in any message until measured (step 40's rule).
+- Revenue numbers, CAC reduction and time saved are **not** claimed in any message until measured (step 41's rule).
 - "AI" is not the selling word: the message is the close and the sign-off, not the model.

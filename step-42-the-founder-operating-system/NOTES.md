@@ -1,4 +1,4 @@
-﻿# Step 41: The Founder Operating System - NOTES
+﻿# Step 42: The Founder Operating System - NOTES
 
 > **Defence 6 recording:** https://drive.google.com/file/d/10_dUIs7lB7baJEs0OdPAODPUGHMEhb8c/view?usp=sharing (recorded 2026-12-11; tagged `step-41-done` by founder decision)
 

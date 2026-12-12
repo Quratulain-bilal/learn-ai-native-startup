@@ -7,7 +7,7 @@ import { MemoryPassageStore } from "../../src/search/passages.js";
 import { searchDocuments } from "../../src/search/search.js";
 
 /**
- * The retrieval question set is the spec (step 31, book 19.16): a fixed list
+ * The retrieval question set is the spec (step 32, book 19.16): a fixed list
  * of questions with the passage that should answer them, run on every change.
  * Code checks the answers, so no judge is needed. The build fails below the
  * targets.

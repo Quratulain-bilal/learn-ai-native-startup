@@ -8,7 +8,7 @@ import {
 import { verifyWebhook } from "../../src/platform/webhooks";
 
 /**
- * Step 44: the month-ready webhook - the integration customers build on.
+ * Step 45: the month-ready webhook - the integration customers build on.
  * Signed, delivered once, retried, and never across companies.
  */
 

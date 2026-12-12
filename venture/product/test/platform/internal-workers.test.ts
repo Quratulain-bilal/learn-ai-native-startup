@@ -14,7 +14,7 @@ import { AssignmentRouter, MemoryPlatformUsage, WorkerRegistry } from "../../src
 import { registerAll } from "../../src/platform/definitions";
 
 /**
- * Step 45: our own company's workers - the role contract and escalation are
+ * Step 46: our own company's workers - the role contract and escalation are
  * checked in code, and the internal tenant never reaches a customer's data
  * beyond what its contract allows.
  */

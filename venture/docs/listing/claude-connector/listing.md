@@ -48,8 +48,8 @@ Ledger Desk keeps a small shop's books: it records expenses through a governed d
 - [x] Tool descriptions say what each tool does and when - `src/tools/index.ts`.
 - [x] A complete text answer behind every screen - `show_dashboard` requires `answer`; the review tool returns text.
 - [x] Untrusted record text never runs as code - React text rendering (tested).
-- [x] Tenant isolation - cross-tenant tests, step 30 and step 37.
-- [x] Paid check on the server - step 36; the connector sends people to our plans page, never a checkout in chat.
+- [x] Tenant isolation - cross-tenant tests, step 30 and step 38.
+- [x] Paid check on the server - step 37; the connector sends people to our plans page, never a checkout in chat.
 - [x] Privacy policy + terms at public URLs (`/privacy`, `/terms`) - text is a draft (lawyer review pending) - **marked: not final**.
 - [x] OAuth - authorization code + PKCE (S256), dynamic client registration and discovery metadata; 401 with resource metadata on unauthenticated calls (`src/oauth/`, tested).
 - [x] Support address - the `/support` page with a real email (umayaimanshah@gmail.com).

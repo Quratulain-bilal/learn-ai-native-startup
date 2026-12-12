@@ -1,5 +1,5 @@
 /**
- * Step 43 — the typed tool: one repeated activity, turned into code.
+ * Step 44 — the typed tool: one repeated activity, turned into code.
  *
  * The activity dreaming kept finding: reading the bank's statement format
  * (Date,Description,Debit,Credit,Balance, DD/MM/YYYY) — the worker used to

@@ -1,6 +1,6 @@
 /**
- * The weekly pipeline report (step 47): the pipeline by segment and stage
- * from the outreach tracker, and CAC by channel against the step 40
+ * The weekly pipeline report (step 48): the pipeline by segment and stage
+ * from the outreach tracker, and CAC by channel against the step 41
  * baseline. Reads the tracker only - no prospect details are printed.
  *
  * Run from venture/product: node scripts/pipeline-report.mjs
@@ -40,12 +40,12 @@ for (const row of rows) {
 console.log("Pipeline by segment and stage");
 console.log(JSON.stringify(bySegment, null, 2));
 
-// CAC by channel, against step 40's baseline.
-// Baseline (step 40, unit-economics.md): walk-in = 20 founder hours at an
+// CAC by channel, against step 41's baseline.
+// Baseline (step 41, unit-economics.md): walk-in = 20 founder hours at an
 // ASSUMED $10/hour = $200 for 2 pilot customers = $100 per pilot customer.
 const baseline = { channel: "walk-in bazaar", cacUsd: 100, how: "assumed founder rate; 2 pilots" };
 const bookkeeper = {
-  channel: "bookkeeper referral (step 40's chosen channel)",
+  channel: "bookkeeper referral (step 41's chosen channel)",
   cacUsd: null,
   how: "cash and founder hours not yet tracked for this channel - pending, not guessed",
 };

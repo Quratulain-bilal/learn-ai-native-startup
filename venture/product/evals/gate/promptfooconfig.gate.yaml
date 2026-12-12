@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
 description: >
-  Step 42 lesson gate: code checks first, then a judge that is not the
+  Step 43 lesson gate: code checks first, then a judge that is not the
   proposer. Pass bar fixed in docs/learning-rules.md on 2026-12-10, before
   any candidate existed: per-case judge floor 0.60 (this run scores case by
   case); the average >= 0.80 across held-out cases is enforced by runGate

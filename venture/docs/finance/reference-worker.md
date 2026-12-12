@@ -1,4 +1,4 @@
-# The First Reference Worker (step 48)
+# The First Reference Worker (step 49)
 
 The standard of what our platform produces, assembled from our own platform as 37.9 describes: one worker, doing one real job, with everything a customer's worker gets.
 
@@ -12,7 +12,7 @@ The standard of what our platform produces, assembled from our own platform as 3
 - **The knowledge:** the KSoR (`venture/ksor/`) - 37 admitted documents, cited by document and version - and the skills.
 - **The records:** the case file per matter (claims, decisions with origin and two times), the usage rows (identifiers only), and the audit trail.
 - **The tests and evals:** the full suite (518+ tests), the cross-tenant suite, the contract suites for every adapter, the edge-case suite (24 expert cases, recorded), the connector evals.
-- **The releases:** the release store, manifest and canary (step 43).
+- **The releases:** the release store, manifest and canary (step 44).
 
 ## What it can do
 

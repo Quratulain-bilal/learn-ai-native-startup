@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Step 34: load test at ten times the pilot's monthly volume on staging,
+// Step 35: load test at ten times the pilot's monthly volume on staging,
 // with made-up companies only (co-load-001..100, seeded by LOAD_SEED=1).
 //
 // Baseline: the bookkeeper pilot segment (interviews INT-07/INT-08) serves

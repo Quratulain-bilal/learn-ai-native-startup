@@ -52,7 +52,7 @@ import { REVIEW_BUNDLE_HTML } from "../screens/review-bundle";
 const defaultUsage: UsageStore = new MemoryUsageStore();
 
 // ---------------------------------------------------------------------------
-// The paid check (step 36): plans live on the server; payment never in chat.
+// The paid check (step 37): plans live on the server; payment never in chat.
 // ---------------------------------------------------------------------------
 
 /** Process-wide plan store; the Stripe webhook and the Neon table replace it. */
@@ -63,7 +63,7 @@ export const DEFAULT_PLANS_URL =
   "https://ledger-desk-product.learn-mcp-step-01.workers.dev/plans";
 
 // ---------------------------------------------------------------------------
-// Skills over MCP (step 38): shared + per-company skills, served from here.
+// Skills over MCP (step 39): shared + per-company skills, served from here.
 // ---------------------------------------------------------------------------
 
 const skillsAudit = new MemoryAuditLog();
@@ -176,7 +176,7 @@ export async function callMcpTool(
       content: [{ type: "text", text: `No tool named '${name}'.` }],
     };
   }
-  // Same paid check as the registered handler (server side, step 36).
+  // Same paid check as the registered handler (server side, step 37).
   const action = paidActionFor(name);
   const check = checkPaid(planFor(ctx.companyId), action, DEFAULT_PLANS_URL);
   if (!check.allowed) {
@@ -192,7 +192,7 @@ export async function callMcpTool(
       },
     };
   }
-  // One OTel span per tool call (step 34): nests under the request's root
+  // One OTel span per tool call (step 35): nests under the request's root
   // span beside the platform's fetch/DO spans; attributes join it to the
   // log line and the usage row. Identifiers only — never record contents.
   return tracing.enterSpan("mcp.tool", async (span) => {
@@ -278,7 +278,7 @@ export function createLedgerMcpServer(
           [EXTENSION_ID]: {
             mimeTypes: [RESOURCE_MIME_TYPE],
           },
-          // Skills over MCP (step 38): the standard extension, nothing custom.
+          // Skills over MCP (step 39): the standard extension, nothing custom.
           [SKILLS_EXTENSION_ID]: {},
         },
       },
@@ -321,7 +321,7 @@ export function createLedgerMcpServer(
       },
     };
     const handler = async (args: unknown) => {
-      // Paid check on the server, before the tool runs (step 36). Reads stay
+      // Paid check on the server, before the tool runs (step 37). Reads stay
       // open for everyone; new work needs an active plan with room.
       const action = paidActionFor(name);
       const plansUrl = options.plansUrl ?? DEFAULT_PLANS_URL;
@@ -363,7 +363,7 @@ export function createLedgerMcpServer(
         { usage: defaultUsage, ...(execute ?? {}) },
       );
       if (result.ok) recordStartedWork(ctx.companyId, action);
-      // Meter an accepted result (step 36): the accountant approved the
+      // Meter an accepted result (step 37): the accountant approved the
       // close, so this close is chargeable - once, by the result's key.
       if (result.ok && name === "approve_close" && options.billing) {
         const period = (args as { period?: string } | undefined)?.period ?? "";
@@ -423,7 +423,7 @@ export function createLedgerMcpServer(
     }),
   );
 
-  // The dashboard screen bundle (step 37): the same parts the model chose.
+  // The dashboard screen bundle (step 38): the same parts the model chose.
   registerAppResource(
     server,
     "Dashboard screen",
@@ -519,7 +519,7 @@ export function createLedgerMcpServer(
     }),
   );
 
-  // Skills over MCP (step 38): the standard extension. Every list and read
+  // Skills over MCP (step 39): the standard extension. Every list and read
   // is resolved for the signed-in company and marked private for caching.
   const skillEntry = z.object({
     name: z.string(),

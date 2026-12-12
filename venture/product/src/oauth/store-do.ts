@@ -13,7 +13,7 @@ import {
 } from "./index.ts";
 
 /**
- * OAuth store Durable Object (step 39): one object (name "oauth") holds the
+ * OAuth store Durable Object (step 40): one object (name "oauth") holds the
  * registered clients, authorization codes and tokens, so a client registered
  * in one request is found by the next one - across Worker isolates and
  * deploys. Memory (MemoryOAuthStore) is the honest local stand-in in tests.

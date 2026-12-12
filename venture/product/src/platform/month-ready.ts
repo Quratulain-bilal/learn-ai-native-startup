@@ -1,5 +1,5 @@
 /**
- * Step 44 integration: the month-ready webhook, on the step 29 public API.
+ * Step 45 integration: the month-ready webhook, on the step 29 public API.
  *
  * When a close is delivered, every active subscriber of THAT company gets a
  * signed `month.ready` event. Rules:

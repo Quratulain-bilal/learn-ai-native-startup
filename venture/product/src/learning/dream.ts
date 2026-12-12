@@ -1,5 +1,5 @@
 /**
- * Dreaming (step 42): the second loop. It reads one company's recent
+ * Dreaming (step 43): the second loop. It reads one company's recent
  * experience and proposes candidate lessons — never a lesson, never a
  * write to memory. The gate (and then the expert) comes after.
  *

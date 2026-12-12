@@ -1,5 +1,5 @@
-# Intent eval (step 37): does the model pick the right approved parts?
-# The same eval set style as step 33's connector eval.
+# Intent eval (step 38): does the model pick the right approved parts?
+# The same eval set style as step 34's connector eval.
 #
 # Run (local, Groq, against `cf dev` on http://127.0.0.1:8787):
 #   node evals/build-intents.mjs

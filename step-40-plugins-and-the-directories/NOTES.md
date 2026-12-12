@@ -1,15 +1,15 @@
-# Step 39 notes
+# Step 40 notes
 
 **Done when:** `venture/plugin/` packages the shared skill, the commands (`/close-status`, `/open-questions`) and the connector with a version and CHANGELOG and no paid content (a test proves an unpaid company gets no paid work through any part of it), `venture/docs/distribution.md` separates the four deliverables, a dated listing package exists for the Claude connector directory and the ChatGPT apps directory, `customer-setup.md` is walked through, submissions (or the reason for skipping) are recorded here, and the work is committed and tagged `step-39-done`.
 
 ## What I did
 
 - Lessons read: 16.5 (what a plugin bundles), 16.6 (shipping a version), 16.7 (one skill, three bundles); directory rules read 2026-12-09 from Anthropic's directory FAQ (moved to claude.com/docs/connectors) and OpenAI's plugin submission docs.
-- enture/plugin/ v0.1.0: plugin.json (Agent Plugins 1.0.0 manifest), mcp.json (the connector only, no secrets), CHANGELOG.md, the shared skill ledger-desk-business-or-personal, the commands /close-status and /open-questions, and SVG icons for the directory.
-- Paid path test (enture/product/test/plugin/plugin.test.ts, 5 tests): the manifest is well formed with a changelog entry; no secret in any file; the plugin carries no code and no paid content; an unpaid made-up company gets no paid work through any tool (a write and a close start both refused with the plans link) while reads still work; the same calls as a paid company work.
-- enture/docs/distribution.md: the four deliverables separated, each with its host's rules, what it does not include, and where we stand.
-- Listing packages: enture/docs/listing/claude-connector/ and enture/docs/listing/chatgpt-apps/ - listing text, screenshots to take, privacy statements from the step 32 documents, a made-up test account with reviewer steps, and a rules checklist with the date read and gaps marked.
-- enture/docs/customer-setup.md: install (plugin, app, or URL), sign-in, administrator approval, first work, updates - walked through with the made-up company, and where it broke.
+- venture/plugin/ v0.1.0: plugin.json (Agent Plugins 1.0.0 manifest), mcp.json (the connector only, no secrets), CHANGELOG.md, the shared skill ledger-desk-business-or-personal, the commands /close-status and /open-questions, and SVG icons for the directory.
+- Paid path test (venture/product/test/plugin/plugin.test.ts, 5 tests): the manifest is well formed with a changelog entry; no secret in any file; the plugin carries no code and no paid content; an unpaid made-up company gets no paid work through any tool (a write and a close start both refused with the plans link) while reads still work; the same calls as a paid company work.
+- venture/docs/distribution.md: the four deliverables separated, each with its host's rules, what it does not include, and where we stand.
+- Listing packages: venture/docs/listing/claude-connector/ and venture/docs/listing/chatgpt-apps/ - listing text, screenshots to take, privacy statements from the step 33 documents, a made-up test account with reviewer steps, and a rules checklist with the date read and gaps marked.
+- venture/docs/customer-setup.md: install (plugin, app, or URL), sign-in, administrator approval, first work, updates - walked through with the made-up company, and where it broke.
 - Worker: the OpenAI domain-verification route /.well-known/openai-apps-challenge (env OPENAI_APPS_CHALLENGE), with a test.
 
 ## Submissions

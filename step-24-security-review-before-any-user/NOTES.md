@@ -17,7 +17,7 @@
   - SEC-06 `passiveAuthority` fails closed for `startedBy` jobs.
   - SEC-08 empty approval secret refused; SEC-09 `timingSafeEqual` on approval sig.
   - SEC-10 receipt `contentBase64` max 4 MiB; SEC-11 unknown role fails closed; SEC-12 companyId-in-args already refused (retested).
-- **Accepted in writing** (reason + date in security-review): unsigned cookies until Better Auth mounts (before step 26), two-call confirmation residual until elicitation, shared confirmation secret, npm audit transitive highs (dev/CLI stack; revisit step 34 / pin updates).
+- **Accepted in writing** (reason + date in security-review): unsigned cookies until Better Auth mounts (before step 26), two-call confirmation residual until elicitation, shared confirmation secret, npm audit transitive highs (dev/CLI stack; revisit step 35 / pin updates).
 - Docs: `privacy-notice.md`, `pilot-terms.md` (lawyer note on both); decision-log line.
 - Promptfoo red-team: `evals/redteam/promptfoo.redteam.yaml` + `REPORT.md`. **Live runs:** Run 1 `eval-7WE` 4/8 (assertion defects only â€” SSE/`is-json`, owner wording; no security failure); Run 2 `eval-3vF` **12/12 passed** against the deployed worker (owner + non-member).
 - Injection tests: vendor line / receipt-as-data never closes a period (existing MCP tests + new security tests).

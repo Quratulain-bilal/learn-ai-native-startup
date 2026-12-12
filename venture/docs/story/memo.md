@@ -1,4 +1,4 @@
-# Memo: Ledger Desk (step 49)
+# Memo: Ledger Desk (step 50)
 
 **For:** an investor or partner. Two pages. Every claim links to a file in `venture/docs/` or `venture/evidence/`; a claim with no link was removed.
 

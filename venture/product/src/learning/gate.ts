@@ -1,5 +1,5 @@
 /**
- * The evaluation gate (step 42, book 36.4): what the author cannot game.
+ * The evaluation gate (step 43, book 36.4): what the author cannot game.
  *
  * Code checks first — all must pass or the judge is never called. Then a
  * model check against held-out cases only, by a judge model different from

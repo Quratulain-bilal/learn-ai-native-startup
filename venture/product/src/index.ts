@@ -80,20 +80,20 @@ type WorkflowBinding = {
 
 type Env = {
   MONTHLY_CLOSE: WorkflowBinding;
-  /** The dream (step 42): weekly per company, candidates only. */
+  /** The dream (step 43): weekly per company, candidates only. */
   DREAM?: WorkflowBinding;
   CASE_FILE: DurableObjectNamespace;
   COORDINATOR: DurableObjectNamespace;
   REVIEW_DRAFT: DurableObjectNamespace<ReviewDraftDO>;
-  /** OAuth clients, codes and tokens (step 39): one Durable Object, all isolates. */
+  /** OAuth clients, codes and tokens (step 40): one Durable Object, all isolates. */
   OAUTH_STORE?: DurableObjectNamespace<OAuthStoreDO>;
   /** Sign-in accounts, sessions and memberships (steps 20/26): one Durable Object. */
   AUTH_STORE?: DurableObjectNamespace<AuthStoreDO>;
-  /** Outreach tracker and batches (step 40): one Durable Object, all isolates. */
+  /** Outreach tracker and batches (step 41): one Durable Object, all isolates. */
   OUTREACH_STORE?: DurableObjectNamespace<OutreachDO>;
-  /** The weekly metrics brief (step 41): one Durable Object, all isolates. */
+  /** The weekly metrics brief (step 42): one Durable Object, all isolates. */
   BRIEF_STORE?: DurableObjectNamespace<BriefDO>;
-  /** WhatsApp Cloud API for delivering the brief (step 41); all optional. */
+  /** WhatsApp Cloud API for delivering the brief (step 42); all optional. */
   WHATSAPP_ACCESS_TOKEN?: string;
   WHATSAPP_PHONE_ID?: string;
   WHATSAPP_API_VERSION?: string;
@@ -109,16 +109,16 @@ type Env = {
   ALLOW_TEST_BEARER?: string;
   /** Shows the demo sign-in fields on the OAuth consent page (staging only). */
   OAUTH_DEMO?: string;
-  /** OpenAI apps directory domain-verification token (step 39). */
+  /** OpenAI apps directory domain-verification token (step 40). */
   OPENAI_APPS_CHALLENGE?: string;
-  /** Plans page on our own site (step 36); never a checkout in chat. */
+  /** Plans page on our own site (step 37); never a checkout in chat. */
   PLANS_URL?: string;
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PRICE_ID?: string;
   /** The meter's event name (Stripe Billing meters). */
   STRIPE_METER_EVENT?: string;
-  /** Step 34 load test: set to "1" only on staging to seed the 100 load companies. */
+  /** Step 35 load test: set to "1" only on staging to seed the 100 load companies. */
   LOAD_SEED?: string;
   /** Neon connection string (a Worker secret): the DSoR door's real SqlQuery. */
   NEON_DATABASE_URL?: string;
@@ -213,7 +213,7 @@ sliceDoor.adapter.seedTransactions("co-demo-shop", [
   },
 ]);
 
-// Step 34 load test (staging only, LOAD_SEED=1): ten times the pilot
+// Step 35 load test (staging only, LOAD_SEED=1): ten times the pilot
 // segment's monthly volume as made-up companies - 100 shops x 100 entries =
 // 10,000 rows plus each shop's owner membership, written to Neon rather than
 // per-isolate memory, so the run measures the database as well as the
@@ -240,7 +240,7 @@ const usageStore: UsageStore = loadEnv.NEON_DATABASE_URL
   : new MemoryUsageStore();
 
 /**
- * Step 34's load seed, awaited from inside the request handler. Workers
+ * Step 35's load seed, awaited from inside the request handler. Workers
  * forbids asynchronous I/O in global scope, so the seed cannot run at module
  * load: the first request of an isolate pays for it (one count query when the
  * rows are already there) and every later request in that isolate reuses the
@@ -285,7 +285,7 @@ async function runLoadSeed(): Promise<void> {
 }
 
 /**
- * The door for one company, chosen by its settings (step 34): a load
+ * The door for one company, chosen by its settings (step 35): a load
  * company runs on the Neon adapter over the real query, every other company
  * keeps the fake door the live product has always used. The command
  * pipeline runs inside whichever door serves the company, so identity,
@@ -300,7 +300,7 @@ const doorFor = createDoorPicker({
 });
 
 /**
- * Membership for every resolve (step 34): the live product keeps the
+ * Membership for every resolve (step 35): the live product keeps the
  * in-memory store it has always used, and a load company's row is read from
  * Neon - the same table the door re-checks, so the two can never disagree.
  */
@@ -319,7 +319,7 @@ const memberships: MembershipStore = {
   },
 };
 
-// Step 38: skills over MCP. The expert's shared method is served to every
+// Step 39: skills over MCP. The expert's shared method is served to every
 // customer; the demo company gets its own skill from its settings. The
 // shared approval here is PROVISIONAL (the founder), the qualified expert's
 // approval must be recorded with approveShared before real customers.
@@ -429,7 +429,7 @@ const mcpHandler = createMcpHandler(
     const resolved = session
       ? await resolveTenant(session, memberships)
       : null;
-    // Step 38 (20.13): the company's owner decides who may connect. A person
+    // Step 39 (20.13): the company's owner decides who may connect. A person
     // outside the connection rules is refused at sign-in, before any skill
     // or tool runs.
     if (
@@ -545,12 +545,12 @@ export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
 
-    // Step 34: the load seed runs here, not at module load (Workers forbids
+    // Step 35: the load seed runs here, not at module load (Workers forbids
     // async I/O in global scope). One count query per isolate once Neon has
     // the rows; the first request in a fresh database writes all of them.
     await runLoadSeed();
 
-    // OpenAI apps directory: the exact domain-verification token (step 39).
+    // OpenAI apps directory: the exact domain-verification token (step 40).
     // Plain text, nothing else - the directory checks it byte for byte.
     if (url.pathname === "/.well-known/openai-apps-challenge") {
       return new Response(env.OPENAI_APPS_CHALLENGE ?? "", {
@@ -737,7 +737,7 @@ export default {
         return revoked ? json(200, { ok: true, id }) : json(404, { error: "unknown key" });
       }
 
-      // --- Outreach (step 40): drafts from the ID-only tracker, the founder
+      // --- Outreach (step 41): drafts from the ID-only tracker, the founder
       // approves each batch, and the founder sends it. The worker never sends.
       if (url.pathname.startsWith("/api/v1/outreach")) {
         const ctx = session
@@ -779,7 +779,7 @@ export default {
         return json(404, { error: "Unknown outreach route." });
       }
 
-      // --- The weekly brief (step 41): the last one the cron built. ---
+      // --- The weekly brief (step 42): the last one the cron built. ---
       if (url.pathname === "/api/v1/brief/latest" && request.method === "GET") {
         const ctx = session
           ? keyRecord
@@ -798,7 +798,7 @@ export default {
       if (url.pathname.includes("/approvals") && !env.WEBHOOK_SECRET) {
         return json(500, { error: "WEBHOOK_SECRET not configured" });
       }
-      // Paid check on the server (step 36): reads stay open, new work needs
+      // Paid check on the server (step 37): reads stay open, new work needs
       // an active plan with room. Never a checkout here - only a link.
       const apiSession = session;
       if (apiSession) {
@@ -826,7 +826,7 @@ export default {
         {
           door: sliceDoor.door,
           // The company is only known once the session resolves, so the API
-          // picks the same door the MCP face would for that company (step 34).
+          // picks the same door the MCP face would for that company (step 35).
           doorFor: (c) => doorFor(c.companyId),
           approvalSecret: env.WEBHOOK_SECRET ?? "",
           usage: usageStore,
@@ -866,7 +866,7 @@ export default {
       return Response.redirect(`${url.origin}/sign-in`, 302);
     }
 
-    // --- Public pages the directories require (step 39) ---
+    // --- Public pages the directories require (step 40) ---
     if (url.pathname === "/privacy" && request.method === "GET") {
       return new Response(privacyHtml(), {
         headers: { "content-type": "text/html; charset=utf-8" },
@@ -883,7 +883,7 @@ export default {
       });
     }
 
-    // --- Billing (step 36): plans page, checkout, Stripe webhook ---
+    // --- Billing (step 37): plans page, checkout, Stripe webhook ---
     // Payment happens on our own page, never inside a chat.
     if (url.pathname === "/plans" && request.method === "GET") {
       return new Response(plansPageHtml(`${url.origin}/plans`), {
@@ -1026,7 +1026,7 @@ export default {
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     const now = new Date();
-    // Weekly metrics brief (step 41, Monday 07:00): built, stored and delivered
+    // Weekly metrics brief (step 42, Monday 07:00): built, stored and delivered
     // without me. Missing numbers are named as missing, never guessed.
     if (controller.cron === "0 7 * * 1") {
       if (env.BRIEF_STORE) {
@@ -1087,7 +1087,7 @@ export default {
       }
       return;
     }
-    // Weekly outreach draft (step 40, Monday 08:00): drafts only, never sends;
+    // Weekly outreach draft (step 41, Monday 08:00): drafts only, never sends;
     // the founder approves the batch before anything goes out.
     if (controller.cron === "0 8 * * 1") {
       if (env.OUTREACH_STORE) {
@@ -1102,7 +1102,7 @@ export default {
       }
       return;
     }
-    // Weekly dream (step 42, Monday 09:00): one Dream workflow per company
+    // Weekly dream (step 43, Monday 09:00): one Dream workflow per company
     // from config. It proposes candidates and gates them; it never writes
     // memory — the expert approves that, separately.
     if (controller.cron === "0 9 * * 1") {
@@ -1130,7 +1130,7 @@ export default {
       return;
     }
     if (controller.cron === "0 3 * * *") {
-      // Nightly sandbox reset (step 46): tomorrow's prospect starts clean.
+      // Nightly sandbox reset (step 47): tomorrow's prospect starts clean.
       const cleared = sandboxFarm().resetAll();
       console.log("sandbox cron", "reset", cleared);
       return;
@@ -1138,7 +1138,7 @@ export default {
     if (!isFirstWorkingDayOfMonth(now)) return;
     const companies = parseCompanies(env.CLOSE_COMPANIES);
     if (companies.length === 0) return;
-    // Paid check before a process start (step 36): a company without an
+    // Paid check before a process start (step 37): a company without an
     // active plan is skipped, reads are unaffected.
     const allowed = companies.filter((c) => {
       const check = checkPaid(

@@ -1,6 +1,6 @@
 # Bottleneck map - everything that still runs through me
 
-**Step 45, drafted from `founder-audit.md`, `cadence.md`, `bug-triage.md` and the decision log (2026-12-10).** No names. Ranked by what a week's stall would cost.
+**Step 46, drafted from `founder-audit.md`, `cadence.md`, `bug-triage.md` and the decision log (2026-12-10).** No names. Ranked by what a week's stall would cost.
 
 | What waits for me | How often | What stalls in a week without me | Cost of a week's stall | Handoff |
 | --- | --- | --- | --- | --- |

@@ -1,5 +1,5 @@
 /**
- * Memory: approved lessons the worker reads (step 42).
+ * Memory: approved lessons the worker reads (step 43).
  *
  * Every lesson carries its company, scope, provenance (the experience IDs
  * it came from), version and status. Search filters by company (or by

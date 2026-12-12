@@ -1,4 +1,4 @@
-# Step 49: The Company Story - NOTES
+# Step 50: The Company Story - NOTES
 
 **Done when:** `venture/docs/story/` holds a case study the client approved in writing (or an anonymized one, said so), a memo with every claim linked to evidence and a second AI review, a data room, and a portfolio a stranger can check; `next.md` says where I go next and why; tagged `step-49-done` and pushed.
 

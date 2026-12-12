@@ -1,5 +1,5 @@
 /**
- * The real Xero HTTP client (step 44): fetch against api.xero.com.
+ * The real Xero HTTP client (step 45): fetch against api.xero.com.
  * A 429 carries Xero's Retry-After; a network error or a timeout is
  * returned as timedOut, which the adapter treats as OUTCOME_UNKNOWN -
  * never as a failure, never retried blindly.

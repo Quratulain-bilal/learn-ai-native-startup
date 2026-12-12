@@ -313,7 +313,7 @@ describe("ask_books: typed queries computed in code", () => {
     }
   });
 
-  it("never sums across currencies: 75 USD is not added to PKR (step 33 eval finding)", async () => {
+  it("never sums across currencies: 75 USD is not added to PKR (step 34 eval finding)", async () => {
     const { door, adapter } = doorAlpha();
     adapter.seedTransactions(A.companyId, [
       {

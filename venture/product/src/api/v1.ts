@@ -60,7 +60,7 @@ const approvalActionInput = z.object({
 export interface HandleApiOptions {
   door: DsorDoor;
   /** The door for the resolved company, when it differs per company
-   * (step 34: a load company runs on Neon, everything else on `door`). */
+   * (step 35: a load company runs on Neon, everything else on `door`). */
   doorFor?: (ctx: TenantContext) => DsorDoor;
   approvalSecret: string;
   /** Usage rows (step 25): the worker's shared store, so API calls persist

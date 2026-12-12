@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { callMcpTool, setCompanyPlan } from "../../src/mcp/server.ts";
 import { createFakeDoor } from "../../src/dsor/index.ts";
 
-describe("paid check through the MCP server (step 36)", () => {
+describe("paid check through the MCP server (step 37)", () => {
   it("unpaid: reads work, a write is refused with the plans link and no checkout", async () => {
     const companyId = "co-unpaid-drill";
     const { door } = createFakeDoor({

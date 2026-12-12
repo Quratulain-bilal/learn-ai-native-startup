@@ -1,5 +1,5 @@
 /**
- * Step 43 — the learning budget: stop rules for dreaming, per company.
+ * Step 44 — the learning budget: stop rules for dreaming, per company.
  *
  * Two stops, both honest measures, neither a model's opinion:
  * 1. the company's learning budget for the period is spent;

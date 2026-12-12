@@ -1,5 +1,5 @@
 /**
- * QuickBooks Online adapter (step 44): the governed door served from the
+ * QuickBooks Online adapter (step 45): the governed door served from the
  * system the customer already uses.
  *
  * Rules this file follows (see docs/architecture.md for the mirror rule):

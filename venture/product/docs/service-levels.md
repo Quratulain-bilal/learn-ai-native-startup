@@ -1,4 +1,4 @@
-# Service levels — step 34
+# Service levels — step 35
 
 **What this is:** two or three service levels for the jobs Ledger Desk's customers actually care about, each measured from usage rows, with alerts on symptoms only — the thing the customer would feel — never on internals. Traces and logs are joined by one correlation ID (OpenTelemetry-standard spans in Workers tracing).
 

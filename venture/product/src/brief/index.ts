@@ -1,5 +1,5 @@
 /**
- * The weekly metrics brief (step 41): the numbers that matter, the one that
+ * The weekly metrics brief (step 42): the numbers that matter, the one that
  * moved most and anything over a threshold - built by the worker on a
  * schedule, read by the founders, and it never shows a customer's name.
  *

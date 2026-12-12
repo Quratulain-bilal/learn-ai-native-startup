@@ -1,5 +1,5 @@
 /**
- * Xero adapter (step 44): the governed door served from the system the
+ * Xero adapter (step 45): the governed door served from the system the
  * customer already uses.
  *
  * The same rules as the QuickBooks adapter (docs/architecture.md, the mirror

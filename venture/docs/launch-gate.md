@@ -36,7 +36,7 @@ Passes when load, service levels, alerts, restores and a drill are all evidenced
 - The cross-tenant suite passes in every step since 30.
 
 **Against:**
-- Defence 5 (the step 34 video) was recorded on 11 December, after this gate was written; the re-recorded version shows the real-path run on screen.
+- Defence 5 (the step 35 video) was recorded on 11 December, after this gate was written; the re-recorded version shows the real-path run on screen.
 - **The first load run (2026-12-09) ran on the in-memory fake adapter** and did not exercise the real persistence write path. **Closed 2026-12-12:** the re-run reads and writes through the real Neon database for all 100 load companies (`load-report.md`), with its own honest limits named there (the connection role bypasses RLS, so isolation in that run is the door's, not the database's).
 - The restore drill matched **row counts**, not checksums or application-level integrity, and no recovery time was measured.
 - The incident drill's 16 fixes are asserted as done; no second drill has proven them.

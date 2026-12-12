@@ -1,4 +1,4 @@
-﻿# Step 31: Search by Meaning: Answers That Cite or Abstain - NOTES
+﻿# Step 32: Search by Meaning: Answers That Cite or Abstain - NOTES
 
 **Done when:** passages with embeddings live under forced RLS; a `search_documents` tool searches by meaning and words, cites document and line, and abstains below a threshold; a 22-question retrieval set runs in CI and fails the build below recall 0.8, abstention 0.8 or any cross-company leak; a search by A never returns B's passage even when it is closest; the expert's admitted rules are searchable with document and version while a draft is not; tagged `step-31-done` and pushed.
 
@@ -11,7 +11,7 @@
 5. **`search_documents`** (`src/search/search.ts` + the tool in `src/tools/index.ts`): cites document and line with a short quote; below the threshold it says "The documents don't answer this." and offers to ask the reviewer; when the expert's rule and the customer's policy disagree in polarity, it returns `needsReviewer` with both quotes instead of choosing (tested).
 6. **The expert's knowledge** (`src/search/knowledge.ts`): only ksor-admitted documents are published, each with its version; there is no public write method and publishing needs a token that stays in the module (a forged token throws "read-only", tested). `test/search/publish.test.ts` publishes `ADMITTED_RULES` and checks a non-admitted draft is never in the index.
 7. **The CI gate** (`test/search/retrieval.test.ts`): runs the 22 questions on every push and fails below the targets.
-8. **Embedding cost** (`docs/embedding-cost.md`): how to estimate it, and that the exact rate goes into the step 35 numbers.
+8. **Embedding cost** (`docs/embedding-cost.md`): how to estimate it, and that the exact rate goes into the step 36 numbers.
 9. `docs/stores.md` gained the new tables (step 30 stays current).
 
 ## Scores (TestEmbedder, threshold 0.35)

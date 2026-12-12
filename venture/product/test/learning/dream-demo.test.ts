@@ -1,5 +1,5 @@
 /**
- * Step 42 demo: one dream and one gate run per made-up company, with a
+ * Step 43 demo: one dream and one gate run per made-up company, with a
  * month of made-up experience. Recorded/scripted proposer and judge — no
  * key in any test. The output below is what NOTES.md records.
  */

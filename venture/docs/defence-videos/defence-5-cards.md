@@ -1,4 +1,4 @@
-# Defence 5 - Step 34 Production Ready - video cards
+# Defence 5 - Step 35 Production Ready - video cards
 
 Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek card record karein, phir agla.
 
@@ -6,9 +6,9 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 ## Card 1 - Intro
 
-**SCREEN:** Title card: "Defence 5 - Step 34 - Production Ready"
+**SCREEN:** Title card: "Defence 5 - Step 35 - Production Ready"
 
-**VOICE:** "Hi. This is my Defence 5 for Step 34 - production ready. I will show four things: the platform working under load, one assignment followed from its trace, one tenant-isolation decision with its test, and one change I made to what the AI wrote."
+**VOICE:** "Hi. This is my Defence 5 for Step 35 - production ready. I will show four things: the platform working under load, one assignment followed from its trace, one tenant-isolation decision with its test, and one change I made to what the AI wrote."
 
 ---
 

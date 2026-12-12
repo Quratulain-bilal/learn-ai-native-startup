@@ -1,6 +1,6 @@
-# Step 37 notes
+# Step 38 notes
 
-**Done when:** the parts library (4-6 approved parts) and a `show_dashboard` tool built with the standard MCP Apps API work in Claude and ChatGPT, the model can choose only approved parts and fixed-list data queries while the server fetches every value as the signed-in person (with tests for injection, cross-tenant isolation, payload size and accessibility), the status screen is rebuilt from the same parts and links to the step 22 review screen and step 23 long work, the 20-intent eval scores at least 17/20 with every miss explained and its intents added to the step 33 eval set, the text answer exists for every screen, and the work is committed and tagged `step-37-done`.
+**Done when:** the parts library (4-6 approved parts) and a `show_dashboard` tool built with the standard MCP Apps API work in Claude and ChatGPT, the model can choose only approved parts and fixed-list data queries while the server fetches every value as the signed-in person (with tests for injection, cross-tenant isolation, payload size and accessibility), the status screen is rebuilt from the same parts and links to the step 22 review screen and step 23 long work, the 20-intent eval scores at least 17/20 with every miss explained and its intents added to the step 34 eval set, the text answer exists for every screen, and the work is committed and tagged `step-37-done`.
 
 ## What I did
 

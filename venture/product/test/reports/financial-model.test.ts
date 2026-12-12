@@ -8,7 +8,7 @@ import {
 } from "../../reports/financial-model.ts";
 
 /**
- * Step 48: the core calculations. A model is only as honest as its labels,
+ * Step 49: the core calculations. A model is only as honest as its labels,
  * so the labels are tested too.
  */
 

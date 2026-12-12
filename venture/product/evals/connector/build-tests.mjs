@@ -1,5 +1,5 @@
 ﻿/**
- * Build the Promptfoo tests from the academy's connector.jsonl (step 33).
+ * Build the Promptfoo tests from the academy's connector.jsonl (step 34).
  *
  *   node evals/connector/build-tests.mjs
  *

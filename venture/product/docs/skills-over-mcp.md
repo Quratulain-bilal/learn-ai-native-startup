@@ -1,4 +1,4 @@
-# Skills over MCP - the plan (step 38)
+# Skills over MCP - the plan (step 39)
 
 The extension is `io.modelcontextprotocol/skills` (book 20.11-20.13): the server answers `skills/list` and `skills/get`, and each file is read with the ordinary `resources/read` from a `skill://<name>/<path>` address. Every entry carries a manifest: each file's path, size and SHA-256 fingerprint. The AI app checks every file against it, and an approval covers the exact set of fingerprints - any change means every customer approves again, so changes are batched into versions.
 

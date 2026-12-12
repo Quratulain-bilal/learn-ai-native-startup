@@ -1,4 +1,4 @@
-# Integration audit (step 44)
+# Integration audit (step 45)
 
 What each customer segment has built on Ledger Desk, what they depend on, and what leaving would cost them. From the repo's evidence and pilot conversations - small n, and the honest limits are at the end. No personal details here.
 
@@ -9,7 +9,7 @@ What each customer segment has built on Ledger Desk, what they depend on, and wh
 | WhatsApp is the interface: they send expenses, receipts, sales, udhaar repayments as messages | They already work from the phone, no new app to learn | Their habit and their message history; a new product means teaching the same thing again |
 | The monthly close: exceptions answered, close signed, reports delivered | The close is the deliverable they pay for | The month's work would go back to the munshi or the register; the exceptions they already answered would be re-asked |
 | The udhaar khata (receivable balances per customer) | They ask "kis se lena hai" and get an exact answer | The balances would have to be re-entered elsewhere |
-| The review screens: they accept or correct the worker's suggestions | Their corrections are the training signal (step 44) | A copycat starts with zero corrections from this shop |
+| The review screens: they accept or correct the worker's suggestions | Their corrections are the training signal (step 45) | A copycat starts with zero corrections from this shop |
 
 Evidence: `venture/evidence/pilots/contract-pilot-01.md`, `contract-pilot-02.md`, the interviews recorded in `venture/docs/decision-log.md`, and `venture/docs/pmf-verdict.md` (step 27).
 
@@ -19,7 +19,7 @@ Evidence: `venture/evidence/pilots/contract-pilot-01.md`, `contract-pilot-02.md`
 | --- | --- | --- |
 | A reviewer seat: the close's exceptions, the signed approval link, the reports | Their signing workflow starts when our close is ready | Their clients' months live in our case files; re-signing in another tool means redoing the checks |
 
-## Segment 3: the owner's existing systems (step 44 adapter)
+## Segment 3: the owner's existing systems (step 45 adapter)
 
 The QuickBooks Online adapter means a customer whose books already live there can keep them: Ledger Desk does the work in their system. Switching cost moves the other way - it lowers the barrier to start, and raises it to leave once our audit trail and mirrored search live alongside their books.
 

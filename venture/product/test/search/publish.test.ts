@@ -4,7 +4,7 @@ import { KnowledgePassageStore, publishAdmittedKnowledge } from "../../src/searc
 import { TestEmbedder } from "../../src/search/embedder.js";
 
 /**
- * The publish job (step 31): only documents ksor admitted reach the
+ * The publish job (step 32): only documents ksor admitted reach the
  * read-only knowledge index, each cited with the ksor record version.
  */
 describe("ksor publish job", () => {

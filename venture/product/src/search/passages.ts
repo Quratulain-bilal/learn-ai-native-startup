@@ -1,5 +1,5 @@
 ﻿/**
- * Documents, passages and the passage store (step 31).
+ * Documents, passages and the passage store (step 32).
  *
  * A passage is a short piece of a document: the unit that is embedded,
  * searched and cited. Every row carries `orgId`, and search filters by it

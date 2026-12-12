@@ -1,5 +1,5 @@
 /**
- * The expert's approved knowledge, searched like customer documents (step 31).
+ * The expert's approved knowledge, searched like customer documents (step 32).
  *
  * Only documents that `ksor build` admitted are published here, each with
  * its document id and version. The table is read-only for every tool: there

@@ -1,4 +1,4 @@
-# Connector eval set (step 33): the deployed connector, called by Claude.
+# Connector eval set (step 34): the deployed connector, called by Claude.
 #
 # Run:
 #   node evals/connector/build-tests.mjs

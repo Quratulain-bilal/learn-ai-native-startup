@@ -3,7 +3,7 @@ import { CASES } from "./cases";
 import { compareCases, formatTable } from "./harness";
 
 /**
- * Step 44: the edge-case suite runs like the golden set (recorded answers
+ * Step 45: the edge-case suite runs like the golden set (recorded answers
  * and judge verdicts, no key in CI) and prints the worker vs plain-model
  * comparison. A case without recorded verdicts is reported as unrecorded -
  * never counted as a pass.

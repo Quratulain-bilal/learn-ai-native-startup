@@ -1,5 +1,5 @@
 /**
- * Candidates: what dreaming writes (step 42).
+ * Candidates: what dreaming writes (step 43).
  *
  * A candidate is a proposed lesson, not yet trusted. It carries its
  * evidence (the experience IDs), the model that proposed it and its gate

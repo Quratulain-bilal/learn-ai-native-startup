@@ -3,7 +3,7 @@ import { memoryAdapter } from "@better-auth/memory-adapter";
 import { createAuth, freshAuthDb } from "../../src/auth";
 
 /**
- * Step 46: the full OIDC round trip with a mock identity provider.
+ * Step 47: the full OIDC round trip with a mock identity provider.
  *
  * The mock IdP is a stubbed fetch: the token endpoint returns an RS256-signed
  * id_token (a real Web Crypto signature), the JWKS endpoint the matching

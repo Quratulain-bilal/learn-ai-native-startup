@@ -1,5 +1,5 @@
 /**
- * Step 36: the Stripe webhook - payment happens outside the AI, and this is
+ * Step 37: the Stripe webhook - payment happens outside the AI, and this is
  * how Stripe tells our server about it. The server writes the company's plan;
  * every call then reads it in the paid check.
  *

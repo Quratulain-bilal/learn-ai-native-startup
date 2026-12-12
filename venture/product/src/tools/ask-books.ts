@@ -65,7 +65,7 @@ function abstain(reason: string, period: string, asOf: string): BooksAnswer {
 /**
  * Sum exact decimals grouped by currency. Money is never added across
  * currencies: there is no FX rate in the slice, so 75 USD + 22250 PKR is
- * two totals, not 22325 PKR (found by the step 33 connector eval).
+ * two totals, not 22325 PKR (found by the step 34 connector eval).
  */
 export function sumByCurrency(
   rows: Array<{ amount: string; currency?: string }>,

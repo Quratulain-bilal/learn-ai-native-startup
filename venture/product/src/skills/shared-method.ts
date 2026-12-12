@@ -1,5 +1,5 @@
 /**
- * Step 38: the shared skill served to every customer.
+ * Step 39: the shared skill served to every customer.
  *
  * This mirrors the expert's approved method in
  * `venture/skills/business-or-personal/SKILL.md` (the source of truth on the

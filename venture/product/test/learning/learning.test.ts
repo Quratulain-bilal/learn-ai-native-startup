@@ -1,5 +1,5 @@
 /**
- * Step 42 — the worker that learns.
+ * Step 43 — the worker that learns.
  *
  * Tests first: every finished assignment writes one experience row; a
  * memory search for company A never returns company B's lesson; a dream

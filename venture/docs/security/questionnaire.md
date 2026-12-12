@@ -1,7 +1,7 @@
 # Security questionnaire (standard answers)
 
 Each answer points to its evidence in the repo, or is marked **GAP**. Never
-answered "yes" without evidence. Last updated 2026-12-09 (step 32).
+answered "yes" without evidence. Last updated 2026-12-09 (step 33).
 
 | # | Question | Answer | Evidence |
 | --- | --- | --- | --- |

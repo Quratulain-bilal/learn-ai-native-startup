@@ -1,4 +1,4 @@
-# Restore drill — step 34
+# Restore drill — step 35
 
 **Goal:** prove that production's backup can be restored to a new Neon branch at a point in time, and that the restored data matches (row counts and one company's month).
 

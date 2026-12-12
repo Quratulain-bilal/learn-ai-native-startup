@@ -9,7 +9,7 @@ export interface DraftDecision {
   itemId: string;
   status: Extract<ReviewItemStatus, "accepted" | "corrected">;
   correctedValue?: string;
-  /** Why the reviewer corrected it; required for a correction (step 44). */
+  /** Why the reviewer corrected it; required for a correction (step 45). */
   reason?: string;
 }
 

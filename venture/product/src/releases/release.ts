@@ -1,13 +1,13 @@
 /**
- * Step 43 — releases: a frozen manifest of what the worker runs for one
+ * Step 44 — releases: a frozen manifest of what the worker runs for one
  * company, with per-company numbers and a one-command rollback.
  *
- * In-memory stand-in (like step 42's memory stores): one isolate's map,
+ * In-memory stand-in (like step 43's memory stores): one isolate's map,
  * not production-safe. The contract is the immutability and the tenant
  * wall; moving the store to Neon + RLS is the step that moves the other
  * stores (steps 29-30).
  *
- * Candidate progress lives partly in step 42's CandidateStore (pending ->
+ * Candidate progress lives partly in step 43's CandidateStore (pending ->
  * gate-passed / gate-failed); a release records the rest in its manifest
  * (fromCandidates, gatedHow, approvedBy) and in its own status (current ->
  * superseded, or rolled-back when a canary loses). A release is immutable

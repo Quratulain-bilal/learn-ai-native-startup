@@ -1,4 +1,4 @@
-# Step 42: The Worker That Learns — NOTES
+# Step 43: The Worker That Learns — NOTES
 
 **Done when:** an experience row is written for every finished assignment; memory lives in Neon with pgvector with provenance and scope, outside any model provider; dreaming runs as a Workflow and writes only candidates (a test proves memory is byte-for-byte unchanged by a dream); `learning-rules.md` was written before the first dream with the pass bar fixed in advance; the gate uses held-out cases only, code checks first, and a judge model different from the proposer; a lesson learned from one customer never reaches another's memory or search results, with a test; one dream and one gate run per made-up company are recorded below; tagged `step-42-done` and pushed.
 

@@ -10,7 +10,7 @@ import { runDream } from "../learning/dream";
 import { runGate, type HeldOutCase } from "../learning/gate";
 
 /**
- * Step 42: the dream — scheduled weekly per company (cron `0 9 * * 1`).
+ * Step 43: the dream — scheduled weekly per company (cron `0 9 * * 1`).
  * It reads that company's experience, proposes candidate lessons with a
  * model, and runs the gate. It writes candidates only; memory has no write
  * path here (its type is read-only in `runDream`).

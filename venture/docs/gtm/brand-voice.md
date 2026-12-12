@@ -1,4 +1,4 @@
-# Brand voice (step 47)
+# Brand voice (step 48)
 
 How Ledger Desk sounds, written so Claude and a new person can follow it. The skill version lives in `venture/skills/brand-voice/SKILL.md`.
 

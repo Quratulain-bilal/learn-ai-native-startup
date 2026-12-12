@@ -1,5 +1,5 @@
 /**
- * The experience record (step 42): one row per finished assignment — what
+ * The experience record (step 43): one row per finished assignment — what
  * came in, what the worker did, what a person accepted or corrected, cost
  * and correlation ID. This is what dreaming reads; it is never a lesson by
  * itself.

@@ -1,4 +1,4 @@
-# Step 36 notes
+# Step 37 notes
 
 **Done when:** Stripe (test mode) holds the plans from `pricing.md` with a customer per company and usage reported per accepted result from usage rows (idempotent, never charged twice), the paid check runs on the server on every API call, MCP call and process start (unpaid companies read but cannot start new work; no payment inside a chat - the connector sends people to our own payment page), disputes and credits work, the billing tests pass (rejected never charged, repeated report charged once, unpaid cannot start work, one company's usage never on another's invoice), the five paperwork docs are written, and the work is committed and tagged `step-36-done`.
 

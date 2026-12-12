@@ -1,5 +1,5 @@
 /**
- * Step 46: the sandbox tenant. A prospect tries Ledger Desk on made-up data,
+ * Step 47: the sandbox tenant. A prospect tries Ledger Desk on made-up data,
  * with no path to a real customer's records.
  *
  * - Every sandbox company is `sandbox-<session>`; its adapter is its own

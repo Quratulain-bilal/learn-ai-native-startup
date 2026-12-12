@@ -1,4 +1,4 @@
-# Step 46: Enterprise Ready - NOTES
+# Step 47: Enterprise Ready - NOTES
 
 **Done when:** `gap-analysis.md` covers three target accounts (by segment) with a plan; customer documentation, a support playbook and service levels backed by measurements exist; single sign-on per company is built with Better Auth's SSO plugin and tested (a provider can only admit users to its own company); a sandbox tenant with made-up data resets nightly and a demo walkthrough exists; tenant isolation is tested; tagged `step-46-done` and pushed.
 
@@ -9,7 +9,7 @@
 3. **The demo** - `venture/docs/enterprise/demo.md`: the scripted 10-minute walkthrough that sells while I am busy (it shows the worker asking instead of guessing, exact cited money answers, and no need for a customer's real data).
 4. **The gap analysis** - `venture/docs/enterprise/gap-analysis.md`: three target accounts by segment and size only (an accounting firm of 30-60 clients, a multi-shop retailer, a larger fabric wholesale house), each with what procurement, security and legal will ask, what we have and where it lives, the gaps and a plan in order of what blocks a sale first. The summary: the two real blockers are the per-client sub-tenant model and a third-party security attestation.
 5. **The customer documentation** - `venture/docs/product/`: getting started, roles and permissions, the review screens, the connector and plugin, the API and integrations, data and deletion, and an FAQ - each checked against the code as it is today.
-6. **The support playbook and the service levels** - `venture/docs/enterprise/support-playbook.md` (channels, PROPOSED hours, severity from bug triage, response times, escalation) and `venture/docs/enterprise/service-levels.md` (each level backed by the step 34 measurements in `venture/product/docs/service-levels.md`, with what happens if we miss - and no financial credit invented, that is my commercial decision).
+6. **The support playbook and the service levels** - `venture/docs/enterprise/support-playbook.md` (channels, PROPOSED hours, severity from bug triage, response times, escalation) and `venture/docs/enterprise/service-levels.md` (each level backed by the step 35 measurements in `venture/product/docs/service-levels.md`, with what happens if we miss - and no financial credit invented, that is my commercial decision).
 
 ## Mock procurement call (the co-founder round)
 
@@ -38,7 +38,7 @@ That is the honest state: the product's walls hold, and the paperwork (DPA, atte
 | `gap-analysis.md` for three target accounts | `venture/docs/enterprise/gap-analysis.md` | ✅ |
 | Customer documentation (`venture/docs/product/`) | 7 documents, checked against the code | ✅ |
 | Support playbook | `venture/docs/enterprise/support-playbook.md` (hours and times PROPOSED for my confirmation) | ✅ |
-| Service levels backed by measurements | `venture/docs/enterprise/service-levels.md`, backed by the step 34 targets; a credit is my decision, not invented | ✅ |
+| Service levels backed by measurements | `venture/docs/enterprise/service-levels.md`, backed by the step 35 targets; a credit is my decision, not invented | ✅ |
 
 ## What I would do differently
 

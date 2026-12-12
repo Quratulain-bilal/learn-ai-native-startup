@@ -1,6 +1,6 @@
 # Integration: the `month.ready` webhook
 
-**Status:** built and tested (step 44), version `1` of the event. Code: `src/platform/month-ready.ts`. Tests: `test/platform/month-ready.test.ts`.
+**Status:** built and tested (step 45), version `1` of the event. Code: `src/platform/month-ready.ts`. Tests: `test/platform/month-ready.test.ts`.
 
 When a month's close is delivered, Ledger Desk tells the people who need to know: the shop's accountant can start signing as soon as the month is ready, without asking the owner whether it is.
 

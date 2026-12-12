@@ -89,7 +89,7 @@ Reasons:
 
 `vertical-decision.md` stays final, but **test 7 (data access) stays at 1**, not 2. The reason is `INT-07`: some owners keep records only in memory, and external sharing is clearly evidenced only in `INT-06` and `INT-08`. The vertical therefore scores **15/16** with test 7 as an accepted open risk that the pilot must close. `solution-concept.md` version 2 and the record-cleanup wedge are the mitigation.
 
-**Entry route: native first.** The interviews confirm it: buyers run paper registers, Excel, bank SMS, JazzCash/Easypaisa and WhatsApp — no QuickBooks/Xero, and no accounting app store they shop in. Build our own records; add a vendor adapter only when a real customer runs one (step 44).
+**Entry route: native first.** The interviews confirm it: buyers run paper registers, Excel, bank SMS, JazzCash/Easypaisa and WhatsApp — no QuickBooks/Xero, and no accounting app store they shop in. Build our own records; add a vendor adapter only when a real customer runs one (step 45).
 
 ## 6. One thing the first review found that I had missed
 

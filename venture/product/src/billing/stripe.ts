@@ -1,5 +1,5 @@
 ﻿/**
- * Step 36: the Stripe adapter (test mode while building).
+ * Step 37: the Stripe adapter (test mode while building).
  *
  * The paid check and metering live in ./index.ts; this file only talks to
  * Stripe. Keys come from Cloudflare secrets / .dev.vars - never from code.

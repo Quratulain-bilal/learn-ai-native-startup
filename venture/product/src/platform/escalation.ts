@@ -1,5 +1,5 @@
 /**
- * Step 45: escalation from an internal worker to a person.
+ * Step 46: escalation from an internal worker to a person.
  *
  * A worker that reaches its contract's limit opens an escalation: who it is
  * for (by role), why, and a deadline from the contract's SLA. It stays in

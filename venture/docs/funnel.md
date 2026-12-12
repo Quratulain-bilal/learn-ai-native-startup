@@ -1,4 +1,4 @@
-﻿# Funnel - step 40
+﻿# Funnel - step 41
 
 > **Status: partly filled from `venture/evidence/channel/outreach-tracker.csv` (2026-12-11).** The three experiments are still running: 2 bookkeepers contacted, both replied, no shop has started a trial yet. Update only from the tracker and usage data - never from memory or a model's guess.
 
@@ -19,7 +19,7 @@
 
 - Cash spent (data, calls): 0 (WhatsApp messages)
 - Founder hours on the channel: not recorded per touch yet (the tracker counts touches, not hours)
-- Founder rate (stated assumption): $10/hour (same as step 35's assumption)
+- Founder rate (stated assumption): $10/hour (same as step 36's assumption)
 - Paying customers won: 0
 - **CAC = not computable yet** - no paying customer, and hours are not recorded. Writing a number here would be fiction; the formula and its inputs are ready to fill once both exist.
 

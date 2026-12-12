@@ -9,7 +9,7 @@ import { DsorDoor } from "../../src/dsor/door";
 import { DsorRefusal, type TenantContext } from "../../src/dsor/port";
 
 /**
- * Step 44: the second external adapter's own rules - per-company encrypted
+ * Step 45: the second external adapter's own rules - per-company encrypted
  * tokens, the tenant checked every call, OUTCOME_UNKNOWN reconciled by
  * lookup, rate limits respected, declared gaps stated.
  */

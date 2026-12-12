@@ -1,7 +1,7 @@
 # DRAFT — chase an open close exception within two working days
 
 **Status: DRAFT — not admitted.** This document is a proposal from the
-learning loop (step 42). It is **not** KSoR knowledge: `ksor build` has not
+learning loop (step 43). It is **not** KSoR knowledge: `ksor build` has not
 admitted it, the worker does not read it, and nothing here is a rule until
 the expert approves it. The worker never approves its own procedure.
 

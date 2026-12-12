@@ -1,5 +1,5 @@
 /**
- * Edge-case suite harness (step 44): each case is a real situation the
+ * Edge-case suite harness (step 45): each case is a real situation the
  * expert has seen, the expert's answer, and why a generic competitor would
  * get it wrong. Cases come from the expert, never from the model's
  * imagination: docs/edge-cases.md is the process.

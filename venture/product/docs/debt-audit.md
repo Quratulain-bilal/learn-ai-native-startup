@@ -33,7 +33,7 @@ Question asked of every item: **what happens at ten times today's customers?**
 ### D6. Two accepted security findings from step 24
 - **Evidence:** `SEC-ERR-DETAIL` (`src/index.ts` around 455-460), `SEC-CSP-INLINE` (`src/index.ts` around 487-488).
 - **Risk at 10x:** error detail and inline CSP weaken defence in depth; not a known exploit.
-- **Revisit:** step 32 (security as product).
+- **Revisit:** step 33 (security as product).
 
 ### D7. Runtime pinned to the newest supported date
 - **Evidence:** `compatibility_date` at the current workerd maximum (2026-08-22).

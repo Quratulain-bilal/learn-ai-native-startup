@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { SANDBOX_PREFIX, SandboxFarm } from "../../src/platform/sandbox";
 
 /**
- * Step 46: the sandbox tenant - made-up data only, no path to a real
+ * Step 47: the sandbox tenant - made-up data only, no path to a real
  * customer's records, reset nightly.
  */
 

@@ -1,4 +1,4 @@
-# The plan: three scenarios, runway, and bootstrap or raise (step 48)
+# The plan: three scenarios, runway, and bootstrap or raise (step 49)
 
 From `venture/product/reports/financial-model.ts` (run it to reproduce). Every input is labelled MEASURED or ASSUMED in the code.
 

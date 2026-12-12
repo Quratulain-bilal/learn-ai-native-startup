@@ -1,5 +1,5 @@
 /**
- * Step 43 — releases, canary, rollback and the learning budget.
+ * Step 44 — releases, canary, rollback and the learning budget.
  *
  * Tests first: a release is immutable once created; a canary sends about
  * one assignment in ten for its company to the new release and never to

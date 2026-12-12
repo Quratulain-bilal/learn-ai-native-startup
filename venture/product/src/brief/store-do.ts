@@ -2,7 +2,7 @@ import { DurableObject } from "cloudflare:workers";
 import type { Brief } from "./index.ts";
 
 /**
- * Brief store Durable Object (step 41): keeps the last two weekly briefs, so
+ * Brief store Durable Object (step 42): keeps the last two weekly briefs, so
  * "the one that moved most" compares against last week across isolates and
  * restarts. One object (name "brief").
  */

@@ -1,5 +1,5 @@
 /**
- * Step 37: fetch the dashboard's values on the server, as the signed-in
+ * Step 38: fetch the dashboard's values on the server, as the signed-in
  * person. The model's input names a query from the fixed list; this code
  * decides which tool to call and with what arguments (book 20.10).
  */

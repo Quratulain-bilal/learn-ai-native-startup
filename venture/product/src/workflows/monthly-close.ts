@@ -47,7 +47,7 @@ export function workflowUsageStore(): UsageStore {
 }
 
 /**
- * Step 44: the month-ready webhook's stores (module-level memory stand-ins
+ * Step 45: the month-ready webhook's stores (module-level memory stand-ins
  * until Neon + RLS, like the others) and the real transport.
  */
 const monthReadySubscribers = new MemorySubscriberStore();
@@ -211,7 +211,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
     const lookup = this.authorityLookup;
     const correlationId = newCorrelationId();
 
-    // Step 34: start/end log lines join this job to its usage rows and its
+    // Step 35: start/end log lines join this job to its usage rows and its
     // trace by correlation ID. Job identifiers only — no record contents.
     const logClose = (status: string) =>
       console.log(
@@ -626,7 +626,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         } catch {
           // best-effort
         }
-        // Step 42: a finished assignment writes one experience row — what
+        // Step 43: a finished assignment writes one experience row — what
         // came in, what the worker did, that a person accepted it, cost
         // tie-in by correlation ID. Best-effort: experience must never
         // break the close. (Memory stand-in until the Neon table lands.)
@@ -645,7 +645,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         } catch {
           // best-effort
         }
-        // Step 44: the month-ready webhook, on the public API. Signed, once
+        // Step 45: the month-ready webhook, on the public API. Signed, once
         // per delivery, retried; only this company's subscribers. Best-effort:
         // a webhook must never break the close.
         try {

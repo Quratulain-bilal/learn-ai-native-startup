@@ -61,7 +61,7 @@ describe("public API with company keys", () => {
   });
 });
 
-describe("OpenAI apps directory verification (step 39)", () => {
+describe("OpenAI apps directory verification (step 40)", () => {
   it("serves the exact challenge token as plain text", async () => {
     const withToken = { ...(env as object), OPENAI_APPS_CHALLENGE: "abc123" } as never;
     const res = await worker.fetch(
@@ -74,7 +74,7 @@ describe("OpenAI apps directory verification (step 39)", () => {
   });
 });
 
-describe("public legal pages (step 39)", () => {
+describe("public legal pages (step 40)", () => {
   it("serves privacy, terms and support as HTML", async () => {
     for (const path of ["/privacy", "/terms", "/support"]) {
       const res = await call(path);

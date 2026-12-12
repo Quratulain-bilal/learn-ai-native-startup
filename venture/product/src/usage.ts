@@ -38,7 +38,7 @@ export interface UsageRow {
   reviewMinutes: number;
   outcome: UsageOutcome;
   at: string;
-  /** Wall time of the call in milliseconds (step 34 service levels). */
+  /** Wall time of the call in milliseconds (step 35 service levels). */
   durationMs?: number;
 }
 

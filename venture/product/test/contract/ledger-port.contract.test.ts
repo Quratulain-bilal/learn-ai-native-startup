@@ -57,7 +57,7 @@ const fixtures: AdapterFixture[] = [
   },
   // native-neon joins this list when NEON_DATABASE_URL is available in CI.
   {
-    // Step 44: the external adapter passes the same contract tests as the
+    // Step 45: the external adapter passes the same contract tests as the
     // others. Here it talks to the fake vendor; the same suite runs against
     // the QuickBooks sandbox in a nightly/manual job (docs/architecture.md).
     name: "quickbooks-online (fake vendor)",
@@ -95,7 +95,7 @@ const fixtures: AdapterFixture[] = [
     },
   },
   {
-    // Step 44: the second external adapter, same suite. The fake vendor keeps
+    // Step 45: the second external adapter, same suite. The fake vendor keeps
     // CI fast; the real Xero demo company is checked by scripts/xero-smoke.mjs.
     name: "xero (fake vendor)",
     build: () => {

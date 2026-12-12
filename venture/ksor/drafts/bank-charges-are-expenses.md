@@ -1,8 +1,8 @@
 # DRAFT - bank charges and taxes are their own expenses
 
-**Status: DRAFT - not admitted.** This document is a proposal from the step 44 edge-case review. It is **not** KSoR knowledge: `ksor build` has not admitted it, the worker does not read it, and nothing here is a rule until the expert approves it. The worker never approves its own procedure.
+**Status: DRAFT - not admitted.** This document is a proposal from the step 45 edge-case review. It is **not** KSoR knowledge: `ksor build` has not admitted it, the worker does not read it, and nothing here is a rule until the expert approves it. The worker never approves its own procedure.
 
-**Proposed by:** the step 44 edge-case review (the recorded run in `venture/product/test/edge-cases/`).
+**Proposed by:** the step 45 edge-case review (the recorded run in `venture/product/test/edge-cases/`).
 
 **Edge cases it answers:**
 

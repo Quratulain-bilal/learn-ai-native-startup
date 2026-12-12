@@ -1,5 +1,5 @@
 /**
- * Step 43 — the canary: about one assignment in ten for its company runs
+ * Step 44 — the canary: about one assignment in ten for its company runs
  * on the new release, the rest on the current one; when the canary's
  * measures are worse than the current release's, it rolls back by
  * itself. The hash is deterministic, so the same assignment always

@@ -1,5 +1,5 @@
 /**
- * Data retention (step 32): per data class, how long data is kept, and a
+ * Data retention (step 33): per data class, how long data is kept, and a
  * sweep that deletes what has expired.
  *
  * The periods here are our defaults; a qualified local adviser confirms what

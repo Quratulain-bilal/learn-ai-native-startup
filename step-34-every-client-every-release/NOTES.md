@@ -1,4 +1,4 @@
-﻿# Step 33: Every Client, Every Release - NOTES
+﻿# Step 34: Every Client, Every Release - NOTES
 
 **Done when:** `evals/connector.jsonl` has at least forty requests with the expected tool (or none), screen and confirmation, including no-tool, ambiguous, cross-company and approve-without-confirmation; a Promptfoo config runs them through the Claude API's MCP connector against staging with code assertions and a dated report; `docs/client-matrix.md` covers Claude web, Claude Desktop and ChatGPT with fallbacks and a manual test each; CI runs the tests and the eval gate (and `ksor build`) and blocks a deploy below the target; a weekly run hits production; every miss is explained; tagged `step-33-done` and pushed.
 

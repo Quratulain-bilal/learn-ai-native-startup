@@ -1,5 +1,5 @@
 /**
- * Step 36: the billing routes - the plans page on our own site (payment
+ * Step 37: the billing routes - the plans page on our own site (payment
  * never happens inside a chat), the checkout that starts it, and the Stripe
  * webhook that records the result in the plan store.
  */

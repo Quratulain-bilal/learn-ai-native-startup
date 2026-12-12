@@ -1,5 +1,5 @@
 /**
- * Step 37: dashboard model - the approved parts and the fixed list of data
+ * Step 38: dashboard model - the approved parts and the fixed list of data
  * queries. The model chooses a layout from these enums; it never names a
  * company, SQL or a filter expression (book 20.10).
  */

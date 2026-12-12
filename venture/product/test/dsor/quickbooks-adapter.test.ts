@@ -11,7 +11,7 @@ import { executeTool } from "../../src/tools/execute";
 import { MemoryUsageStore } from "../../src/usage";
 
 /**
- * Step 44: the external adapter's own rules - per-company tokens under their
+ * Step 45: the external adapter's own rules - per-company tokens under their
  * own key, the realm checked on every call, OUTCOME_UNKNOWN on a timeout
  * (reconciled by lookup, settled by a person if it can't), rate limits
  * respected, and the declared gaps. The contract suite covers the port.

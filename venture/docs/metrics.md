@@ -111,8 +111,8 @@
 | When | Check |
 | --- | --- |
 | Step 27 (PMF verdict) | Compare actuals to every target above; write pass/fail per metric; **do not change targets** |
-| Step 35 (know your numbers) | Real cost per job vs `first-price.md` assumptions |
-| Step 42 (learning loop) | Verified autonomy rate trend from real usage rows |
+| Step 36 (know your numbers) | Real cost per job vs `first-price.md` assumptions |
+| Step 43 (learning loop) | Verified autonomy rate trend from real usage rows |
 
 ---
 

@@ -1,7 +1,7 @@
 # Subprocessors
 
 Every company that processes customer data for Ledger Desk, what it sees, and
-under what terms. Updated 2026-12-09 (step 32).
+under what terms. Updated 2026-12-09 (step 33).
 
 | Subprocessor | What it sees | Where | Terms / documentation |
 | --- | --- | --- | --- |
@@ -10,7 +10,7 @@ under what terms. Updated 2026-12-09 (step 32).
 | **Groq** (model inference, reached through AI Gateway) | the prompts and answers sent for inference | US | [Groq privacy](https://groq.com/privacy-policy/) |
 | **Cloudflare Workers AI** (embeddings, bge-m3) | document passages and questions embedded for search | Cloudflare network | same as Cloudflare above |
 | **Meta / WhatsApp** (messaging channel) | messages sent through WhatsApp, and the phone number | global | [WhatsApp privacy](https://www.whatsapp.com/legal/privacy-policy) |
-| **Stripe** (payments - from step 36) | billing details and payment events, never the books | global | [Stripe privacy](https://stripe.com/privacy) |
+| **Stripe** (payments - from step 37) | billing details and payment events, never the books | global | [Stripe privacy](https://stripe.com/privacy) |
 | **GitHub** (source code only) | no customer data is ever committed | global | [GitHub privacy](https://docs.github.com/site-policy/privacy-policies) |
 
 ## Not a subprocessor

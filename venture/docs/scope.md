@@ -16,9 +16,9 @@ One month of books kept and closed for one small shop (curtain and fabric shops 
 | Payroll | A different professional outcome with its own rules and liability; needs its own evidence, not a slice extension. |
 | Tax returns | Same: a licensed outcome; the expert's approved rules for it do not exist yet in `venture/ksor/`. |
 | A second country or currency jurisdiction | Exchange-rate and compliance rules per country; one currency and one market first. |
-| QuickBooks / Xero live adapters | The DSoR port is built now; external adapters arrive in step 44 when a customer asks for one. |
-| Invoicing and payments | A second conversation type with money movement; needs the paid check (step 36) first. |
-| Memory that personalizes answers | Memory must never decide; it arrives in step 42 with its own evals. |
+| QuickBooks / Xero live adapters | The DSoR port is built now; external adapters arrive in step 45 when a customer asks for one. |
+| Invoicing and payments | A second conversation type with money movement; needs the paid check (step 37) first. |
+| Memory that personalizes answers | Memory must never decide; it arrives in step 43 with its own evals. |
 
 ## The evidence rule
 

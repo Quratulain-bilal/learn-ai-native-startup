@@ -4,7 +4,7 @@ import { TOOL_REGISTRY } from "../../src/tools/index.js";
 import { ROLE_CAN } from "../../src/tenant/index.js";
 
 /**
- * The connector eval set's contract gate (step 33). It needs no model and no
+ * The connector eval set's contract gate (step 34). It needs no model and no
  * key: every expected tool must exist, every expected argument must be a real
  * input field, every expected tool must be allowed for some role, and a
  * destructive tool must never be expected without a confirmation. A broken

@@ -1,4 +1,4 @@
-# The sales playbook (step 47)
+# The sales playbook (step 48)
 
 From a first contact to a signed order form. Each stage: what it is, the exit criteria (without them, don't move on), the materials, and the objections we actually hear with our answers.
 

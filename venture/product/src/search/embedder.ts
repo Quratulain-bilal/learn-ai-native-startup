@@ -1,5 +1,5 @@
 ﻿/**
- * Embedders (step 31).
+ * Embedders (step 32).
  *
  * An embedding turns text into a list of numbers that places similar
  * meanings close together. Production uses `bge-m3` on Workers AI (1,024

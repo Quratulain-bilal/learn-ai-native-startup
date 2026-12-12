@@ -1,5 +1,5 @@
 /**
- * Step 38: Skills over MCP (book 20.11-20.13).
+ * Step 39: Skills over MCP (book 20.11-20.13).
  *
  * The server offers skills to the connected AI app through the standard
  * extension `io.modelcontextprotocol/skills`: `skills/list`, `skills/get`,

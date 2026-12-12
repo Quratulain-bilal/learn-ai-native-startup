@@ -1,4 +1,4 @@
-﻿# Incident drill — step 34
+﻿# Incident drill — step 35
 
 **What:** one incident drill with a partner following **only** the runbook (`runbook.md`), no hints from the author.
 **When:** 2026-12-09.

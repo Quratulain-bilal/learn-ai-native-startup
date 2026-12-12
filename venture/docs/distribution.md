@@ -9,7 +9,7 @@ Ledger Desk reaches customers four ways. They are related but not interchangeabl
 | 3 | **ChatGPT app submission** | The same remote MCP server + its MCP Apps screens, as a plugin ZIP with `extensions.com.openai` metadata | ChatGPT users browsing the apps/plugin directory | OpenAI plugin guidelines: OAuth (`auth.type` oauth/mixed), domain verification, 5 positive + 3 negative review cases, a video walkthrough, reviewer credentials | Bearer-token auth (OpenAI does not support fixed bearer tokens for public remote MCP), the Claude-specific screens' host APIs |
 | 4 | **Direct installation by URL** | The connector URL `https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp` | Customers (or their admins) who add a custom connector themselves | The host's custom-connector rules (user's own Claude/ChatGPT workspace) | Directory review; the listing; the plugin commands |
 
-**The paid path is the same in all four:** every connector call runs the server's paid check (step 36). The plugin and the listings carry no paid content, so a free install is a free door to paid work.
+**The paid path is the same in all four:** every connector call runs the server's paid check (step 37). The plugin and the listings carry no paid content, so a free install is a free door to paid work.
 
 ## Where we stand (2026-12-09)
 

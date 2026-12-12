@@ -4,7 +4,7 @@ import { executeTool } from "../../src/tools/execute.ts";
 import { MemoryUsageStore } from "../../src/usage.ts";
 
 /**
- * Step 40/cycle 3: recording a sale the way a shop actually sells - several
+ * Step 27/cycle 3: recording a sale the way a shop actually sells - several
  * cloth types in one sale, cash or udhaar - through the governed door.
  */
 

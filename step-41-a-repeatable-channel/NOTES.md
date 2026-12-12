@@ -1,4 +1,4 @@
-# Step 40: A Repeatable Channel - NOTES
+# Step 41: A Repeatable Channel - NOTES
 
 > **HOLD (2026-12-10):** the experiments need real weeks with real bookkeepers, and production outreach needs sign-in (Better Auth) - so `step-40-done` is not tagged yet. Moving to step 41's buildable work and returning here to fill the numbers. Nothing here is invented.
 
