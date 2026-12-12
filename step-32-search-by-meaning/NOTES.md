@@ -1,4 +1,4 @@
-﻿# Step 32: Search by Meaning: Answers That Cite or Abstain - NOTES
+# Step 32: Search by Meaning: Answers That Cite or Abstain - NOTES
 
 **Done when:** passages with embeddings live under forced RLS; a `search_documents` tool searches by meaning and words, cites document and line, and abstains below a threshold; a 22-question retrieval set runs in CI and fails the build below recall 0.8, abstention 0.8 or any cross-company leak; a search by A never returns B's passage even when it is closest; the expert's admitted rules are searchable with document and version while a draft is not; tagged `step-31-done` and pushed.
 
@@ -48,6 +48,13 @@
 ## What I would do differently
 
 I would add the IDF weighting from the start: the plain word overlap let generic words like "expense" crowd out the distinctive ones and hid the real separation between answerable and unanswerable questions.
+
+
+## Practice questions
+
+- Score: 9/11 - answered on my own, without AI (13 Dec 2026).
+- Misses:
+  - Q7 - Domain 4 (4.6 The Three Governed Records) and Q9 - Domain 4 (4.11 Search with pgvector, Skills over MCP and Distribution); re-read "Key concepts".
 
 ## Reflection
 

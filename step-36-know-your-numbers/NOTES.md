@@ -31,6 +31,12 @@ The statement is computed per company and the test proves one company's rows nev
 | Real data | 5/10 | No persistent production usage rows yet - the month is made-up; pilot data is 4 entries |
 | Overall | 8/10 | Strong structure and tests; the numbers wait on real rows and real bills |
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned: contribution is not profit - separate doing the work from learning, and keep fixed costs out; review time dominates everything else.

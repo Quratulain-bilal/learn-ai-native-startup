@@ -95,6 +95,12 @@ During the run I also fixed real harness bugs the misses exposed: all eval tool 
 - **OAuth for MCP clients** (Better Auth MCP plugin end-to-end from Claude/ChatGPT) is designed in the step README but not fully wired here: local tests use the session→tenant path directly. Inspector/Claude/ChatGPT live clicks were not recorded as evidence.
 - **No fabricated evidence.** No customer names, emails, phones or real company data in the repo or in NOTES.
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 What I learned: a tool's description is a prompt — the eval misses were almost all description overlap or the harness lying about required fields, not model stupidity. Rate limits are part of eval engineering; without backoff the score looked like a model failure when it was Groq TPM.

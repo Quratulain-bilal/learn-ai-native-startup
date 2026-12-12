@@ -52,6 +52,12 @@
 - Capture model tokens/cost at the call site: `executeTool` records the row but not `tokensIn`/`tokensOut`/`model` yet — those fields exist in the schema and will be filled when the harness reports usage (step 36 needs them).
 - Parallel vitest + miniflare is flaky on this machine; running `test/usage.test.ts` alone first, then the full suite, is the reliable order.
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** Freezing targets with false-positive definitions *before* any user is what makes the step-27 verdict honest; usage rows are the raw material for both the weekly report and the verified-autonomy rate, and one correlation ID is what ties a job through worker, workflow, MCP and logs.

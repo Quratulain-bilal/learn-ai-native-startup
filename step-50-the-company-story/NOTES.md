@@ -24,6 +24,12 @@
 - Ask the client for the case-study approval before writing it: the draft is ready and waiting, and the step cannot close without their word.
 - Run a real second AI (another model) on the memo instead of marking it pending: the method asks for a second AI, and the same model reviewing itself is weaker.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** a company story is credible exactly where it refuses to claim - the portfolio's "do not take on trust" list does more for trust than any pitch line.

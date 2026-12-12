@@ -16,6 +16,12 @@
 | Honesty | 9/10 | Stripe test mode only; exchange rate and prices are assumptions; registration country not settled; docs say where to check |
 | Real data | 7/10 | One subscription paid in test mode (sub_1Uknfb..., price_1UkmFm...); no real customer paying yet |
 | Overall | 8.5/10 | The mechanism is real and tested end to end in test mode; real money waits on a registered company and a processor |
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned: the paid check belongs on the server on every call, and payment belongs outside the chat - the chat only ever gets a link.

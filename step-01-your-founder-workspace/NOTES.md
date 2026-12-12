@@ -37,6 +37,11 @@ Evidence for final grades:
 
 Continue Step 1 end-of-step check, then Step 2: How AI Workers Work.
 
+## Practice questions
+
+- Score: 10/11 — answered on my own, without AI (13 Dec 2026).
+- Miss: Q11 — Domain 1, The AI-Native Founder's Toolkit (1.1); re-read "What you will build".
+
 ## Reflection
 
 - **What I learned:** a founder's workspace is git-backed from day one - every session starts from files (CLAUDE.md, the decision log), not from memory of a chat.

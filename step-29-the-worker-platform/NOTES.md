@@ -40,6 +40,12 @@
 | Open-weight trial with my decision | `venture/docs/model-trial.md` (2026-12-09 run) | ✅ keep 120b; qwen3.8-27b 0/5 |
 | Tenant isolation in the platform | platform + API tests | ✅ |
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** A platform is mostly rules made into data: once a worker is a definition and a model is a registry entry, "who may see what" becomes something a test can prove instead of a promise.
@@ -53,6 +59,12 @@ _(filling in)_
 ## What I would do differently
 
 _(filling in)_
+
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

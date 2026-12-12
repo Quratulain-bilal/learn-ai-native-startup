@@ -1,4 +1,4 @@
-﻿# Step 42: The Founder Operating System - NOTES
+# Step 42: The Founder Operating System - NOTES
 
 > **Defence 6 recording:** https://drive.google.com/file/d/10_dUIs7lB7baJEs0OdPAODPUGHMEhb8c/view?usp=sharing (recorded 2026-12-11; tagged `step-41-done` by founder decision)
 
@@ -40,6 +40,12 @@
 
 - Write the spec before the code, not the same week: record_sale went through the template only after it existed, which proves the template but not the discipline.
 - Wire the usage table when the brief is built, not after: a schedule that cannot fill four of its five numbers is a demo, not a system that runs without me.
+
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

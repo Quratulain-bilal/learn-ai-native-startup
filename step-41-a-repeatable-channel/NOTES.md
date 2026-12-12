@@ -24,3 +24,9 @@
 ## What I would do differently
 
 (pending)
+
+## Practice questions
+
+- Score: 9/10 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q6 - Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy); re-read "Key concepts".
+

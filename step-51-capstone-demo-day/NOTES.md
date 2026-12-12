@@ -1,4 +1,4 @@
-﻿# Step 51: Capstone, Demo Day - NOTES
+# Step 51: Capstone, Demo Day - NOTES
 
 > **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; tagged `step-50-done` by founder decision)
 
@@ -40,6 +40,12 @@ Does the company keep working without its founder? **The design does; the eviden
 ## What I would do differently
 
 - Take the week away before the capstone, not after: the gate's first part would be evidence instead of a plan, and the capstone would open with a result.
+
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

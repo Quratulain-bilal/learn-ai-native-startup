@@ -23,6 +23,12 @@
 - Fix the private raw-notes location (folder + access rule) in this step, not the first day of step 12 — the consent script promises a place that does not exist yet.
 - Number questions as IDs (Q1, Q2b) from the first draft so the tracker and later notes can reference them without paragraph labels.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: an interview guide is a test harness — each question exists to falsify one assumption, and the audit is the same review contract we use on AI work, turned on our own wording.

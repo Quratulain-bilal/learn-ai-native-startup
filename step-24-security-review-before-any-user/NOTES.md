@@ -1,4 +1,4 @@
-﻿# Step 24: Security Review Before Any User â€” NOTES
+# Step 24: Security Review Before Any User â€” NOTES
 
 > **Defence 3 recording:** https://drive.google.com/file/d/1TMKMWLPdgbJ0k0cJ9XI1_dkBwsJEsicj/view?usp=sharing (recorded 2026-12-11; tagged `step-24-done` by founder decision)
 
@@ -84,6 +84,12 @@
 - Wire Better Auth cookies before any bearer demo so SEC-01b never needs an acceptance row.
 - Run the Promptfoo live red-team in the same session as the deploy, not after the docs.
 - Book the external reviewer when the threat model is first written, not at the end of the step.
+
+
+## Practice questions
+
+- Score: 10/11 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q7 - Domain 5, Trust: Security, Compliance and Honest Evidence (5.1 Security Review and Threats); re-read "Key concepts".
 
 ## Reflection
 

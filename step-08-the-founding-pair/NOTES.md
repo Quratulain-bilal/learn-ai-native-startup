@@ -33,6 +33,12 @@
 - Book both expert sessions up front instead of waiting for answers — asking all 28 questions in one visit worked well, but the second expert could have been lined up at the same time instead of after the first round.
 - Keep a running checklist of the testing targets while building, not at the end — most were met but checking earlier would have caught the signature alternative sooner.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** A KSoR keeps expert knowledge out of the AI's reach until a real person approves it — the build literally refuses unapproved rules, so the product can only ever run on signed-off knowledge.

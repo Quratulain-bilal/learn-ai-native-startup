@@ -60,6 +60,12 @@ Full suite: **228 passed, 1 skipped**; `npx tsc --noEmit` clean.
 - Store the confirmation code in a short-lived server-side claim as well as in the seal, so a host that echoes only the code (not the full requestState) can still complete the second call.
 - Rename Snipping Tool captures the moment they are taken — the approve screenshot sat untracked for days under its default `Screenshot …png` filename.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** Tasks in this SDK are wire vocabulary without a server runtime, so the honest product is handle + `get_job_status`, not a pretend `tasks/get`. Confirmation seals that bind argsHash make replay-by-changed-arguments fall out for free.

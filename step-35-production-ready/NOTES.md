@@ -1,4 +1,4 @@
-﻿# Step 35: Production Ready - NOTES
+# Step 35: Production Ready - NOTES
 
 > Numbering note: this was step 34 before the 2026-12-11 upstream sync added a new step 31. The old tag `step-34-done` stays as it was; this folder is now `step-35-production-ready`.
 >
@@ -25,6 +25,12 @@
 - Usage rows for the SLIs come from the in-memory stand-in until the Neon `usage_rows` table is wired into every path.
 - The incident drill had one follower (a friend), not a real on-call team.
 - tsc clean; 346 tests passed / 1 skipped at this step (the suite has grown since).
+
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

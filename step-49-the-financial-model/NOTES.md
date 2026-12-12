@@ -28,6 +28,12 @@
 
 - Put the founders' pay as the first variable of the model, not one line among fixed costs: it is what decides whether break-even is 8 shops or 39.
 
+
+## Practice questions
+
+- Score: 12/12 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** a financial model's value is in which assumption it makes visible - here, that the biggest number is not the model's cost but what the founders pay themselves.

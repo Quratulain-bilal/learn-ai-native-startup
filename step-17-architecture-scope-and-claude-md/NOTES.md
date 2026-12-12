@@ -36,3 +36,9 @@
 - [ ] Tag `step-17-done` and push
 
 **Reflection:** is step maine likha hai ke har session file se shuru hota hai, chat se nahi — isliye maine architecture, scope aur spec ko likhwaya pehle aur code baad mein. Sab se mushkil cheez scope ke against khara hona tha: voice notes jaisi cheezein acchi lagti hain lekin evidence rule ne roka, aur maine usay decision-log mein likha. Agla seekhne wala topic DSoR specification hai — uske sections ka pipeline maine abhi sirf summary mein likha hai, asli detail step 18 mein khud banate waqt parhunga.
+
+## Practice questions
+
+- Score: 10/11 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q6 - Domain 4, Building Universal AI Applications (4.6 The Three Governed Records); re-read "Key concepts".
+

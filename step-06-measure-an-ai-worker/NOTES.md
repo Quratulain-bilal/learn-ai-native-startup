@@ -61,6 +61,12 @@ Still open: commit + tag `step-06-done`.
 - Split the judge rubric to return a bare `1`/`0` earlier — JSON-verdict rubrics made the grader flake.
 - Make the held-out split filter exact (label equality) so `120b` never matches `20b`.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned: a golden set with held-out cases turns "seems to work" into numbers; code checks are exact and free, a judge only earns its place where code cannot decide; the cheaper model is only cheaper if its held-out errors do not cost more than the savings.

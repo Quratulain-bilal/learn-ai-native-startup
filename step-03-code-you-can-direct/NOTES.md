@@ -44,6 +44,12 @@ Evidence: two commits show tests before code; diff on tests empty; review names 
 
 - Write the date-validity case into the first spec draft, not only after review — bookkeepers see broken exports often.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** I can direct code without writing it: a precise spec plus tests that fail first is how I stay the architect and keep the AI as the builder.

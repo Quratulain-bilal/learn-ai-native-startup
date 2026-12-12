@@ -16,6 +16,12 @@ Done when: `venture/docs/vertical-decision.md` has all six sections — the body
 
 (to fill)
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned:

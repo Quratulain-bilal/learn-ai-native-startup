@@ -1,4 +1,4 @@
-﻿# Step 27: The PMF Verdict - NOTES
+# Step 27: The PMF Verdict - NOTES
 
 > **Defence 4 recording:** https://drive.google.com/file/d/1KvwJbIYc0u7bqyCYAvenByXsbzb2tt51/view?usp=sharing (recorded 2026-12-11; tagged `step-27-done` by founder decision)
 
@@ -41,6 +41,12 @@
 - Date every cycle entry the day it happens: I wrote "week-01/02/03" in the iteration log before a week had passed, and the second AI caught the timeline before it caught anything else. A dated log cannot drift.
 - Mark a metric "not reached" with its date the moment its day has not arrived: I had written Day-7 as a 100% pass out of momentum, not evidence.
 - Put the strongest case against in my own words before asking a second AI - I gave it a list of misses and it had to hand me the real argument.
+
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

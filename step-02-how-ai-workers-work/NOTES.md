@@ -44,6 +44,11 @@ Evidence: real trace.json numbers cited; tests 3/3; no key in any committed file
 
 Original step names Anthropic Console. SUBMITTING.md allows "any other model provider you use". Used Groq free tier per instructor guidance; no card required. Cost recorded from published prices; free tier may not bill.
 
+## Practice questions
+
+- Score: 11/11 — answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** an AI worker is a loop of model calls and tool calls, and its cost is measurable from published prices - not a mystery.

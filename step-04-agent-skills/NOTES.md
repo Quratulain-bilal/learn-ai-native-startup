@@ -34,6 +34,12 @@ Evidence: miss documented in interview-debrief/TESTS.md with before/after descri
 
 - Test the thin-notes input in the first draft of the description, not after — fragmentary notes are the common case in field interviews.
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** a skill is a small, reusable instruction file (SKILL.md) - writing the description well decides whether it ever fires.

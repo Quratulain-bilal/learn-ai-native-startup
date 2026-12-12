@@ -122,6 +122,12 @@
 - **Groq eval not re-run this step** (step 21 score 18/20 stands; no new eval cases added).
 - **No fabricated evidence.** No customer names, emails, phones or real company data in the repo or in NOTES.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 **What I learned:** A screen is just another door — every click must re-enter the same role-checked tool path as a text tool call, and "hidden" only keeps a tool out of the model's sight, never out of the server's checks. Splitting a pure view from the interactive React component was the difference between a testable screen and an "Invalid hook call" wall in the workers pool.

@@ -44,6 +44,12 @@ That is the honest state: the product's walls hold, and the paperwork (DPA, atte
 
 - Test the SSO sign-in round trip with a mock IdP from the start, not only the registration wall: the wall is the property that matters, but the round trip is what a customer does - it was added later, when asked, and it is the test that really proves the claim.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** the enterprise pieces are mostly walls and paperwork: SSO is worth nothing unless a provider can only reach its own company, and a sandbox is worth nothing unless it cannot reach real books.

@@ -27,6 +27,12 @@
 
 - Take the week away before building the second worker: the log of what stalled is the evidence for what to build, and right now both workers are built from the map's guess.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** running my own company on my own platform is the same tenant problem as a customer's - the internal tenant gets no special access, and that is what makes it evidence.

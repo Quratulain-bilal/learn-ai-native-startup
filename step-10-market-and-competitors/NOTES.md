@@ -25,6 +25,12 @@
 - After changing a base number, re-derive every dependent figure with a small script, not by eye (two percentages and one sensitivity row went stale).
 - Open every source on the day I cite it and log which ones block me, so no link reaches review unverified.
 
+
+## Practice questions
+
+- Score: 11/12 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q5 - Domain 2, Idea Validation and Customer Discovery (2.3 Problem Hypotheses and Markets); re-read "Key concepts".
+
 ## Reflection
 
 1. What I learned: the munshi is the real competitor, and the free/paid khata apps only attack the bookkeeping layer, not the closing layer.

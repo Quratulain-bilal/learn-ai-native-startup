@@ -44,6 +44,12 @@
 | Real submissions | 2/10 | Blocked: OAuth, verified identity, lawyer-reviewed terms |
 | Overall | 7.5/10 | The packages are real and tested; the directory submissions wait on OAuth and founder actions |
 
+
+## Practice questions
+
+- Score: 10/11 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q6 - Domain 4, Building Universal AI Applications (4.11 Search with pgvector, Skills over MCP and Distribution); re-read "Key concepts".
+
 ## Reflection
 
 - What I learned: a plugin is a free door to paid work - the paid check must stay on the server, and the plugin must carry no code that could do the work itself.

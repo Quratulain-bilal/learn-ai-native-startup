@@ -26,6 +26,12 @@
 
 - Draft the segments from the tracker first and the messages second: writing the message for an accounting firm before any firm has replied produced mostly flags.
 
+
+## Practice questions
+
+- Score: 7/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: Q2, Q5, Q8, Q9 - Domain 7, Unit Economics, Pricing and Growth (7.3 Channels and Go-to-Market); re-read "Key concepts".
+
 ## Reflection
 
 - **What I learned:** a go-to-market document is mostly a discipline of not claiming: the useful work was separating what we can prove (2 pilots, the expert's cases, the wall) from what we hope (time saved, CAC).

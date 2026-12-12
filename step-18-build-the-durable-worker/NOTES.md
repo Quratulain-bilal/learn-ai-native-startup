@@ -89,6 +89,12 @@ I went through [33.8](https://agentfactory.panaversity.org/affordable-self-impro
 
 Built and green: tool registry + dispatcher, DSoR door with both adapters and contract/pipeline tests, KSoR loader and controls, conversation DO naming, signed approvals, all four hard tests, cost report with measured numbers, the full receipt flow, harness-level `api.memo()` with T5, and the 33.8 review with the shared-state fix. Not built: Neon RLS and the real query (step 20), the R2 binding in config, and anything that needs Better Auth (step 20). The cost report did **not** run on a Neon `dev` branch — that branch does not exist yet; the report says so.
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: a side effect is only replay-safe if the key is saved *before* the outside call, and the book's five mistakes are a review you do yourself — I found a real shared-state bug by searching for `let` at module scope.

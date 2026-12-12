@@ -118,6 +118,12 @@ All three failed as required.
 2. Write the raw-args `companyId` wall **before** the first cross-tenant test run — the first green suite hid a hole Zod was papering over until I read `executeTool`.
 3. Install Better Auth and read the organization `roles` type (access-control `Role`, not `{title, description}`) before writing config — avoided a second typecheck round only by luck of the error message.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** the company must be refused at the edge (raw args) before schema validation strips the attack; approval links are only as strong as the session that opens them; Meta-style signatures and phone links are ordinary HMAC + one-time codes once tenant rules are clear.

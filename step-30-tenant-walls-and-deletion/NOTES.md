@@ -1,4 +1,4 @@
-﻿# Step 30: Tenant Walls and Deletion â€” NOTES
+# Step 30: Tenant Walls and Deletion â€” NOTES
 
 **Done when:** `docs/stores.md` lists every store with its tenant key (or flags it has none) and how it is deleted; `test/cross-tenant/` tries to cross companies in every store (rows, Durable Objects, Workflows, receipts, caches, logs, gateway metadata, messaging webhook, MCP server, API) including the injected-invoice attack, passes and runs in CI; every connector uses the assignment's own company credentials with a test that A can never use B's; `scripts/delete-conversation.ts` and `delete-company.ts` delete from every store, write a lineage record, verify afterwards, keep append-only history by appending an erasure record, and list what they could not delete; `docs/deletion.md` is honest about the limits; tagged `step-30-done` and pushed.
 
@@ -36,6 +36,13 @@
 ## What I would do differently
 
 I would have written the cross-tenant suite before the platform step, so the missing case-file scope check was caught earlier. I would also add tenant metadata to AI Gateway requests now instead of leaving per-tenant log deletion as a debt.
+
+
+## Practice questions
+
+- Score: 10/11 - answered on my own, without AI (13 Dec 2026).
+- Misses:
+  - Q11 - Domain 4, Building Universal AI Applications (4.7 Multi-Tenant Data on Neon and Better Auth); re-read "What you will build".
 
 ## Reflection
 

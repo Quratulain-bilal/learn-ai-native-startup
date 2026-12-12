@@ -25,6 +25,12 @@
 | Real data | 6/10 | Memory store; the Neon migration exists but is not wired into the worker yet |
 | Overall | 8/10 | The server side is real, tested and live; the app side is Beta and did not load skills yet |
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned: a skill that travels with the connector is easy to keep up to date but never secret - the value must stay in the tools the skill calls.

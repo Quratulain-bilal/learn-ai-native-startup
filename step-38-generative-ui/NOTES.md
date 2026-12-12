@@ -11,6 +11,12 @@
 | Area | Grade | Evidence |
 | --- | --- | --- |
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - What I learned:

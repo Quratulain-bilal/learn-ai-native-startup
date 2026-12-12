@@ -42,6 +42,12 @@ The second AI reviewed `idea-gate.md` and the evidence without my grades. Its ma
 
 Proceed to step 16 and keep building the MVP, while selling the first closes by hand. Next business action in parallel: offer a single priced close (PKR 5,000 for the close; the full service at PKR 15,000 with its own cost lines) to 3 curtain/fabric owners who already pay a munshi. That paid close is the signal Gate 3 is missing; if 0 of 3 say yes, use the gate's change-the-offer-or-park branch. Parking would still continue the academy on the default venture, Ledger Desk.
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: a gate is only useful if it can say "partly"; writing the two partials honestly was harder and more valuable than making the evidence look complete.

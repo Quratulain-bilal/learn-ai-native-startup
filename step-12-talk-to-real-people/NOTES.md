@@ -27,6 +27,12 @@
 - Fix the private raw-notes location (folder + access rule) in this step, not the first day of step 13 — the consent script promises a place that does not exist yet.
 - Write the reflection lines before the final submit, so the entire file is complete for the grader.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: an interview guide is a test harness — each question exists to falsify one assumption, and the audit is the same review contract we use on AI work, turned on our own wording.

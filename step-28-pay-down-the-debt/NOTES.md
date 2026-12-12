@@ -33,6 +33,12 @@
 - Gather the audit evidence with the same commands the CI step will use, so the workflow is proven on day one, not written blind.
 - Ask the owner about duplicate *feel* before writing the matcher: matching on vendor+amount could over-ask when a shop buys the same item twice a month, and the owner's patience is the real limit.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** Debt is a list you can see and order, not a feeling: once each item has a file, a line and a risk at ten times the load, deciding what to pay first is almost automatic.

@@ -54,6 +54,12 @@ Honest limits: the release store is the same in-memory stand-in the rest of the 
 - Write the budget's boundary test (spend exactly the limit) when the first budget test was written; it was found only when the demo made me reread the stop rule.
 - Model the candidate lifecycle in one place (`proposed → gated → approved → released → retired` lives partly in step 43's `CandidateStore` and partly in the release manifest), instead of a comment claiming states the code does not have.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** making learning safe is a second, smaller product: a release has to be frozen, numbered and per company before any lesson is allowed near a customer, and a canary is only as automatic as the code that is actually called.

@@ -41,6 +41,13 @@
 
 I would have written the questionnaire first: answering it as a buyer would ask showed which control evidence was missing, and the documents then wrote themselves.
 
+
+## Practice questions
+
+- Score: 10/11 - answered on my own, without AI (13 Dec 2026).
+- Misses:
+  - Q7 - Domain 5, Trust: Security, Compliance and Honest Evidence (5.2 Compliance and Enterprise Readiness); re-read "Key concepts".
+
 ## Reflection
 
 - **What I learned:** compliance is not a document but a set of controls that must already be true before a document can point at them.

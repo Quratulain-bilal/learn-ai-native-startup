@@ -13,3 +13,9 @@
 1. Do the step honestly after the current resubmission items (the week away and the capstone), since it needs about 13 hours of real work.
 2. What already exists in the fork that it can build on: the privacy and evidence rules (`docs/privacy-and-evidence.md`), the tenant isolation suite, and the log-line rule that carries identifiers only, never record contents.
 3. Until then this step is untagged, and this note says so.
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+

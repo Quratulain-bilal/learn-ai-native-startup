@@ -95,6 +95,12 @@ Evidence: `workflow.png` (step history), `workflow-step-history.txt` (full wrang
 
 Nothing was invented: the three live instances (two failed, one completed) are real; grades cite files and instance IDs. Neon case tables are honestly step 20.
 
+
+## Practice questions
+
+- Score: 12/12 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 **What I learned:** Workflows and Durable Objects meet at a sharp edge — RPC needs `extends DurableObject`, and `waitForEvent` types cannot contain dots; unit tests pass while production still fails until you run the real thing.

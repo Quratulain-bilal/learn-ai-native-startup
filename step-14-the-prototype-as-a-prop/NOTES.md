@@ -23,6 +23,12 @@
 - Ask each person to point at the exact screen where they hesitated, so the note comes from behaviour rather than my reconstruction.
 - Test the new verification/approval step in the prop before treating "draft then verify" as proven.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: a prop is a test of the core interaction, not the product; watching someone hunt for the cash difference told me more than any opinion they gave.

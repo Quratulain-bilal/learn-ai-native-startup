@@ -1,4 +1,4 @@
-﻿# Step 26: First Users — NOTES
+# Step 26: First Users — NOTES
 
 **Done when:** production and staging deployed on my own accounts with a deploy checklist in `venture/product/docs/deploy.md`; at least two pilot companies each with a sponsor (by role) and a signed contract of success (redacted copies in `venture/evidence/pilots/`); pilot data stays in production and out of Git; each pilot's records came in through the governed door with a malformed-import refusal test; at least three iteration cycles in `venture/evidence/pilots/iteration-log.md`; tenant isolation holds with two real companies on one platform and the cross-tenant suite passes against production with test users; NOTES records what I did, grades with evidence, what I would do differently, and three reflection lines; tagged `step-26-done` and pushed.
 
@@ -45,6 +45,12 @@
 - Build the **import validator and its refusal test in the same commit as the onboarding doc**, not after — the checklist item would already be green before the first customer file arrives.
 - Stand up `ledger-desk-prod` / `ledger-desk-staging` names **before** writing deploy.md, so the checklist matches the live Workers instead of a planned rename.
 - Keep a private pilot tracker (IDs, segment, status) from day one of outreach, so sponsor and contract evidence never have to be reconstructed under time pressure.
+
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

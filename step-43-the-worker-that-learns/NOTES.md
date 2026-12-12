@@ -52,6 +52,12 @@ Honest limits: the proposer and judge in the demo are scripted; the production W
 - Build the two-company demo **as part of writing the tests**, not after: it caught the mistake that mattered (I had given each company its own memory store, which made the tenant wall untestable — production is one table with RLS, so the test must be one store too).
 - Put the pass bar's constants and the YAML's thresholds in one generated place, so `learning-rules.md`, `rules.ts` and `promptfooconfig.gate.yaml` cannot drift apart silently.
 
+
+## Practice questions
+
+- Score: 9/10 - answered on my own, without AI (13 Dec 2026).
+- Miss: Q8 - Domain 4, Building Universal AI Applications (4.13 Improving the Worker Safely); re-read "Key concepts".
+
 ## Reflection
 
 - **What I learned:** the whole step is one design decision — the dream may propose but never trust, and the only path from "noticed" to "used by every job" runs through code checks, a judge that did not write the lesson, and a person's approval; everything else (experience rows, snapshots, held-out splits) is just that decision made testable.

@@ -25,6 +25,12 @@
 - Measure actual runtime and review minutes from real interviews instead of assuming
 - Write the three reflection lines before the final submit so the entire file is complete for the grader
 
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 1. What I learned: a cost model is a test harness — each variable (tokens, runtime, review minutes) is a testable hypothesis, and the three test targets verify the model behaves as expected; the most valuable insight is that token cost is the most variable component, and small changes in token count have outsized impact on total cost.

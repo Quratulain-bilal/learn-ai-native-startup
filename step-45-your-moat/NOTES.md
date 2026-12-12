@@ -45,6 +45,12 @@ _(in progress: built and tested so far, waiting on the expert's cases, the vendo
 - Run each case more than once from the start: the two runs differed enough (4 vs 2 worker passes) that a single run should never have been the baseline.
 - Write the "owner pays from their own pocket" rule in the first batch - the expert had to ask for it separately.
 
+
+## Practice questions
+
+- Score: 12/12 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** the moat is not the list of features - it is the expert's decisions written down, and the first honest measurement showed the worker getting most of them wrong; the suite's value is that it makes that visible instead of flattering us.

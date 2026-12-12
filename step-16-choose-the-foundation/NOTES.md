@@ -44,3 +44,9 @@
 - Tag `step-16-done` and push after the above.
 
 The rest of the academy continues with step 17 (architecture scope and claude.md).
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+

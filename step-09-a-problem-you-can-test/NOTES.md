@@ -32,6 +32,12 @@
 - Upload vertical-decision.md and the ksor rules **before** writing the assumptions, not after — Claude had to flag "compare against them" itself, and the assumptions would have been grounded in test 7 and the expert's rules from the start.
 - Keep interview sample size (step 11) in mind when writing kill criteria — "half of owners" only means something once the number of owners is fixed.
 
+
+## Practice questions
+
+- Score: 10/10 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
+
 ## Reflection
 
 - **What I learned:** A problem statement you can test needs a number that would end the idea — the kill threshold is what separates "we think this hurts" from "we would stop if it didn't."
