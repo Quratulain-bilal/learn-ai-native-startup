@@ -16,7 +16,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** File kholen: `venture\docs\pmf-verdict.md`, section 1 ka table (Measure / Target / Result / Source)
 
-**VOICE:** "First, the numbers against the targets. The targets were frozen in metrics.md on 8 December, before any user - they are not renegotiated here. Activation: 50 percent against a target of 60 - one of two shops signed a close. Revenue: zero against three paid closes, one full-service conversion and one repeat close - both owners declined PKR 15,000 for now. Referral: zero against one. And Day 7 and Day 30 retention have not even arrived yet - the Day-7 window opens on 16 December - so I do not count them. I report n=2 as counts, never as a percentage."
+**VOICE:** "First, the numbers against the targets. The targets were frozen in metrics.md on 8 December, before any user - they are not renegotiated here. Activation: 50 percent against a target of 60 - one of two shops signed a close. Revenue: zero against three paid closes, one full-service conversion and one repeat close - both owners declined PKR 15,000 for now. Referral: zero against one. And Day 7 and Day 30 retention have not even arrived yet - the Day-7 window opens on 16 December - so I do not count them; both shops ended on 11 December before those windows opened, which the verdict records as a churn signal. I report n=2 as counts, never as a percentage."
 
 ---
 
@@ -64,4 +64,4 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** Title card: "Defence 4 - complete"
 
-**VOICE:** "To summarise: activation 50 of 60, revenue zero of the target, referral zero - reported honestly with n=2; my decision is adjust and run more cycles; the case against me is behaviour beats words; and cycle 4 changed because of it. That concludes Defence 4. Thank you."
+**VOICE:** "To summarise: activation 50 percent against a 60 percent target, revenue zero of the target, referral zero - reported honestly with n=2; my decision is adjust and run more cycles; the case against me is behaviour beats words; and cycle 4 changed because of it. That concludes Defence 4. Thank you."

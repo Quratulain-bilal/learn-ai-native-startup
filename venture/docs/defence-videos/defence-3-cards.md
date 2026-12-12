@@ -30,25 +30,25 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 ## Card 4 - One request: resolveTenant
 
-**SCREEN:** File kholen: `venture\product\src\tenant\index.ts`, Ctrl+G → **135** (function `resolveTenant` aur uske upar ka comment)
+**SCREEN:** File kholen: `venture\product\src\tenant\index.ts`, Ctrl+G → **70** (function `resolveTenant` aur uske upar ka comment)
 
-**VOICE:** "Now one request through the code. A shop owner says: record this expense. The first question the server asks is: who are you, and which shop? This is resolveTenant at line 135. Look at the comment above it: no route, tool or prompt passes a company ID into this function. The company comes from the signed-in session - never from the message, never from the AI model. If the person is not a member, it returns null and the request stops."
+**VOICE:** "Now one request through the code. A shop owner says: record this expense. The first question the server asks is: who are you, and which shop? This is resolveTenant at line 70. Look at the comment above it: no route, tool or prompt passes a company ID into this function. The company comes from the signed-in session - never from the message, never from the AI model. If the person is not a member, it returns null and the request stops."
 
 ---
 
 ## Card 5 - One request: assertRole
 
-**SCREEN:** File kholen: `venture\product\src\api\v1.ts`, Ctrl+G → **104** (line `assertRole(ctx.role, "record_expense")`)
+**SCREEN:** File kholen: `venture\product\src\api\v1.ts`, Ctrl+G → **108** (line `assertRole(ctx.role, "record_expense")`)
 
-**VOICE:** "The next question: is this person allowed? At line 104, assertRole checks the role contract. A viewer can only read. A reviewer or an owner can record an expense. A viewer is refused before any work starts."
+**VOICE:** "The next question: is this person allowed? At line 108, assertRole checks the role contract. A viewer can only read. A reviewer or an owner can record an expense. A viewer is refused before any work starts."
 
 ---
 
 ## Card 6 - One request: executeTool
 
-**SCREEN:** Same file, Ctrl+G → **116** (line `executeTool(...)`)
+**SCREEN:** Same file, Ctrl+G → **120** (line `executeTool(...)`)
 
-**VOICE:** "And at line 116 the tool actually runs - with the company we already verified from the session. So the path is: who are you, are you allowed, do the work. The company is checked at every step, and the model never gets to name it."
+**VOICE:** "And at line 120 the tool actually runs - with the company we already verified from the session. So the path is: who are you, are you allowed, do the work. The company is checked at every step, and the model never gets to name it."
 
 ---
 

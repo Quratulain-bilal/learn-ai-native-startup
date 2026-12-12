@@ -1,4 +1,4 @@
-﻿# Defence 7 - Step 50 Capstone, Demo Day - video cards (up to 10 minutes)
+﻿# Defence 7 - Step 51 Capstone, Demo Day - video cards (up to 10 minutes)
 
 Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek card record karein, phir agla. **Talk, don't read** - cards dekh kar natural bolen. Link Drive par "anyone with the link" kholne layak ho.
 
@@ -8,7 +8,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** Browser: `https://ledger-desk-product.learn-mcp-step-01.workers.dev/healthz` (ok) - ya title card "Ledger Desk - Demo Day"
 
-**VOICE:** "This is Ledger Desk - my Universal AI Application, built in 50 steps of The AI-Native Founders Academy by one human and her AI co-founder. The academy asks three questions: what should an AI-native startup build - a Universal AI Application; how - with durable AI Workers, MCP Apps and three governed records; and how to enter a market incumbents own. I will show you the answer in ten minutes, starting with the product doing real work."
+**VOICE:** "This is Ledger Desk - my Universal AI Application, built in 51 steps of The AI-Native Founders Academy by one human and her AI co-founder. The academy asks three questions: what should an AI-native startup build - a Universal AI Application; how - with durable AI Workers, MCP Apps and three governed records; and how to enter a market incumbents own. I will show you the answer in ten minutes, starting with the product doing real work."
 
 ---
 
@@ -32,7 +32,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** File kholen: `venture\docs\evidence-trail.md` - step 9 se lekar aaj tak ki chain
 
-**VOICE:** "Now how I got here. This is the evidence trail: it starts with my first problem statement in step 9, passes the Idea gate at step 15, the MVP gate at step 27, the Launch gate at step 41, and lands here. On every line: what I believed, what the evidence said, and what I changed. For example - I believed two friendly pilots meant fit; the evidence said zero payers and both owners returning to the paper register; so I changed to adjust-and-run-cycles with a dated re-gate. Every claim on this page links to the file it came from."
+**VOICE:** "Now how I got here. This is the evidence trail: it starts with my first problem statement in step 9, passes the Idea gate at step 15, the MVP gate at step 27, the Launch gate at step 42, and lands here. On every line: what I believed, what the evidence said, and what I changed. For example - I believed two friendly pilots meant fit; the evidence said zero payers and both owners returning to the paper register; so I changed to adjust-and-run-cycles with a dated re-gate. Every claim on this page links to the file it came from."
 
 ---
 
@@ -64,11 +64,11 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 **SCREEN:** Aap ka chehra ya title card: "Ledger Desk - built by one human and AI"
 
-**VOICE:** "One human and AI built this together in fifty steps: the AI wrote the code and drafted the rules, I wrote the specs, reviewed every test and approved every deploy - and no evidence in this company was ever invented. Ledger Desk: my Universal AI Application. Thank you."
+**VOICE:** "One human and AI built this together in fifty-one steps: the AI wrote the code and drafted the rules, I wrote the specs, reviewed every test and approved every deploy - and no evidence in this company was ever invented. Ledger Desk: my Universal AI Application. Thank you."
 
 ---
 
 ## Record ke baad
 1. Drive par upload karein → **Anyone with the link** → copy link
-2. Link `step-50-capstone-demo-day/NOTES.md` ke **top** par paste karein (jahan "NOT RECORDED YET" hai usay replace)
+2. Link `step-51-capstone-demo-day/NOTES.md` ke **top** par paste karein (jahan "NOT RECORDED YET" hai usay replace)
 3. Required-reading paragraph bhi NOTES mein (kya bech rahe hain, kis ko, kitne mein, step 7 se kya badla)

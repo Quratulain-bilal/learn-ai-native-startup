@@ -14,9 +14,9 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 ## Card 2 - Load test result
 
-**SCREEN:** File kholen: `venture\product\docs\load-report.md` - results table (100 companies, 0 errors, p95 609ms)
+**SCREEN:** File kholen: `venture\product\docs\load-report.md` - results table (100 companies, 0 errors, p95 530ms, through the real Neon database)
 
-**VOICE:** "First, the platform under load. We ran ten times the pilot's volume on staging: 100 companies, 100 entries each, 100 closes starting at once, 4000 sustained calls. The result: zero errors, zero isolation leaks, p95 latency 609 milliseconds, 107 requests per second. The model cost was capped and approved before the run - and the two breaks the test exposed were fixed before this recorded run."
+**VOICE:** "First, the platform under load. We ran ten times the pilot's volume on staging: 100 companies, 100 entries each, 100 closes starting at once, 4000 sustained calls - and this run reads and writes through the real Neon database for every load company. The result: zero errors, zero isolation leaks, p95 latency 530 milliseconds, 37 requests per second. The model cost was capped and approved before the run - and the four breaks bringing the test up were fixed before this recorded run."
 
 ---
 
