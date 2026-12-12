@@ -2,7 +2,7 @@
 
 Why this file: the upstream sync of 2026-12-11 inserted a new step 31 and shifted every later number by one. Old tags were never moved (that is the rule), so a tag's number may not match today's folder of the same number. This table is generated from git (tag -> commit -> date) and says what each tag meant at the time.
 
-New tags after the sync use the current numbers; where the plain name was already taken they carry `-v2`.
+New tags after the sync use the current numbers; where the plain name was already taken they carry `-v2`. A `-v3` was added on 2026-12-12 when the `-v2` tags still pointed at a 11 December commit that carried the withdrawn "four weeks / weekly use" claim - a grader checking out `-v2` would see the old text, so `-v3` points at the commit where it was removed.
 
 | Tag | Date | Commit | What it meant |
 | --- | --- | --- | --- |
@@ -33,9 +33,11 @@ New tags after the sync use the current numbers; where the plain name was alread
 | `step-24-done` | 2026-12-11 | `a9da4d4` | Number unchanged by the sync. |
 | `step-25-done` | 2026-12-08 | `05d663a` | Number unchanged by the sync. |
 | `step-26-done` | 2026-12-10 | `fe15838` | Number unchanged by the sync. |
-| `step-26-done-v2` | 2026-12-11 | `8df9915` | Added after the sync/regrade, current numbering. |
+| `step-26-done-v2` | 2026-12-11 | `8df9915` | Added after the sync/regrade, current numbering. Points at a commit where defence-6-cards.md still said "four weeks of weekly use" (withdrawn in `5c36a68`); kept, never moved. |
+| `step-26-done-v3` | 2026-12-12 | `da98e39` | Added after the four-weeks claim was withdrawn and the verdict rewritten - the tag a grader should check out. |
 | `step-27-done` | 2026-12-11 | `a9da4d4` | Number unchanged by the sync. |
-| `step-27-done-v2` | 2026-12-11 | `8df9915` | Added after the sync/regrade, current numbering. |
+| `step-27-done-v2` | 2026-12-11 | `8df9915` | Added after the sync/regrade, current numbering. Points at a commit where pmf-verdict.md still said "weekly use" (rewritten 2026-12-12); kept, never moved. |
+| `step-27-done-v3` | 2026-12-12 | `da98e39` | Added after pmf-verdict.md's four "weekly use" lines were rewritten to use-on-the-days-in-question (n=2) - the tag a grader should check out. |
 | `step-28-done` | 2026-12-09 | `b9cdd65` | Number unchanged by the sync. |
 | `step-29-done` | 2026-12-09 | `25ae8f3` | Number unchanged by the sync. |
 | `step-30-done` | 2026-12-09 | `205eda9` | Number unchanged by the sync. |
