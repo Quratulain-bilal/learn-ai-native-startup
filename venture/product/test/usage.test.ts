@@ -111,6 +111,9 @@ describe("usage rows — one per tool call, same correlation ID", () => {
       async listAll(): Promise<UsageRow[]> {
         return [];
       },
+      async listBetween(): Promise<UsageRow[]> {
+        return [];
+      },
     };
     const door = doorFor(A.companyId, A.userId);
     const ctx = ctxFor(A.companyId, A.userId);
@@ -191,6 +194,42 @@ describe("tenant isolation — a company reads only its own usage rows", () => {
     expect(rowsB).toHaveLength(0);
     const rowsAll = await usage.listAll();
     expect(rowsAll.every((r) => r.companyId === A.companyId)).toBe(true);
+  });
+});
+
+describe("listBetween — the window the Monday brief reads", () => {
+  it("returns only rows inside [from, to): the boundary row at `to` belongs to next week", async () => {
+    const usage = new MemoryUsageStore();
+    const row = (correlationId: string, at: Date): UsageRow => ({
+      correlationId,
+      companyId: A.companyId,
+      kind: "close",
+      name: "monthly_close_complete",
+      tokensIn: 0,
+      tokensOut: 0,
+      costMicroUsd: "0",
+      reviewMinutes: 0,
+      outcome: "accepted",
+      at: at.toISOString(),
+    });
+    await usage.put(row("before", new Date("2026-12-06T23:59:59.999Z")));
+    await usage.put(row("in-week", new Date("2026-12-12T08:00:00.000Z")));
+    await usage.put(row("at-boundary", new Date("2026-12-14T00:00:00.000Z")));
+
+    const rows = await usage.listBetween(
+      "2026-12-07T00:00:00.000Z",
+      "2026-12-14T00:00:00.000Z",
+    );
+    expect(rows.map((r) => r.correlationId)).toEqual(["in-week"]);
+  });
+
+  it("an empty window is an empty list, not an error", async () => {
+    const usage = new MemoryUsageStore();
+    const rows = await usage.listBetween(
+      "2026-12-07T00:00:00.000Z",
+      "2026-12-14T00:00:00.000Z",
+    );
+    expect(rows).toEqual([]);
   });
 });
 

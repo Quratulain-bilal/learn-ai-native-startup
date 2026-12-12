@@ -22,7 +22,7 @@ The standard of what our platform produces, assembled from our own platform as 3
 
 ## What it cannot do yet (plainly)
 
-- Persist everything: several stores are in-memory stand-ins until the Neon tables are wired (memory, releases, usage, experiences) - so a restart loses them.
+- Persist everything: several stores are in-memory stand-ins until the Neon tables are wired (memory, releases, experiences) - so a restart loses them. Usage rows are the exception since 12 December: they persist to `usage_rows` on the worker that has `NEON_DATABASE_URL`.
 - Read the KSoR at runtime through search: the rules are served as skills and cited in code, but the search path is not wired into the close.
 - Run a real canary in the close loop: the release mechanism is tested, not wired to assignments yet.
 - Support QuickBooks from Pakistan (Intuit does not serve a sandbox there); Xero is live-tested instead.

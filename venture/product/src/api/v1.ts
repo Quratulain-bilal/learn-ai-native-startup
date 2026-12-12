@@ -6,6 +6,7 @@ import { actOnApprovalForSession, openApprovalForSession } from "../approval-ses
 import { decodeToken, type ApprovalToken } from "../approval";
 import type { Session } from "../tenant";
 import { assertRole, RoleDenied } from "../tenant";
+import type { UsageStore } from "../usage";
 
 /**
  * Small authenticated API (step 20): `/api/v1/...` for the slice.
@@ -62,6 +63,9 @@ export interface HandleApiOptions {
    * (step 34: a load company runs on Neon, everything else on `door`). */
   doorFor?: (ctx: TenantContext) => DsorDoor;
   approvalSecret: string;
+  /** Usage rows (step 25): the worker's shared store, so API calls persist
+   * like MCP calls instead of writing into a throwaway store. */
+  usage?: UsageStore;
   /** Resolves the tenant from the session only (never from the body). */
   resolve: (session: Session) => Promise<TenantContext | null>;
 }
@@ -96,7 +100,7 @@ export async function handleApi(
     }
     const result = await executeTool(door, ctx, "list_transactions", {
       month,
-    });
+    }, { usage: opts.usage });
     if (!result.ok) {
       return { status: 403, json: { error: result.error ?? "refused" } };
     }
@@ -119,7 +123,7 @@ export async function handleApi(
     }
     const result = await executeTool(door, ctx, "record_expense", {
       ...parsed.data,
-    });
+    }, { usage: opts.usage });
     if (!result.ok) {
       return { status: 403, json: { error: result.error ?? "refused" } };
     }

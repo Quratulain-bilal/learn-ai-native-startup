@@ -30,5 +30,5 @@ The corrections, the approved rules, the case files, and the habit of talking to
 ## Honest limits
 
 - Two pilots, one bookkeeper prospect, and eight walk-ins: this is a map, not a measurement.
-- Usage rows do not persist in production yet (the in-memory stand-in), so "depends on it" rests on conversations, not on usage counts. When the usage table is wired, each row above should cite its counts.
+- Usage rows persist on the worker with `NEON_DATABASE_URL` (wired 12 December), but production still runs the in-memory stand-in until the cutover, so "depends on it" rests on conversations, not on usage counts. Once production is on the table, each row above should cite its counts.
 - What is not yet built on us: no customer's own process starts from our events except the accountant's intake (the `month.ready` webhook), and no customer has built a custom report on the public API.

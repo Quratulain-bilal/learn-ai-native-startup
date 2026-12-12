@@ -53,7 +53,7 @@ Passes when the routine runs on schedule and by written rules, and I can name wh
 - Three founder-only items named: signing a close, approving a deploy or commit, prices/legal/real people.
 
 **Against:**
-- The brief fills only one of its five numbers today (usage rows do not persist in the cron isolate until the Neon table is wired), so four of five are honestly reported as missing - a tested schedule over missing data is a demo, not an operation.
+- The brief fills two of its five numbers from real sources since the usage rows were wired to Neon on 12 December - shops closed on time (counted from persisted `usage_rows` rows, definition fixed before any close ran through the path) and paying customers (from the plans) - and names a reason for each of the other three instead of guessing (open exceptions need a per-company session the cron does not have; cost per close would read 0.00 because model costs are not metered; the channel counts batches, not won customers). The first Monday run after the wiring is 14 December; on production, where `NEON_DATABASE_URL` is not set until the cutover, the brief names that as the reason. A tested schedule over missing data is a demo, not an operation - three honest misses out of five is still missing data, just never invented.
 - `founder-audit.md` is reconstructed from the repo trail, not from a real two-week time log; it documents the founder's work, not the absence of it.
 - Production outreach needs sign-in (Better Auth) before it can run there.
 - The founder-only list is most of what matters; nothing independent has confirmed any of this (self-attestation: the founder and the AI wrote and graded it).

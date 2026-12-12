@@ -4,8 +4,11 @@
  * schedule, read by the founders, and it never shows a customer's name.
  *
  * buildBrief is pure (tested in memory); BriefDO persists the last two weeks
- * so next week knows what moved.
+ * so next week knows what moved. The cron fills each number from a real
+ * source or passes a named reason to `missing` - never a guessed number.
  */
+
+import type { UsageRow } from "../usage";
 
 export interface WeeklyNumbers {
   week: string; // YYYY-MM-DD (the Monday)
@@ -119,6 +122,39 @@ export function mondayOf(date: Date): string {
   const back = day === 0 ? 6 : day - 1;
   d.setUTCDate(d.getUTCDate() - back);
   return d.toISOString().slice(0, 10);
+}
+
+/**
+ * How many shops closed on time this week, counted from persisted usage rows.
+ *
+ * Definition, set 2026-12-12 - before any close had run through the persisted
+ * path, so the bar is not readjusted to fit data: a close of month M is *on time* when its accepted `monthly_close_complete` row lands in this week
+ * **and** on or before the 7th of M+1 (the week the close is scheduled to
+ * run; the cron starts the month's close in the first days of the next
+ * month). A completion whose job month cannot be read from the row's job id
+ * (`company:<cid>:close:<yyyy-mm>` or `company_<cid>_close_<yyyy-mm>`) is
+ * never counted - no date, no claim.
+ */
+export function closedOnTimeFromRows(rows: UsageRow[], week: string): number {
+  const weekStart = Date.parse(`${week}T00:00:00Z`);
+  if (Number.isNaN(weekStart)) return 0;
+  const weekEnd = weekStart + 7 * 24 * 60 * 60 * 1000;
+  const onTime = new Set<string>();
+  for (const row of rows) {
+    if (row.kind !== "close" || row.name !== "monthly_close_complete" || row.outcome !== "accepted") {
+      continue;
+    }
+    const at = Date.parse(row.at);
+    if (Number.isNaN(at) || at < weekStart || at >= weekEnd) continue;
+    const match = /close[:_](\d{4}-\d{2})$/.exec(row.jobId ?? "");
+    if (!match?.[1]) continue;
+    const [year, month] = match[1].split("-").map(Number);
+    if (year === undefined || month === undefined) continue;
+    // Through the 7th of the following month (Date.UTC rolls December into January).
+    const deadline = Date.UTC(year, month, 8);
+    if (at < deadline) onTime.add(row.companyId);
+  }
+  return onTime.size;
 }
 
 export interface WhatsAppSendEnv {

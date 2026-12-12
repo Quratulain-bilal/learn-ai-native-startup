@@ -14,6 +14,8 @@ import { defaultControls } from "./ksor/controls";
 import { neonHttpQuery } from "./neon/http-sql";
 import { seedLoadCompanies, isLoadCompany } from "./neon/load-seed";
 import { createDoorPicker } from "./neon/door-picker";
+import { NeonUsageStore } from "./neon/usage-store";
+import { MemoryUsageStore, type UsageStore } from "./usage";
 import {
   MemoryMembershipStore,
   resolveTenant,
@@ -35,7 +37,7 @@ import { MemoryOAuthStore, type OAuthStore } from "./oauth/index.ts";
 import { DurableOAuthStore, OAuthStoreDO } from "./oauth/store-do.ts";
 import { OutreachClient, OutreachDO } from "./outreach/store-do.ts";
 import { BriefClient, BriefDO } from "./brief/store-do.ts";
-import { buildBrief, deliverWhatsApp, mondayOf } from "./brief/index.ts";
+import { buildBrief, closedOnTimeFromRows, deliverWhatsApp, mondayOf } from "./brief/index.ts";
 import { privacyHtml, supportHtml, termsHtml } from "./legal/pages.ts";
 import { AuthStoreDO } from "./auth/store-do.ts";
 import { signInHtml } from "./sign-in/pages.ts";
@@ -225,6 +227,17 @@ const neonQuery =
   loadSeeded && loadEnv.NEON_DATABASE_URL
     ? neonHttpQuery(loadEnv.NEON_DATABASE_URL)
     : undefined;
+
+/**
+ * One usage store for the whole worker (step 25 wired to Neon, 2026-12-12):
+ * with `NEON_DATABASE_URL` every face - MCP, API and the close workflow -
+ * persists usage rows to `usage_rows`, so a restart keeps them and the
+ * Monday brief can read a real week. Without the secret the memory stand-in
+ * is used and the brief names that as the reason a number is missing.
+ */
+const usageStore: UsageStore = loadEnv.NEON_DATABASE_URL
+  ? new NeonUsageStore(neonHttpQuery(loadEnv.NEON_DATABASE_URL))
+  : new MemoryUsageStore();
 
 /**
  * Step 34's load seed, awaited from inside the request handler. Workers
@@ -455,6 +468,8 @@ const mcpHandler = createMcpHandler(
           }
         : {}),
       execute: {
+        // Persisted usage rows (the Neon store when the secret is set).
+        usage: usageStore,
         ...(drafts ? { drafts } : {}),
         // Step 23: sealed confirmations + task handle + company events.
         confirmationSecret: runtimeEnv.WEBHOOK_SECRET ?? "",
@@ -814,6 +829,7 @@ export default {
           // picks the same door the MCP face would for that company (step 34).
           doorFor: (c) => doorFor(c.companyId),
           approvalSecret: env.WEBHOOK_SECRET ?? "",
+          usage: usageStore,
           resolve: (s) =>
             keyRecord
               ? Promise.resolve({
@@ -1021,22 +1037,45 @@ export default {
           const plan = planFor(c.companyId);
           return plan.plan !== "none" && plan.status === "active";
         }).length;
+        // Shops closed on time, from persisted usage rows (definition in
+        // src/brief/index.ts, set before any close ran through this path).
+        // Every other missing number keeps its named reason - never a guess.
+        const missing: Record<string, string> = {
+          "open exceptions": "computed from transactions above threshold through the door; the cron has no per-company session, so this needs its own slice",
+          "cost per close (USD)": "usage rows now persist, but model costs are not metered on the tool path - a computed cost would read 0.00 and mislead",
+          "new customers from the channel": "the outreach store counts batches, not won customers yet",
+        };
+        let closedOnTime: number | null = null;
+        if (env.NEON_DATABASE_URL) {
+          try {
+            const monday = mondayOf(now);
+            const weekEnd = new Date(Date.parse(`${monday}T00:00:00Z`) + 7 * 24 * 60 * 60 * 1000)
+              .toISOString()
+              .slice(0, 10);
+            const rows = await new NeonUsageStore(neonHttpQuery(env.NEON_DATABASE_URL)).listBetween(
+              `${monday}T00:00:00.000Z`,
+              `${weekEnd}T00:00:00.000Z`,
+            );
+            closedOnTime = closedOnTimeFromRows(rows, monday);
+          } catch {
+            closedOnTime = null;
+            missing["shops closed on time"] = "the usage table could not be read this week (query failed)";
+          }
+        } else {
+          missing["shops closed on time"] =
+            "NEON_DATABASE_URL is not on this worker - usage rows are in memory until the production cutover";
+        }
         const brief = buildBrief(
           {
             week: mondayOf(now),
-            shopsClosedOnTime: null,
+            shopsClosedOnTime: closedOnTime,
             openExceptions: null,
             costPerCloseUsd: null,
             newCustomersFromChannel: null,
             payingCustomers: paying,
           },
           previous?.numbers ?? null,
-          {
-            "shops closed on time": "usage rows do not persist in the cron isolate yet (memory stand-in until the Neon table is wired)",
-            "open exceptions": "same - no persisted close rows in the cron isolate",
-            "cost per close (USD)": "the contribution report is a local script, not a worker route",
-            "new customers from the channel": "the outreach store counts batches, not won customers yet",
-          },
+          missing,
         );
         await briefs.record(brief);
         const delivered = await deliverWhatsApp(env, brief.text);

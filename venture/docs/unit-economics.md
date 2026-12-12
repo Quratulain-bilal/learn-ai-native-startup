@@ -1,6 +1,6 @@
 ﻿# Unit economics — step 35
 
-**Honesty first:** Ledger Desk has two pilot shops and one bookkeeper prospect, and production usage rows do not persist yet (the usage store is the in-memory stand-in until the Neon `usage_rows` table is wired). The statement below therefore runs on the demo month of made-up rows produced by `reports/contribution.ts` (`node --experimental-strip-types reports/contribution.ts`). **Every number rests on very few customers and on assumed prices, not measured bills** - the bills section at the end says exactly which parts are still unverified.
+**Honesty first:** Ledger Desk has two pilot shops and one bookkeeper prospect, and usage rows did not persist while this statement was built (8 to 10 December - they were the in-memory stand-in until the Neon `usage_rows` table was wired on 12 December, after the pilots ended). The statement below therefore runs on the demo month of made-up rows produced by `reports/contribution.ts` (`node --experimental-strip-types reports/contribution.ts`). **Every number rests on very few customers and on assumed prices, not measured bills** - the bills section at the end says exactly which parts are still unverified.
 
 ## The statement (Contribution I and II, per customer and per worker)
 
@@ -54,7 +54,7 @@ Records: `venture/evidence/discovery-tracker.csv` (8 walk-in interviews on 2026-
 - **LTV.** Monthly Contribution II per customer is about **$48.18** on the demo month. At an ASSUMED 12-month lifetime: 48.18 x 12 = **$578**. At a cautious 6 months: **$289**.
 - **Payback.** CAC / monthly contribution = 100 / 48.18 = **2.1 months**.
 
-**How sure am I?** Not very. It rests on 2 pilots, 8 walk-ins, demo-day rows and three stated assumptions (founder cost, lifetime, review rate). Direction is plausible; the numbers will move a lot once real usage rows and real bills exist.
+**How sure am I?** Not very. It rests on 2 pilots, 8 walk-ins, demo-day rows and three stated assumptions (founder cost, lifetime, review rate). Direction is plausible; the numbers will move a lot once real closes run through the persisted usage rows (wired 12 December) and real bills exist.
 
 ## Reconciliation with the provider bills
 

@@ -4,9 +4,12 @@
  * Workflow, the MCP server and the logs. The company always comes from the
  * verified TenantContext — never from tool input.
  *
- * Memory is the honest local stand-in until the Neon table with forced
- * row-level security lands; the shape below is the schema the SQL file
- * mirrors.
+ * Two stores implement the interface: MemoryUsageStore is the local stand-in
+ * (tests, local, and any worker without the secret), and NeonUsageStore
+ * (`src/neon/usage-store.ts`) writes the same shape to the `usage_rows` table
+ * (`migrations/0025_usage_rows.sql`, RLS on `app.current_company_id`). The
+ * caller picks: a worker with `NEON_DATABASE_URL` persists, one without it
+ * says so in the brief's missing reasons rather than inventing a number.
  */
 
 export type UsageKind =
@@ -44,9 +47,11 @@ export interface UsageStore {
   /** Company-scoped read for the weekly report. Never returns other tenants. */
   listForCompany(companyId: string): Promise<UsageRow[]>;
   listAll(): Promise<UsageRow[]>;
+  /** Rows with `from <= at < to` (ISO strings), oldest first — the brief's week window. */
+  listBetween(from: string, to: string): Promise<UsageRow[]>;
 }
 
-/** In-memory store for tests and local; Neon + RLS replaces it later. */
+/** In-memory store for tests and local; Neon replaces it when the secret is set. */
 export class MemoryUsageStore implements UsageStore {
   private readonly rows: UsageRow[] = [];
 
@@ -60,6 +65,12 @@ export class MemoryUsageStore implements UsageStore {
 
   async listAll(): Promise<UsageRow[]> {
     return this.rows.map((r) => ({ ...r }));
+  }
+
+  async listBetween(from: string, to: string): Promise<UsageRow[]> {
+    return this.rows
+      .filter((r) => r.at >= from && r.at < to)
+      .map((r) => ({ ...r }));
   }
 }
 

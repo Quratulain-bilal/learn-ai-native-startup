@@ -46,7 +46,7 @@ Still pushing, not pulling: both owners keep the register by hand for **sales, u
 
 ## 4. The verified autonomy rate, against the step 25 baseline
 
-**Not computable yet:** usage rows do not persist (the memory stand-in until the Neon table is wired), so accepted-without-correction cannot be counted from real rows. A number here would be fiction.
+**Not computable for the pilot period:** usage rows were not persisted until 12 December - after both pilots had already ended - so accepted-without-correction cannot be counted from real rows for the two days the shops used the product. A number here would be fiction. The persistence is wired now (every face writes to the Neon `usage_rows` table); the first close run through it will be the first honest count, and it will belong to a later period than this verdict.
 
 ## 5. The case against (strongest argument that there is no fit) and my answer
 

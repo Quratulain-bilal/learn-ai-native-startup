@@ -1,4 +1,4 @@
-import {
+﻿import {
   WorkflowEntrypoint,
   type WorkflowEvent,
   type WorkflowStep,
@@ -18,6 +18,8 @@ import {
   recordUsage,
   type UsageStore,
 } from "../usage";
+import { NeonUsageStore } from "../neon/usage-store";
+import { neonHttpQuery } from "../neon/http-sql";
 import {
   experienceStore,
   recordFinishedAssignment,
@@ -31,9 +33,13 @@ import {
 
 /**
  * Step 25: every close job writes usage rows with one correlation ID
- * (book 35.6). A module-level memory store stands in until Neon + RLS.
+ * (book 35.6). A module-level memory store stands in for tests and any
+ * worker without the secret; with `NEON_DATABASE_URL` the run persists to
+ * `usage_rows` instead (wired 2026-12-12), so the brief can count closes
+ * after an isolate restart.
  */
 const workflowUsage: UsageStore = new MemoryUsageStore();
+let neonWorkflowUsage: UsageStore | undefined;
 
 /** Exposed for tests and the weekly report. */
 export function workflowUsageStore(): UsageStore {
@@ -73,6 +79,8 @@ export type Env = {
   MONTHLY_CLOSE: Workflow<MonthlyCloseParams>;
   WEBHOOK_SECRET?: string;
   CLOSE_BUDGET_MICRO_USD?: string;
+  /** Set on the worker that persists usage rows; absent in tests. */
+  NEON_DATABASE_URL?: string;
 };
 
 export type OwnerAnswersPayload = {
@@ -178,6 +186,14 @@ export class MonthlyClose extends WorkflowEntrypoint<
     this.authorityLookup = lookup;
   }
 
+  /** Neon when the secret is set (rows survive the isolate); memory in tests. */
+  private usageStore(): UsageStore {
+    const url = this.env.NEON_DATABASE_URL;
+    if (!url) return workflowUsage;
+    neonWorkflowUsage ??= new NeonUsageStore(neonHttpQuery(url));
+    return neonWorkflowUsage;
+  }
+
   override async run(
     event: WorkflowEvent<MonthlyCloseParams>,
     step: WorkflowStep,
@@ -212,7 +228,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
 
     // One usage row for the job itself (step 25); best-effort, never fails the run.
     try {
-      await recordUsage(workflowUsage, {
+      await recordUsage(this.usageStore(), {
         correlationId,
         companyId,
         jobId: matterId,
@@ -599,7 +615,7 @@ export class MonthlyClose extends WorkflowEntrypoint<
         });
         await caseFile.updateStatus(matterId, "closed", scope);
         try {
-          await recordUsage(workflowUsage, {
+          await recordUsage(this.usageStore(), {
             correlationId,
             companyId,
             jobId: matterId,

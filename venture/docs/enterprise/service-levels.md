@@ -14,7 +14,7 @@ Every level here is backed by a measurement in `venture/product/docs/service-lev
 
 ## Honest limits
 
-- The usage store is the in-memory stand-in until the Neon usage table is wired, so today's measurement is per-isolate and the monthly numbers are not yet a running average. The level is stated against the targets the product defines, not a year of history.
+- Usage rows persist to the Neon table on the worker with `NEON_DATABASE_URL` (wired 12 December; production keeps the memory stand-in until the cutover), so measurement there is no longer per-isolate — but the table only holds rows from 12 December, so the monthly numbers are not yet a running average. The level is stated against the targets the product defines, not a year of history.
 - **A financial service credit is not offered yet**: that is the founder's commercial decision, and no number is invented here. Today the remedy is a written incident note plus priority fixes.
 - Runtime model calls still go direct to Groq (not AI Gateway); a provider outage is outside our control but inside the level: the close must end `timed_out`/`stopped` with a person's decision, never hang.
 
