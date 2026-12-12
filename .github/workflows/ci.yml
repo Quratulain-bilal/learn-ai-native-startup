@@ -14,6 +14,11 @@ jobs:
         working-directory: venture/product
     steps:
       - uses: actions/checkout@v4
+        with:
+          # ksor build verifies its append-only takedown ledger against git
+          # history; a shallow clone cannot tell a deleted entry from one
+          # that never existed (error: ksor-ledger-unverifiable).
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 24
