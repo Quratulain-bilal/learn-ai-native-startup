@@ -12,6 +12,7 @@
 4. **CI gate** (`.github/workflows/ci.yml`): type check, all Vitest tests (including the connector contract gate and the cross-tenant suite), `ksor build` on `venture/ksor/`, the tool-selection eval, and the connector eval when its secrets exist.
 5. **Weekly run** (`.github/workflows/connector-eval.yml`): every Monday against production with a test company, uploading the dated report.
 6. **The gate shown working**: I temporarily removed `search_documents` from the tool registry - the contract gate failed (`c08: search_documents is not in the registry`) - and passed again after restoring it.
+7. **A real MCP session captured on 2026-12-12** (`mcp-session-2026-12-12.png`): a scripted JSON-RPC session against the deployed staging connector - initialize (server `ledger-desk 0.1.0`), `tools/list` (22 tools), `list_transactions` reading **100 rows from Neon** for made-up `co-load-007`, `get_close_status` (open, as of 12 Dec), `approve_close` **asking for the confirmation code and never auto-approving**, and `ask_books` answering **per currency** (40500.00 PKR and 4850.00 USD - the money bug's fix, visible in a real answer). The image is the timestamped transcript; the token in it is a base64 session for a made-up company, not a secret.
 
 ## Tests
 
@@ -66,7 +67,7 @@ Fix (same day): totals are now computed **per currency** and reported as separat
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
-- `claude.png` (this step's web pass, 2026-12-09) exists in this folder; **`claude-desktop.png` is pending** - the founder has no Claude Desktop app, and the matrix says so honestly. (`chatgpt.png` belongs to step 31's folder, not this one.)
+- The `claude.png` that sat in this folder was **byte-identical to step 21's file** (one capture saved under both steps) and is withdrawn - the Board was right that two steps cannot share one screenshot. The Claude web passes of 2026-12-09 are recorded in `docs/client-matrix.md` and in the re-check table above, but their own screenshot was never saved separately; that gap stays named. This folder now holds `mcp-session-2026-12-12.png` - a real session against the deployed connector, scripted, a transcript capture and **not** a client screenshot. **`claude-desktop.png` is pending** - the founder has no Claude Desktop app, and the matrix says so honestly. (`chatgpt.png` belongs to step 32's folder, not this one.)
 - The client matrix marks support I could not confirm from the docs as **unconfirmed**; the founder checks it against the apps in the manual pass.
 
 ## Grades (Gilsdorf rubric, with evidence)
@@ -79,7 +80,7 @@ Fix (same day): totals are now computed **per currency** and reported as separat
 | CI gate blocking below target, with `ksor build` | `.github/workflows/ci.yml` + break demo | ✅ |
 | Weekly production eval | `.github/workflows/connector-eval.yml` | ✅ wired (guarded by secrets) |
 | Tenant isolation in the eval set | cross-company cases `c31`, `c32` + gate check | ✅ |
-| Manual pass in every client with screenshots | Claude web pass 2026-12-09: `claude.png` (3 questions; read, status, and "Close it." asked the confirmation code, never auto-approved) | ✅ web + ChatGPT; Claude Desktop pending (no app on founder's machine) |
+| Manual pass in every client with screenshots | Claude web pass 2026-12-09 recorded in `docs/client-matrix.md` and the re-check table (the folder's old `claude.png` was a duplicate of step 21's and is withdrawn); real session capture `mcp-session-2026-12-12.png` (staging, Neon rows, confirmation asked); ChatGPT pass recorded, image in the search step's folder | ⚠️ web recorded + session captured; Claude Desktop pending (no app on founder's machine); the 9 Dec web pass has no screenshot of its own |
 
 ## What I would do differently
 

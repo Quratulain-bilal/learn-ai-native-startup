@@ -28,6 +28,7 @@ Which AI apps we sell through, what each supports today, our fallback, and how w
 
 ## Last pass
 
-- **2026-12-09, Claude on the web** (`step-33-every-client-every-release/Claude.png`): connected with a bearer token; "Show me every transaction from October 2026." -> the 3 real rows, mixed PKR/USD honestly not summed; "What is still open for October" -> 0 open questions, 0 exceptions, with "I approved or closed nothing"; "Close it." -> the confirmation code asked (never auto-approved), period taken from the conversation.
+- **2026-12-12, scripted MCP session** (`step-34-every-client-every-release/mcp-session-2026-12-12.png`): not a client - a timestamped transcript against the deployed staging connector for made-up `co-load-007` (22 tools, 100 Neon rows, `approve_close` asking for the confirmation code, `ask_books` per currency). Evidence of the connector's state on this date; the client passes below are separate.
+- **2026-12-09, Claude on the web** (`step-21-your-product-as-an-mcp-connector/claude.png` - one capture, saved under both step 21 and step 34; the duplicate in step 34 was withdrawn 2026-12-12): connected with a bearer token; "Show me every transaction from October 2026." -> the 3 real rows, mixed PKR/USD honestly not summed; "What is still open for October" -> 0 open questions, 0 exceptions, with "I approved or closed nothing"; "Close it." -> the confirmation code asked (never auto-approved), period taken from the conversation.
 - **Claude Desktop**: not tested - no desktop app on the founder's machine. Same connector, same three questions, when it is installed.
-- **ChatGPT**: `chatgpt.png` from the step 31 pass; repeat at the next release.
+- **ChatGPT**: `chatgpt.png` from the step 32 pass; repeat at the next release.
