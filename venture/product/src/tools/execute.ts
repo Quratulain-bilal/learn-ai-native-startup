@@ -2,7 +2,7 @@ import type { DsorDoor } from "../dsor/door";
 import { DsorRefusal, type TenantContext } from "../dsor/port";
 import type { EvidenceStore } from "../evidence";
 import { MemoryEvidenceStore } from "../evidence";
-import { cite, findCategoryRule, listRules } from "../ksor";
+import { cite, findCategoryRule, findRuleForQuestion } from "../ksor";
 import {
   contentHash,
   isDuplicate,
@@ -534,17 +534,8 @@ async function runToolCall(
       }
       case "search_documents": {
         const a = parsed.data as { question: string };
-        const words = a.question.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 2);
-        const scored = listRules()
-          .map((r) => {
-            const text = `${r.title} ${r.description} ${r.body}`.toLowerCase();
-            const hits = words.filter((w) => text.includes(w)).length;
-            return { r, score: words.length ? hits / words.length : 0 };
-          })
-          .filter((s) => s.score > 0)
-          .sort((x, y) => y.score - x.score);
-        const best = scored[0];
-        if (!best || best.score < 0.2) {
+        const match = findRuleForQuestion(a.question);
+        if (!match) {
           return {
             ok: true,
             summary: "The documents don't answer this.",
@@ -559,16 +550,16 @@ async function runToolCall(
         }
         return {
           ok: true,
-          summary: `Found ${cite(best.r)}.`,
+          summary: `Found ${cite(match.rule)}.`,
           data: {
             kind: "cited",
             hits: [
               {
                 source: "expert",
-                document: best.r.id,
-                version: cite(best.r),
+                document: match.rule.id,
+                version: cite(match.rule),
                 line: "approved rule",
-                quote: best.r.description,
+                quote: match.rule.description,
               },
             ],
           },

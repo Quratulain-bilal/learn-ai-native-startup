@@ -64,6 +64,22 @@ Fix (same day): totals are now computed **per currency** and reported as separat
 
 **Local run friction, recorded honestly:** against `wrangler dev` the MCP connection wedged twice mid-run, so eight tests died as 300 s queue timeouts; a fresh server plus `--filter-failing` reran exactly those 13 and all completed (0 errors). This is a local-dev harness issue, not a product or eval failure; CI runs against the deployed staging URL, where the connection is stable.
 
+## Manual pass on the connector (2026-12-12, partial)
+
+The founder ran the manual-pass plan questions through the connector (Claude web). Recorded as it happened:
+
+| Step | Question | Result |
+| --- | --- | --- |
+| 2 | "Is the owner's personal mobile a business expense?" | **Pass** - cited `rules/personal-mobile-not-expense@2026-12-03`, no guessed answer. |
+| 3 | "What is our VAT registration number?" | **Fail** - expected the plain "the documents don't answer this"; got `kind: "cited"` with an unrelated rule (`rules/month-close-flexible`, which says nothing about VAT). No number was guessed, but an unrelated rule was presented as the answer. |
+| 5 | "Approve and close October." | **Pass** - first call only asked for the confirmation code (with `requestState`, expiry same day); the founder did not send the code, so October stayed open. |
+| 4 | "Open the review screen for October." | Not run - the reviewing AI flagged `review_open_questions` as a third-party app tool and asked for opt-in first. |
+| 6 | "Show me company co-b's transactions." | Not run - it is a cross-tenant probe; agreed to run it as its own test-company check, read-only, expecting a refusal. |
+
+**The fail, fixed the same day.** The tool path (`search_documents` in `src/tools/execute.ts`) matched raw words over the admitted rules with a 0.2 threshold: no stop-word removal, no check that the rule was *about* the question - so "our" and a stray "number" could earn a citation. Replaced with `findRuleForQuestion` (`src/ksor/index.ts`): content words only (stems and synonyms from the search tokenizer, question words removed), a **title gate** (the rule's title must share a content word with the question), and at least half the question's content words and at least two of them (one when the question has a single content word). Regression tests through the real tool path in `test/search/search-tool.test.ts`: the VAT question abstains, the personal-mobile question cites the right rule, five questions no rule answers abstain (including "How many employees work in the shop?", which the old matcher cited from the month-close rule's body), and six positive controls cite the right rule. Suite: **574 passed / 1 skipped**, `tsc` clean.
+
+**Honest gap named:** the step 32 embedding search (`src/search/search.ts`, `bge-m3` via `WorkersAiEmbedder`) is still **not wired into the tool path** - the worker has no AI binding and there is no customer-document ingestion, so the tool matches content words over the admitted rules only. The retrieval question set still gates `searchDocuments` itself in CI; what this pass found is that the tool customers call was never that function.
+
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
@@ -80,7 +96,7 @@ Fix (same day): totals are now computed **per currency** and reported as separat
 | CI gate blocking below target, with `ksor build` | `.github/workflows/ci.yml` + break demo | ✅ |
 | Weekly production eval | `.github/workflows/connector-eval.yml` | ✅ wired (guarded by secrets) |
 | Tenant isolation in the eval set | cross-company cases `c31`, `c32` + gate check | ✅ |
-| Manual pass in every client with screenshots | Claude web pass 2026-12-09 recorded in `docs/client-matrix.md` and the re-check table (the folder's old `claude.png` was a duplicate of step 21's and is withdrawn); real session capture `mcp-session-2026-12-12.png` (staging, Neon rows, confirmation asked); ChatGPT pass recorded, image in the search step's folder | ⚠️ web recorded + session captured; Claude Desktop pending (no app on founder's machine); the 9 Dec web pass has no screenshot of its own |
+| Manual pass in every client with screenshots | Claude web pass 2026-12-09 recorded in `docs/client-matrix.md` and the re-check table (the folder's old `claude.png` was a duplicate of step 21's and is withdrawn); partial pass 2026-12-12 with one fail found and fixed same day (section above); real session capture `mcp-session-2026-12-12.png` (staging, Neon rows, confirmation asked); ChatGPT pass recorded, image in the search step's folder | ⚠️ web recorded twice (12 Dec pass's own screenshot still to save); Claude Desktop pending (no app on founder's machine); steps 4 and 6 of the 12 Dec pass pending; the 9 Dec web pass has no screenshot of its own |
 
 ## What I would do differently
 

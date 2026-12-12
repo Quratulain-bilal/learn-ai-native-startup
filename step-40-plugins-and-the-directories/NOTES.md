@@ -26,7 +26,7 @@
 - **OAuth "Unknown app" fixed:** the OAuth store was memory-only, so a client registered in one request was lost in the next (different Worker isolate). It is now `OAuthStoreDO`, a Durable Object (wrangler migration v4), shared by every isolate; the OAuth test runs against the real binding.
 - **Consent form fixed:** `response_type` and `code_challenge_method` were missing from the hidden fields, so Allow failed with `unsupported_response_type`; the test now posts the form exactly as the browser does.
 - **Dashboard amounts readable:** the payload keeps millionths for the screen but adds a `text` field (exact decimal) and an `amountUnit` note, so the model does not misread 18,000 as 18,000,000,000.
-- **Support email** added to /support and the listings (umayaimanshah@gmail.com).
+- **Support contact** added to /support and the listings (placeholder in the repo; the real email goes in only when submitting, never committed).
 - Still open: the consent page uses the demo sign-in fields (OAUTH_DEMO) until Better Auth sign-in is connected.
 
 ## What I would do differently
