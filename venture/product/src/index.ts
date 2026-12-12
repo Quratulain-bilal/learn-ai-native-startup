@@ -226,15 +226,28 @@ const neonQuery =
     ? neonHttpQuery(loadEnv.NEON_DATABASE_URL)
     : undefined;
 
-if (loadSeeded && !neonQuery) {
-  console.log(
-    JSON.stringify({
-      load_seed: "skipped",
-      reason: "NEON_DATABASE_URL is not configured on this worker",
-    }),
-  );
-}
-if (neonQuery) {
+/**
+ * Step 34's load seed, awaited from inside the request handler. Workers
+ * forbids asynchronous I/O in global scope, so the seed cannot run at module
+ * load: the first request of an isolate pays for it (one count query when the
+ * rows are already there) and every later request in that isolate reuses the
+ * result. A failure is logged once and never retried inside the isolate.
+ */
+let loadSeedDone = false;
+async function runLoadSeed(): Promise<void> {
+  if (loadSeedDone) return;
+  loadSeedDone = true;
+  if (!neonQuery) {
+    if (loadSeeded) {
+      console.log(
+        JSON.stringify({
+          load_seed: "skipped",
+          reason: "NEON_DATABASE_URL is not configured on this worker",
+        }),
+      );
+    }
+    return;
+  }
   try {
     const seeded = await seedLoadCompanies(neonQuery);
     console.log(
@@ -516,6 +529,11 @@ async function sessionFromRequest(request: Request, env: Partial<Env> | undefine
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+
+    // Step 34: the load seed runs here, not at module load (Workers forbids
+    // async I/O in global scope). One count query per isolate once Neon has
+    // the rows; the first request in a fresh database writes all of them.
+    await runLoadSeed();
 
     // OpenAI apps directory: the exact domain-verification token (step 39).
     // Plain text, nothing else - the directory checks it byte for byte.

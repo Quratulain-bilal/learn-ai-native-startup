@@ -12,7 +12,7 @@
 //
 // Usage: node test/load/run.mjs [baseUrl]
 //   baseUrl defaults to the staging worker:
-//   https://ledger-desk-staging.learn-mcp-step-01.workers.dev
+//   https://ledger-desk-staging.cloud-afternoon.workers.dev
 
 import { writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -20,7 +20,7 @@ import { fileURLToPath } from "node:url";
 
 const BASE =
   process.argv[2] ??
-  "https://ledger-desk-staging.learn-mcp-step-01.workers.dev";
+  "https://ledger-desk-staging.cloud-afternoon.workers.dev";
 const CONCURRENCY = 50;
 const SUSTAINED_TOTAL = 4000;
 const PERIOD_BURST = "2026-12";

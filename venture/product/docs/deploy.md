@@ -62,6 +62,7 @@ cf workers secrets update CLOSE_BUDGET_MICRO_USD
 | Date | File | Branch |
 | --- | --- | --- |
 | 2026-12-08 | `0025_usage_rows.sql` | ready for `production` when prod cutover happens |
+| 2026-12-12 | `0044_dsor_intents_intent_id.sql` | applied to `dev` (staging), together with `0043_dsor_tables.sql`; run both on `production` before the first write through the Neon door |
 
 ## What never goes in Git
 
