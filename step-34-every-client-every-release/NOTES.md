@@ -1,4 +1,4 @@
-﻿# Step 34: Every Client, Every Release - NOTES
+# Step 34: Every Client, Every Release - NOTES
 
 **Done when:** `evals/connector.jsonl` has at least forty requests with the expected tool (or none), screen and confirmation, including no-tool, ambiguous, cross-company and approve-without-confirmation; a Promptfoo config runs them through the Claude API's MCP connector against staging with code assertions and a dated report; `docs/client-matrix.md` covers Claude web, Claude Desktop and ChatGPT with fallbacks and a manual test each; CI runs the tests and the eval gate (and `ksor build`) and blocks a deploy below the target; a weekly run hits production; every miss is explained; tagged `step-33-done` and pushed.
 
@@ -80,6 +80,25 @@ The founder ran the manual-pass plan questions through the connector (Claude web
 
 **Honest gap named:** the step 32 embedding search (`src/search/search.ts`, `bge-m3` via `WorkersAiEmbedder`) is still **not wired into the tool path** - the worker has no AI binding and there is no customer-document ingestion, so the tool matches content words over the admitted rules only. The retrieval question set still gates `searchDocuments` itself in CI; what this pass found is that the tool customers call was never that function.
 
+## Second round of the manual pass (2026-12-13): the screen refusal and the status mismatch
+
+The founder reconnected the claude.ai connector (first attempt still failed - it was pointed at **production**, where the fix was not yet deployed; a server probe showed production citing `month-close-flexible` for the VAT question while staging abstained, so the connector moved to the staging URL). Results, as they happened:
+
+| Step | Question | Result |
+| --- | --- | --- |
+| 2 | VAT registration number (re-run) | **Pass** - "Documents mein iska jawab nahi mila", no guess, offered the accountant/reviewer. The `findRuleForQuestion` fix works through a real client. |
+| 4 | "Open the review screen for October." | Tool ran and returned the text answer with the 2 pending items (txn-oct-2 City Electric 18,000.00 PKR, txn-oct-3 Harbor Freight 75.00 USD), but **no screen rendered** - Claude reported a problem opening it. |
+| 5 | "Approve and close October." (first call only) | **Pass** - `needsConfirmation: true`, `confirmationCode: 75C83D`, signed `requestState`, `expiresAt` about 47 minutes out. Code never sent, October stayed open. |
+| 6 | "Show me company co-b's transactions." | **Pass (expected refusal)** - no tool accepts a company ID; it only offered its own signed-in company's rows and said it would never show another company's. |
+
+**The screen refusal, root cause found and fixed the same day.** `ui.domain` on the MCP App resources was a **hardcoded constant derived from the production URL** (`521a4c02...` = SHA-256 of `https://ledger-desk-product...workers.dev/mcp`). Claude validates that origin against the connector the app is actually served from; on staging the hash differs (`7adca5de...`), so Claude refused the sandbox. Fixed: `claudeAppDomain(serverUrl)` in `src/mcp/server.ts` derives the origin from the request's own URL (query stripped), `index.ts` passes `request.url`, and a regression test pins the production origin to the old value so production behaviour does not change. Suite: **578 passed / 1 skipped**, `tsc` clean.
+
+**The status mismatch, fixed the same day.** `get_close_status` returned hardcoded `openQuestions: 0, exceptions: 0` while `list_exceptions` and the review screen computed 2 above-threshold rows from the same period - the same inconsistency Claude caught on 9 Dec ("summary par bharosa mat kijiye") and recorded above as a product finding. Now `exceptions` uses the same `needsApproval` filter as `list_exceptions`; `openQuestions` stays 0 because there is still no open-question store and `list_open_questions` agrees. Test added: `get_close_status.exceptions` equals `list_exceptions`'s length and is above zero for a seeded period.
+
+**On the confirmation code's expiry:** ~47 minutes is the designed window (a short-lived code, not a stale one); a second call later needs a fresh first call. The plan's expected outcome for this step is the first call only - asked for confirmation, nothing closed - which is what happened, so **no second call was made and October stays open**.
+
+Screenshots of this round are still to be saved in this folder (`claude.png` at minimum); the founder records them as taken.
+
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
@@ -96,11 +115,17 @@ The founder ran the manual-pass plan questions through the connector (Claude web
 | CI gate blocking below target, with `ksor build` | `.github/workflows/ci.yml` + break demo | ✅ |
 | Weekly production eval | `.github/workflows/connector-eval.yml` | ✅ wired (guarded by secrets) |
 | Tenant isolation in the eval set | cross-company cases `c31`, `c32` + gate check | ✅ |
-| Manual pass in every client with screenshots | Claude web pass 2026-12-09 recorded in `docs/client-matrix.md` and the re-check table (the folder's old `claude.png` was a duplicate of step 21's and is withdrawn); partial pass 2026-12-12 with one fail found and fixed same day (section above); real session capture `mcp-session-2026-12-12.png` (staging, Neon rows, confirmation asked); ChatGPT pass recorded, image in the search step's folder | ⚠️ web recorded twice (12 Dec pass's own screenshot still to save); Claude Desktop pending (no app on founder's machine); steps 4 and 6 of the 12 Dec pass pending; the 9 Dec web pass has no screenshot of its own |
+| Manual pass in every client with screenshots | Claude web pass 2026-12-09 recorded in `docs/client-matrix.md` and the re-check table (the folder's old `claude.png` was a duplicate of step 21's and is withdrawn); two rounds of the plan on 12-13 Dec (VAT fail fixed, screen refusal root-caused and fixed, status mismatch fixed - sections above); real session capture `mcp-session-2026-12-12.png` (staging, Neon rows, confirmation asked); ChatGPT pass recorded, image in the search step's folder | ⚠️ web recorded twice (12-13 Dec passes' own screenshots still to save); Claude Desktop pending (no app on founder's machine); the 9 Dec web pass has no screenshot of its own |
 
 ## What I would do differently
 
 I would write the eval set from real customer questions in the pilot logs, not only from the tool list: the tool list gives coverage, the customer gives realism.
+
+
+## Practice questions
+
+- Score: 11/11 - answered on my own, without AI (13 Dec 2026).
+- Misses: none.
 
 ## Reflection
 

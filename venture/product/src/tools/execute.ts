@@ -243,8 +243,13 @@ async function runToolCall(
           data: {
             period: a.period,
             status,
+            // Exceptions use the same threshold filter as list_exceptions
+            // and the review screen; open questions have no store yet, so 0
+            // matches what list_open_questions reports.
             openQuestions: 0,
-            exceptions: 0,
+            exceptions: rows.filter((r) =>
+              needsApproval(r.amount, r.currency),
+            ).length,
             asOf: new Date().toISOString().slice(0, 10),
           },
           correlationId,

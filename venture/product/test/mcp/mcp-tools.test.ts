@@ -13,7 +13,11 @@ import {
   runAskBooks,
   type BooksQuery,
 } from "../../src/tools/ask-books";
-import { callMcpTool, createLedgerMcpServer } from "../../src/mcp/server";
+import {
+  callMcpTool,
+  claudeAppDomain,
+  createLedgerMcpServer,
+} from "../../src/mcp/server";
 import type { Session } from "../../src/tenant";
 
 /**
@@ -533,5 +537,57 @@ describe("expired / invalid auth session", () => {
       store,
     );
     expect(ctx).toBeNull();
+  });
+});
+
+describe("claudeAppDomain: one sandbox origin per host", () => {
+  it("keeps the production origin Claude already validated", async () => {
+    expect(
+      await claudeAppDomain(
+        "https://ledger-desk-product.learn-mcp-step-01.workers.dev/mcp",
+      ),
+    ).toBe("521a4c028602f727ef1ab6cd12f2424e.claudemcpcontent.com");
+  });
+
+  it("derives a different origin for staging", async () => {
+    const staging = await claudeAppDomain(
+      "https://ledger-desk-staging.cloud-afternoon.workers.dev/mcp",
+    );
+    expect(staging).toBe(
+      "7adca5deda889efde44ee4072e272df7.claudemcpcontent.com",
+    );
+    expect(staging).not.toBe(
+      "521a4c028602f727ef1ab6cd12f2424e.claudemcpcontent.com",
+    );
+  });
+
+  it("ignores a query string on the request URL", async () => {
+    expect(
+      await claudeAppDomain(
+        "https://ledger-desk-staging.cloud-afternoon.workers.dev/mcp?session=1",
+      ),
+    ).toBe("7adca5deda889efde44ee4072e272df7.claudemcpcontent.com");
+  });
+});
+
+describe("get_close_status agrees with list_exceptions", () => {
+  it("counts the period's above-threshold rows instead of reporting zero", async () => {
+    const { door } = doorAlpha();
+    const ctx = {
+      companyId: A.companyId,
+      userId: A.ownerId,
+      role: "owner" as const,
+    };
+    const status = await executeTool(door, ctx, "get_close_status", {
+      period: "2026-11",
+    });
+    const list = await executeTool(door, ctx, "list_exceptions", {
+      period: "2026-11",
+    });
+    const sData = status.data as { exceptions: number; openQuestions: number };
+    const lData = list.data as { exceptions: unknown[] };
+    expect(lData.exceptions.length).toBeGreaterThan(0);
+    expect(sData.exceptions).toBe(lData.exceptions.length);
+    expect(sData.openQuestions).toBe(0);
   });
 });

@@ -118,6 +118,8 @@ export interface CreateLedgerMcpServerOptions {
   ctx: TenantContext;
   /** HMAC secret for signed approval links; never logged. */
   approvalSecret: string;
+  /** The request's own URL; derives each host's Claude app sandbox origin. */
+  serverUrl?: string;
   execute?: ExecuteOptions;
   /** Plans page on our own site; defaults to DEFAULT_PLANS_URL. */
   plansUrl?: string;
@@ -128,10 +130,24 @@ export interface CreateLedgerMcpServerOptions {
 /**
  * Claude sandbox origin for this connector: first 32 hex of SHA-256 of the
  * server URL + `.claudemcpcontent.com`. Hosts that ignore `ui.domain` use
- * their default per-conversation origin; Claude validates this value when set.
+ * their default per-conversation origin; Claude validates this value when
+ * set, so it is derived from the request's own URL - staging and production
+ * each get their own origin. A hardcoded production origin made Claude
+ * refuse the review screen on staging (manual pass, 2026-12-12).
  */
-export const CLAUDE_APP_DOMAIN =
-  "521a4c028602f727ef1ab6cd12f2424e.claudemcpcontent.com";
+export async function claudeAppDomain(serverUrl: string): Promise<string> {
+  const u = new URL(serverUrl);
+  const canonical = `${u.origin}${u.pathname}`;
+  const digest = await crypto.subtle.digest(
+    "SHA-256",
+    new TextEncoder().encode(canonical),
+  );
+  const hex = Array.from(new Uint8Array(digest))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("")
+    .slice(0, 32);
+  return `${hex}.claudemcpcontent.com`;
+}
 
 function logCall(
   ctx: TenantContext,
@@ -415,7 +431,9 @@ export function createLedgerMcpServer(
           _meta: {
             ui: {
               // Claude validates this sandbox origin when present.
-              domain: CLAUDE_APP_DOMAIN,
+              ...(options.serverUrl
+                ? { domain: await claudeAppDomain(options.serverUrl) }
+                : {}),
             },
           },
         },
@@ -438,7 +456,13 @@ export function createLedgerMcpServer(
           uri: DASHBOARD_UI_URI,
           mimeType: RESOURCE_MIME_TYPE,
           text: DASHBOARD_BUNDLE_HTML,
-          _meta: { ui: { domain: CLAUDE_APP_DOMAIN } },
+          _meta: {
+          ui: {
+            ...(options.serverUrl
+              ? { domain: await claudeAppDomain(options.serverUrl) }
+              : {}),
+          },
+        },
         },
       ],
     }),

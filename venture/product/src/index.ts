@@ -457,6 +457,7 @@ const mcpHandler = createMcpHandler(
       door: doorFor(ctx.companyId),
       ctx,
       approvalSecret: "",
+      serverUrl: request?.url,
       plansUrl: runtimeEnv.PLANS_URL ?? DEFAULT_PLANS_URL,
       ...(runtimeEnv.STRIPE_SECRET_KEY
         ? {
