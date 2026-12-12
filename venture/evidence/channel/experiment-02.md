@@ -1,6 +1,6 @@
 # Experiment 02 - what keeps a bookkeeper referring
 
-**Status: RUNNING (Deal A only) — first reply 2026-12-10. Hypothesis and measure were written before it ran. Revised 2026-12-10 after the founder's critique (n=2 cannot settle it; money offers never go out without the founder's eye).**
+**Status: RUNNING, PARTIAL (Deal A only) — first reply 2026-12-10. Hypothesis and measure were written before it ran. Revised 2026-12-10 after the founder's critique (n=2 cannot settle it; money offers never go out without the founder's eye). Deal A accepted soft with 0 introductions so far; Deal B (the money offer) not sent — re-ask by 2026-12-24; the directional window has not closed, so there is no confirming number yet.**
 
 - **Channel:** bookkeeper referral.
 - **Hypothesis:** A bookkeeper who keeps the client relationship and gets a free reviewer seat refers more shops than one offered only cash. (Written before running: I expect the relationship-preserving offer to win, because INT-08 said owners trust their bookkeeper and replace them only after serious mistakes.)

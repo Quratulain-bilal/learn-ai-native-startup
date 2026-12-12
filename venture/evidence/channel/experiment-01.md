@@ -1,6 +1,6 @@
 # Experiment 01 - the direct ask
 
-**Status: RUNNING — first replies 2026-12-10. Hypothesis and measure were written before it ran. Revised 2026-12-10 after the founder's critique (split channel failure from product failure; added the responsibility and permission clauses).**
+**Status: RUNNING, PARTIAL — first replies 2026-12-10. Hypothesis and measure were written before it ran. Revised 2026-12-10 after the founder's critique (split channel failure from product failure; added the responsibility and permission clauses). The yes-count is met (1 of 2: INT-07 yes, INT-08 not yet); the confirming half — two shops' records through the governed door by 2027-01-09 — is still open, so this experiment has no final number yet.**
 
 - **Channel:** bookkeeper referral.
 - **Hypothesis:** Of the two bookkeepers interviewed (INT-07, 7 shops; INT-08, 10-12 shops), at least one agrees to a 30-day trial with two of their shops, using Ledger Desk for the close while keeping the client relationship.

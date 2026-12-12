@@ -1,6 +1,6 @@
 ﻿# Experiment 03 - the happy customer's warm intro
 
-**Status: PLAN ONLY - hypothesis and measure written before it runs. Revised 2026-12-10 after the founder's critique (fear of replacement; gated on a system-signed close).**
+**Status: PARTLY RUN - hypothesis and measure written before it ran. Revised 2026-12-10 after the founder's critique (fear of replacement; gated on a system-signed close). The demo ran on 2026-12-11 with the owner's permission on the product's demo company (precondition not met - see the honest note below); the short confirming number (permission + demo call) is met, the long half (the munshi's records through the door by 2027-01-09) is still open, so the experiment has no final result yet.**
 
 - **Channel:** bookkeeper referral (the first hop of it: shop owner to their own munshi).
 - **Precondition, checked before anything is sent:** pilot-01's close is **signed in the system** - not hand-made in the register. As of 2026-12-10 the close has not been tested end to end in the product. **Honest note (2026-12-11): the demo with the munshi ran anyway, after the owner's permission, on the product's demo company - the precondition was not met. The one truthful description everywhere: pilot-01's close was hand-made by the founder and signed by the owner; it is not a system-signed close.**

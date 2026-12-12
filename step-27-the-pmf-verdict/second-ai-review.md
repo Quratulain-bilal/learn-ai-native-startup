@@ -15,6 +15,7 @@ Independent review of `venture/docs/pmf-verdict.md`, given without Claude's grad
 **Accepted and folded into `pmf-verdict.md`:**
 - Timeline corrected again (2026-12-11): the earlier fix was wrong - it changed the dates instead of the claim. The real dates: targets 8 Dec (metrics.md commit), contracts 9 Dec, first conversation 8 Dec, verdict 10 Dec, about two days of use. The "four weeks" claim is withdrawn.
 - Day-7 changed from "100% pass" to "not reached yet" (day 7 = 16 Dec); owners' continued use reported as counts only.
+- "Weekly use" and "six uses over three weeks" withdrawn (2026-12-12): that framing predates the corrected timeline. The real window is 8-10 December (about two days), n=2, so use is reported as counts on the days in question. The reviewer's actual point stands for the days observed - the lookups were same-day.
 - Case against strengthened with all four parts (behaviour vs words, polite deferral, different product / free register competitor, pilot bias).
 - "Unprompted" softened: the price condition came in reply to the price question, given independently by both.
 - The register-survives causal story relabelled as a hypothesis, tested by a new register-share measure.
