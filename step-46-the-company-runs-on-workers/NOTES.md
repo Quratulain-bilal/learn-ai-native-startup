@@ -23,7 +23,7 @@
 | Escalation reaches a named role within a stated time | SLA per contract; deadline in code; claim only by that role; overdue listed (tests) | ✅ |
 | Internal workers run as my own company's tenant, no customer data beyond the contract | `INTERNAL_TENANT`; contract data-class tests; per-company memory test | ✅ |
 | A real week away, logged | **not taken yet** - it needs five real working days with me unreachable | ⏳ |
-| Tagged `step-45-done` and pushed | waits on the week away | ⏳ |
+| Tagged and pushed | waits on the week away - the tag is `step-46-done-v2` after it (the old-number `step-46-done` is enterprise-ready, never moved) | ⏳ |
 
 ## What I would do differently
 

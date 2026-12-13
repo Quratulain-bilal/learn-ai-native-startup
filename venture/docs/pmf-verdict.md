@@ -21,7 +21,7 @@ Targets are frozen in `venture/docs/metrics.md` (step 25); they are not renegoti
 
 | Measure | Target (metrics.md) | Result | Source |
 | --- | --- | --- | --- |
-| Activation (signed close within 14 days) | 60% | **1 of 2 = 50%** (n=2) | pilot-01 signed 2026-12-09; pilot-02's close never happened in the system (done by hand in the register) |
+| Activation (signed close within 14 days) | 60% | **1 of 2 = 50%** (n=2) | pilot-01's close was signed 2026-12-09 - hand-made by the founder and signed by the owner, not a system-signed close; pilot-02's close never happened in the system (done by hand in the register) |
 | Day 7 retention | 50% | **not reached yet** (day 7 = 2026-12-16) | activation 2026-12-09; both shops still use it after two days (n=2), but the Day-7 window opens at the sign-off |
 | Day 30 retention | 40% | **not reached yet** | first activation 2026-12-09 |
 | Revenue - paid closes | >= 3 | **0** | no invoice paid |
@@ -71,7 +71,7 @@ Numbers that missed (against frozen targets): **activation 50% < 60%**, **revenu
 
 1. **Is one segment responding differently?** No evidence of a split, and n=2 cannot show one. The general store (pilot-01) and the cloth shop with 8-10 udhaar customers (pilot-02) behaved the same: use on the days in question (n=2), register kept, price declined with the same condition. If anything, the cloth shop's heavier udhaar load makes it the more promising segment - but that is a hypothesis for cycle 4, not a finding.
 2. **Positioning or product?** Product, with one positioning question left open. Both owners understood the offer, used it and named what they would pay for; nobody was confused about what it does. What blocked them is what the product still cannot do: write a multi-item sale, show udhaar coming back per customer, accept a receipt photo, and carry the close instead of the register. Open: the value pilot-02 would pay for is udhaar and "kitna bacha", while we sell a monthly close - so cycle 4 tests whether the wedge is the close or the udhaar ledger (new shops plus a lower/udhaar-only price option) rather than assuming it.
-3. **What would have to be true for the next cycles to reach the targets, and is that plausible?** (a) Sales and repayments entered in the product, not the register - `record_sale` and the new udhaar sheet are built; a repayment tool is next. (b) A close finished and signed in the system by pilot-02 - plausible; pilot-01 already did it. (c) One owner paying PKR 5,000 for a close once sales and udhaar are right - both said they would consider it at exactly that point, so this is testable within two weeks. (d) One unprompted referral - follows from (a)-(c), cannot be forced. All four are plausible; none is guaranteed, and two weeks of cycle 4 decides whether they are.
+3. **What would have to be true for the next cycles to reach the targets, and is that plausible?** (a) Sales and repayments entered in the product, not the register - `record_sale` and the new udhaar sheet are built; a repayment tool is next. (b) A close finished and signed in the system by pilot-02 - plausible; pilot-01's close was hand-made and signed by the owner, not system-signed, so no close has run through the system yet. (c) One owner paying PKR 5,000 for a close once sales and udhaar are right - both said they would consider it at exactly that point, so this is testable within two weeks. (d) One unprompted referral - follows from (a)-(c), cannot be forced. All four are plausible; none is guaranteed, and two weeks of cycle 4 decides whether they are.
 
 ## 7. The decision
 

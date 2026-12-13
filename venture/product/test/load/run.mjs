@@ -282,7 +282,8 @@ console.log(
 
 function writeResults(r) {
   const dir = dirname(fileURLToPath(import.meta.url));
-  const out = join(dir, "results.json");
+  // One file per run, named by its start time - a later run never overwrites an earlier one.
+  const out = join(dir, `results-${r.startedAt.slice(0, 16).replace(/:/g, "")}.json`);
   writeFileSync(out, JSON.stringify(r, null, 2));
   return out;
 }

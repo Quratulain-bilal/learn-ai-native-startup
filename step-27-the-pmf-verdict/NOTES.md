@@ -2,7 +2,7 @@
 
 **Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
 
-> **Defence 4 recording:** https://drive.google.com/file/d/1KvwJbIYc0u7bqyCYAvenByXsbzb2tt51/view?usp=sharing (recorded 2026-12-11; tagged `step-27-done` by founder decision)
+> **Defence 4 recording:** https://drive.google.com/file/d/1KvwJbIYc0u7bqyCYAvenByXsbzb2tt51/view?usp=sharing (recorded 2026-12-11; re-recorded 2026-12-12 from the corrected cards, commit `8d8963d`; tagged `step-27-done` by founder decision)
 
 **Done when:** `venture/docs/pmf-verdict.md` has all seven sections - each number against its step 25 target, the Sean Ellis result with its sample size, the effort test, the verified autonomy rate against the baseline, the strongest case against with my answer, the three diagnostic questions if numbers missed, and the decision with what would reverse it; a second AI reviewed it; Defence 4 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-27-done` and pushed.
 
@@ -28,7 +28,7 @@
 
 **For launching now (the opposite of my verdict):** two shops use it every week, both name the same real value (udhaar in one place), and both put a price on the exact gap we just closed with `record_sale` and the new sheet. Waiting another month builds for two people while the ask is in front of us; the cheaper, braver move is to lean into the udhaar wedge now, price it low, and let the market answer instead of the calendar. Every week of "adjust" is a week the register stays the system of record anyway.
 
-**My answer:** the market has not said yes yet - it said "maybe, when it works". Zero payers, no signed close in the system for pilot-02, and both predicting a return to the register at month end are behaviour, while "we would pay when X works" is words. The number that would change my mind is the one the second AI named: **an owner paying real PKR without being asked a second time** - until then, launch is hope with a budget.
+**My answer:** the market has not said yes yet - it said "maybe, when it works". Zero payers, no close in the system for either pilot (pilot-01's was hand-made and signed by the owner), and both predicting a return to the register at month end are behaviour, while "we would pay when X works" is words. The number that would change my mind is the one the second AI named: **an owner paying real PKR without being asked a second time** - until then, launch is hope with a budget.
 
 **Decision (recorded):** stay with **adjust and run more cycles**, harder form; reassess 31 Dec.
 

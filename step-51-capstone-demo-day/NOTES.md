@@ -2,9 +2,9 @@
 
 **Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
 
-> **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; tagged `step-50-done` by founder decision)
+> **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; re-recorded 2026-12-12 from the corrected cards, commit `8d8963d`; tagged `step-50-done` by founder decision)
 
-**Defence 7 (Demo Day recording):** linked above (2026-12-11).
+**Defence 7 (Demo Day recording):** linked above (re-recorded 2026-12-12).
 
 **Done when:** `scale-gate.md` answers all three parts with evidence and a second AI reviewed it; `evidence-trail.md`, `three-questions.md`, `universal-ai-application.md`, `next-90-days.md` and `traction.md` are written from evidence; the Demo Day recording (up to ten minutes) is linked; the required-reading paragraph is in NOTES; tagged `step-50-done` and pushed.
 

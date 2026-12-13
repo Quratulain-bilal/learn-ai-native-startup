@@ -2,7 +2,7 @@
 
 **Run:** 2026-12-11, 23:12:00–23:14:00 UTC (120 seconds wall)
 **Target:** staging worker `ledger-desk-staging` (`https://ledger-desk-staging.cloud-afternoon.workers.dev`), version `247428fc-c247-4ceb-886b-fc31389cb517`
-**Runner:** `test/load/run.mjs`, raw metrics in `test/load/results.json`
+**Runner:** `test/load/run.mjs`. Raw metrics are kept per run under their date: the raw file of the run above (2026-12-11 23:12 UTC) was overwritten by a later run before it was renamed, and the committed `test/load/results-2026-12-12T0603.json` is that later run (started 2026-12-12 06:03 UTC, same staging worker and runner: verify p50 2,903 ms, burst p50 502 ms with all 100 closes started in 5.6 s, sustained p95 595 ms, isolation p95 515 ms, 0 errors in all four phases). From now on each run is committed under its own dated name.
 **Model cost of the run: $0** (no model calls — tools and Workflows only). Budget cap was $0, approved by the founder before the run. Actual cost: $0.
 
 This run is a **database** load test, not only a platform one: the 100 load companies read and write through the `native-neon` adapter over `NEON_DATABASE_URL`, their membership is re-checked in Neon, and the 10,000 rows live in Postgres. Every other company keeps the in-memory fake door.

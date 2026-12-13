@@ -1,6 +1,6 @@
 ﻿# Funnel - step 41
 
-> **Status: partly filled from `venture/evidence/channel/outreach-tracker.csv` (2026-12-11).** The three experiments are still running: 2 bookkeepers contacted, both replied, no shop has started a trial yet. Update only from the tracker and usage data - never from memory or a model's guess.
+> **Status: partly filled from `venture/evidence/channel/outreach-tracker.csv` (2026-12-11).** The experiments are partial, as their own files say: 01 RUNNING, PARTIAL (confirming numbers due 2027-01-09), 02 RUNNING, PARTIAL (Deal B re-ask by 2026-12-24), 03 PARTLY RUN (demo held 2026-12-11; long half due 2027-01-09). 2 bookkeepers contacted, both replied, no shop has started a trial yet. Update only from the tracker and usage data - never from memory or a model's guess.
 
 ## The funnel for the bookkeeper-referral channel
 
