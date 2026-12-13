@@ -70,6 +70,6 @@ Provider bill totals for last month (pasted from the dashboards, 2026-12-09):
 
 **Reconciliation:**
 
-- The statement's model line for the demo month is .0504 - against a Groq bill of . That is a 100% difference, over the 5% rule, and here is the explanation: the demo rows carry ASSUMED per-call prices, not billed amounts, and the Groq account had no billable usage last month (eval runs stayed in the free tier). The statement is arithmetic on assumed prices; the bill is the fact, and the bill says zero.
+- The statement's model line for the demo month is $0.0504 (three demo shops at $0.0168 each) - against a Groq bill of $0. That is a 100% difference, over the 5% rule, and here is the explanation: the demo rows carry ASSUMED per-call prices, not billed amounts, and the Groq account had no billable usage last month (eval runs stayed in the free tier). The statement is arithmetic on assumed prices; the bill is the fact, and the bill says zero.
 - Consequence, stated plainly: the cost lines in this document are assumptions until real model calls are billed. Once they are, the model line must be priced from the actual Groq rates and checked against the invoice every month - the code already supports it (modelBillMicroUsd in reports/contribution.ts warns when the difference exceeds 2%).
-- Runtime and platform costs ( +  in the statement) are likewise assumptions: the Cloudflare bill is  on the Free plan today.
+- Runtime and platform costs ($0.000000 runtime per customer and $2 worker running + $1 platform for the fleet month, both in the statement) are likewise assumptions: the Cloudflare bill is $0 on the Free plan today.

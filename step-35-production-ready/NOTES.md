@@ -9,8 +9,8 @@
 ## What was built, in order
 
 1. **Load test** - `test/load/run.mjs` against staging, ten times the pilot segment's monthly volume: 100 made-up companies (`co-load-001..100`) x 100 entries, 100 closes started at once, then 4,000 sustained MCP calls at concurrency 50 (60/20/10/10 mix of `list_transactions` / `ask_books` / `record_expense` / `get_close_status`), then an isolation re-read.
-2. **What held:** 0 errors, 0 isolation leaks, p95 609 ms, p99 778 ms, ~107 requests/second, 4,504 calls total. Model cost $0 (no model calls; budget cap $0 agreed first).
-3. **What broke first, and the fixes:** the staging deploy stole production's `monthly-close` Workflow (Workflow names are unique per account) - staging renamed to `monthly-close-staging`; load companies failed the door's authority re-check - the seed now adds each member to both the outer membership store and the door's own authority table. Both recorded in `docs/load-report.md`.
+2. **What held** (recorded run 2026-12-11, `docs/load-report.md`): 0 errors in 4,204 calls, 0 isolation leaks; 100/100 closes started at once in 5.3 s; the sustained month at 10x (4,000 calls at concurrency 50) ran at 37.3 requests/second with p95 530 ms and p99 722 ms; every one of the 100 load companies read exactly its own 100 rows. Model cost $0 (no model calls; budget cap $0 agreed first).
+3. **What broke first, and the fixes** (all in `docs/load-report.md`): four failures while bringing the 11 December run up - the deploy landed on a host the runner did not name, `NEON_DATABASE_URL` was not bound to the worker, `dsor_intents` had no `intent_id` column (migration `0044_dsor_intents_intent_id.sql`), and the seed ran at module scope, which Workers forbids; each was fixed and verified before the recorded run. The 9 December run's earlier findings still stand: staging needs its own Workflow name (`monthly-close-staging`), and the seed must write the membership the door re-checks.
 4. **Traces and logs** - `observability.traces.enabled` on both workers; a custom span `mcp.tool`; every log line carries `correlationId` + `traceId` and no record contents; the correlation ID is echoed in `structuredContent` so a client-visible ID and the worker log are the same string. A live three-way join was captured (corr-1796814303924-1 / traceId 05f42766a0e883355e7c64f0bd35ac9d).
 5. **Service levels** - `docs/service-levels.md`: 3 SLIs measured from usage rows (reads, record_expense, close), symptom-only alerts (no cause alerts), `durationMs` added to usage rows, and an end-to-end trace walkthrough.
 6. **Restore drill** - `docs/restore-drill.md`: migrations 0025-0033 applied to the Neon production branch (it was empty before), made-up seed, point-in-time restore to a new branch via the Neon API, every row count and co-drill-shop's month matched exactly. Honest note: "yesterday" was impossible - the DB had no tables until the drill.
@@ -21,8 +21,8 @@
 
 ## Honest limits (kept, not hidden)
 
-- The load run's entry path still ran the in-memory fake adapter: the Neon adapter exists as code but is not bound into the request path. Fixing that needs settings/membership persistence; it is open and written down in `docs/load-report.md`.
-- Usage rows for the SLIs come from the in-memory stand-in until the Neon `usage_rows` table is wired into every path.
+- The 11 December run put its 100 load companies on the Neon adapter (`NEON_DATABASE_URL` bound, membership re-checked in Neon, 10,000 rows in Postgres); every other company still keeps the in-memory fake door. Row-level security is enabled but not forced on this database - the connection role is `neondb_owner`, which bypasses RLS - so the isolation this run proved is the door's `WHERE company_id` plus the membership re-check, not the database wall (`docs/debt-audit.md`, D2 and D4).
+- Usage rows persist to Neon on every face since 12 December (`NeonUsageStore`); the memory store remains only where `NEON_DATABASE_URL` is absent (production until the cutover), and the SLI table only holds rows from 12 December onwards (`docs/service-levels.md`).
 - The incident drill had one follower (a friend), not a real on-call team.
 - tsc clean; 346 tests passed / 1 skipped at this step (the suite has grown since).
 
