@@ -42,6 +42,8 @@ New tags after the sync use the current numbers; where the plain name was alread
 | `step-29-done` | 2026-12-09 | `25ae8f3` | Number unchanged by the sync. |
 | `step-30-done` | 2026-12-09 | `205eda9` | Number unchanged by the sync. |
 | `step-31-done` | 2026-12-09 | `ad18301` | Made before the 11 Dec sync: it meant step 31 at the time (search-by-meaning). The folder with number 31 is now a different step. |
+| `step-31-done-v2` | 2026-12-13 | `fbea032` | Added under the current number: the new step 31 (keep-personal-data-in-its-place) on the free-plan path; its NOTES still said "no tag yet" at this commit. Kept, never moved. |
+| `step-31-done-v3` | 2026-12-13 | `d4cf92b` | Added minutes later: the NOTES line records the tag - the tag a grader should check out. The container and live golden-set accuracy stay named gaps until a paid plan. |
 | `step-32-done-v2` | 2026-12-13 | `54f1eef` | Current-number tag: the work was finished as old step 31 (`step-31-done`, never moved). |
 | `step-32-done` | 2026-12-09 | `3c30648` | Made before the 11 Dec sync: it meant step 32 at the time (security-and-compliance-as-product). The folder with number 32 is now a different step. |
 | `step-33-done-v2` | 2026-12-13 | `54f1eef` | Current-number tag: the work was finished as old step 32 (`step-32-done`, never moved). |
