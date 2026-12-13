@@ -30,3 +30,9 @@
 - Score: 9/10 - answered on my own, without AI (13 Dec 2026).
 - Miss: Q6 - Domain 3, Market Entry and Defensibility (3.1 Market Entry with the PPP Strategy); re-read "Key concepts".
 
+## Reflection
+
+- **What I learned:** a channel is chosen by repeated, specific evidence, not by the number of channels - only the bookkeeper channel had it.
+- **What was hard, and how I got past it:** the experiments need real weeks with real bookkeepers and the outreach needs sign-in, so the honest move was the HOLD note and no tag, never invented numbers.
+- **What I will learn next on my own:** reading a funnel and a CAC calculation from my own tracker once the experiments close (confirming numbers due 2027-01-09).
+

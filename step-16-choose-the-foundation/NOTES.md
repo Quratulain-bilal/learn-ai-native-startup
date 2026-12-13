@@ -39,14 +39,26 @@
 - Finish the `venture/docs/foundation-memo.md` gloss and submit; already written but not yet shared with the expert for sign‑off.
 - Add a reflection line in `step-16-choose-the-foundation/NOTES.md` (what you learned, what was hard, what you will learn next on your own) before tagging.
 
-**Reflection**: maine Pi Durable par decision liya kyunki iski kill test pass hui (run resume ho jata hai, tool duplicate nahi chalta), jabki SDK kill test main run lose ho jata tha kyunki maine koi durable log nahi banaya tha. Future m agar SDK durable sessions lay aye ya volume badhta hai to choice badh sakti hai. Current stack (Cloudflare Durable Objects + Neon + Workflows) academy ke reference stack se match karta hai aur maine 50 steps tak leke chala hua hai.
-
-- Tag `step-16-done` and push after the above.
+- Tag `step-16-done` and push after the above. (Tagged 2026-12-05.)
 
 The rest of the academy continues with step 17 (architecture scope and claude.md).
+
+## Gilsdorf grades (written from the record on 2026-12-13, not at the time)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Two workers, one spec | A | Same spec and the same read-only tool in both; 6 tests (3 Pi + 3 SDK) in the Workers runtime on a scripted model, no key. |
+| Kill mid-run | A | Pi Durable resumed and refused a duplicate request ID; the SDK run was lost - recorded honestly, and it drove the choice. |
+| Economy model + golden questions | A | 5 golden questions, PKR 0.03 / 0.04 per job measured, 5/5 each after the recorded prompt fix. |
+| Foundation memo | A- | Priced with the step 13 job mix, all crash findings, crossover ~370 closes/month; the expert sign-off is still not recorded. |
+| Order: spec before code | B | The spec draft existed first but the code came before the spec was committed; the order is recorded honestly instead of hidden. |
 
 ## Practice questions
 
 - Score: 11/11 - answered on my own, without AI (13 Dec 2026).
 - Misses: none.
+
+## Reflection
+
+**Reflection**: maine Pi Durable par decision liya kyunki iski kill test pass hui (run resume ho jata hai, tool duplicate nahi chalta), jabki SDK kill test main run lose ho jata tha kyunki maine koi durable log nahi banaya tha. Future m agar SDK durable sessions lay aye ya volume badhta hai to choice badh sakti hai. Current stack (Cloudflare Durable Objects + Neon + Workflows) academy ke reference stack se match karta hai aur maine 50 steps tak leke chala hua hai.
 

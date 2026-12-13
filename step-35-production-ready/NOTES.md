@@ -1,6 +1,6 @@
 # Step 35: Production Ready - NOTES
 
-> Numbering note: this was step 34 before the 2026-12-11 upstream sync added a new step 31. The old tag `step-34-done` stays as it was; this folder is now `step-35-production-ready`.
+> Numbering note: this was step 34 before the 2026-12-11 upstream sync added a new step 31. The old tag `step-34-done` stays as it was; this folder is now `step-35-production-ready`, and its current-number tag is `step-35-done-v2` (see `TAG-MAP.md`).
 >
 > **Defence 5 recording:** https://drive.google.com/file/d/1oe0XnYtSuFa75Ylir8b_VeQfa-_98FES/view?usp=sharing (recorded 2026-12-11; tagged `step-34-done` by founder decision)
 
@@ -26,6 +26,18 @@
 - The incident drill had one follower (a friend), not a real on-call team.
 - tsc clean; 346 tests passed / 1 skipped at this step (the suite has grown since).
 
+
+## Gilsdorf grades (written from the record on 2026-12-13, not at the time)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Load at 10x on the real path | A | 4,204 calls, 0 errors, 0 isolation leaks, Neon on the path for all 100 load companies; the limits (RLS not forced) are named in the report. |
+| Traces and logs | A | One correlation ID joins the client response and the worker log; no record contents in log lines. |
+| Service levels | A- | 3 SLIs from usage rows with symptom-only alerts; rows persist since 12 December, after this step. |
+| Restore | A | Point-in-time restore to a new branch; every row count and one company's month matched. |
+| Runbook + incident drill | A | 5 incidents; a follower found 16 gaps from the runbook alone, all addressed. |
+| Status page and cross-tenant suite | A | Status page live and linked; the suite passes and the load companies saw only their own rows. |
+| Delivery | pass | Defence 5 recorded 2026-12-11 (link at the top of this file). |
 
 ## Practice questions
 

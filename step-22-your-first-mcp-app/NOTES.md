@@ -128,14 +128,6 @@
 - Score: 10/10 - answered on my own, without AI (13 Dec 2026).
 - Misses: none.
 
-## Reflection
-
-**What I learned:** A screen is just another door — every click must re-enter the same role-checked tool path as a text tool call, and "hidden" only keeps a tool out of the model's sight, never out of the server's checks. Splitting a pure view from the interactive React component was the difference between a testable screen and an "Invalid hook call" wall in the workers pool.
-
-**What was hard and how I got past it:** SSR of the interactive component broke under vitest-pool-workers. I extracted `ReviewScreenView` (no hooks) for tests and kept hooks only in the bundle entry. The root `.gitignore` `dist/` rule was silently eating the built screen — fixed with a narrow un-ignore. Regenerating `review-bundle.ts` from the build script removed a manual-copy footgun.
-
-**What I will learn next on my own:** How Claude Desktop and ChatGPT actually surface MCP Apps resources and `_meta.ui` in their UIs, and how to capture honest host screenshots once a live connector is running.
-
 ## What remains / next
 
 - [x] docs/screens.md design
@@ -154,3 +146,11 @@
 - [x] Tag `step-22-done` and push
 
 Junk left untracked on purpose: `_`, `codex`, `venture/product/src/mcp-connector.ts`.
+
+## Reflection
+
+**What I learned:** A screen is just another door — every click must re-enter the same role-checked tool path as a text tool call, and "hidden" only keeps a tool out of the model's sight, never out of the server's checks. Splitting a pure view from the interactive React component was the difference between a testable screen and an "Invalid hook call" wall in the workers pool.
+
+**What was hard and how I got past it:** SSR of the interactive component broke under vitest-pool-workers. I extracted `ReviewScreenView` (no hooks) for tests and kept hooks only in the bundle entry. The root `.gitignore` `dist/` rule was silently eating the built screen — fixed with a narrow un-ignore. Regenerating `review-bundle.ts` from the build script removed a manual-copy footgun.
+
+**What I will learn next on my own:** How Claude Desktop and ChatGPT actually surface MCP Apps resources and `_meta.ui` in their UIs, and how to capture honest host screenshots once a live connector is running.

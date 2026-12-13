@@ -35,10 +35,26 @@
 - [ ] `Tenant isolation:` checklist entry belongs to step 20 (this step changes no tenant code)
 - [ ] Tag `step-17-done` and push
 
-**Reflection:** is step maine likha hai ke har session file se shuru hota hai, chat se nahi — isliye maine architecture, scope aur spec ko likhwaya pehle aur code baad mein. Sab se mushkil cheez scope ke against khara hona tha: voice notes jaisi cheezein acchi lagti hain lekin evidence rule ne roka, aur maine usay decision-log mein likha. Agla seekhne wala topic DSoR specification hai — uske sections ka pipeline maine abhi sirf summary mein likha hai, asli detail step 18 mein khud banate waqt parhunga.
+## Gilsdorf grades (written from the record on 2026-12-13, not at the time)
+
+| Area | Grade | Evidence |
+| --- | --- | --- |
+| Slice chosen and written down | A | One month of books kept and closed end to end (tell, ask, close Workflow); payroll, tax and a second country wait in `scope.md`. |
+| CLAUDE.md architecture | A | Seven decisions with a reason each, four trade-offs accepted, a seven-item never list, under 120 lines. |
+| Four layers / six layers map | A | Every part marked slice or later; both faces call one core; the three records named. |
+| Scope + evidence rule | A | Six tempting features wait with reasons; the rule refused voice-note transcription and the refusal is logged. |
+| Spec failure cases | A | Nine cases written before the slice code. |
+| Data permission | A- | Five data kinds and a drafted request; no pilot has replied yet (honest limit). |
+| Expert sign-off | pending | The spec and failure cases await the expert's review. |
 
 ## Practice questions
 
 - Score: 10/11 - answered on my own, without AI (13 Dec 2026).
 - Miss: Q6 - Domain 4, Building Universal AI Applications (4.6 The Three Governed Records); re-read "Key concepts".
+
+## Reflection
+
+- **What I learned:** har session file se shuru hota hai, chat se nahi - isliye architecture, scope aur spec code se pehle likhe gaye.
+- **What was hard, and how I got past it:** scope ke against khara hona - voice notes jaisi acchi cheez evidence rule ne roki, aur wo refusal decision log mein hai.
+- **What I will learn next on my own:** DSoR specification - abhi sirf summary; asli detail step 18 mein khud banate waqt parhunga.
 

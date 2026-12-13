@@ -17,11 +17,6 @@
 - Score: 11/11 - answered on my own, without AI (13 Dec 2026).
 - Misses: none.
 
-## Reflection
-
-- What I learned:
-- What was hard and how I got past it:
-- What I will learn next on my own:
 ## Progress 2026-12-09
 
 - Lessons read: 20.10, 20.15, 20.7 (20.4/20.5 refreshed from step 22).
@@ -31,3 +26,9 @@
 - Intent eval: evals/intents.jsonl (20 intents, 3 no-screen) + build-intents.mjs + promptfooconfig.intents.openai.yaml (gpt-4o) and .claude.yaml. Score: **18/20**. Misses explained: (1) 'what to fix before closing' -> model called list_open_questions (the same list as text; the screen adds click-through); (2) 'top 5 suppliers in a table' -> ask_books (it already computes supplier totals as text). Description changes made during tuning: parts/query meanings in the schema, table/board/list preference in the tool description. Added to the weekly eval workflow.
 - Deployed staging (multiple) and prod (99647079).
 - Pending: claude.png / chatgpt.png / text.png (the founder's pass in Claude and ChatGPT with the screen on and off), then the co-founder question round, commit and tag.
+
+## Reflection
+
+- What I learned: the model chooses only from approved parts and fixed queries, and every value is fetched server-side as the signed-in person - a screen is a view over checked tools, never a new door.
+- What was hard and how I got past it: lifting the intent eval to 18/20 took tuning the schema's part/query meanings and the tool description, not a bigger model.
+- What I will learn next on my own: how Claude and ChatGPT surface MCP App resources, and how to capture the host screenshots honestly.

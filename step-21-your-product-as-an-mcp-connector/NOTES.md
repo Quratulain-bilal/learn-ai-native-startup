@@ -101,14 +101,6 @@ During the run I also fixed real harness bugs the misses exposed: all eval tool 
 - Score: 11/11 - answered on my own, without AI (13 Dec 2026).
 - Misses: none.
 
-## Reflection
-
-What I learned: a tool's description is a prompt — the eval misses were almost all description overlap or the harness lying about required fields, not model stupidity. Rate limits are part of eval engineering; without backoff the score looked like a model failure when it was Groq TPM.
-
-What was hard: getting from 7/20 to 18/20 meant fixing the scorer (optional fields, 429 retry) as much as rewriting descriptions. The ambiguous cases (#16–#18) will never score perfectly; documenting the tie is more honest than gaming the jsonl.
-
-What I will learn next on my own: Better Auth's MCP plugin docs end-to-end, and how Claude/ChatGPT actually surface resources and prompts in the client UI.
-
 ## What remains / next
 
 - [x] docs/mcp-tools.md design
@@ -120,8 +112,16 @@ What I will learn next on my own: Better Auth's MCP plugin docs end-to-end, and 
 - [x] Injection + cross-tenant tests
 - [x] evals/tool-selection.jsonl + score (18/20)
 - [x] Grades, reflection
-- [ ] Tag `step-21-done` and push
+- [x] Tag `step-21-done` and push
 
 Started clean after step 20. `src/mcp-connector.ts` is old local config-only junk — left untracked, not committed.
 
 The rest of the academy continues with step 22.
+
+## Reflection
+
+What I learned: a tool's description is a prompt — the eval misses were almost all description overlap or the harness lying about required fields, not model stupidity. Rate limits are part of eval engineering; without backoff the score looked like a model failure when it was Groq TPM.
+
+What was hard: getting from 7/20 to 18/20 meant fixing the scorer (optional fields, 429 retry) as much as rewriting descriptions. The ambiguous cases (#16–#18) will never score perfectly; documenting the tie is more honest than gaming the jsonl.
+
+What I will learn next on my own: Better Auth's MCP plugin docs end-to-end, and how Claude/ChatGPT actually surface resources and prompts in the client UI.
