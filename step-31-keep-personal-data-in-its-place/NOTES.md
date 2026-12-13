@@ -22,7 +22,7 @@
 - **The container is not deployed beside the Worker.** The account is on the Workers Free plan and Containers need the Paid plan; the step README's prerequisite allows running the filter locally for the evaluation and tests (done) and requires this note (this is it). Instance type when deployed: `standard-1` (1.5 GiB measured fits 4 GiB; `lite`/`basic` do not).
 - **The worker's golden-set accuracy with and without masking is not measured yet** - it needs the filter live beside the worker.
 - **End-to-end canaries per flow are not run yet**: the canary tests cover the module (a planted name never survives masking, never restores across companies), and the flows beyond the conversation entry are policy plus module, not wired end to end. The fixed-format slice's tests were committed earlier (`96fdbe8`); this work extends them.
-- **No tag yet**: `step-31-done` is taken by the old-number step, so this step tags `step-31-done-v2` when the gaps above are closed.
+- **Tagged `step-31-done-v2` on the free-plan path** (the step README's prerequisite allows running the filter locally instead of in a Container): `step-31-done` belongs to the step that was number 31 before the sync and is never moved. The named gaps stay open until a Workers Paid plan exists: the container beside the Worker, and the worker's golden-set accuracy with the filter live.
 
 ## Practice questions
 
