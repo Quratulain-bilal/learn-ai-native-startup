@@ -67,8 +67,10 @@ async function buildScreen(o) {
   }
   const shell = eval(match[1]);
 
-  const html = shell.replace(
-    "</body>",
+  // A function replacement: a string would run the minified JS through
+  // String.replace's $-patterns ($`, $&, $$), splicing the shell into the
+  // script at every match and breaking the app with a syntax error.
+  const html = shell.replace("</body>", () =>
     `<script>${js.replace(/<\/script/gi, "<\\/script")}</script></body>`,
   );
 
