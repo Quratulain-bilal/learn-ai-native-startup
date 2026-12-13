@@ -24,6 +24,12 @@ export interface ReceiptStore {
   countForCompany(companyId: string): Promise<number>;
 }
 
+/** The placeholder mapping (step 31) is personal data, so deletion reaches it too. */
+export interface DeletablePlaceholderMapping {
+  deleteForCompany(companyId: string): Promise<number>;
+  countForCompany(companyId: string): Promise<number>;
+}
+
 export interface DeletionRequest {
   companyId: string;
   requestedBy: string;
@@ -57,6 +63,8 @@ export interface DeletionStores {
   draftKeys: string[];
   phoneLinks: PhoneLinkStore;
   receipts: ReceiptStore;
+  /** Present where the privacy module stores placeholder mappings. */
+  placeholderMapping?: DeletablePlaceholderMapping;
 }
 
 const ERASED = "[erased]";
@@ -160,6 +168,19 @@ export async function deleteCustomerData(
     deleted: receiptsDeleted,
     verified: (await receipts.countForCompany(request.companyId)) === 0,
   });
+
+  // 5. The placeholder mapping (step 31): the real values behind masks.
+  if (stores.placeholderMapping) {
+    const mapping = stores.placeholderMapping;
+    const mappingDeleted = await mapping.deleteForCompany(request.companyId);
+    lineage.push({
+      store: "placeholder mapping (privacy)",
+      key: `company:${request.companyId}`,
+      action: "deleted rows",
+      deleted: mappingDeleted,
+      verified: (await mapping.countForCompany(request.companyId)) === 0,
+    });
+  }
 
   return {
     request,

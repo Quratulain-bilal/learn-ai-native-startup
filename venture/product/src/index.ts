@@ -15,6 +15,7 @@ import { neonHttpQuery } from "./neon/http-sql";
 import { seedLoadCompanies, isLoadCompany } from "./neon/load-seed";
 import { createDoorPicker } from "./neon/door-picker";
 import { NeonUsageStore } from "./neon/usage-store";
+import { deleteExpiredPlaceholders } from "./privacy/neon-store";
 import { MemoryUsageStore, type UsageStore } from "./usage";
 import {
   MemoryMembershipStore,
@@ -1098,6 +1099,14 @@ export default {
         } else {
           missing["shops closed on time"] =
             "NEON_DATABASE_URL is not on this worker - usage rows are in memory until the production cutover";
+        }
+        if (env.NEON_DATABASE_URL) {
+          // Privacy placeholder mapping: keep it no longer than the chosen 7 days.
+          try {
+            await deleteExpiredPlaceholders(neonHttpQuery(env.NEON_DATABASE_URL));
+          } catch {
+            // A failed cleanup retries on the next cron; it never blocks the brief.
+          }
         }
         const brief = buildBrief(
           {

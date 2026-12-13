@@ -23,6 +23,7 @@ Every place customer data lives or passes through, its tenant key, and how it is
 | 14 | Model providers (Groq, Workers AI) | prompts and answers sent for inference | **none we control** | per provider terms; we cannot delete their copies. âš  no tenant key |
 | 15 | Messaging platform (Meta/WhatsApp) | copies of messages on their side | their account model | per their terms; we cannot delete their copies. âš  no tenant key |
 | 16 | AI Gateway cache | cached model answers | none (cache is off: `cache_ttl` 0) | nothing cached today; purge the gateway if turned on |
+| 17 | Neon Postgres: `privacy_placeholders` (`migrations/0045_privacy_placeholders.sql`) | the real values behind masked placeholders (itself personal data) | `company_id` + RLS on `app.current_company_id`; every query passes the company as a parameter | `DELETE ... WHERE company_id = $1` (deletion scripts); the retention job deletes rows older than 7 days |
 
 ## Stores with no tenant key (honest gaps)
 

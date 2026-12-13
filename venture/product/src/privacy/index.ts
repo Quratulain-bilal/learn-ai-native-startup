@@ -10,8 +10,12 @@
  */
 
 export type PiiLabel =
+  | "private_person"
+  | "private_address"
   | "private_email"
   | "private_phone"
+  | "private_url"
+  | "private_date"
   | "private_id"
   | "account_number"
   | "secret";
@@ -88,18 +92,18 @@ export function mask(text: string, spans: PiiSpan[]): string {
  * row-level security; this is the test/local store behind the same shape.
  */
 export interface PlaceholderStore {
-  put(companyId: string, placeholder: string, value: string): void;
-  get(companyId: string, placeholder: string): string | null;
+  put(companyId: string, placeholder: string, value: string): Promise<void>;
+  get(companyId: string, placeholder: string): Promise<string | null>;
 }
 
 export class MemoryPlaceholderStore implements PlaceholderStore {
   private readonly rows = new Map<string, string>();
 
-  put(companyId: string, placeholder: string, value: string): void {
+  async put(companyId: string, placeholder: string, value: string): Promise<void> {
     this.rows.set(companyId + " " + placeholder, value);
   }
 
-  get(companyId: string, placeholder: string): string | null {
+  async get(companyId: string, placeholder: string): Promise<string | null> {
     return this.rows.get(companyId + " " + placeholder) ?? null;
   }
 }
@@ -113,12 +117,12 @@ export interface MaskedText {
  * Replace each span with a numbered placeholder and keep the mapping in the
  * company-scoped store. The same value reuses the same placeholder.
  */
-export function maskAndRestore(
+export async function maskAndRestore(
   text: string,
   spans: PiiSpan[],
   store: PlaceholderStore,
   companyId: string,
-): MaskedText {
+): Promise<MaskedText> {
   const byValue = new Map<string, string>();
   const counters = new Map<PiiLabel, number>();
   const placeholders: string[] = [];
@@ -132,7 +136,7 @@ export function maskAndRestore(
       placeholder = `[${span.label.toUpperCase()}_${n}]`;
       byValue.set(span.value, placeholder);
       placeholders.push(placeholder);
-      store.put(companyId, placeholder, span.value);
+      await store.put(companyId, placeholder, span.value);
     }
     out += text.slice(at, span.start) + placeholder;
     at = span.end;
@@ -141,8 +145,21 @@ export function maskAndRestore(
 }
 
 /** Put real values back where code needs them, from this company's mapping only. */
-export function restore(masked: string, store: PlaceholderStore, companyId: string): string {
-  return masked.replace(/\[[A-Z_]+_\d+\]/g, (placeholder) => store.get(companyId, placeholder) ?? placeholder);
+export async function restore(
+  masked: string,
+  store: PlaceholderStore,
+  companyId: string,
+): Promise<string> {
+  const parts: string[] = [];
+  let at = 0;
+  for (const match of masked.matchAll(/\[[A-Z_]+_\d+\]/g)) {
+    const start = match.index ?? 0;
+    parts.push(masked.slice(at, start));
+    parts.push((await store.get(companyId, match[0])) ?? match[0]);
+    at = start + match[0].length;
+  }
+  parts.push(masked.slice(at));
+  return parts.join("");
 }
 
 export type FlowResult =
@@ -153,12 +170,12 @@ export type FlowResult =
  * Apply one flow's action. When detection fails, the result is a refusal:
  * the raw text is never returned in its place.
  */
-export function applyFlow(
+export async function applyFlow(
   flow: FlowPolicy,
   text: string,
   store: PlaceholderStore,
   companyId: string,
-): FlowResult {
+): Promise<FlowResult> {
   if (flow.action === "pass") return { ok: true, text, action: "pass" };
   if (flow.action === "refuse") {
     return { ok: false, reason: `flow ${flow.flow} refuses text`, action: "refuse" };
@@ -166,7 +183,65 @@ export function applyFlow(
   try {
     const spans = detect(text);
     if (flow.action === "mask_and_restore") {
-      const masked = maskAndRestore(text, spans, store, companyId);
+      const masked = await maskAndRestore(text, spans, store, companyId);
+      return { ok: true, text: masked.text, action: "mask_and_restore" };
+    }
+    return { ok: true, text: mask(text, spans), action: "mask" };
+  } catch (error) {
+    return {
+      ok: false,
+      reason: `detection failed, refusing (${error instanceof Error ? error.message : String(error)})`,
+      action: flow.action,
+    };
+  }
+}
+
+/**
+ * Merge the fixed-format rules' spans with the model's, keeping order and
+ * never overlapping. On an overlap the span that starts first (a rule, on
+ * ties) wins and the merged span extends to the later end; the value is
+ * re-sliced from the text so a merged span still carries the real string.
+ */
+export function mergeSpans(text: string, rules: PiiSpan[], model: PiiSpan[]): PiiSpan[] {
+  const all = [...rules, ...model].sort((a, b) => a.start - b.start || b.end - a.end);
+  const merged: PiiSpan[] = [];
+  for (const span of all) {
+    const last = merged[merged.length - 1];
+    if (last && span.start < last.end) {
+      if (span.end > last.end) {
+        last.end = span.end;
+        last.value = text.slice(last.start, last.end);
+      }
+      continue;
+    }
+    merged.push({ ...span, value: text.slice(span.start, span.end) });
+  }
+  return merged;
+}
+
+/**
+ * Apply a flow's action with both detectors: the rules, and the model filter
+ * when one is available. When the filter throws, the flow fails closed with a
+ * refusal - the text is never returned unfiltered in its place.
+ */
+export async function applyFlowWithModel(
+  flow: FlowPolicy,
+  text: string,
+  store: PlaceholderStore,
+  companyId: string,
+  filter: { detect(text: string): Promise<PiiSpan[]> } | null,
+): Promise<FlowResult> {
+  if (flow.action === "pass") return { ok: true, text, action: "pass" };
+  if (flow.action === "refuse") {
+    return { ok: false, reason: `flow ${flow.flow} refuses text`, action: "refuse" };
+  }
+  try {
+    const modelSpans = filter
+      ? (await filter.detect(text)).filter((s) => s.start >= 0 && s.end > s.start)
+      : [];
+    const spans = mergeSpans(text, detect(text), modelSpans);
+    if (flow.action === "mask_and_restore") {
+      const masked = await maskAndRestore(text, spans, store, companyId);
       return { ok: true, text: masked.text, action: "mask_and_restore" };
     }
     return { ok: true, text: mask(text, spans), action: "mask" };

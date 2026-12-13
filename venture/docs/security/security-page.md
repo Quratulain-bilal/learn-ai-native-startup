@@ -20,6 +20,18 @@ Plain words about how we keep a shop's books safe.
   prefix.
 - The AI models that read your messages are reached through Cloudflare AI Gateway.
 
+## Personal data before it reaches a model
+
+- Text that leaves Ledger Desk for a model provider is checked first by our own
+  copy of an open-weight privacy filter (OpenAI Privacy Filter), running on our
+  infrastructure, and personal values are replaced with placeholders before the
+  request goes out. The real values stay in our database, under your company
+  only, for 7 days at most.
+- It is a **measured layer, not anonymization**: we measure and publish what it
+  misses as well as what it finds (precision and recall per type, on made-up
+  text in our customers' formats), and a flow fails closed - if the filter
+  cannot answer, the text is not sent unfiltered.
+
 ## Encryption
 
 - In transit: HTTPS/TLS everywhere.
@@ -32,6 +44,7 @@ Plain words about how we keep a shop's books safe.
 | Chat drafts | 30 days |
 | Feedback | 1 year |
 | Usage records | 400 days |
+| Placeholder mapping (the real text behind masked values) | 7 days |
 | Audit log | 2 years |
 | Bookkeeping records and receipts | 7 years (what tax law requires) |
 

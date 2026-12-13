@@ -24,6 +24,18 @@ class MemoryReceipts implements ReceiptStore {
   }
 }
 
+class MemoryPlaceholders {
+  readonly rows = new Map<string, string>();
+  async deleteForCompany(companyId: string): Promise<number> {
+    let n = 0;
+    for (const k of [...this.rows.keys()]) if (k.startsWith(companyId + " ")) { this.rows.delete(k); n += 1; }
+    return n;
+  }
+  async countForCompany(companyId: string): Promise<number> {
+    return [...this.rows.keys()].filter((k) => k.startsWith(companyId + " ")).length;
+  }
+}
+
 const companyId = process.argv[2] ?? "co-demo-shop";
 const conversationId = process.argv[3] ?? "conv-demo-1";
 const caseFile = new MemoryCaseFile();
@@ -43,9 +55,11 @@ const draftKeys = [draftStoreKey(companyId, "u-demo")];
 await drafts.put(draftKeys[0], { period: "2026-12", decisions: {}, updatedAt: "2026-12-01T00:00:00Z" });
 const phoneLinks = new PhoneLinkStore();
 const receipts = new MemoryReceipts();
+const placeholders = new MemoryPlaceholders();
+placeholders.rows.set(`${companyId} [PRIVATE_PERSON_1]`, "demo value");
 
 const result = await deleteCustomerData(
-  { caseFile, drafts, draftKeys, phoneLinks, receipts },
+  { caseFile, drafts, draftKeys, phoneLinks, receipts, placeholderMapping: placeholders },
   { companyId, conversationId, requestedBy: "demo-owner", at: new Date().toISOString() },
 );
 

@@ -17,6 +17,10 @@ import { conversationObjectName, parseConversationObjectName as parseName } from
 import { spendOnSupplies } from "./supplies";
 import { createFakeDoor, type DsorDoor, type TenantContext } from "./dsor";
 import { defaultControls } from "./ksor/controls";
+import { applyFlowWithModel, MemoryPlaceholderStore, type FlowResult } from "./privacy";
+import { httpFilter } from "./privacy/filter";
+import { NeonPlaceholderStore } from "./privacy/neon-store";
+import { neonHttpQuery } from "./neon/http-sql";
 
 /**
  * One Durable Object per conversation. The name encodes company and
@@ -30,6 +34,9 @@ export interface Env {
   PI_MODEL_ID?: string;
   /** Fixed test company until step 20 wires the verified token. */
   TEST_COMPANY_ID?: string;
+  /** The privacy filter service (step 31); when set, conversation input is masked before the model. */
+  PRIVACY_FILTER_URL?: string;
+  NEON_DATABASE_URL?: string;
 }
 
 /** Look up the stub for one conversation (name from company + conversation). */
@@ -183,11 +190,34 @@ export class PiWorker extends DurableObject<Env> {
   }
 
   async ask(text: string, requestId: string): Promise<string> {
+    const guarded = await this.#guardInput(text);
+    if (!guarded.ok) return `I cannot safely send that message: ${guarded.reason}`;
     const submission = await this.#requireRoot().submit(
-      { type: "input", content: text, requestId },
+      { type: "input", content: guarded.text, requestId },
       BACKGROUND_CONTEXT,
     );
     return this.#settle(submission);
+  }
+
+  /**
+   * Step 31: before customer text goes to the model, personal spans are
+   * replaced with placeholders (the mapping stays in this company's store).
+   * Only active when the filter is configured; if it is configured and
+   * cannot answer, the flow refuses - the text is never sent unfiltered.
+   */
+  async #guardInput(text: string): Promise<FlowResult> {
+    const url = this.env.PRIVACY_FILTER_URL;
+    if (!url) return { ok: true, text, action: "pass" };
+    const store = this.env.NEON_DATABASE_URL
+      ? new NeonPlaceholderStore(neonHttpQuery(this.env.NEON_DATABASE_URL))
+      : new MemoryPlaceholderStore();
+    return applyFlowWithModel(
+      { flow: "worker-conversation", action: "mask_and_restore" },
+      text,
+      store,
+      this.companyId,
+      httpFilter(url),
+    );
   }
 
   async setFauxResponses(responses: unknown[]): Promise<void> {
