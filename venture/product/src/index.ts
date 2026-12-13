@@ -612,6 +612,23 @@ export default {
         headers.set("mcp-protocol-version", "2025-11-25");
         mcpRequest = new Request(request, { headers });
       }
+      // One log line per MCP request: the observability tail's header
+      // capture is lossy, and we need to know whether the host fetches
+      // the ui:// resource at all (screen debugging, step 34).
+      try {
+        const probe = (await mcpRequest.clone().json()) as {
+          method?: string;
+          params?: { uri?: string };
+        };
+        console.log(
+          JSON.stringify({
+            mcpMethod: probe.method ?? null,
+            uri: probe.params?.uri ?? null,
+          }),
+        );
+      } catch {
+        console.log(JSON.stringify({ mcpMethod: "unparsed" }));
+      }
       return mcpHandler(mcpRequest, env, ctx);
     }
 
