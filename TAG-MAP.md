@@ -2,7 +2,7 @@
 
 Why this file: the upstream sync of 2026-12-11 inserted a new step 31 and shifted every later number by one. Old tags were never moved (that is the rule), so a tag's number may not match today's folder of the same number. This table is generated from git (tag -> commit -> date) and says what each tag meant at the time.
 
-New tags after the sync use the current numbers; where the plain name was already taken they carry `-v2`. A `-v3` was added on 2026-12-12 when the `-v2` tags still pointed at a 11 December commit that carried the withdrawn "four weeks / weekly use" claim - a grader checking out `-v2` would see the old text, so `-v3` points at the commit where it was removed.
+New tags after the sync use the current numbers; where the plain name was already taken they carry `-v2`. A `-v3` was added on 2026-12-12 when the `-v2` tags still pointed at a 11 December commit that carried the withdrawn "four weeks / weekly use" claim - a grader checking out `-v2` would see the old text, so `-v3` points at the commit where it was removed. Where a step was finished and tagged under its old number before the sync (steps 40 and 45 today), a current-number tag was added on 2026-12-13 pointing at the post-sync audit commit, so every finished folder number has its own tag.
 
 | Tag | Date | Commit | What it meant |
 | --- | --- | --- | --- |
@@ -50,11 +50,13 @@ New tags after the sync use the current numbers; where the plain name was alread
 | `step-37-done` | 2026-12-10 | `9b832b6` | Made before the 11 Dec sync: it meant step 37 at the time (generative-ui). The folder with number 37 is now a different step. |
 | `step-38-done` | 2026-12-10 | `931ad47` | Made before the 11 Dec sync: it meant step 38 at the time (skills-over-mcp). The folder with number 38 is now a different step. |
 | `step-39-done` | 2026-12-10 | `14e0210` | Made before the 11 Dec sync: it meant step 39 at the time (plugins-and-the-directories). The folder with number 39 is now a different step. |
+| `step-40-done` | 2026-12-12 | `71fcd4a` | Added 2026-12-13 under the current number: plugins-and-the-directories was finished and tagged `step-39-done` on 10 December, when this step was 39 (never moved). Points at the post-sync audit commit where folder `step-40-...` holds that work. |
 | `step-41-done` | 2026-12-11 | `a9da4d4` | Made before the 11 Dec sync: it meant step 41 at the time (the-founder-operating-system). The folder with number 41 is now a different step. |
 | `step-41-done-v2` | 2026-12-12 | `615be2a` | Added after the sync/regrade, current numbering. |
 | `step-42-done` | 2026-12-10 | `fe15838` | Made before the 11 Dec sync: it meant step 42 at the time (the-worker-that-learns). The folder with number 42 is now a different step. |
 | `step-43-done` | 2026-12-10 | `4f6ad33` | Made before the 11 Dec sync: it meant step 43 at the time (releases-and-typed-tools). The folder with number 43 is now a different step. |
 | `step-44-done` | 2026-12-11 | `5290484` | Made before the 11 Dec sync: it meant step 44 at the time (your-moat). The folder with number 44 is now a different step. |
+| `step-45-done` | 2026-12-12 | `71fcd4a` | Added 2026-12-13 under the current number: your-moat was finished and tagged `step-44-done` on 11 December, when this step was 44 (never moved). Points at the post-sync audit commit where folder `step-45-...` holds that work. |
 | `step-46-done` | 2026-12-11 | `e5c405f` | Made before the 11 Dec sync: it meant step 46 at the time (enterprise-ready). The folder with number 46 is now a different step. |
 | `step-47-done` | 2026-12-11 | `b9e553e` | Made before the 11 Dec sync: it meant step 47 at the time (build-go-to-market). The folder with number 47 is now a different step. |
 | `step-48-done` | 2026-12-11 | `b4c7dd0` | Made before the 11 Dec sync: it meant step 48 at the time (the-financial-model). The folder with number 48 is now a different step. |
