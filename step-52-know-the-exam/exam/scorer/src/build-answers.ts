@@ -7,7 +7,7 @@ const misses = new Set([
   "32.7", "32.9", "33.7", "40.6", "41.6",
   "43.8", "48.2", "48.5", "48.8", "48.9",
 ]);
-const L = ["A", "B", "C", "D"];
+const L = ["A", "B", "C", "D"] as const;
 const lines = [
   "# My practice-question answers (steps 1 to 51)",
   "",
