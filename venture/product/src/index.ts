@@ -596,7 +596,23 @@ export default {
           },
         });
       }
-      return mcpHandler(request, env, ctx);
+      // claude.ai opens its MCP requests with MCP-Protocol-Version:
+      // 2026-07-28, a draft this SDK does not serve, so it answers 400.
+      // The tool client falls back to 2025-11-25 and tools work, but the
+      // MCP App iframe's resources/read does not retry, never mounts the
+      // view, and Claude shows "There was a problem displaying content"
+      // (anthropics/claude-ai-mcp#1074, #781, #471). Rewrite only versions
+      // outside the ones we speak; initialize still answers with the
+      // version we really serve, so negotiation stays honest.
+      const spoken = new Set(["2025-03-26", "2025-06-18", "2025-11-25"]);
+      const asked = request.headers.get("mcp-protocol-version");
+      let mcpRequest = request;
+      if (asked !== null && !spoken.has(asked)) {
+        const headers = new Headers(request.headers);
+        headers.set("mcp-protocol-version", "2025-11-25");
+        mcpRequest = new Request(request, { headers });
+      }
+      return mcpHandler(mcpRequest, env, ctx);
     }
 
     // --- WhatsApp channel (step 20) ---
