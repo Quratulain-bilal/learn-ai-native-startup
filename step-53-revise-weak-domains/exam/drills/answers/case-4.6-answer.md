@@ -1,0 +1,11 @@
+# Sealed answer — case drill 4.6
+
+**The serious flaw (KSoR side):** the rule the worker ran is not a record at all - it is a config file that gets overwritten by the morning regeneration, so when the rules changed mid-run there is no way to say which version each booking ran under. Git has the diff, but git is not the KSoR: the admitted, versioned rule with its approval must be a record the worker reads *at decision time* (cited by document and version in the case record), not a text snapshot silently replaced on a schedule. Claude (or the founder) must never be the one who "approves" by editing a file - the approval line and the version belong to the record.
+
+**Why it matters:** without a rule-version citation per booking, the Friday config change is unattributable after the fact - the three bad bookings cannot be scoped, replayed, or explained to the clinics, and the SSoR row that says "worker decided" has nothing to point at. A rule that can change without leaving its version behind is a wish, not a governed rule.
+
+**What he should do:** (1) KSoR: make the rule pack admitted records with versions and an approval each; the worker cites `document + version` in every decision it makes, and a config edit becomes a new version that must be admitted before the worker can run it - regenerate nothing over a live rule. (2) SSoR: stop updating rows in place - corrections supersede (append a new row that points at the old one), so the six bookings' story survives; each row records which rule version was relied on. (3) DSoR: the service key with access to every clinic's calendar is the flaw on the door side - the company must come from the signed-in tenant per call, enforced at the database/adapter, not from a clinic id the model passes; one key for all clinics turns one prompt-injection into cross-tenant writes.
+
+**The harmless detail that looks suspicious:** "git has the diff" sounds like auditability - it is real but it answers "what changed in the file", not "what rule did this booking run", which is the question the clinic will ask.
+
+**Where it rests:** step 17 (architecture - the three records and the ownership line), step 18 (the durable worker cites what it relied on), step 19 (case records append with origins), step 20 (the customer door - company from the sign-in), Key concepts of those steps.

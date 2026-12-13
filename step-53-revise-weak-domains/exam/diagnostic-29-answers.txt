@@ -1,0 +1,37 @@
+# diagnostic 29 - sat 13 Dec 2026, 55 min, no AI
+# * marked answers were guessed: 1, 9, 15, 16, 24
+1: C
+2: D
+3: C
+4: D
+5: D
+6: A
+7: A
+8: C
+9: A
+10: C
+11: A
+12: C
+13: A
+14: A
+15: D
+16: B
+17: A
+18: B
+19: B
+20: A
+21: C
+22: D
+23: B
+24: C
+25: A, D
+26: B, D
+27: A
+28: B
+29: B
+30: A
+31: B
+32: A, B
+33: B, C
+34: A
+35: A

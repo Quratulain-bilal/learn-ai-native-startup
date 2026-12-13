@@ -32,7 +32,7 @@ Note: **step 31 is not done yet** in this fork, so wherever it is named (4.12, 5
 | 4.14 | Production Readiness and Release Gates | 4 (52) | 28, 34, 35 | `venture/product/docs/debt-audit.md` | confident |
 | 5.1 | Security Review and Threats | 5 (8) | 24 | `venture/docs/security-review.md` | shaky |
 | 5.2 | Compliance and Enterprise Readiness | 5 (8) | 31, 33, 47 | `venture/docs/security/subprocessors.md` (step 31 not done) | shaky |
-| 5.3 | Real People, Privacy and Honest Evidence | 5 (8) | 11, 12, 26, 31, 50 | `venture/docs/privacy-notice.md` (step 31 not done) | shaky |
+| 5.3 | Real People, Privacy and Honest Evidence | 5 (8) | 11, 12, 26, 31, 50 | `venture/docs/privacy-notice.md`, plus `venture/product/src/privacy/` with its tests from the step-53 gap build (rest of step 31 still not done) | shaky |
 | 6.1 | Measures Before Launch | 6 (6) | 25 | `venture/docs/metrics.md` | confident |
 | 6.2 | Pilots and the Product-Market Fit Verdict | 6 (6) | 26, 27 | `venture/docs/pmf-verdict.md` | confident |
 | 7.1 | Pricing per Result and Getting Paid | 7 (9) | 13, 37 | `venture/docs/pricing.md` | confident |

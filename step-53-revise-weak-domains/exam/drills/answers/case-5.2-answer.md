@@ -1,0 +1,11 @@
+# Sealed answer — case drill 5.2
+
+**The serious flaw:** five of the six questionnaire answers are claims the system does not currently honour - the subprocessor list is missing two live vendors with no DPAs, retention is documented but the cleanup job is disabled, deletion stops at vendor B's storage, "SOC 2 in progress" has no auditor, and only residency is true. Answering a buyer's security questionnaire with things that are not true is not inflation, it is a false statement in a document the buyer will rely on for a contract - and after the deal it becomes a misrepresentation the buyer can use to terminate or report.
+
+**Why it matters:** compliance failures here are not paperwork: missing DPAs mean personal data (documents, signatures) is processed by B and C with no contract; a stale subprocessor list breaks the buyer's own obligations to its regulators; the disabled retention job means data lives eleven months while the form says thirty; and the questionnaire sitting readable by the whole team widens who can see what was promised.
+
+**What he should do:** (1) before sending anything, audit every claim against the running system - build the true subprocessor list (A, B, C), sign DPAs with B and C now, and correct the public list; (2) enable the retention cron in production and verify with a real deletion, then say "30 days" truthfully; (3) write the deletion path that reaches vendor B (API or contractual obligation) and test it end to end; (4) either drop the SOC 2 line or start a real engagement with an auditor and state the accurate status; (5) restrict who can read security questionnaires and store completed ones as customer records with access control; (6) his rule for the deal: change the product or change the answer - never the other way round; "everyone inflates" is how a security questionnaire becomes evidence against him.
+
+**The harmless detail that looks suspicious:** EU residency being genuinely true - one honest answer in the list makes the others look checked; the true one is doing cover for the rest.
+
+**Where it rests:** step 31 (personal data in its place - subprocessors, retention, deletion; step 31 not yet done in this fork), step 33 (security and compliance as product), step 47 (enterprise ready - the questionnaire is a product surface), Key concepts of those steps.
