@@ -30,7 +30,7 @@ Passes when one channel brings customers at a known CAC, and LTV and payback are
 Passes when load, service levels, alerts, restores and a drill are all evidenced.
 
 **For:**
-- `venture/product/docs/load-report.md`: 10x pilot (100 companies, 4000 sustained calls), 0 errors, 0 isolation leaks, p95 530ms - the 2026-12-11 run (23:12 UTC), reading and writing through the real Neon database for every load company.
+- `venture/product/docs/load-report.md`: 10x pilot (100 companies, 4000 sustained calls), 0 errors, 0 isolation leaks, p95 519ms at 34.2 requests/s - the 2026-12-13 run (22:05 UTC, raw file `results-2026-12-13T2205.json`), reading and writing through the real Neon database for every load company.
 - `venture/product/docs/service-levels.md`, `restore-drill.md` (a real restore to a Neon branch, row counts matched), `incident-drill.md` (16 runbook gaps found and fixed), `runbook.md`.
 - Status page live and linked from the security page.
 - The cross-tenant suite passes in every step since 30.

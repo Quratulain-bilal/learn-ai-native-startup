@@ -5,6 +5,18 @@
 **Runner:** `test/load/run.mjs`. Raw metrics are kept per run under their date: the raw file of the run above (2026-12-11 23:12 UTC) was overwritten by a later run before it was renamed, and the committed `test/load/results-2026-12-12T0603.json` is that later run (started 2026-12-12 06:03 UTC, same staging worker and runner: verify p50 2,903 ms, burst p50 502 ms with all 100 closes started in 5.6 s, sustained p95 595 ms, isolation p95 515 ms, 0 errors in all four phases). From now on each run is committed under its own dated name.
 **Model cost of the run: $0** (no model calls — tools and Workflows only). Budget cap was $0, approved by the founder before the run. Actual cost: $0.
 
+## The current run of record (2026-12-13, 22:05 UTC)
+
+Re-run after the renumbering and the fixes, on the same staging worker and the same real-Neon path. Raw file: `test/load/results-2026-12-13T2205.json`.
+
+- Verify seed: 4 companies x 100 rows, OK.
+- Burst: 100/100 closes started at once in **7.7 s**, 0 errors.
+- Sustained: 4,000 calls at concurrency 50 in 117.1 s = **34.2 requests/second**, **p95 519 ms**, 0 errors.
+- Isolation: **0 leaks, 0 wrong row counts**.
+- Model cost: $0 (no model calls).
+
+The sections below describe the 11 December run that brought the test up; its raw file was overwritten before it was renamed (see the Runner line).
+
 This run is a **database** load test, not only a platform one: the 100 load companies read and write through the `native-neon` adapter over `NEON_DATABASE_URL`, their membership is re-checked in Neon, and the 10,000 rows live in Postgres. Every other company keeps the in-memory fake door.
 
 ## What ran

@@ -79,3 +79,5 @@ New tags after the sync use the current numbers; where the plain name was alread
 | `step-49-done` | 2026-12-11 | `b01328c` | Made before the 11 Dec sync: it meant step 49 at the time (the-company-story). The folder with number 49 is now a different step. |
 | `step-50-done-v2` | 2026-12-13 | `54f1eef` | Current-number tag: the work was finished as old step 49 (`step-49-done`, never moved). |
 | `step-50-done` | 2026-12-11 | `a9da4d4` | Made before the 11 Dec sync: it meant step 50 at the time (capstone-demo-day). The folder with number 50 is now a different step. |
+
+**Capstone tags:** `step-50-done` is the last capstone tag made under the old numbering; the capstone's current-number tag will be `step-51-done` after the week away. `step-50-done-v2` belongs to the company-story step, not the capstone.
