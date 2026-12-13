@@ -97,7 +97,7 @@ The founder reconnected the claude.ai connector (first attempt still failed - it
 
 **On the confirmation code's expiry:** ~47 minutes is the designed window (a short-lived code, not a stale one); a second call later needs a fresh first call. The plan's expected outcome for this step is the first call only - asked for confirmation, nothing closed - which is what happened, so **no second call was made and October stays open**.
 
-Screenshots of this round are still to be saved in this folder (`claude.png` at minimum); the founder records them as taken.
+Round 2's own captures were never taken (the screen failed, the text answers are quoted above); `claude.png` in this folder is the round-3 capture of the screen that finally rendered.
 
 ## The screen finally renders (2026-12-13, third round)
 
@@ -109,7 +109,7 @@ The refusal survived the domain fix. Three more causes, found with a live reques
 
 Verification chain before the final retry: live `resources/read` 200 with `ui.domain` = `7adca5de...` on the content item, `initialize` and `tools/list` with the 2026 header 200, `_meta.ui.resourceUri` on the tool, the result carrying `structuredContent`, one log line per MCP request added to the Worker for the tail.
 
-**Result: the screen rendered in claude.ai** - "Close review - 2026-10", company co-demo-shop, Submit review and Approve and close buttons visible in the conversation (`screen-render.png`).
+**Result: the screen rendered in claude.ai** - "Close review - 2026-10", company co-demo-shop, Submit review and Approve and close buttons visible in the conversation (`claude.png`).
 
 ## Honest limits
 
