@@ -22,7 +22,7 @@ Format: har card = **SCREEN** (kya dikhana hai) + **VOICE** (kya bolna hai). Ek 
 
 ## Card 3 - Part 2: production load
 
-**SCREEN:** `launch-gate.md` Part 2, phir `venture\product\docs\load-report.md` ka result table (100 companies, 0 errors, p95 530ms)
+**SCREEN:** `launch-gate.md` Part 2, phir `venture\product\docs\load-report.md` ka result table (100 companies, 0 errors, p95 519ms - the 13 Dec re-run)
 
 **VOICE:** "Part 2: a product that holds production load. For: the load test at ten times pilot volume - 100 companies, 100 concurrent closes, 4000 calls - with zero errors and zero isolation leaks; traces tied by one correlation ID; a backup restored to a Neon branch with exact row counts; an incident drill where a friend followed only the runbook and found 16 gaps, all fixed. The honest history: the first run used the in-memory fake adapter; the re-run on 12 December went through the real Neon database for every load company, and that is now the report. This part passes."
 
