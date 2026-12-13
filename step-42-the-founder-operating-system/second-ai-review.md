@@ -12,7 +12,7 @@ Independent review of `venture/docs/launch-gate.md`, given without Claude's grad
 - Case against Scale **re-ordered**: demand evidence first (0 of 2 paid, 0 of 3 closes, 1 signed close in two days); unmeasured CAC demoted to an absence; usage persistence demoted to an engineering gap.
 - **Steelman for Scale added** and answered (Part 2 is ahead of GTM; the gate tests growth, not engineering).
 - Wording aligned: gate says the verdict's **do not launch**, with "adjust" named as the plan.
-- **Exit criteria set before the data** for all three next steps, a **re-gate date (2026-01-08)**, pass numbers to be frozen before that date, and the kill/pivot condition carried over from the PMF verdict.
+- **Exit criteria set before the data** for all three next steps, a **re-gate date (2027-01-08)**, pass numbers to be frozen before that date, and the kill/pivot condition carried over from the PMF verdict.
 - The alternatives the review demanded are weighed explicitly: wrong ICP, wrong scope, nobody-pays - with loss interviews as the cheapest test of the last one.
 - **"What would change this gate"** added: a paid conversion at the assumed price; substitute = structured loss interviews with both pilots.
 - Self-attestation stated as an honest limit.

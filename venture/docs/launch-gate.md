@@ -30,7 +30,7 @@ Passes when one channel brings customers at a known CAC, and LTV and payback are
 Passes when load, service levels, alerts, restores and a drill are all evidenced.
 
 **For:**
-- `venture/product/docs/load-report.md`: 10x pilot (100 companies, 4000 sustained calls), 0 errors, 0 isolation leaks, p95 530ms - the 2026-12-12 run, reading and writing through the real Neon database for every load company.
+- `venture/product/docs/load-report.md`: 10x pilot (100 companies, 4000 sustained calls), 0 errors, 0 isolation leaks, p95 530ms - the 2026-12-11 run (23:12 UTC), reading and writing through the real Neon database for every load company.
 - `venture/product/docs/service-levels.md`, `restore-drill.md` (a real restore to a Neon branch, row counts matched), `incident-drill.md` (16 runbook gaps found and fixed), `runbook.md`.
 - Status page live and linked from the security page.
 - The cross-tenant suite passes in every step since 30.
@@ -80,10 +80,10 @@ Part 2 is close to ready: load held at 10x, a real restore worked, the incident 
 **Decision: stay in Launch** - which is the PMF verdict's **do not launch** in gate form (the wording is aligned on purpose; "adjust" is the verdict's plan, "do not launch" is its verdict). The alternatives were weighed, not skipped: **wrong ICP** (possible - the price test and new shops test it), **wrong product scope** (possible - the udhaar-vs-close question is in the verdict's plan), **nobody pays for this** (live hypothesis - the loss interviews are the cheapest test). The price test assumes it is a pricing problem; the loss interviews exist so that assumption cannot hide.
 
 **The next three, each with its exit criterion set before the data arrives:**
-1. **Run step 41's first experiment** - exit when `funnel.md` has real stage numbers and a calculated CAC for the channel (or a written refutation of the hypothesis). Due by **2026-01-08**.
-2. **Wire persisted usage rows** - exit when the Monday brief fills 5 of 5 numbers from real rows. Due by **2026-01-08**.
-3. **Recruit 3-5 new shops and run the price test** - exit when at least one shop has paid anything without being asked twice, **or** both loss interviews are done and recorded with what each would pay. Due by **2026-01-08**.
+1. **Run step 41's first experiment** - exit when `funnel.md` has real stage numbers and a calculated CAC for the channel (or a written refutation of the hypothesis). Due by **2027-01-08**.
+2. **Wire persisted usage rows** - exit when the Monday brief fills 5 of 5 numbers from real rows. Due by **2027-01-08**.
+3. **Recruit 3-5 new shops and run the price test** - exit when at least one shop has paid anything without being asked twice, **or** both loss interviews are done and recorded with what each would pay. Due by **2027-01-08**.
 
-**Re-gate: 2026-01-08** (Day 30 from activation), with pass numbers frozen in this file **before** that date: the frozen `metrics.md` bar (≥3 paid closes, ≥1 full-service, ≥1 repeat, ≥1 qualified referral) plus Part 2's three named gaps closed. **Kill/pivot condition, unchanged from `pmf-verdict.md`:** 31 December with the books back in the register and still 0 payments -> return to the Idea stage; new shops declining the close but taking the udhaar-only offer -> pivot to the udhaar wedge.
+**Re-gate: 2027-01-08** (Day 30 from activation), with pass numbers frozen in this file **before** that date: the frozen `metrics.md` bar (≥3 paid closes, ≥1 full-service, ≥1 repeat, ≥1 qualified referral) plus Part 2's three named gaps closed. **Kill/pivot condition, unchanged from `pmf-verdict.md`:** 31 December with the books back in the register and still 0 payments -> return to the Idea stage; new shops declining the close but taking the udhaar-only offer -> pivot to the udhaar wedge.
 
 **Honest limit:** every line of evidence here was produced and graded by the founder and their AI teammate; nothing independent has confirmed it. The second AI review of this gate is that closest available check, and its review is filed with this step.

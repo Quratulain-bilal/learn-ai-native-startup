@@ -13,6 +13,8 @@ Then answer: Does anything in the verdict overclaim relative to n=2? Is "adjust 
 
 # The verdict under review
 
+> **Correction (2026-12-13):** this is the prompt as sent on 10 December 2026, carrying the verdict's framing at that time. Four things in it were corrected afterwards: the **"three weeks"** window (the real window was 8-10 December, about two days - the three iteration cycles happened inside it); **"Day-7 retention 2 of 2 = 100%"** (Day 7 had not arrived - it opens 16 December); **"weekly use"** and **"Reassess end of week 5"** (use is reported as counts on the days in question, n=2; the re-gate is 8 January 2027); and **"unprompted"** (the price condition came in reply to the price question, given independently by both owners). The corrected verdict: `venture/docs/pmf-verdict.md`; the review as received and weighed: `second-ai-review.md`.
+
 **Context:** Ledger Desk — bookkeeping and monthly close for small shops (Pakistan, PKR). Two pilot shops, three weeks, three iteration cycles. Targets below were written on 8 December 2026, before any user.
 
 **Frozen targets (metrics.md):** activation 60% (signed close within 14 days); Day-7 retention 50%; Day-30 retention 40%; revenue ≥3 paid closes + ≥1 full-service (PKR 15,000/mo) + ≥1 repeat close; referral ≥1 qualified.
