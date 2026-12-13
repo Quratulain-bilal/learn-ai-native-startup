@@ -99,6 +99,18 @@ The founder reconnected the claude.ai connector (first attempt still failed - it
 
 Screenshots of this round are still to be saved in this folder (`claude.png` at minimum); the founder records them as taken.
 
+## The screen finally renders (2026-12-13, third round)
+
+The refusal survived the domain fix. Three more causes, found with a live request tail and fixed the same day:
+
+1. **Protocol version 400.** claude.ai opens its MCP requests with `MCP-Protocol-Version: 2026-07-28`, a draft the installed SDK does not serve, so it answered 400. The tool client falls back to `2025-11-25` (tools worked all along), but the MCP App iframe's `resources/read` does not retry, so the view never mounted. Fix: unknown protocol versions are rewritten to `2025-11-25` at the Worker edge; `initialize` still answers with the version really served, so negotiation stays honest. Live probe: `resources/read` with the new header went 400 to 200.
+2. **The consent prompt.** Before an unreviewed custom connector's app content can display, Claude asks "Allow once / Always allow" ("Anthropic hasn't reviewed this connector or the websites its app shows"). The screen cannot appear until the founder allows it.
+3. **The screen bundle never ran - the real blocker.** `scripts/build-screens.mjs` embedded the minified JS into the shell with `shell.replace("</body>", string)`. A string replacement runs `String.replace`'s `$`-patterns, and the minified bundle contains 17 `` $` ``, 24 `$&` and 33 `$$` sequences: every `` $` `` spliced the whole shell prefix (`<!DOCTYPE html>...`, about 2.3 KB) into the script at that point, 18 DOCTYPEs in all. The inline script had a syntax error, so `app.connect()` never ran and Claude showed "There was a problem displaying content from Ledger Desk". Fix: the replacement is now a function, which does not process `$` patterns; both bundles were regenerated (DOCTYPE count 18 to 1, the inline script parses clean under `vm.Script`, no external references, 8 `connect()` calls). The same corruption was in `dashboard-bundle.ts`. Suite: **578 passed / 1 skipped**, `tsc` clean.
+
+Verification chain before the final retry: live `resources/read` 200 with `ui.domain` = `7adca5de...` on the content item, `initialize` and `tools/list` with the 2026 header 200, `_meta.ui.resourceUri` on the tool, the result carrying `structuredContent`, one log line per MCP request added to the Worker for the tail.
+
+**Result: the screen rendered in claude.ai** - "Close review - 2026-10", company co-demo-shop, Submit review and Approve and close buttons visible in the conversation (`screen-render.png`).
+
 ## Honest limits
 
 - The **staging Claude-API eval has not been run**: it needs `ANTHROPIC_API_KEY` and a staging test token as GitHub secrets (debt D10). The local Groq run above proves the same 42 cases, assertions and reports; CI skips with a clear message until the secrets exist.
