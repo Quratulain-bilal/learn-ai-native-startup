@@ -1,5 +1,7 @@
 # Step 40 notes
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `venture/plugin/` packages the shared skill, the commands (`/close-status`, `/open-questions`) and the connector with a version and CHANGELOG and no paid content (a test proves an unpaid company gets no paid work through any part of it), `venture/docs/distribution.md` separates the four deliverables, a dated listing package exists for the Claude connector directory and the ChatGPT apps directory, `customer-setup.md` is walked through, submissions (or the reason for skipping) are recorded here, and the work is committed and tagged `step-39-done`.
 
 ## What I did

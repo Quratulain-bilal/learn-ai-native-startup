@@ -1,5 +1,7 @@
 # Step 23: Long Work in the Chat — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `start_close` returns a task handle at once while the step 19 Workflow runs with the tenant envelope; `tasks/get` and `get_job_status` report the same status for the right company only; events (`close.waiting_for_you`, `close.ready_to_approve`) go out through a Queue, carry IDs and a short summary only, and reach only the same company; every irreversible action (`approve_close`) asks for confirmation with a sealed `requestState` bound to company, person, tool, arguments and expiry, and a two-call fallback works for apps without elicitation; replay/changed-args/other-person/other-company/expiry are refused; a reviewer demoted mid-run stops before the approval with a clear reason; tests in `test/long-work/` prove it; NOTES records what each test proved, grades, honest limits and reflection.
 
 ## What I built

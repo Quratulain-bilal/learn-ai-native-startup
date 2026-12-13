@@ -1,5 +1,7 @@
 # Step 21: Your Product as an MCP Connector — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** Stateless MCP server at `/mcp` with `createMcpHandler` shares the same tool layer as the worker; tools have model-written descriptions, tight schemas, structured output and annotations; `ask_books` answers with typed queries computed in code (cited, as-of, abstain); resources and one prompt; OAuth/session resolves person+company+role via tenant module; role checked every call; injection record is data; tool-selection eval 20 cases with score; cross-tenant MCP tests pass; NOTES records what each test proved, grades, reflection.
 
 ## Session 1 — what this step asks of me

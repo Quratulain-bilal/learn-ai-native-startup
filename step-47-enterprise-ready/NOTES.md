@@ -1,5 +1,7 @@
 # Step 47: Enterprise Ready - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `gap-analysis.md` covers three target accounts (by segment) with a plan; customer documentation, a support playbook and service levels backed by measurements exist; single sign-on per company is built with Better Auth's SSO plugin and tested (a provider can only admit users to its own company); a sandbox tenant with made-up data resets nightly and a demo walkthrough exists; tenant isolation is tested; tagged `step-46-done` and pushed.
 
 ## What I did so far

@@ -1,5 +1,7 @@
 # Step 28: Pay Down the Debt — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `venture/product/docs/debt-audit.md` lists real findings (brittle parts, expensive shortcuts, thin tests, unsafe migrations, missing limits) each with file and line evidence and its risk at ten times today's customers; `debt-plan.md` triages each into fix now / fix in parallel / acceptable debt (with reason and revisit date) across three sprints; sprint 1 is done with a test that failed first for every fix-now item; GitHub Actions in my fork runs type check, tests, cross-tenant suite and the tool-selection eval on every push and blocks merges to `main` when any fails; `venture/product/CLAUDE.md` has the decisions that lived only in my head; NOTES records what I did, grades with evidence, what I would do differently and three reflection lines; tagged `step-28-done` and pushed.
 
 > Continuation note: step 26 is on honest hold (no real pilot client yet); this step needs no pilot round, so it is safe to do now.

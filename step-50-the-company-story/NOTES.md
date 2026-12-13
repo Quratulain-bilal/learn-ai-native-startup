@@ -1,5 +1,7 @@
 # Step 50: The Company Story - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `venture/docs/story/` holds a case study the client approved in writing (or an anonymized one, said so), a memo with every claim linked to evidence and a second AI review, a data room, and a portfolio a stranger can check; `next.md` says where I go next and why; tagged `step-49-done` and pushed.
 
 ## What I did

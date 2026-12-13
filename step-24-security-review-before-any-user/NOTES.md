@@ -1,5 +1,7 @@
 # Step 24: Security Review Before Any User â€” NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > **Defence 3 recording:** https://drive.google.com/file/d/1TMKMWLPdgbJ0k0cJ9XI1_dkBwsJEsicj/view?usp=sharing (recorded 2026-12-11; tagged `step-24-done` by founder decision)
 
 **Done when:** `venture/docs/security-review.md` has a threat model covering every door (including the messaging channel: forged webhook, number takeover, malicious receipt, approval by chat), findings in all five areas (sign-in/sessions, data exposure, input validation/injection, secrets, dependencies) each fixed with a test or accepted in writing with a reason and a date, a Promptfoo red-team run against the worker and connector with failures recorded and a passing rerun, `privacy-notice.md` and `pilot-terms.md` with the lawyer note, `npm audit` with no unaccepted high/critical, cross-tenant tests still passing, Defence 3 linked at the top, a second AI reviewed the code without Claude's grades, grades with evidence, reflection; tagged `step-24-done` and pushed.

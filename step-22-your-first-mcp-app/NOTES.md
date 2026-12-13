@@ -1,5 +1,7 @@
 # Step 22: Your First MCP App: Approve in the Chat — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** The connector's review tool (`review_open_questions`) returns both a complete text answer and a payload the host renders as an interactive React screen; accept/correct/submit/approve clicks are tool calls checked on the server as the signed-in person through the step 20 tenant module and role contract; hidden screen-only tools (`save_review_draft`, `submit_review`) are still role-checked when called directly; a half-finished review lives in a Durable Object keyed `org:<companyId>:user:<userId>` from the verified context only and resumes in another client; customer data is shown as text never executed; the payload stays under a 48 KiB budget; the same React component serves the signed approval-link page; `build:screens` produces a self-contained `ui://` bundle; screen tests run in CI; NOTES records what each test proved, grades, honest limits and reflection.
 
 ## Session 1 — what this step asks of me

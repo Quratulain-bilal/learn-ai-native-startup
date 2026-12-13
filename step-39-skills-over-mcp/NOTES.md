@@ -1,5 +1,7 @@
 # Step 39 notes
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** a shared skill and per-company skills are served over MCP with the standard extension (tenant-checked, privately cached), versions are drafts until approved (expert for shared, owner for per-company) with approvals in the audit log, each company's owner decides who may connect (enforced at sign-in, tested), company A's skill is never listed or served to company B (tested), the apps tested are recorded with `skills.png`, and the work is committed and tagged `step-38-done`.
 
 ## Client support tested

@@ -1,5 +1,7 @@
 # Step 51: Capstone, Demo Day - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > **Defence 7 (Demo Day) recording:** https://drive.google.com/file/d/1wmcJIvf2otagxTb1iKHsZ9FA73C3jzhs/view?usp=sharing (recorded 2026-12-11; tagged `step-50-done` by founder decision)
 
 **Defence 7 (Demo Day recording):** linked above (2026-12-11).

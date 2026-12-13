@@ -1,5 +1,7 @@
 # Step 27: The PMF Verdict - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > **Defence 4 recording:** https://drive.google.com/file/d/1KvwJbIYc0u7bqyCYAvenByXsbzb2tt51/view?usp=sharing (recorded 2026-12-11; tagged `step-27-done` by founder decision)
 
 **Done when:** `venture/docs/pmf-verdict.md` has all seven sections - each number against its step 25 target, the Sean Ellis result with its sample size, the effort test, the verified autonomy rate against the baseline, the strongest case against with my answer, the three diagnostic questions if numbers missed, and the decision with what would reverse it; a second AI reviewed it; Defence 4 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-27-done` and pushed.

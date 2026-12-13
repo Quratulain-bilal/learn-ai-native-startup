@@ -1,5 +1,7 @@
 # Step 42: The Founder Operating System - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > **Defence 6 recording:** https://drive.google.com/file/d/10_dUIs7lB7baJEs0OdPAODPUGHMEhb8c/view?usp=sharing (recorded 2026-12-11; tagged `step-41-done` by founder decision - that was this step's number before the 11 Dec sync; the current-number tag is `step-42-done-v2`, see `TAG-MAP.md`)
 
 **Done when:** `venture/docs/operations/` has my two-week audit sorted into automate/delegate/founder-only, the cadence, the minimum spec template and the bug-triage decision tree; the weekly metrics brief runs on a schedule without me, from tested code, showing no customer names; `launch-gate.md` answers all three parts of the Launch gate with linked evidence and a second AI reviewed it; Defence 6 is recorded and linked at the top; grades with evidence and three reflection lines; tagged `step-41-done` and pushed.

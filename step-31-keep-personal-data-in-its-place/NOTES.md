@@ -1,5 +1,7 @@
 # Step 31: Keep Personal Data in Its Place - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > **Status: NOT DONE YET (2026-12-11).** This step appeared in the upstream sync of 2026-12-11 (the academy inserted it as step 31 and shifted the later numbers by one). It was not part of the sequence this fork was built on, so no work exists for it yet - an empty NOTES would hide that, and a claimed one would be false.
 
 ## What it asks (from the step README)

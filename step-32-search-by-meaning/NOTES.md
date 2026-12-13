@@ -1,5 +1,7 @@
 # Step 32: Search by Meaning: Answers That Cite or Abstain - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** passages with embeddings live under forced RLS; a `search_documents` tool searches by meaning and words, cites document and line, and abstains below a threshold; a 22-question retrieval set runs in CI and fails the build below recall 0.8, abstention 0.8 or any cross-company leak; a search by A never returns B's passage even when it is closest; the expert's admitted rules are searchable with document and version while a draft is not; tagged `step-31-done` and pushed.
 
 ## What I did

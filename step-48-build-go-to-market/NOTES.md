@@ -1,5 +1,7 @@
 # Step 48: Build Go-to-Market - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `venture/docs/gtm/` holds segments, messages for each audience, a brand voice (as a skill) and a sales playbook; the content and outbound pipeline runs on a schedule with every message to a real person approved by me; a weekly pipeline report shows the pipeline by segment and stage with CAC by channel against step 41; no prospect's or customer's details are in Git; tagged `step-47-done` and pushed.
 
 ## What I did

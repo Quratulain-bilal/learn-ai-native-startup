@@ -1,5 +1,7 @@
 # Step 49: The Financial Model - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** a tested twelve-month model (every assumption labelled measured or assumed) with break-even and runway exists; `fleet-and-price.md` decides build or rent by my numbers; `plan.md` has three scenarios, the three earning routes with their timing, and the bootstrap-or-raise decision; `reference-worker.md` states the reference worker's limits plainly; tagged `step-48-done` and pushed.
 
 ## What I did

@@ -1,5 +1,7 @@
 # Step 45: Your Moat — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** an edge-case suite of at least twenty real scenarios (synthetic data, anonymized) runs in CI with a documented process for adding each new one; every failed case becomes an expert-approved KSoR document or skill addition naming the document and version it encodes; every reviewer correction is recorded with its reason in the experience records; `integration-audit.md` states what each customer segment has built on us and their switching cost; one deep integration on the public API is documented and tested; a QuickBooks Online DSoR adapter passes the same contract tests as `native-neon` in the vendor sandbox (gaps declared, per-company OAuth tokens under their own key, cross-tenant suite passing, `OUTCOME_UNKNOWN` reconciled by lookup, mirror rule in `architecture.md`), switched per company with no tool changed; `moat.md` answers the copycat question with evidence and ends with pivot triggers as measures with my own thresholds and my pivot decision; tagged `step-44-done` and pushed.
 
 ## What I did

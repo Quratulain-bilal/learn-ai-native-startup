@@ -1,5 +1,7 @@
 # Step 18: Build the Durable Worker — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** the worker runs on Pi Durable with one Durable Object per conversation; its tools come from the shared registry in `src/tools/`; every side effect is replay-safe with `api.memo()`; an approval waits for the named reviewer on a signed link with nothing running while it waits; the hard tests pass (crash after a side effect, two messages at once, a rejection, a deadline); and `docs/cost-report.md` prices fifty jobs against the step 13 model.
 
 ## Session 1 — what this step asks of me

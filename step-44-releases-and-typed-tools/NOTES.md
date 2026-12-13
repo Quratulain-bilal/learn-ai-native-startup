@@ -1,5 +1,7 @@
 # Step 44: Releases and Typed Tools — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** candidate states and immutable releases with manifests exist, per company; a canary runs a new release on about one assignment in ten for its company only, compares against the current release, rolls back automatically when it does worse and rolls back manually in one command; one repeated activity is a typed tool with tests that calls no model, specified in `docs/typed-tools/` and approved by me; a learning budget per company has stop rules (budget spent, or three dreams in a row with nothing passing); `docs/learning-report.md` gives the verified autonomy rate and cost per assignment before and after, from measured numbers only, saying how many assignments they rest on; a company's release and canary only ever run on that company's assignments, with a test; tagged `step-43-done` and pushed.
 
 ## What I did

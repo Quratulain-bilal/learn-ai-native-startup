@@ -1,5 +1,7 @@
 # Step 35: Production Ready - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 > Numbering note: this was step 34 before the 2026-12-11 upstream sync added a new step 31. The old tag `step-34-done` stays as it was; this folder is now `step-35-production-ready`, and its current-number tag is `step-35-done-v2` (see `TAG-MAP.md`).
 >
 > **Defence 5 recording:** https://drive.google.com/file/d/1oe0XnYtSuFa75Ylir8b_VeQfa-_98FES/view?usp=sharing (recorded 2026-12-11; tagged `step-34-done` by founder decision)

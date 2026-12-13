@@ -1,5 +1,7 @@
 # Step 33: Security and Compliance as Product Work - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `venture/docs/security/framework-review.md` maps the product to one named framework with gaps and a remediation sequence and says it is not a certification; audit logging, access reviews and retention are built with tests; the security page, subprocessor list and questionnaire are in the repo with every claim backed by evidence or marked as a gap; the deploy checklist keeps them current; a company's owner sees only its own audit log, with a test; tagged `step-32-done` and pushed.
 
 ## What I did

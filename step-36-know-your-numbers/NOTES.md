@@ -1,5 +1,7 @@
 # Step 36 notes
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** the monthly contribution statement (Contribution I and II, per customer and per worker) is built by tested code from usage rows and reconciles with the provider bills (every difference over five percent explained), the sensitivity runner is run, `unit-economics.md` names the biggest line, a price floor at 50 and 70 percent margins and CAC, LTV and payback each with their calculation, and the work is committed and tagged `step-35-done`.
 
 ## What I did

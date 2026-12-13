@@ -1,5 +1,7 @@
 # Step 26: First Users — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** production and staging deployed on my own accounts with a deploy checklist in `venture/product/docs/deploy.md`; at least two pilot companies each with a sponsor (by role) and a signed contract of success (redacted copies in `venture/evidence/pilots/`); pilot data stays in production and out of Git; each pilot's records came in through the governed door with a malformed-import refusal test; at least three iteration cycles in `venture/evidence/pilots/iteration-log.md`; tenant isolation holds with two real companies on one platform and the cross-tenant suite passes against production with test users; NOTES records what I did, grades with evidence, what I would do differently, and three reflection lines; tagged `step-26-done` and pushed.
 
 > **HOLD lifted (2026-12-10):** the hold reason — "a real pilot client is not available yet" — is resolved: pilot-01 (general store) and pilot-02 (cloth shop) both signed contracts of success on 2026-12-09 and ran three real iteration cycles (`venture/evidence/pilots/iteration-log.md`). The two items that were still open are now closed: the founder's original December 2026 bank statement went through `importBankCsv` (2026-12-10, 8 transactions posted, opening-balance row skipped), and the production tenant wall was probed again on 2026-12-10 (401/200/403/403) with the full local suite green the same day.

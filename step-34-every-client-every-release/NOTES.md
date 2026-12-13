@@ -1,5 +1,7 @@
 # Step 34: Every Client, Every Release - NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** `evals/connector.jsonl` has at least forty requests with the expected tool (or none), screen and confirmation, including no-tool, ambiguous, cross-company and approve-without-confirmation; a Promptfoo config runs them through the Claude API's MCP connector against staging with code assertions and a dated report; `docs/client-matrix.md` covers Claude web, Claude Desktop and ChatGPT with fallbacks and a manual test each; CI runs the tests and the eval gate (and `ksor build`) and blocks a deploy below the target; a weekly run hits production; every miss is explained; tagged `step-33-done` and pushed.
 
 **Target score:** 100% of the contract gate (every expected tool exists, is allowed and needs a confirmation where destructive); the model eval's target is 90% (36/42) once it can run with a key.

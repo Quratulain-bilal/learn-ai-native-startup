@@ -1,5 +1,7 @@
 # Step 19: Workers Delegate, Workflows Execute — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** the MonthlyClose Workflow runs end-to-end with a stable process ID, the case file (SSoR) and coordinator object are built and tested, the handoff tests pass (restart, signature, stop switch, review, resume-from-case-file), and `workflow.png` shows one full process's step history.
 
 ## Session 1 — what this step asks of me

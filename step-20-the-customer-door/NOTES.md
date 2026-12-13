@@ -1,5 +1,7 @@
 # Step 20: The Customer Door — NOTES
 
+**Deployed:** staging `https://ledger-desk-staging.cloud-afternoon.workers.dev` · production `https://ledger-desk-product.learn-mcp-step-01.workers.dev`
+
 **Done when:** Better Auth with organization plugin is installed (roles owner/reviewer/viewer, invitations), tenant module resolves company from session with re-check, role checks guard every tool/process, cross-tenant tests pass (two made-up companies can't reach each other), WhatsApp channel handles linked numbers only, number linking with one-time code from signed-in app, messages handled as data (never instructions), approval links require named reviewer — and NOTES records what each cross-tenant test proved, Gilsdorf grades, and what I would do differently.
 
 ## Session 1 — what this step asks of me
