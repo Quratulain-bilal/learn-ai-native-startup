@@ -32,6 +32,8 @@ export type FlowAction = "pass" | "mask" | "mask_and_restore" | "refuse";
 export interface FlowPolicy {
   flow: string;
   action: FlowAction;
+  /** Model labels this flow keeps unmasked - a measured choice, not a guess. */
+  keepLabels?: PiiLabel[];
 }
 
 /** The rules for fixed formats. Each match becomes one labelled span. */
@@ -237,7 +239,9 @@ export async function applyFlowWithModel(
   }
   try {
     const modelSpans = filter
-      ? (await filter.detect(text)).filter((s) => s.start >= 0 && s.end > s.start)
+      ? (await filter.detect(text))
+          .filter((s) => s.start >= 0 && s.end > s.start)
+          .filter((s) => !flow.keepLabels?.includes(s.label))
       : [];
     const spans = mergeSpans(text, detect(text), modelSpans);
     if (flow.action === "mask_and_restore") {

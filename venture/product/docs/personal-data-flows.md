@@ -6,7 +6,7 @@ Actions: **pass** (the destination is allowed it and needs it) · **mask** (repl
 
 | # | Flow | Where it goes | What personal data it can carry | Does the destination need it? | Action |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Worker conversation request (Pi Durable DO, each model call) | Model provider through AI Gateway (`ledger-desk`) | Owner messages, receipts text, bank lines, names, phones, accounts | No - the model needs the business fact, not the identity | **mask and restore** |
+| 1 | Worker conversation request (Pi Durable DO, each model call) | Model provider through AI Gateway (`ledger-desk`) | Owner messages, receipts text, bank lines, names, phones, accounts | No - the model needs the business fact, not the identity | **mask and restore** (keeps `private_date`: measured below) |
 | 2 | Worker conversation response | Back into the conversation DO | The model's answer (may echo masked or invented values) | Yes, it is the answer | **pass** |
 | 3 | MCP tool calls (connector face) | Tool layer, then the door | Whatever the caller put in the arguments | The door needs the record; the model needs the result | **mask and restore** on anything sent onward to a model; **pass** inside the company's own tenant context |
 | 4 | Worker log lines (`logCall`, `mcpMethod`) | Cloudflare observability logs | Identifiers only today: companyId, tool name, correlationId, traceId, ok | No | **pass, under the rule**: never record contents; any future log of text must mask first |
@@ -32,6 +32,8 @@ The mapping exists only so that code can put a real value back into a record it 
 | Logs, traces, gateway (flows 4, 5, 6) | No text passes; if ever, **0.7** | False marks would hide real content in noise; the rule is to not log text at all. |
 | Eval sets and documents (flows 8, 9) | **0.5** | Balanced: a masked business name costs a little, a missed name costs a leak into the indexes. |
 
-## When the filter cannot answer
+## One measured exception: dates stay
 
-Fail closed, per the README's rule: a flow marked mask, mask-and-restore or refuse **refuses** the text when the filter is down - it never sends it unfiltered (test: `test/privacy/privacy.test.ts`, "the filter is down"). A flow marked pass is unaffected because it never depended on the filter.
+Run through the filter, the worker's golden five lose the month token in 2 of 5 questions (`October 2026 (2026-10)?` at 0.788, `September 2026 (2026-09)?` at 0.977, both marked `private_date`) - and the worker cannot answer a month question without the month. The date label's precision on our corpus is 0.143 anyway. So provider flows keep `private_date` spans (`keepLabels`), and a flow that handles dates of birth (payroll) must not. The full golden-set accuracy comparison is still to run.
+
+## When the filter cannot answerFail closed, per the README's rule: a flow marked mask, mask-and-restore or refuse **refuses** the text when the filter is down - it never sends it unfiltered (test: `test/privacy/privacy.test.ts`, "the filter is down"). A flow marked pass is unaffected because it never depended on the filter.

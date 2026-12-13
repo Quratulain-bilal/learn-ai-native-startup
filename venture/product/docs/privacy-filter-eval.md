@@ -65,6 +65,10 @@ From the corpus at threshold 0.5 (41 false marks):
   - memory $0.0150 + disk $0.0008 + CPU $0.0150 at 100% = **about $0.031**; at 25% CPU about **$0.020**.
   - The Workers Paid plan includes 25 GiB-hours of memory a month - at 4 GiB that is about 15,000 messages before the memory meter costs anything.
 
+## Does masking hurt the task? (the golden five, measured 2026-12-13)
+
+The worker's golden five questions (`evals/promptfooconfig.yaml`) run through the filter: **2 of the 5 lose their month token** - `October 2026 (2026-10)?` (0.788) and `September 2026 (2026-09)?` (0.977), both marked `private_date`. A worker cannot answer "what did we spend in September" without the month. So provider flows keep `private_date` spans (the date label's precision here is 0.143), and a payroll-style flow that handles dates of birth must not. The full accuracy comparison on Groq is not run yet.
+
 ## Not yet measured
 
 - The worker's golden-set accuracy with and without masking (needs the wiring first).

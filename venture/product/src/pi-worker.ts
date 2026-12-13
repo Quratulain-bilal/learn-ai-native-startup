@@ -212,7 +212,7 @@ export class PiWorker extends DurableObject<Env> {
       ? new NeonPlaceholderStore(neonHttpQuery(this.env.NEON_DATABASE_URL))
       : new MemoryPlaceholderStore();
     return applyFlowWithModel(
-      { flow: "worker-conversation", action: "mask_and_restore" },
+      { flow: "worker-conversation", action: "mask_and_restore", keepLabels: ["private_date"] },
       text,
       store,
       this.companyId,

@@ -163,6 +163,30 @@ describe("the model filter and the rules together", () => {
     expect(merged).toHaveLength(1);
     expect(merged[0]!.value).toBe("0300-1234567");
   });
+
+  it("keepLabels keeps the dates a bookkeeping flow needs, and nothing else", async () => {
+    const dateFilter = {
+      async detect(text: string): Promise<PiiSpan[]> {
+        const at = text.indexOf("September 2026");
+        return [
+          { label: "private_date", start: at, end: at + "September 2026".length, value: "September 2026" },
+          { label: "private_person", start: text.indexOf(CANARIES.person), end: text.indexOf(CANARIES.person) + CANARIES.person.length, value: CANARIES.person },
+        ];
+      },
+    };
+    const text = `September 2026 spending, noted by ${CANARIES.person}`;
+    const result = await applyFlowWithModel(
+      { flow: "provider", action: "mask", keepLabels: ["private_date"] },
+      text,
+      new MemoryPlaceholderStore(),
+      "co-a",
+      dateFilter,
+    );
+    expect(result.ok).toBe(true);
+    if (!result.ok) return;
+    expect(result.text).toContain("September 2026");
+    expect(result.text).not.toContain(CANARIES.person);
+  });
 });
 
 describe("the placeholder mapping on the real database", () => {
