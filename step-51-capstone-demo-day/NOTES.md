@@ -21,6 +21,8 @@
 
 Does the company keep working without its founder? **The design does; the evidence does not yet.** The workers, escalation and crons exist and are tested, but no week away has been taken, so the honest answer is "not proven". The moat holds with limits, and the company does not yet earn more than it costs. The next ninety days exist to close exactly that.
 
+> **Update (18 Dec 2026):** the week away was taken 14-18 Dec (the founder did nothing on the company; the scheduled workflows ran without her). The log is in `venture/docs/operations/week-away.md`, with its limits stated: the support and escalation rows await the production records. The numbers still rest on demo rows.
+
 ## Required reading (*Sell the work, not the software*)
 
 **What we sell:** the month's close for a shop - the work, done and signed by a qualified person - not software. **To whom:** independent retailers first (curtain and fabric shops), through the bookkeepers and munshis they already trust. **At what price per result:** PKR 15,000 per shop per month, or per accepted close (PKR 5,000) with a small base - the founder's pricing decision (step 37). **How it changed since step 7:** in step 7 we sold the finished close per shop per month, done mostly by hand ("closed by a person"); now the same work is a product (the worker, the connector, the governed door, the expert's rules) with the same promise - the sign-off stays a person's - and the channel is the bookkeeper referral, not walk-ins. The word "AI" was dropped from the pitch in step 10 and never came back.

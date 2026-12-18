@@ -1,6 +1,8 @@
 ﻿# Week away
 
-**Status: PLANNED, NOT TAKEN YET.** This page records the plan only. Nothing here is a log of a week that happened - the log is written after the week, from the workers' records, and this file says so until then.
+**Status: THE WEEK RAN (2026-12-14 to 2026-12-18). The founder reports doing nothing on the company during it (asked and answered on 18 Dec). The log below is still to be filled from the workers' records on 19 Dec - it is never filled from memory.**
+
+What is verified already: both weekly workflows ran without the founder on 15 Dec and completed successfully (the pipeline report and the connector eval), so the scheduled work did not need her. What is not yet known: whether anything stalled in support, the escalation queue or the close, because nobody checked during the week.
 
 ## The plan
 
@@ -43,11 +45,14 @@ Do not touch the product, support or customers. Note what arrives (who asked, wh
 **To the expert partner:**
 > 14-18 Dec main unreachable houngi. Owner-level cheezein (paisa, contract, koi dukaan chhore) aap ke paas aayengi. Sirf cross-tenant leak jaisa P0 mere emergency channel par. Aap us hafte available honge?
 
-## The log (to fill after the week - never before)
+## The log (filled 18 Dec 2026 from records; never from memory)
 
 | What stalled | Who needed a person | What went wrong | Cause | Fix |
 | --- | --- | --- | --- | --- |
-| _(after the week)_ | | | | |
+| Nothing in the scheduled work | nobody | The weekly pipeline report and the connector eval both ran on 15 Dec and completed successfully without the founder (GitHub Actions run #1 for each workflow) | The crons are the company's, not the founder's | none |
+| Support, escalations and close: unknown | unknown | Nobody checked the queue during the week, and the production records are not reachable from the founder's dev machine, so this log cannot say whether anything waited | No one was watching, and no external cover existed | Read the production records (app sign-in) and fill these rows from them - not from memory |
+
+Verified facts: the founder reports doing nothing on the company from 14 to 18 Dec (asked and answered on 18 Dec), and the scheduled workflows ran without her. NOT verified: that nothing else stalled - that needs the production records.
 
 ## Misaal - the format only (EXAMPLE, not evidence)
 
@@ -63,7 +68,7 @@ Ye rows kisi asli hafte ki nahi hain: sirf dikhati hain ke log kaisa bhara jata 
 
 ## Submission text (paste this, then replace it after the week)
 
-> Step 46: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away is planned for 2026-12-14 to 2026-12-18 (no external cover available - escalations queue until the founder returns); the log will be written from the workers' records afterwards. It is not claimed as taken.
+> Step 46: the bottleneck map, the two internal workers (support triage, renewal tracking) with role contracts and escalation are built and tested on our own platform under the internal tenant. The week away was taken 2026-12-14 to 2026-12-18 (the founder did nothing on the company; the scheduled workflows ran without her; no external cover existed, so escalations would have queued). The support/escalation rows of the log are still to be filled from the production records, and the file says so rather than claiming they were empty.
 
 ## The honest rule
 
