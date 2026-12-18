@@ -47,3 +47,10 @@ Gate line for Mock A: 75% or better (79 of 105) - met.
 Misses: 14, 33, 77, 81 (each one has a letter that differs between the key table and the explanation - to verify in answers.md).
 
 Gate: Mock B 80%+ met (96%), every domain 70%+ met (lowest 75%), pace met.
+
+## Mock B re-sit (full length)
+
+- Date: 18 Dec 2026 - 5 days after Mock A, so the 3-day gap the step asks for is met for THIS sitting (the first sitting on 13 Dec did not meet it)
+- Total: 105/105 (100%) - 150 minutes of 180, all 105 answered
+- This is a seen mock: the questions were met before, so the score counts for less than a first sitting would.
+- Gate lines: Mock B 80%+ met, every domain 70%+ met, pace met.

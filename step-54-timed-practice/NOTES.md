@@ -36,3 +36,6 @@ The two mocks were sat on the same day. The step asks for at least three days ap
 - What I learned: a mock only means something when the bar is set before the result; my two scores held above the gate, and the honest part is that I sat both on one day.
 - What was hard and how I got past it: 105 questions with no AI is tiring; the pacing checkpoints and flag-and-move-on kept the clock under control.
 - What I will learn next on my own: the four misses' objectives (1.1, 5.1 twice, 7.2) - re-read those sections and check the key table against the explanations.
+
+## Re-sit (18 Dec)
+Mock B was sat again on 18 Dec: 105/105 (100%) in 150 minutes, five days after Mock A - the 3-day gap is met for that sitting. It is a seen mock, so it counts for less. Recorded in work/sittings.md.
