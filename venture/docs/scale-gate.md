@@ -5,8 +5,8 @@ Three parts, each with evidence for and against, and my decision. The rule: hone
 ## Part 1: the company runs without the founder in the loop
 
 **For:** two internal workers (support triage, renewal tracking) with role contracts and escalation, tested (`step-46 NOTES`); the weekly brief, outreach drafts and dream run on crons; the bottleneck map ranked what still waits for me.
-**Against:** **the week away has not been taken** - it is planned for 2026-12-14 to 18 (`operations/week-away.md`). Without it there is no evidence that the company runs without me, only a design.
-**Decision: NOT PASSED YET.** It passes when the week away is logged and the stalls are fixed.
+**Against:** ~~the week away has not been taken~~ - **update (18 Dec 2026): the week away was taken 14-18 Dec** (the founder did nothing on the company; the scheduled workflows ran without her; the queue was empty on return). The log (`operations/week-away.md`) found stalls: the weekly brief is stale (latest is 7 Dec although 15 Dec ran) and an on-request December close failed with no error details. Those stalls are not fixed yet.
+**Decision: NOT PASSED YET.** The week away is logged; the stalls it found still have to be fixed.
 
 ## Part 2: the moat holds
 
@@ -22,7 +22,7 @@ Three parts, each with evidence for and against, and my decision. The rule: hone
 
 ## Overall
 
-Two of three parts are not passed yet, and that is the honest state. What remains: the week away, the first paying customer, the autonomy measurements. The next ninety days are built around exactly those (`next-90-days.md`).
+Two of three parts are not passed yet, and that is the honest state. The week away is now taken and logged (18 Dec); what remains: fixing the stalls it found (the stale weekly brief, the failed on-request close), the first paying customer, and the autonomy measurements. The next ninety days are built around exactly those (`next-90-days.md`).
 
 ## Second AI review (2026-12-10)
 
