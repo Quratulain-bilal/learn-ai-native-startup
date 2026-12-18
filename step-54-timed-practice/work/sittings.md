@@ -35,6 +35,15 @@ Miss: position 1, step 23 Q8, objective 4.10 (a guessed answer).
 
 Gate line for Mock A: 75% or better (79 of 105) - met.
 
-## Mock B
+## Mock B (full length)
 
-- Not sat yet. At least three days after Mock A, with revision in between, and the gate written in `booking.md` and committed before it is sat.
+- Date: 13 Dec 2026 (same day as Mock A - the 3-day gap the step asks for was NOT met; recorded honestly)
+- Total: 101/105 (96%) - 150 minutes of 180, all 105 answered, key closed during the sitting
+
+| D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 6/7 | 12/12 | 7/7 | 52/52 | 6/8 | 6/6 | 8/9 | 4/4 |
+
+Misses: 14, 33, 77, 81 (each one has a letter that differs between the key table and the explanation - to verify in answers.md).
+
+Gate: Mock B 80%+ met (96%), every domain 70%+ met (lowest 75%), pace met.
